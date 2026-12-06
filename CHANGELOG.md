@@ -1,4 +1,10 @@
 
+
+## [0.0.3] - 2026-12-06
+### 🚀 新增功能
+
+- [1af3709](/-/commit/1af37094ac033a3e15ca4cab0368989150a9f2c6) 新增(page): 新增首页多布局切换、项目 FAQ 和主题支持 (page/src/App.vue, page/src/router/index.js, page/src/style.less, page/src/views/Home.vue, page/src/views/ProjectDetail.vue, page/src/views/layouts/LayoutA.vue, page/src/views/layouts/LayoutB.vue, page/src/views/layouts/LayoutC.vue, page/src/views/layouts/LayoutD.vue, page/src/views/layouts/LayoutSwitcher.vue, page/src/views/layouts/data.js, page/src/views/projects/Launcher.vue)
+
 ## [0.0.2] - 2026-12-06
 ### 🚀 新增功能
 
