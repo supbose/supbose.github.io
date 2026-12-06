@@ -4,5 +4,11 @@
   "keywords": [],
   "license": "MIT",
   "name": "supbose/homepage",
-  "version": "0.0.1"
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "npm --prefix page run dev",
+    "build": "npm --prefix page run build",
+    "preview": "npm --prefix page run preview",
+    "clean": "node -e \"require('fs').rmSync('page/dist',{recursive:true,force:true}); console.log('dist 已清理')\""
+  }
 }
