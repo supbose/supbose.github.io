@@ -1,0 +1,15 @@
+# 聚合音乐
+ - D:\WorkspaceProject\cnb\supbose\qsm
+ - D:\WorkspaceProject\cnb\supbose\python\musicdl-server
+# 通用启动器
+ - E:\cnb.cool\supbose\rust\wind-ui\newLauncherclient
+# 音视频播放器
+ - D:\WorkspaceProject\cnb\supbose\rust\player\qsPlayer
+# 导航网站
+ - E:\cnb.cool\supbose\python\siteWeb
+# innokit
+ - E:\cnb.cool\supbose\rust\wind-ui\inno-setup-rust
+# 安全中心
+ - D:\WorkspaceProject\cnb\qingshu.work\Android\qsc
+# rbump
+ - D:\WorkspaceProject\cnb\mznjs\rbump
