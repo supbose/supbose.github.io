@@ -13,3 +13,5 @@
  - D:\WorkspaceProject\cnb\qingshu.work\Android\qsc
 # rbump
  - D:\WorkspaceProject\cnb\mznjs\rbump
+# ui-kit
+ - E:\cnb.cool\supbose\rust\egui\ui-kit
