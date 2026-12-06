@@ -12,126 +12,114 @@ defineProps({
 <template>
   <div class="detail-page">
     <div class="page-container">
+
+      <!-- Back link -->
       <RouterLink to="/" class="back-link">
-        <span>←</span>
-        <span>返回项目列表</span>
+        <span>//</span>
+        <span>return to index</span>
       </RouterLink>
 
-      <header class="detail-header">
-        <div class="header-icon" :style="{ background: project.iconBg }">{{ project.icon }}</div>
-        <div class="header-info">
-          <h1>{{ project.name }}</h1>
-          <p class="tagline">{{ project.tagline }}</p>
-          <div class="tags">
-            <span v-for="tag in project.tags" :key="tag" class="tag primary">{{ tag }}</span>
-          </div>
+      <!-- Header -->
+      <header class="detail-header fade-up">
+        <div class="header-id mono">
+          <span class="accent">●</span>
+          <span>// {{ project.id || 'project' }}</span>
+        </div>
+        <h1 class="header-title">{{ project.name }}</h1>
+        <p class="header-tagline">{{ project.tagline }}</p>
+        <div class="header-tags">
+          <span v-for="tag in project.tags" :key="tag" class="tag-chip">{{ tag }}</span>
         </div>
       </header>
 
-      <div class="info-grid">
-        <div class="info-item" v-if="project.platform">
-          <div class="label">适用平台</div>
-          <div class="value">{{ project.platform }}</div>
+      <!-- Meta -->
+      <div class="info-meta fade-up">
+        <div class="meta-item" v-if="project.platform">
+          <div class="meta-label">PLATFORM</div>
+          <div class="meta-value">{{ project.platform }}</div>
         </div>
-        <div class="info-item" v-if="project.version">
-          <div class="label">当前版本</div>
-          <div class="value">{{ project.version }}</div>
+        <div class="meta-item" v-if="project.version">
+          <div class="meta-label">VERSION</div>
+          <div class="meta-value">{{ project.version }}</div>
         </div>
-        <div class="info-item" v-if="project.type">
-          <div class="label">项目类型</div>
-          <div class="value">{{ project.type }}</div>
+        <div class="meta-item" v-if="project.type">
+          <div class="meta-label">TYPE</div>
+          <div class="meta-value">{{ project.type }}</div>
         </div>
-        <div class="info-item" v-if="project.lang">
-          <div class="label">开发语言</div>
-          <div class="value">{{ project.lang }}</div>
+        <div class="meta-item" v-if="project.lang">
+          <div class="meta-label">STACK</div>
+          <div class="meta-value">{{ project.lang }}</div>
         </div>
       </div>
 
       <slot />
-    </div>
 
-    <footer class="page-footer">
-      <RouterLink to="/">← 浏览更多项目</RouterLink>
-    </footer>
+    </div>
   </div>
 </template>
 
 <style lang="less" scoped>
-.detail-page {
-  min-height: 100vh;
-  background: var(--bg);
-}
+.detail-page { padding-top: 12px; }
 
 .detail-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 28px;
-  background: var(--bg-card);
+  padding: 32px 28px;
+  background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   margin-bottom: 24px;
-}
+  position: relative;
+  overflow: hidden;
 
-.header-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  flex-shrink: 0;
-}
-
-.header-info {
-  flex: 1;
-  min-width: 0;
-
-  h1 {
-    margin: 0 0 6px 0;
-    font-size: 1.6em;
+  // 左上电青角标
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 32px; height: 2px;
+    background: var(--accent);
   }
 
-  .tagline {
-    margin: 0 0 10px 0;
-    color: var(--text-dim);
-    font-size: 15px;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 32px;
+    background: var(--accent);
   }
 }
 
-.tags {
+.header-id {
+  font-size: 11px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+
+  .accent { color: var(--accent); margin-right: 6px; }
+}
+
+.header-title {
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px 0;
+  line-height: 1.15;
+}
+
+.header-tagline {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.header-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.page-footer {
-  max-width: 960px;
-  margin: 40px auto 0;
-  padding: 24px;
-  border-top: 1px solid var(--border);
-  text-align: center;
-
-  a {
-    color: var(--text-dim);
-    font-size: 14px;
-
-    &:hover {
-      color: var(--primary);
-    }
-  }
-}
-
 @media (max-width: 640px) {
-  .detail-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-  }
-
-  .header-info h1 {
-    font-size: 1.4em;
-  }
+  .detail-header { padding: 22px 18px; }
+  .header-title { font-size: 1.6em; }
 }
 </style>

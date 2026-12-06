@@ -1,408 +1,407 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import LayoutA from './layouts/LayoutA.vue'
+import LayoutB from './layouts/LayoutB.vue'
+import LayoutC from './layouts/LayoutC.vue'
+import LayoutD from './layouts/LayoutD.vue'
 
+const route = useRoute()
 const router = useRouter()
 
+// —— 风格切换：根据 URL query 渲染对应 layout ——
+const styleMap = { a: LayoutA, b: LayoutB, c: LayoutC, d: LayoutD }
+const currentLayout = computed(() => styleMap[route.query.style] || null)
+
 const projects = ref([
-  {
-    id: 'qsm',
-    name: '聚合音乐',
-    icon: '🎵',
-    shortDesc: '聚合多个音乐源，一站式搜索、播放与下载',
-    tags: ['桌面端', 'Windows', 'Tauri'],
-    color: '#4c9af3'
-  },
-  {
-    id: 'launcher',
-    name: '通用启动器',
-    icon: '🚀',
-    shortDesc: '通用程序下载安装器，支持自更新与必要库检测',
-    tags: ['桌面端', 'Windows', 'Rust'],
-    color: '#7ee787'
-  },
-  {
-    id: 'qsplayer',
-    name: '音视频播放器',
-    icon: '🎬',
-    shortDesc: '基于 libmpv 的桌面播放器，支持转码、裁剪与加密播放',
-    tags: ['桌面端', 'Windows', 'Rust', 'ffmpeg'],
-    color: '#d29922'
-  },
-  {
-    id: 'navpanel',
-    name: '导航网站',
-    icon: '🔖',
-    shortDesc: '自建导航面板，分组管理常用网站，支持访客只读',
-    tags: ['Web', 'Linux', 'Docker'],
-    color: '#bc8cff'
-  },
-  {
-    id: 'innokit',
-    name: 'Inno Setup 打包工具',
-    icon: '📦',
-    shortDesc: '图形化 Windows 安装包制作工具，配置集中、打包一键',
-    tags: ['工具', 'Windows', '安装器'],
-    color: '#ffa657'
-  },
-  {
-    id: 'qsc',
-    name: '安全中心',
-    icon: '🛡️',
-    shortDesc: '动态验证码 App，替代 Google Authenticator，支持加密备份',
-    tags: ['移动端', 'Android', '安全'],
-    color: '#f85149'
-  },
-  {
-    id: 'rbump',
-    name: 'rbump',
-    icon: '🔢',
-    shortDesc: '企业级版本管理工具，零 Node 依赖，支持单包和 Monorepo',
-    tags: ['CLI', 'Rust', '开发者工具'],
-    color: '#a5d6ff'
-  },
-  {
-    id: 'uikit',
-    name: 'ui-kit',
-    icon: '🧩',
-    shortDesc: '基于 egui 的 UI 组件库，令牌化主题，52 个开箱即用组件',
-    tags: ['组件库', 'Rust', 'egui'],
-    color: '#79c0ff'
-  }
+  { id: 'qsm',        name: 'QSM · 聚合音乐',       short: '聚合多音源，一站式搜索 / 播放 / 下载',                     tags: ['桌面端', 'Windows', 'Tauri'],        accent: '#22d3ee' },
+  { id: 'launcher',   name: '通用启动器 Launcher',   short: '下载安装 + 自更新 + 必要库检测',                           tags: ['桌面端', 'Windows', 'Rust'],         accent: '#4ade80' },
+  { id: 'qsplayer',   name: 'qsPlayer',             short: '基于 libmpv 的播放器 · 转码 · 裁剪 · 加密',                tags: ['桌面端', 'Windows', 'Rust'],         accent: '#fbbf24' },
+  { id: 'navpanel',   name: 'NavPanel',             short: '自建导航面板 · 多用户 · 访客只读 · Docker 一键部署',       tags: ['Web', 'Linux', 'Docker'],            accent: '#c084fc' },
+  { id: 'innokit',    name: 'inno-kit',             short: '图形化 Windows 安装包制作 · 配置集中 · 一键打包',          tags: ['工具', 'Windows', '安装器'],         accent: '#fb923c' },
+  { id: 'qsc',        name: '青数安全中心 qsc',     short: 'Android TOTP 验证器 · 应用锁 · 加密备份',                 tags: ['移动端', 'Android', '安全'],         accent: '#f87171' },
+  { id: 'rbump',      name: 'rbump',                short: '企业级版本管理 · 零 Node 依赖 · Monorepo 支持',            tags: ['CLI', 'Rust', '工具'],               accent: '#93c5fd' },
+  { id: 'uikit',      name: 'ui-kit',               short: '基于 egui 的 52 个 UI 组件 · 令牌化主题',                  tags: ['组件库', 'Rust', 'egui'],            accent: '#67e8f9' }
 ])
 
 const keyword = ref('')
+const mounted = ref(false)
 
 const filtered = computed(() => {
   if (!keyword.value.trim()) return projects.value
   const kw = keyword.value.toLowerCase().trim()
   return projects.value.filter(p =>
     p.name.toLowerCase().includes(kw) ||
-    p.shortDesc.toLowerCase().includes(kw) ||
+    p.short.toLowerCase().includes(kw) ||
     p.tags.some(t => t.toLowerCase().includes(kw))
   )
 })
 
-function goProject(id) {
+function go(id) {
   router.push(`/${id}`)
 }
+
+onMounted(() => { mounted.value = true })
+
+// —— 使用场景速览（面向终端用户） ——
+const scenes = [
+  { icon: '🎵', title: '聚合音乐',       desc: '多音源搜索 · 一键下载 · 在线播放',            link: 'qsm' },
+  { icon: '🎬', title: '播放器 + 转码',  desc: 'libmpv 硬解 · ffmpeg 转码压缩 · 视频裁剪',   link: 'qsplayer' },
+  { icon: '🛡️', title: 'TOTP 验证器',   desc: 'Android 动态验证码 · 应用锁 · 加密备份',      link: 'qsc' },
+  { icon: '🔖', title: '自建导航面板',  desc: '分组管理 · 访客只读 · Docker 一键部署',       link: 'navpanel' },
+  { icon: '🚀', title: '通用启动器',    desc: '自更新 · 必要库检测 · 一键安装',              link: 'launcher' },
+  { icon: '📦', title: 'Windows 安装包', desc: '图形化配置 · Inno Setup 打包',              link: 'innokit' },
+  { icon: '🔢', title: '版本管理工具',  desc: '零 Node 依赖 · Monorepo 支持',               link: 'rbump' },
+  { icon: '🧩', title: 'UI 组件库',     desc: 'egui · 52 组件 · 令牌化主题',                link: 'uikit' }
+]
+
+// —— 功能分类索引 ——
+const categories = [
+  {
+    name: '播放 / 媒体',
+    items: [
+      { label: 'mpv 硬解播放器', id: 'qsplayer' },
+      { label: '视频裁剪',      id: 'qsplayer' },
+      { label: '视频转码压缩',  id: 'qsplayer' },
+      { label: '加密视频容器',  id: 'qsplayer' }
+    ]
+  },
+  {
+    name: '音乐 / 下载',
+    items: [
+      { label: '多音源搜索',   id: 'qsm' },
+      { label: '歌单解析',     id: 'qsm' },
+      { label: '音源测速',     id: 'qsm' },
+      { label: '批量下载',     id: 'qsm' }
+    ]
+  },
+  {
+    name: '安全 / 身份',
+    items: [
+      { label: 'TOTP 动态码',  id: 'qsc' },
+      { label: '应用锁',       id: 'qsc' },
+      { label: '加密备份',     id: 'qsc' },
+      { label: '扫码确认登录', id: 'qsc' }
+    ]
+  },
+  {
+    name: '工具 / 自动化',
+    items: [
+      { label: '启动器自更新', id: 'launcher' },
+      { label: '安装包制作',   id: 'innokit' },
+      { label: '版本号管理',   id: 'rbump' },
+      { label: 'Git Tag 发布', id: 'rbump' }
+    ]
+  }
+]
 </script>
 
 <template>
-  <div class="home">
-    <header class="hero">
-      <div class="hero-inner">
-        <div class="brand">
-          <span class="brand-icon">✦</span>
-          <span class="brand-name">supbose</span>
+  <!-- 选定风格 → 直接渲染对应 layout -->
+  <component v-if="currentLayout" :is="currentLayout" />
+
+  <!-- 默认风格：工业列表 -->
+  <div v-else class="home" :class="{ ready: mounted }">
+    <div class="page-container">
+
+      <!-- Hero -->
+      <section class="hero fade-up">
+        <div class="hero-meta mono">
+          <span>// supbose / home</span>
+          <span class="dot">·</span>
+          <span class="count">{{ projects.length }} projects</span>
+          <span class="dot">·</span>
+          <span class="accent">v0.1.0</span>
         </div>
-        <h1 class="hero-title">
-          项目使用指南
-        </h1>
-        <p class="hero-subtitle">
-          个人开发的各类工具与应用，涵盖桌面端、Web、移动端与命令行工具
+        <h1 class="hero-title">项目使用指南</h1>
+        <p class="hero-sub">
+          个人开发的工具与应用集合，涵盖桌面端、Web、移动端与命令行。
+          面向终端用户的功能介绍、操作流程与使用示例。
         </p>
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
+      </section>
+
+      <!-- 搜索 -->
+      <section class="search fade-up">
+        <div class="search-inner">
+          <span class="mono search-prompt">λ</span>
           <input
             v-model="keyword"
             type="text"
-            placeholder="搜索项目名称、描述或标签..."
+            placeholder="搜索项目名 / 描述 / 标签 ..."
           />
+          <span class="search-hint mono">ESC</span>
         </div>
-      </div>
-    </header>
+      </section>
 
-    <main class="projects-grid">
-      <TransitionGroup name="list">
-        <div
-          v-for="project in filtered"
-          :key="project.id"
-          class="project-card"
-          @click="goProject(project.id)"
-        >
-          <div class="card-header">
-            <span class="card-icon">{{ project.icon }}</span>
-            <h2 class="card-title">{{ project.name }}</h2>
+      <!-- 项目列表 -->
+      <section class="list-section">
+        <h2 class="section-title fade-up">ARCHITECTURE · 项目</h2>
+
+        <TransitionGroup name="list">
+          <div
+            v-for="(p, i) in filtered"
+            :key="p.id"
+            class="project-row fade-up"
+            :style="{ animationDelay: `${0.05 * (i + 3)}s` }"
+            @click="go(p.id)"
+          >
+            <span class="row-num">{{ String(i + 1).padStart(2, '0') }}</span>
+            <div class="row-main">
+              <div class="row-title">{{ p.name }}</div>
+              <div class="row-desc">{{ p.short }}</div>
+              <div class="row-tags">
+                <span v-for="t in p.tags" :key="t" class="tag-chip">{{ t }}</span>
+              </div>
+            </div>
+            <span class="row-action mono">view →</span>
           </div>
-          <p class="card-desc">{{ project.shortDesc }}</p>
-          <div class="card-tags">
-            <span v-for="tag in project.tags" :key="tag" class="mini-tag">{{ tag }}</span>
-          </div>
-          <div class="card-action">
-            查看详情 →
+        </TransitionGroup>
+
+        <div v-if="filtered.length === 0" class="empty-row">
+          <span class="mono text-mute">// no matches for "{{ keyword }}"</span>
+        </div>
+      </section>
+
+      <!-- 使用场景速览 -->
+      <section class="scene-section">
+        <h2 class="section-title">SCENES · 使用场景速览</h2>
+        <div class="scene-grid">
+          <div
+            v-for="(s, i) in scenes"
+            :key="s.title"
+            class="scene-card fade-up"
+            :style="{ animationDelay: `${0.03 * i}s` }"
+            @click="s.link && go(s.link)"
+          >
+            <div class="scene-num mono">0{{ i + 1 }}</div>
+            <div class="scene-icon">{{ s.icon }}</div>
+            <div class="scene-title">{{ s.title }}</div>
+            <div class="scene-desc">{{ s.desc }}</div>
+            <div v-if="s.link" class="scene-link mono">view →</div>
           </div>
         </div>
-      </TransitionGroup>
+      </section>
 
-      <div v-if="filtered.length === 0" class="empty-state">
-        <span class="empty-icon">🔍</span>
-        <p>没有找到匹配的项目</p>
-      </div>
-    </main>
+      <!-- 功能分类索引 -->
+      <section class="cat-section">
+        <h2 class="section-title">INDEX · 功能分类</h2>
+        <div class="cat-list">
+          <div v-for="cat in categories" :key="cat.name" class="cat-row">
+            <span class="cat-name mono">// {{ cat.name }}</span>
+            <div class="cat-items">
+              <span
+                v-for="item in cat.items"
+                :key="item.id"
+                class="cat-chip mono"
+                :class="{ clickable: item.id }"
+                @click="item.id && go(item.id)"
+              >{{ item.label }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <footer class="footer">
-      <p>© supbose · 项目使用文档</p>
-    </footer>
+    </div>
   </div>
 </template>
 
 <style lang="less" scoped>
-.home {
-  min-height: 100vh;
-  background: var(--bg);
-}
+.home { padding-top: 12px; }
 
+// —— Hero ——
 .hero {
-  position: relative;
-  padding: 80px 24px 60px;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(76, 154, 243, 0.15), transparent),
-    linear-gradient(180deg, #121826 0%, #0d1117 100%);
+  padding: 48px 0 32px;
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle at 30% 30%, rgba(76, 154, 243, 0.05) 0%, transparent 50%);
-    pointer-events: none;
-  }
+  margin-bottom: 32px;
 }
 
-.hero-inner {
-  max-width: 720px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.brand {
-  display: inline-flex;
+.hero-meta {
+  font-size: 12px;
+  color: var(--text-mute);
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: rgba(76, 154, 243, 0.1);
-  border: 1px solid rgba(76, 154, 243, 0.3);
-  border-radius: 20px;
-  margin-bottom: 28px;
 
-  .brand-icon {
-    color: var(--primary);
-  }
-
-  .brand-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--primary);
-    letter-spacing: 1px;
-  }
+  .dot { color: var(--border-strong); }
+  .count { color: var(--text-dim); }
+  .accent { color: var(--accent); }
 }
 
 .hero-title {
   font-size: 2.8em;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 16px;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+  line-height: 1.1;
 }
 
-.hero-subtitle {
-  font-size: 1.05em;
+.hero-sub {
+  max-width: 640px;
+  font-size: 14.5px;
   color: var(--text-dim);
-  line-height: 1.6;
-  margin-bottom: 36px;
+  line-height: 1.7;
 }
 
-.search-box {
-  position: relative;
-
-  .search-icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 16px;
-    opacity: 0.6;
-  }
-
-  input {
-    width: 100%;
-    padding: 14px 16px 14px 46px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-
-    &::placeholder {
-      color: var(--text-dim);
-    }
-
-    &:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(76, 154, 243, 0.15);
-    }
-  }
-}
-
-.projects-grid {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 48px 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--primary), transparent);
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: rgba(76, 154, 243, 0.4);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-
-    &::before {
-      opacity: 1;
-    }
-
-    .card-action {
-      color: var(--primary);
-      transform: translateX(4px);
-    }
-  }
-}
-
-.card-header {
+// —— 搜索：更突出的容器 + 与 Hero 之间加分节 ——
+.search { margin-bottom: 28px; }
+.search-inner {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  padding: 14px 20px;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: all 0.2s;
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-dim);
+  }
+
+  .search-prompt { color: var(--accent); font-size: 16px; font-weight: 700; }
+  .search-hint {
+    color: var(--text-mute);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 13.5px;
+
+    &::placeholder { color: var(--text-mute); }
+  }
 }
 
-.card-icon {
-  font-size: 28px;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(76, 154, 243, 0.1);
+// —— 列表 ——
+.list-section { margin-bottom: 32px; }
+
+.empty-row {
+  padding: 40px;
+  text-align: center;
+  background: var(--bg-elev);
+  border: 1px dashed var(--border);
   border-radius: var(--radius-sm);
 }
 
-.card-title {
-  font-size: 1.15em;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0;
+// —— 场景速览卡片 ——
+.scene-section { margin-bottom: 32px; }
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
 }
-
-.card-desc {
-  font-size: 14px;
-  color: var(--text-dim);
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.mini-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  background: rgba(255, 255, 255, 0.05);
+.scene-card {
+  background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text-dim);
-}
+  border-radius: 6px;
+  padding: 22px 22px 18px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 
-.card-action {
-  font-size: 13px;
-  color: var(--text-dim);
-  font-weight: 500;
-  transition: all 0.2s;
-}
+  // 默认就有一条淡色顶边，区分不同项目
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0.35;
+    transition: opacity 0.2s;
+  }
 
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--text-dim);
+  &:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 
-  .empty-icon {
-    font-size: 40px;
-    display: block;
+    &::before { opacity: 1; }
+    .scene-num { color: var(--accent); }
+    .scene-link { color: var(--accent); transform: translateX(4px); }
+  }
+
+  .scene-num {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10.5px;
+    color: var(--text-mute);
     margin-bottom: 12px;
-    opacity: 0.5;
+    letter-spacing: 0.12em;
+    transition: color 0.18s;
+  }
+  .scene-icon { font-size: 26px; margin-bottom: 8px; }
+  .scene-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; letter-spacing: 0.01em; }
+  .scene-desc { font-size: 12.5px; color: var(--text-dim); line-height: 1.6; margin-bottom: 14px; }
+  .scene-link {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-mute);
+    transition: all 0.18s;
   }
 }
 
-.footer {
-  text-align: center;
-  padding: 32px 24px;
+// —— 功能分类索引 ——
+.cat-section { margin-bottom: 32px; }
+.cat-list {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: none; }
+
+  .cat-name { color: var(--accent); font-size: 12px; letter-spacing: 0.05em; }
+  .cat-items { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+.cat-chip {
+  font-size: 12.5px;
+  padding: 4px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;  // pill 形状
   color: var(--text-dim);
-  font-size: 13px;
-  border-top: 1px solid var(--border);
+  transition: all 0.18s;
+
+  &.clickable {
+    cursor: pointer;
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      transform: translateY(-1px);
+    }
+  }
 }
 
 .list-enter-active,
-.list-leave-active {
-  transition: all 0.3s ease;
-}
-.list-enter-from,
-.list-leave-to {
-  opacity: 0;
-  transform: scale(0.95);
-}
+.list-leave-active { transition: all 0.25s ease; }
+.list-enter-from { opacity: 0; transform: translateY(8px); }
+.list-leave-to   { opacity: 0; transform: translateY(-6px); }
 
 @media (max-width: 640px) {
-  .hero {
-    padding: 48px 20px 40px;
-  }
-
-  .hero-title {
-    font-size: 2em;
-  }
-
-  .projects-grid {
-    padding: 24px 16px;
-    gap: 16px;
-  }
-
-  .project-card {
-    padding: 20px;
-  }
+  .hero { padding: 32px 0 20px; }
+  .hero-title { font-size: 2em; }
+  .cat-row { grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  .scene-grid { grid-template-columns: 1fr; }
 }
 </style>

@@ -1,101 +1,174 @@
+// ============================================================
+// supbose homepage — 深色工业 + 电青单点强调
+// ============================================================
+
 :root {
-  --primary: #4c9af3;
-  --primary-dark: #2c7ad3;
-  --bg: #0d1117;
-  --bg-card: #161b22;
-  --bg-card-hover: #1c2128;
-  --text: #e6edf3;
-  --text-dim: #8b949e;
-  --border: #30363d;
-  --accent: #7ee787;
-  --warning: #d29922;
-  --danger: #f85149;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  // —— 基底
+  --bg: #0b0d10;
+  --bg-elev: #111519;
+  --bg-elev-2: #161b20;
+  --bg-hover: #1b2128;
+
+  // —— 边框
+  --border: #1d2329;
+  --border-strong: #262d35;
+
+  // —— 文字
+  --text: #e6ebf0;
+  --text-dim: #7a848e;
+  --text-mute: #4d5660;
+
+  // —— 单点强调：电青
+  --accent: #22d3ee;
+  --accent-dim: rgba(34, 211, 238, 0.12);
+  --accent-glow: rgba(34, 211, 238, 0.35);
+
+  // —— 状态
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --err: #f87171;
+
+  // —— 命令染色
+  --cmd: #22d3ee;
+  --cmd-comment: #56626e;
+  --cmd-punct: #6b7a8a;
+
+  // —— 尺寸
+  --radius: 4px;
+  --radius-sm: 3px;
+  --bar-h: 56px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+// 字体：正文 Inter / Segoe，等宽 Cascadia Code 贯穿品牌/编号/命令
 html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  font-size: 15px;
+  font-family:
+    "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  // 工业感网格底纹（极淡，不抢视觉）
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+  }
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+::selection { background: var(--accent); color: var(--bg); }
 
 a {
-  color: var(--primary);
+  color: var(--accent);
   text-decoration: none;
-  transition: color 0.2s;
-}
-
-a:hover {
-  color: var(--primary-dark);
-}
-
-code {
-  background: var(--bg-card);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.88em;
-  font-family: "Cascadia Code", "Fira Code", Consolas, Menlo, monospace;
-  border: 1px solid var(--border);
-}
-
-pre {
-  background: var(--bg-card);
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  overflow-x: auto;
-  margin: 12px 0;
-
-  code {
-    background: transparent;
-    border: none;
-    padding: 0;
-  }
+  transition: opacity 0.15s;
+  &:hover { opacity: 0.8; }
 }
 
 h1, h2, h3, h4 {
   color: var(--text);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
+h1 { font-size: 2.2em; margin-bottom: 0.4em; }
+h2 { font-size: 1.4em; margin-top: 1.6em; margin-bottom: 0.5em; position: relative; }
+h3 { font-size: 1.1em; margin-top: 1.2em; margin-bottom: 0.4em; }
 
-h1 { font-size: 2em; margin-bottom: 0.5em; }
-h2 { font-size: 1.5em; margin-top: 1.2em; margin-bottom: 0.5em; }
-h3 { font-size: 1.2em; margin-top: 1em; margin-bottom: 0.4em; }
-p { margin-bottom: 0.8em; }
+p { margin-bottom: 0.7em; color: var(--text); }
 
-ul, ol {
-  padding-left: 1.5em;
-  margin-bottom: 0.8em;
-
-  li {
-    margin-bottom: 0.3em;
+ul, ol { padding-left: 1.3em; margin-bottom: 0.8em; }
+ul { list-style: none; }
+ul > li {
+  padding: 4px 0 4px 18px;
+  position: relative;
+  color: var(--text);
+  &::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
   }
 }
 
-hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 24px 0;
+hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+// —— 代码染色：深色块 + 电青命令 + 灰色注释 ——
+code {
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--bg-elev);
+  color: var(--cmd);
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
 }
 
+pre {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 12px 0;
+  overflow-x: auto;
+
+  code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.92em;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  // 命令染色：电青
+  .cmd { color: var(--cmd); }
+  .punct { color: var(--cmd-punct); }
+  .comment { color: var(--cmd-comment); font-style: italic; }
+  .str { color: #a5f3fc; }
+  .arg { color: #93c5fd; }
+}
+
+kbd {
+  font-family: "Cascadia Code", Consolas, monospace;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.82em;
+  color: var(--text);
+}
+
+// —— 等宽字体辅助类 ——
+.mono { font-family: "Cascadia Code", Consolas, Menlo, monospace; }
+.num { font-family: "Cascadia Code", Consolas, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+// —— 通用容器 ——
 .page-container {
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 24px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin-bottom: 32px;
 }
 
 .back-link {
@@ -103,140 +176,420 @@ hr {
   align-items: center;
   gap: 6px;
   color: var(--text-dim);
-  font-size: 14px;
-  margin-bottom: 24px;
-  transition: color 0.2s;
+  font-size: 13px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  transition: all 0.15s;
 
   &:hover {
-    color: var(--primary);
+    color: var(--accent);
+    border-color: var(--accent);
   }
 }
 
-.section-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 20px;
+// —— 入场 fadeUp 动画 ——
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+  &:nth-child(1) { animation-delay: 0.05s; }
+  &:nth-child(2) { animation-delay: 0.1s; }
+  &:nth-child(3) { animation-delay: 0.15s; }
+  &:nth-child(4) { animation-delay: 0.2s; }
+  &:nth-child(5) { animation-delay: 0.25s; }
+  &:nth-child(6) { animation-delay: 0.3s; }
+  &:nth-child(7) { animation-delay: 0.35s; }
+  &:nth-child(8) { animation-delay: 0.4s; }
+}
+
+// —— Sticky 毛玻璃 bar ——
+.glass-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar-h);
+  background: rgba(11, 13, 16, 0.72);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.glass-bar-brand {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+
+  .dot { color: var(--accent); }
+}
+
+.glass-bar-right {
+  display: flex;
+  align-items: center;
   gap: 16px;
-  margin: 16px 0;
 }
 
-.info-item {
-  background: var(--bg-card);
+.glass-bar-nav {
+  display: flex;
+  gap: 4px;
+}
+.glass-bar-nav a {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color 0.15s;
+
+  &:hover { color: var(--text); }
+
+  &.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+}
+
+// —— 项目行（列表式，非卡片） ——
+.project-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 20px;
+  padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: var(--bg-elev);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  overflow: hidden;
 
-  .label {
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-bottom: 4px;
+  // 顶部电青条（hover 时滑入）
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .value {
-    font-size: 15px;
-    color: var(--text);
-    font-weight: 500;
+  &:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+
+    &::before { width: 100%; }
+
+    .row-action {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .row-num { color: var(--accent); }
+  }
+
+  .row-num {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-mute);
+    align-self: center;
+    transition: color 0.18s;
+  }
+
+  .row-main {
+    .row-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .row-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .row-tags {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  }
+
+  .row-action {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-mute);
+    align-self: center;
+    transition: all 0.18s;
+    white-space: nowrap;
   }
 }
 
-.tag {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
+.tag-chip {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-dim);
+}
 
-  &.primary { background: rgba(76, 154, 243, 0.15); color: var(--primary); }
-  &.success { background: rgba(126, 231, 135, 0.15); color: var(--accent); }
-  &.warning { background: rgba(210, 153, 34, 0.15); color: var(--warning); }
-  &.danger { background: rgba(248, 81, 73, 0.15); color: var(--danger); }
+// —— scroll 底部指示 ——
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  margin-top: 12px;
+  color: var(--text-mute);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+
+  .arrow {
+    animation: scrollBounce 1.6s ease-in-out infinite;
+    color: var(--accent);
+    font-size: 14px;
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50%      { transform: translateY(4px); opacity: 1; }
+}
+
+// —— 详情页信息块 ——
+.info-meta {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 28px;
+
+  .meta-item {
+    .meta-label {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 10px;
+      color: var(--text-mute);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 2px;
+    }
+    .meta-value {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      color: var(--text);
+    }
+  }
 }
 
 .feature-list {
   list-style: none;
-  padding: 0;
-
   li {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    &::before {
-      content: "✓";
-      color: var(--accent);
-      flex-shrink: 0;
-      font-weight: 700;
-    }
-  }
-}
-
-.steps {
-  list-style: none;
-  padding: 0;
-  counter-reset: step;
-
-  li {
-    position: relative;
-    padding: 12px 12px 12px 48px;
-    background: var(--bg-card);
+    padding: 10px 14px 10px 30px;
+    background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     margin-bottom: 8px;
-    counter-increment: step;
+    position: relative;
+    transition: background 0.15s;
+
+    &:hover { background: var(--bg-hover); }
 
     &::before {
-      content: counter(step);
+      content: "→";
       position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      background: var(--primary);
-      color: white;
-      border-radius: 50%;
-      font-size: 12px;
+      left: 12px;
+      color: var(--accent);
+      font-family: "Cascadia Code", Consolas, monospace;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
   }
 }
 
-kbd {
+// —— 表格（如快捷键） ——
+.kbd-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+
+    &:last-child { border-bottom: none; color: var(--text-dim); }
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td:first-child code {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+// —— 命令行输出块 ——
+.cmd-block {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  padding: 1px 6px;
-  font-size: 0.85em;
-  font-family: inherit;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin: 10px 0;
+  overflow-x: auto;
+  position: relative;
+
+  // 左侧终端提示色条
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .prompt { color: var(--cmd-comment); }
+  .cmd { color: var(--cmd); }
+  .arg { color: #93c5fd; }
+  .path { color: #fcd34d; }
+}
+
+// —— 分节标题装饰 ——
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 48px;
+  margin-bottom: 20px;
+
+  &::before {
+    content: "//";
+    color: var(--accent);
+  }
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
 }
 
+// —— 响应式 ——
 @media (max-width: 640px) {
-  .page-container {
-    padding: 16px;
+  :root { --bar-h: 48px; }
+
+  .page-container { padding: 20px 16px; }
+  .glass-bar { padding: 0 16px; }
+  .glass-bar-nav a { padding: 6px 8px; font-size: 11.5px; }
+
+  .project-row {
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    padding: 14px 16px;
   }
 
-  .section-card {
-    padding: 16px;
-  }
-
-  h1 { font-size: 1.6em; }
-  h2 { font-size: 1.3em; }
+  h1 { font-size: 1.7em; }
+  h2 { font-size: 1.2em; }
 }
+
+// —— 浅色主题覆盖（保持工业感，不做纯白苹果风） ——
+html[data-theme="light"] {
+  // —— 基底：冷白 + 细微暖调，避免刺眼纯白 ——
+  --bg:        #f3f4f5;
+  --bg-elev:   #ffffff;
+  --bg-elev-2: #fafbfc;
+  --bg-hover:  #e9ecef;
+
+  // —— 边框
+  --border:        #e0e2e5;
+  --border-strong: #cdd1d6;
+
+  // —— 文字（深灰而非纯黑，工业感延续）
+  --text:      #0f1114;
+  --text-dim:  #555a61;
+  --text-mute: #8b9199;
+
+  // —— 强调色：电青略调深，在浅色底上仍清晰
+  --accent:      #0891b2;   // cyan-600
+  --accent-dim:  rgba(8, 145, 178, 0.10);
+  --accent-glow: rgba(8, 145, 178, 0.28);
+
+  // —— 状态色略调深以保证对比度
+  --ok:   #16a34a;
+  --warn: #d97706;
+  --err:  #dc2626;
+
+  // —— 毛玻璃 bar 浅色底 ——
+  .glass-bar {
+    background: rgba(243, 244, 245, 0.78);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-bottom-color: var(--border);
+  }
+
+  // —— body 网格底纹，浅色下保留但透明度略降 ——
+  body::before {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+  }
+
+  // —— 代码 / 命令块：深色块保留但降低存在感 ——
+  code {
+    background: #eef1f4;
+    color: var(--accent);
+    border-color: var(--border);
+  }
+
+  .cmd-block, pre {
+    background: #eef1f4;
+    border-color: var(--border);
+    color: var(--text);
+
+    .prompt { color: var(--text-mute); }
+    .cmd    { color: var(--accent); }
+  }
+}
+
+// 主题切换过渡（变量过渡成本低，全局 150ms）
+:root, html[data-theme="light"] {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+body::before { transition: opacity 0.18s ease; }

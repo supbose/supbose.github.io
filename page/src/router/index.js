@@ -1,16 +1,12 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: () => import('../views/Home.vue')
-  },
-  {
-    path: '/qsm',
-    name: 'qsm',
-    component: () => import('../views/projects/Qsm.vue')
-  },
+  { path: '/',          name: 'home',      component: () => import('../views/Home.vue') },
+  { path: '/layout-a',  name: 'layout-a',  component: () => import('../views/layouts/LayoutA.vue') },
+  { path: '/layout-b',  name: 'layout-b',  component: () => import('../views/layouts/LayoutB.vue') },
+  { path: '/layout-c',  name: 'layout-c',  component: () => import('../views/layouts/LayoutC.vue') },
+  { path: '/layout-d',  name: 'layout-d',  component: () => import('../views/layouts/LayoutD.vue') },
+  { path: '/qsm',       name: 'qsm',       component: () => import('../views/projects/Qsm.vue') },
   {
     path: '/launcher',
     name: 'launcher',

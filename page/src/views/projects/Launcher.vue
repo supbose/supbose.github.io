@@ -70,6 +70,28 @@ const project = {
         </div>
       </div>
     </section>
+
+    <section class="section-card">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h4>启动器需要管理员权限吗？</h4>
+          <p>不需要，所有操作都在当前用户目录下进行，不会请求 UAC 弹窗。仅当安装必要库（如 WebView2）时，Windows 会弹出系统提示。</p>
+        </div>
+        <div class="faq-item">
+          <h4>下载的安装缓存在哪里？</h4>
+          <p>缓存文件保存在 <code>%APPDATA%/Launcher/cache/</code>，安装完成后会自动清理。可以在设置中手动清空释放空间。</p>
+        </div>
+        <div class="faq-item">
+          <h4>如何使用离线安装包？</h4>
+          <p>从发布页下载完整的「离线版」，运行时选择「离线模式」，启动器会从本地安装包安装，不需要联网。</p>
+        </div>
+        <div class="faq-item">
+          <h4>安装时提示"旧版本正在运行"怎么办？</h4>
+          <p>关闭旧版本程序窗口，或在任务管理器结束对应进程后重试。启动器会自动检测 5 秒等待窗口。</p>
+        </div>
+      </div>
+    </section>
   </ProjectDetail>
 </template>
 
@@ -97,6 +119,28 @@ const project = {
     margin: 0;
     font-size: 13px;
     color: var(--text-dim);
+  }
+}
+
+.faq {
+  .faq-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+
+    &:last-child { border-bottom: none; }
+
+    h4 {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0 0 6px 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
   }
 }
 </style>
