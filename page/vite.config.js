@@ -15,8 +15,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // 框架单独拆包：业务内容改动不会失效用户缓存的 vue runtime
-        manualChunks: {
-          vendor: ['vue', 'vue-router']
+        manualChunks(id) {
+          if (id.includes('node_modules')) return 'vendor'
         }
       }
     }
