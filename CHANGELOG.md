@@ -4,6 +4,19 @@
 
 
 
+
+## [0.0.8] - 2026-12-07
+### 🚀 新增功能
+
+- [31c2a14](/-/commit/31c2a14e543e034632abf2542676ff4038a224fc) 新增(page): 添加备用ICO格式的网站图标 (page/index.html, page/public/favicon.ico)
+- [9356a20](/-/commit/9356a209f04a6e34651831e04f65dd3c57c26bac) 新增(page): 统一项目图标数据源并优化布局与缓存配置 (page/index.html, page/public/icons.svg, page/src/style.less, page/src/views/Home.vue, page/src/views/layouts/LayoutB.vue, page/src/views/layouts/LayoutC.vue, page/src/views/layouts/LayoutD.vue, page/vite.config.js)
+- [d37f13f](/-/commit/d37f13f128a4bd5144188756c9f0637b432a7d1b) 新增(page): 重构项目数据管理，新增图标组件与备案信息 (page/public/icons/.gitkeep, page/public/icons/innokit.svg, page/public/icons/launcher.svg, page/public/icons/navpanel.svg, page/public/icons/qsc.svg, page/public/icons/qsm.svg, page/public/icons/qsplayer.svg, page/public/icons/rbump.svg, page/public/icons/uikit.svg, page/src/App.vue, page/src/config/site.js, page/src/views/Home.vue, page/src/views/ProjectDetail.vue, page/src/views/ProjectIcon.vue, page/src/views/layouts/LayoutA.vue, page/src/views/layouts/LayoutB.vue, page/src/views/layouts/LayoutC.vue, page/src/views/layouts/LayoutD.vue, page/src/views/layouts/data.js)
+
+### 📦 构建系统
+
+- [ee3769e](/-/commit/ee3769e69ad380e50e5dc00d7021c2b61b02bcf1) 构建(page): 统一站点版本号管理，从根目录 package.json 注入 (page/package.json, page/src/config/site.js, page/vite.config.js)
+- [cd0f999](/-/commit/cd0f999b362cef1d70aa70db7df8d5cab58a0450) 构建(netlify.toml): 更新 Netlify 缓存配置和 Vite 拆包逻辑 (netlify.toml, page/vite.config.js)
+
 ## [0.0.7] - 2026-12-07
 ### 🚀 新增功能
 
