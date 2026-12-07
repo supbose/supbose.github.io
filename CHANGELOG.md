@@ -1,5 +1,25 @@
 
 
+
+## [0.0.4] - 2026-12-07
+### 📝 其他
+
+- [1a12be5](/-/commit/1a12be55e847ec0bfe9d2b0818a594ed97864d38) 合并来自: 合并来自 auto/docs-readme-license-0e33 的合并请求 #2
+
+### 📝 文档更新
+
+- [8cc940e](/-/commit/8cc940e5f56cba38130a0e43c38034e43495c9d5) 文档(LICENSE): 添加 README 与 MIT LICENSE (LICENSE, README.md)
+- [6c3aff2](/-/commit/6c3aff235c84f94648f58cc8c03f137c747b2daf) 文档(page): 重构项目详情页内容结构并补充完整说明 (.workbuddy/memory/2026-12-06.md, page.md, page/src/views/projects/InnoKit.vue, page/src/views/projects/Launcher.vue, page/src/views/projects/NavPanel.vue, page/src/views/projects/QsPlayer.vue, page/src/views/projects/Qsc.vue, page/src/views/projects/Qsm.vue, page/src/views/projects/Rbump.vue, page/src/views/projects/UiKit.vue)
+
+### 👷 CI/CD
+
+- [9f07c90](/-/commit/9f07c90fa5805d79ba13b09a92c18adfa76feb68) CI(.cnb.yml): 更新cnb配置中的排除文件列表 (.cnb.yml)
+- [b65b545](/-/commit/b65b5457679b9757e63c3c1db49977a022476619) CI(.cnb.yml): 调整CI配置，替换npm ci为npm install并添加排除package-lock.json (.cnb.yml, .github/workflows/deploy.yml)
+- [06c3b19](/-/commit/06c3b197598a9d7544610c34d551a34960c583a3) CI(.cnb.yml): 修改部署配置，移除推送触发条件并更新排除文件列表 (.cnb.yml, .github/workflows/deploy.yml)
+- [02635f3](/-/commit/02635f373705bcbc3c247b2930446b6d42383df6) CI(ci): 更新部署工作流的GitHub令牌密钥 (.github/workflows/deploy.yml)
+- [1a7de96](/-/commit/1a7de96c42819f455155a7a4f730dfd7276d5bad) CI(ci): 更新 GitHub Actions 部署配置 (.github/workflows/deploy.yml)
+- [53e98eb](/-/commit/53e98ebf29774c4e09b6194e56c271f458ee6211) CI(.cnb.yml): add CI configs for github deployment and sync (.cnb.yml, .cnb/web_trigger.yml, .github/workflows/deploy.yml)
+
 ## [0.0.3] - 2026-12-06
 ### 🚀 新增功能
 
