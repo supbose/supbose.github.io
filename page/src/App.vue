@@ -1,6 +1,13 @@
 <script setup>
 import { RouterView, RouterLink, useRoute, useRouter } from 'vue-router'
 import { computed, ref, watch, onMounted } from 'vue'
+import { site } from './config/site'
+
+// 公安备案查询链接：从备案号中提取数字部分
+const policeUrl = computed(() => {
+  const code = (site.police || '').match(/\d+/)?.[0]
+  return code ? `https://beian.mps.gov.cn/#/query/webSearch?code=${code}` : 'https://beian.mps.gov.cn'
+})
 
 const route = useRoute()
 const router = useRouter()
@@ -16,7 +23,7 @@ function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
 }
 
-onMounted(() => {
+onMounted(async () => {
   const saved = localStorage.getItem(THEME_KEY)
   if (saved && (saved === 'dark' || saved === 'light')) {
     theme.value = saved
@@ -25,6 +32,8 @@ onMounted(() => {
   applyTheme(theme.value)
 
   // 风格持久化：URL > localStorage > default（D Hero 增强）
+  // 必须等初始导航完成，否则 route.path 还是 '/'，replace 会把项目页刷回首页
+  await router.isReady()
   const savedStyle = localStorage.getItem('supbose-homepage-style') || 'd'
   if (!route.query.style) {
     router.replace({ path: route.path, query: { ...route.query, style: savedStyle } })
@@ -122,7 +131,15 @@ const barTitle = computed(() => {
     </div>
 
     <footer class="site-footer">
-      <span class="mono">© supbose &nbsp;·&nbsp; home 0.1.0</span>
+      <span class="mono">© {{ site.name }} &nbsp;·&nbsp; home {{ site.version }}</span>
+      <a v-if="site.icp" class="icp-link mono" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
+      <a v-if="site.police" class="icp-link mono" :href="policeUrl" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0 1 3v5c0 4 3 7 7 8 4-1 7-4 7-8V3L8 0Zm0 2.2 5 2.1V8c0 3-2.3 5.5-5 6.4-2.7-.9-5-3.4-5-6.4V4.3l5-2.1Z"/>
+          <path d="M8 4.5 5.5 6v2.2c0 1.6 1.1 2.9 2.5 3.3 1.4-.4 2.5-1.7 2.5-3.3V6L8 4.5Z"/>
+        </svg>
+        {{ site.police }}
+      </a>
       <a class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
         <svg width="16" height="16" viewBox="0 0 38 38" fill="none" aria-hidden="true">
           <path d="M16.525 3.827 9.576 10.776h13.19l-6.24-6.95Zm-8.47 8.47L1.106 19.245h6.949v-6.948Zm2.545 18.876h14.73l-7.366-7.365-7.364 7.365ZM3.65 21.79l3.456 3.456 3.456-3.456H3.65Zm17.745 0 3.456 3.456 3.456-3.456H21.395Zm5.48-2.545 3.456-3.456h-6.949l3.493 3.456ZM22.766 3.827l-6.24 6.949h12.417l-6.177-6.95Z" fill="currentColor"/>
@@ -143,13 +160,34 @@ const barTitle = computed(() => {
 }
 .app-main { flex: 1; }
 .site-footer {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 0;
   padding: 28px 24px;
   border-top: 1px solid var(--border);
   color: var(--text-mute);
   font-size: 12px;
+  line-height: 1;
   letter-spacing: 0.08em;
   margin-top: 48px;
+}
+
+.icp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 14px;
+  color: var(--text-mute);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color .18s;
+
+  svg { display: block; }
+
+  &:hover { color: var(--accent); }
 }
 
 .netlify-badge {
@@ -157,12 +195,14 @@ const barTitle = computed(() => {
   align-items: center;
   gap: 5px;
   margin-left: 14px;
-  padding: 3px 0;
+  padding: 0;
   color: var(--text-mute);
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1;
   text-decoration: none;
-  vertical-align: middle;
   transition: color .18s;
+
+  svg { display: block; }
 
   &:hover {
     color: var(--accent);

@@ -1,5 +1,6 @@
 <script setup>
-import { projects } from './data.js'
+import { projects } from '../../config/site'
+import ProjectIcon from '../ProjectIcon.vue'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 </script>
@@ -22,7 +23,7 @@ const router = useRouter()
       >
         <div class="g-top-line"></div>
         <div class="g-num mono">0{{ i + 1 }}</div>
-        <div class="g-emoji">{{ p.emoji }}</div>
+        <div class="g-emoji"><ProjectIcon :icon="p.emoji" :size="48" /></div>
         <div class="g-name">{{ p.name }}</div>
         <div class="g-full">{{ p.fullName }}</div>
         <div class="g-desc">{{ p.desc }}</div>

@@ -5,6 +5,7 @@ import LayoutA from './layouts/LayoutA.vue'
 import LayoutB from './layouts/LayoutB.vue'
 import LayoutC from './layouts/LayoutC.vue'
 import LayoutD from './layouts/LayoutD.vue'
+import { projects } from '../config/site'
 
 const route = useRoute()
 const router = useRouter()
@@ -12,17 +13,6 @@ const router = useRouter()
 // —— 风格切换：根据 URL query 渲染对应 layout ——
 const styleMap = { a: LayoutA, b: LayoutB, c: LayoutC, d: LayoutD }
 const currentLayout = computed(() => styleMap[route.query.style] || null)
-
-const projects = ref([
-  { id: 'qsm',        name: 'QSM · 聚合音乐',       short: '聚合多音源，一站式搜索 / 播放 / 下载',                     tags: ['桌面端', 'Windows', 'Tauri'],        accent: '#22d3ee' },
-  { id: 'launcher',   name: '通用启动器 Launcher',   short: '下载安装 + 自更新 + 必要库检测',                           tags: ['桌面端', 'Windows', 'Rust'],         accent: '#4ade80' },
-  { id: 'qsplayer',   name: 'qsPlayer',             short: '基于 libmpv 的播放器 · 转码 · 裁剪 · 加密',                tags: ['桌面端', 'Windows', 'Rust'],         accent: '#fbbf24' },
-  { id: 'navpanel',   name: 'NavPanel',             short: '自建导航面板 · 多用户 · 访客只读 · Docker 一键部署',       tags: ['Web', 'Linux', 'Docker'],            accent: '#c084fc' },
-  { id: 'innokit',    name: 'inno-kit',             short: '图形化 Windows 安装包制作 · 配置集中 · 一键打包',          tags: ['工具', 'Windows', '安装器'],         accent: '#fb923c' },
-  { id: 'qsc',        name: '青数安全中心 qsc',     short: 'Android TOTP 验证器 · 应用锁 · 加密备份',                 tags: ['移动端', 'Android', '安全'],         accent: '#f87171' },
-  { id: 'rbump',      name: 'rbump',                short: '企业级版本管理 · 零 Node 依赖 · Monorepo 支持',            tags: ['CLI', 'Rust', '工具'],               accent: '#93c5fd' },
-  { id: 'uikit',      name: 'ui-kit',               short: '基于 egui 的 52 个 UI 组件 · 令牌化主题',                  tags: ['组件库', 'Rust', 'egui'],            accent: '#67e8f9' }
-])
 
 const keyword = ref('')
 const mounted = ref(false)
@@ -32,7 +22,8 @@ const filtered = computed(() => {
   const kw = keyword.value.toLowerCase().trim()
   return projects.value.filter(p =>
     p.name.toLowerCase().includes(kw) ||
-    p.short.toLowerCase().includes(kw) ||
+    p.fullName.toLowerCase().includes(kw) ||
+    p.desc.toLowerCase().includes(kw) ||
     p.tags.some(t => t.toLowerCase().includes(kw))
   )
 })
@@ -147,8 +138,8 @@ const categories = [
           >
             <span class="row-num">{{ String(i + 1).padStart(2, '0') }}</span>
             <div class="row-main">
-              <div class="row-title">{{ p.name }}</div>
-              <div class="row-desc">{{ p.short }}</div>
+              <div class="row-title">{{ p.name }} · {{ p.fullName }}</div>
+              <div class="row-desc">{{ p.desc }}</div>
               <div class="row-tags">
                 <span v-for="t in p.tags" :key="t" class="tag-chip">{{ t }}</span>
               </div>

@@ -1,5 +1,5 @@
 <script setup>
-import { projects } from './data.js'
+import { projects } from '../../config/site'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 const router = useRouter()

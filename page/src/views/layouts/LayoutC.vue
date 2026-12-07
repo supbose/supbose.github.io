@@ -1,5 +1,6 @@
 <script setup>
-import { projects, navCategories } from './data.js'
+import { projects, navCategories } from '../../config/site'
+import ProjectIcon from '../ProjectIcon.vue'
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 const router = useRouter()
@@ -68,7 +69,7 @@ const filteredProjects = computed(() => {
           :style="{ '--row-accent': p.accent, animationDelay: `${i * 0.04}s` }"
           @click="router.push('/' + p.id)"
         >
-          <div class="row-emoji" :style="{background: p.accent + '20', color: p.accent}">{{ p.emoji }}</div>
+          <div class="row-emoji" :style="{background: p.accent + '20', color: p.accent}"><ProjectIcon :icon="p.emoji" :size="22" /></div>
           <div class="row-info">
             <div class="row-top">
               <span class="row-name">{{ p.name }}</span>
