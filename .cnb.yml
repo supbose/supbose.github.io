@@ -18,4 +18,4 @@
             branch: main
             # 仅上传以下文件/目录（逗号分隔）
             include: '.github/,page/,*.md,package.json,.gitignore'
-            exclude: '.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
+            exclude: '.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/'
