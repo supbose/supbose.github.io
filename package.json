@@ -10,5 +10,5 @@
     "dev": "npm --prefix page run dev",
     "preview": "npm --prefix page run preview"
   },
-  "version": "0.0.8"
+  "version": "0.0.9"
 }
