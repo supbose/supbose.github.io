@@ -5,6 +5,7 @@ import LayoutA from './layouts/LayoutA.vue'
 import LayoutB from './layouts/LayoutB.vue'
 import LayoutC from './layouts/LayoutC.vue'
 import LayoutD from './layouts/LayoutD.vue'
+import ProjectIcon from './ProjectIcon.vue'
 import { projects } from '../config/site'
 
 const route = useRoute()
@@ -18,9 +19,9 @@ const keyword = ref('')
 const mounted = ref(false)
 
 const filtered = computed(() => {
-  if (!keyword.value.trim()) return projects.value
+  if (!keyword.value.trim()) return projects
   const kw = keyword.value.toLowerCase().trim()
-  return projects.value.filter(p =>
+  return projects.filter(p =>
     p.name.toLowerCase().includes(kw) ||
     p.fullName.toLowerCase().includes(kw) ||
     p.desc.toLowerCase().includes(kw) ||
@@ -35,16 +36,8 @@ function go(id) {
 onMounted(() => { mounted.value = true })
 
 // —— 使用场景速览（面向终端用户） ——
-const scenes = [
-  { icon: '🎵', title: '聚合音乐',       desc: '多音源搜索 · 一键下载 · 在线播放',            link: 'qsm' },
-  { icon: '🎬', title: '播放器 + 转码',  desc: 'libmpv 硬解 · ffmpeg 转码压缩 · 视频裁剪',   link: 'qsplayer' },
-  { icon: '🛡️', title: 'TOTP 验证器',   desc: 'Android 动态验证码 · 应用锁 · 加密备份',      link: 'qsc' },
-  { icon: '🔖', title: '自建导航面板',  desc: '分组管理 · 访客只读 · Docker 一键部署',       link: 'navpanel' },
-  { icon: '🚀', title: '通用启动器',    desc: '自更新 · 必要库检测 · 一键安装',              link: 'launcher' },
-  { icon: '📦', title: 'Windows 安装包', desc: '图形化配置 · Inno Setup 打包',              link: 'innokit' },
-  { icon: '🔢', title: '版本管理工具',  desc: '零 Node 依赖 · Monorepo 支持',               link: 'rbump' },
-  { icon: '🧩', title: 'UI 组件库',     desc: 'egui · 52 组件 · 令牌化主题',                link: 'uikit' }
-]
+// —— 使用场景速览（由 projects 派生，图标与文案统一走 site.js） ——
+const scenes = projects.map(p => ({ icon: p.icon, title: p.fullName, desc: p.desc, link: p.id }))
 
 // —— 功能分类索引 ——
 const categories = [
@@ -137,6 +130,9 @@ const categories = [
             @click="go(p.id)"
           >
             <span class="row-num">{{ String(i + 1).padStart(2, '0') }}</span>
+            <div class="row-icon" :style="{ background: p.accent + '1a' }">
+              <ProjectIcon :icon="p.icon" :size="22" />
+            </div>
             <div class="row-main">
               <div class="row-title">{{ p.name }} · {{ p.fullName }}</div>
               <div class="row-desc">{{ p.desc }}</div>
@@ -165,7 +161,7 @@ const categories = [
             @click="s.link && go(s.link)"
           >
             <div class="scene-num mono">0{{ i + 1 }}</div>
-            <div class="scene-icon">{{ s.icon }}</div>
+            <div class="scene-icon"><ProjectIcon :icon="s.icon" :size="28" /></div>
             <div class="scene-title">{{ s.title }}</div>
             <div class="scene-desc">{{ s.desc }}</div>
             <div v-if="s.link" class="scene-link mono">view →</div>

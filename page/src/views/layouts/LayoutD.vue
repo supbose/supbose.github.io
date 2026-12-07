@@ -88,7 +88,7 @@ const filtered = computed(() => projects.filter(p => !kw.value || (p.name + p.fu
           @click="router.push('/' + p.id)"
         >
           <span class="d-num mono">{{ String(i + 1).padStart(2, '0') }}</span>
-          <span class="d-emoji"><ProjectIcon :icon="p.emoji" :size="20" /></span>
+          <span class="d-emoji"><ProjectIcon :icon="p.icon" :size="20" /></span>
           <div class="d-main">
             <div class="d-title">{{ p.name }} <span class="d-full">· {{ p.fullName }}</span></div>
             <div class="d-desc">{{ p.desc }}</div>

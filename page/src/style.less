@@ -265,7 +265,7 @@ kbd {
 // —— 项目行（列表式，非卡片） ——
 .project-row {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 56px 40px 1fr auto;
   gap: 20px;
   padding: 18px 20px;
   border: 1px solid var(--border);
@@ -309,6 +309,18 @@ kbd {
     color: var(--text-mute);
     align-self: center;
     transition: color 0.18s;
+  }
+
+  .row-icon {
+    width: 40px;
+    height: 40px;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
   }
 
   .row-main {
@@ -517,9 +529,15 @@ h2.section-title {
   .glass-bar-nav a { padding: 6px 8px; font-size: 11.5px; }
 
   .project-row {
-    grid-template-columns: 32px 1fr auto;
+    grid-template-columns: 32px 32px 1fr auto;
     gap: 12px;
     padding: 14px 16px;
+
+    .row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
   }
 
   h1 { font-size: 1.7em; }

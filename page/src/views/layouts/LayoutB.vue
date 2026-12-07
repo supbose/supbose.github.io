@@ -23,7 +23,7 @@ const router = useRouter()
       >
         <div class="g-top-line"></div>
         <div class="g-num mono">0{{ i + 1 }}</div>
-        <div class="g-emoji"><ProjectIcon :icon="p.emoji" :size="48" /></div>
+        <div class="g-emoji"><ProjectIcon :icon="p.icon" :size="48" /></div>
         <div class="g-name">{{ p.name }}</div>
         <div class="g-full">{{ p.fullName }}</div>
         <div class="g-desc">{{ p.desc }}</div>
