@@ -1,0 +1,21 @@
+# 匹配所有分支名
+'**':
+  web_trigger_github:
+    - imports: https://cnb.cool/qingshuPrivate/setting/-/blob/main/envs.yml
+      stages:
+        - name: sync to github
+          image: docker.cnb.cool/mznjs/docker/github-sync # #tencentcom/git-sync
+          settings:
+            target_url: https://github.com/supbose/supbose.github.io.git
+            auth_type: https
+            username: ${GITHUB_USERNAME}
+            password: ${GITHUB_TOKEN}
+            git_user: ${GITHUB_USERNAME}
+            git_email: ${GITHUB_USERMAIL}
+            git_commit: false
+            force_commit: true
+            clear_remote: true
+            branch: main
+            # 仅上传以下文件/目录（逗号分隔）
+            include: '.github/,page/,*.md,package.json,.gitignore'
+            exclude: '.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'

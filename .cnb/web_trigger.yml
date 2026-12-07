@@ -1,0 +1,5 @@
+branch:
+  - buttons:     
+      - name: 发布到github
+        description: 发布github
+        event: web_trigger_github
