@@ -123,6 +123,12 @@ const barTitle = computed(() => {
 
     <footer class="site-footer">
       <span class="mono">© supbose &nbsp;·&nbsp; home 0.1.0</span>
+      <a class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
+        <svg width="16" height="16" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <path d="M16.525 3.827 9.576 10.776h13.19l-6.24-6.95Zm-8.47 8.47L1.106 19.245h6.949v-6.948Zm2.545 18.876h14.73l-7.366-7.365-7.364 7.365ZM3.65 21.79l3.456 3.456 3.456-3.456H3.65Zm17.745 0 3.456 3.456 3.456-3.456H21.395Zm5.48-2.545 3.456-3.456h-6.949l3.493 3.456ZM22.766 3.827l-6.24 6.949h12.417l-6.177-6.95Z" fill="currentColor"/>
+        </svg>
+        <span class="mono">Netlify</span>
+      </a>
     </footer>
   </div>
 </template>
@@ -144,6 +150,23 @@ const barTitle = computed(() => {
   font-size: 12px;
   letter-spacing: 0.08em;
   margin-top: 48px;
+}
+
+.netlify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 14px;
+  padding: 3px 0;
+  color: var(--text-mute);
+  font-size: 11px;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: color .18s;
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 // —— 风格切换 ——
