@@ -2,6 +2,12 @@
 
 
 
+
+## [0.0.6] - 2026-12-07
+### 👷 CI/CD
+
+- [4bb04d3](/-/commit/4bb04d359e6f8a59fc78120b7b42812df0d6d055) CI(.cnb.yml): 新增 netlify.toml 到上传白名单 (.cnb.yml)
+
 ## [0.0.5] - 2026-12-07
 ### 👷 CI/CD
 
