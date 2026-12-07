@@ -20,7 +20,6 @@ jobs:
       - name: Install & Build
         run: |
           cd page
-          npm ci
           npm run build
 
       - name: Deploy to GitHub Pages
