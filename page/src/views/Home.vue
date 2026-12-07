@@ -6,7 +6,7 @@ import LayoutB from './layouts/LayoutB.vue'
 import LayoutC from './layouts/LayoutC.vue'
 import LayoutD from './layouts/LayoutD.vue'
 import ProjectIcon from './ProjectIcon.vue'
-import { projects } from '../config/site'
+import { projects, site } from '../config/site'
 
 const route = useRoute()
 const router = useRouter()
@@ -95,7 +95,7 @@ const categories = [
           <span class="dot">·</span>
           <span class="count">{{ projects.length }} projects</span>
           <span class="dot">·</span>
-          <span class="accent">v0.1.0</span>
+          <span class="accent">v{{ site.version }}</span>
         </div>
         <h1 class="hero-title">项目使用指南</h1>
         <p class="hero-sub">
