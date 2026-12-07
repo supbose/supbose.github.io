@@ -2,10 +2,10 @@
 // 站点唯一数据源 —— 展示信息全部集中在这里，改这里即可更新全站
 // ============================================================
 
-// 站点级信息
+// 站点级信息（version 由 vite.config.js 从根目录 package.json 注入）
 export const site = {
   name: 'supbose',
-  version: '0.1.0',
+  version: __APP_VERSION__,
   // ICP 备案号，留空则不显示
   icp: '蜀ICP备12005073号-3',
   icpQueryUrl: 'https://beian.miit.gov.cn',

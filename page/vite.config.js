@@ -1,9 +1,16 @@
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
+import { readFileSync } from 'fs'
 import { resolve } from 'path'
+
+// 站点版本号统一由仓库根目录 package.json 管理
+const rootPkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf-8'))
 
 export default defineConfig({
   plugins: [vue()],
+  define: {
+    __APP_VERSION__: JSON.stringify(rootPkg.version)
+  },
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src')
