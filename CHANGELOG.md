@@ -1,6 +1,13 @@
 
 
 
+
+## [0.0.5] - 2026-12-07
+### 👷 CI/CD
+
+- [296afb6](/-/commit/296afb692d306d4f21dc83611537e1deb99130b3) CI(netlify.toml): 添加 netlify 部署配置文件 (netlify.toml)
+- [3382627](/-/commit/33826276185f68ed12420581005f24ea907f0b9c) CI(.cnb.yml): 新增LICENSE文件到CNB部署包含列表 (.cnb.yml)
+
 ## [0.0.4] - 2026-12-07
 ### 📝 其他
 
