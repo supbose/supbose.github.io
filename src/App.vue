@@ -12,8 +12,10 @@ const policeUrl = computed(() => {
 const route = useRoute()
 const router = useRouter()
 
-// 托管商标识：仅 foreign.qingshu.work 显示 Netlify，其余域名显示 Tencent EdgeOne
-const isForeignHost = window.location.hostname === site.domains.foreign
+// 托管商标识：国外站点（Netlify / GitHub Pages）与国内站点分别显示对应徽章
+const hostname = window.location.hostname
+const isForeignHost = hostname === site.domains.foreign || hostname === site.domains.github
+const isGithubHost = hostname === site.domains.github
 
 // 国内 / 国外站点切换：保留当前路径与 hash，跳转到对端域名
 function toggleRegion() {
@@ -64,7 +66,7 @@ const STYLE_OPTIONS = [
   { value: 'd',       label: 'D · Hero 增强' }
 ]
 
-const currentStyle = computed(() => route.query.style || 'default')
+const currentStyle = computed(() => route.query.style || 'd')
 
 function onStyleChange(e) {
   const val = e.target.value
@@ -121,7 +123,7 @@ const barTitle = computed(() => {
         </div>
 
         <!-- 国内 / 国外站点切换 -->
-        <button class="theme-toggle region-toggle" @click="toggleRegion" :title="isForeignHost ? '切换到国内站点（www.qingshu.work）' : '切换到国外站点（foreign.qingshu.work）'">
+        <button class="theme-toggle region-toggle" @click="toggleRegion" :title="isForeignHost ? '切换到国内站点（www.qingshu.work）' : '切换到国外站点'">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.4c1.3 0 2.5 1.1 3.2 2.9H4.8C5.5 3.5 6.7 2.4 8 2.4ZM2.5 8c0-.5.1-1 .2-1.5h10.6c.1.5.2 1 .2 1.5a5.5 5.5 0 0 1-11 0Zm2.3 3.1h6.4C10.5 12.9 9.3 13.6 8 13.6s-2.5-.7-3.2-2.5Z" fill="currentColor"/>
           </svg>
@@ -157,11 +159,17 @@ const barTitle = computed(() => {
         </svg>
         {{ site.police }}
       </a>
-      <a v-if="isForeignHost" class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
+      <a v-if="hostname === site.domains.foreign" class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
         <svg width="16" height="16" viewBox="0 0 38 38" fill="none" aria-hidden="true">
           <path d="M16.525 3.827 9.576 10.776h13.19l-6.24-6.95Zm-8.47 8.47L1.106 19.245h6.949v-6.948Zm2.545 18.876h14.73l-7.366-7.365-7.364 7.365ZM3.65 21.79l3.456 3.456 3.456-3.456H3.65Zm17.745 0 3.456 3.456 3.456-3.456H21.395Zm5.48-2.545 3.456-3.456h-6.949l3.493 3.456ZM22.766 3.827l-6.24 6.949h12.417l-6.177-6.95Z" fill="currentColor"/>
         </svg>
         <span class="mono">Netlify</span>
+      </a>
+      <a v-else-if="isGithubHost" class="netlify-badge" :href="site.githubUrl" target="_blank" rel="noopener" title="Powered by GitHub Pages">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-0.015 0-0.029 0.001-0.044 0.002-0.305 0.039-0.605 0.089-0.9 0.145-0.295-0.056-0.595-0.106-0.9-0.145-0.015-0.001-0.029-0.002-0.044-0.002C9.012.297 8.512.297 8 .297c-4.418 0-8 3.582-8 8 0 3.535 2.292 6.533 5.473 7.597 0.4 0.073 0.547-0.173 0.547-0.385 0-0.19-0.008-0.82-0.012-1.49-2.226 0.484-2.695-1.073-2.695-1.073-0.364-0.924-0.89-1.17-0.89-1.17-0.725-0.496 0.056-0.486 0.056-0.486 0.802 0.057 1.225 0.824 1.225 0.824 0.714 1.223 1.874 0.87 2.33 0.665 0.072-0.517 0.28-0.87 0.508-1.07-1.777-0.202-3.645-0.888-3.645-3.954 0-0.873 0.312-1.587 0.823-2.147-0.082-0.202-0.357-1.015 0.077-2.117 0 0 0.67-0.214 2.197 0.82 0.637-0.177 1.32-0.265 2.003-0.268 0.682 0.003 1.365 0.09 2.003 0.268 1.526-1.034 2.197-0.82 2.197-0.82 0.435 1.102 0.16 1.915 0.078 2.117 0.512 0.56 0.822 1.274 0.822 2.147 0 3.073-1.87 3.75-3.653 3.947 0.287 0.247 0.543 0.735 0.543 1.482 0 1.07-0.01 1.933-0.01 2.195 0 0.213 0.143 0.462 0.55 0.384 3.18-1.064 5.47-4.06 5.47-7.596 0-4.418-3.582-8-8-8z"/>
+        </svg>
+        <span class="mono">GitHub</span>
       </a>
       <a v-else class="netlify-badge" href="https://cloud.tencent.com/product/teo" target="_blank" rel="noopener" title="Powered by Tencent EdgeOne">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

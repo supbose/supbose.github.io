@@ -11,11 +11,14 @@ export const site = {
   icpQueryUrl: 'https://beian.miit.gov.cn',
   // 公安备案号，留空则不显示
   police: '川公网安备51011302000204号',
-  // 站点双部署域名：顶部切换按钮在这两个域名间跳转
+  // 站点部署域名：顶部切换按钮在国内/国外域名间跳转，国外含 Netlify 与 GitHub Pages
   domains: {
     cn: 'www.qingshu.work',            // 国内（EdgeOne 加速）
     foreign: 'foreign.qingshu.work',   // 国外（Netlify）
+    github: 'supbose.github.io',       // 国外（GitHub Pages）
   },
+  // GitHub Pages 站点页脚徽章跳转地址
+  githubUrl: 'https://github.com/supbose',
 }
 
 // 项目列表（首页 4 套布局 + 详情页共享）
