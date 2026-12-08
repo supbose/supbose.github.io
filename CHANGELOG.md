@@ -9,6 +9,12 @@
 
 
 
+
+## [0.0.26] - 2026-12-09
+### ♻️ 代码重构
+
+- [fa4a3ee](/-/commit/fa4a3ee899eb59449a828e54e967ace73aa1a6e0) 重构(core): 重构站点数据结构，清理冗余代码与资源 (.github/workflows/deploy.yml, .workbuddy/memory/2026-12-09.md, README.md, edge-functions/api/geo.js, netlify.toml, netlify/edge-functions/geo.js, package.json, src/App.vue, src/assets/hero.png, src/assets/vite.svg, src/assets/vue.svg, src/config/site.js, src/views/Home.vue, src/views/ProjectDetail.vue, src/views/layouts/LayoutSwitcher.vue, src/views/projects/InnoKit.vue, src/views/projects/Launcher.vue, src/views/projects/NavPanel.vue, src/views/projects/QsPlayer.vue, src/views/projects/Qsc.vue, src/views/projects/Qsm.vue, src/views/projects/Rbump.vue, src/views/projects/UiKit.vue)
+
 ## [0.0.25] - 2026-12-08
 ### 🩹 修复 Bug
 
