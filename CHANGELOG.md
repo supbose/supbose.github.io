@@ -10,6 +10,12 @@
 
 
 
+
+## [0.0.27] - 2026-12-09
+### 🚀 新增功能
+
+- [932066c](/-/commit/932066cc535c75128cfd51e3ade424cd10ffcd5d) 新增(geo): 为 /api/geo 接口添加 Netlify 限流配置 (.workbuddy/memory/2026-12-09.md, netlify/edge-functions/geo.js)
+
 ## [0.0.26] - 2026-12-09
 ### ♻️ 代码重构
 
