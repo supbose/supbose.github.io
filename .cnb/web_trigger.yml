@@ -3,3 +3,6 @@ branch:
       - name: 发布到github
         description: 发布github
         event: web_trigger_github
+      - name: 发布到edgeone
+        description: 发布腾讯云EdgeOne
+        event: web_trigger_edgeone

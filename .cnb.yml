@@ -19,3 +19,17 @@
             # 仅上传以下文件/目录（逗号分隔）
             include: '.github/,page/,*.md,package.json,.gitignore,LICENSE,netlify.toml'
             exclude: 'page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
+web_trigger_edgeone:
+  - imports: https://cnb.cool/qingshuPrivate/setting/-/blob/main/envs.yml
+    stages:
+      - name: build
+        image: node:22-alpine
+        # 源码根目录在 page/，依赖也在 page/ 下，不能只在仓库根 npm install
+        script: cd page && npm install && npm run build
+      - name: 部署生产环境
+        image: tencentcom/deploy-eopages:latest
+        settings:
+          project_name: homepage
+          api_token: $EDGEONE_PAGES_API_TOKEN
+          # vite 的 outDir 相对于 page/，产物落在 page/dist
+          directory: ./page/dist
