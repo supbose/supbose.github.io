@@ -38,7 +38,7 @@
             "commit": "{{ CNB_COMMIT_SHORT }}",
             "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
             "committer": "{{ CNB_COMMITTER }}",
-            "event": "{{ CNB_EVENT }}",
+            "event": "push",
             "buildId": "{{ CNB_BUILD_ID }}",
             "buildWebUrl": "{{ CNB_BUILD_WEB_URL }}",
             "buildUser": "{{ CNB_BUILD_USER }}",
