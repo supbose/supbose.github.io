@@ -19,6 +19,31 @@
             # 仅上传以下文件/目录（逗号分隔）
             include: '.github/,src/,public/,*.md,package.json,.gitignore,LICENSE,netlify.toml,index.html,vite.config.js'
             exclude: 'page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
+# 页面按钮「发布到edgeone」：手动重新触发一次部署
+  web_trigger_edgeone:
+    - stages:
+        - name: 通知 EdgeOne Makers 部署
+          image: cnbcool/webhook
+          settings:
+            urls:
+              - https://api.edgeone.ai/eo/pages/hook/cnb
+            method: POST
+            content_type: application/json
+            template: |
+              {
+                "repoName": "{{ CNB_REPO_NAME }}",
+                "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
+                "branch": "{{ CNB_BRANCH }}",
+                "commit": "{{ CNB_COMMIT_SHORT }}",
+                "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
+                "committer": "{{ CNB_COMMITTER }}",
+                "event": "{{ CNB_EVENT }}",
+                "buildId": "{{ CNB_BUILD_ID }}",
+                "buildWebUrl": "{{ CNB_BUILD_WEB_URL }}",
+                "buildUser": "{{ CNB_BUILD_USER }}",
+                "pipelineName": "{{ CNB_PIPELINE_NAME }}"
+              }
+
 # 推送 main 分支：通知 EdgeOne Makers 自行拉代码、构建、部署
 # 构建配置（根目录 / 构建命令 / 输出目录）在 Makers 控制台填写
 main:
@@ -45,28 +70,3 @@ main:
                 "buildUser": "{{ CNB_BUILD_USER }}",
                 "pipelineName": "{{ CNB_PIPELINE_NAME }}"
               }
-
-# 页面按钮「发布到edgeone」：手动重新触发一次部署
-web_trigger_edgeone:
-  - stages:
-      - name: 通知 EdgeOne Makers 部署
-        image: cnbcool/webhook
-        settings:
-          urls:
-            - https://api.edgeone.ai/eo/pages/hook/cnb
-          method: POST
-          content_type: application/json
-          template: |
-            {
-              "repoName": "{{ CNB_REPO_NAME }}",
-              "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
-              "branch": "{{ CNB_BRANCH }}",
-              "commit": "{{ CNB_COMMIT_SHORT }}",
-              "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
-              "committer": "{{ CNB_COMMITTER }}",
-              "event": "{{ CNB_EVENT }}",
-              "buildId": "{{ CNB_BUILD_ID }}",
-              "buildWebUrl": "{{ CNB_BUILD_WEB_URL }}",
-              "buildUser": "{{ CNB_BUILD_USER }}",
-              "pipelineName": "{{ CNB_PIPELINE_NAME }}"
-            }
