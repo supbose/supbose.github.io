@@ -6,6 +6,13 @@
 
 
 
+
+## [0.0.23] - 2026-12-08
+### 👷 CI/CD
+
+- [8e9319d](/-/commit/8e9319d8d344c75b49061e97ea3a042d1d8dbf05) CI(.cnb.yml): 修复 tag 触发 EdgeOne 部署失败问题 (.cnb.yml, .workbuddy/memory/2026-12-08.md)
+- [cb86085](/-/commit/cb86085b63a3d99f5f554ffa6fb055f384754ca2) CI(.cnb.yml): 将固定事件值替换为环境变量 (.cnb.yml)
+
 ## [0.0.22] - 2026-12-08
 ### 👷 CI/CD
 
