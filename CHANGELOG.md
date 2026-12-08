@@ -6,6 +6,18 @@
 
 
 
+
+## [0.0.10] - 2026-12-08
+### 🚀 新增功能
+
+- [fae9ece](/-/commit/fae9ece5ab11c282e76be9af181eca23f3a6494c) 新增(page): 新增国内外站点切换功能 (page/src/App.vue, page/src/config/site.js)
+- [f8578a2](/-/commit/f8578a2b6ab62a7fc4db4ea108ae7a2e36c0c424) 新增(page): 根据域名切换显示不同的托管服务标识 (page/src/App.vue)
+
+### 🔧 工具变更
+
+- [2c9d9ae](/-/commit/2c9d9aec76ce0ad80274f4c1ccdd4c4774b1c9e9) 工具(page): 停止跟踪 package-lock.json（私有源，不入库） (page/package-lock.json)
+- [0a47e6d](/-/commit/0a47e6df3b53be94b3b29307e8b87258b6a1f083) 工具(page): add package-lock.json to gitignore (page/.gitignore)
+
 ## [0.0.9] - 2026-12-07
 ### 🚀 新增功能
 
