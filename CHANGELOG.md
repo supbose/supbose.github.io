@@ -9,6 +9,24 @@
 
 
 
+
+## [0.0.13] - 2026-12-08
+### 🩹 修复 Bug
+
+- [889ed40](/-/commit/889ed404ad52549889d5a4d7c0feda20910ba3ae) 修复(ci): 移除 github 同步 include 中与 exclude 冲突的 .vscode (.cnb.yml)
+
+### 📝 其他
+
+- [c470b1a](/-/commit/c470b1a5f36a75cba4ee6a9717ea33dcea489c8c) Merge: Merge branch 'main' of https://cnb.cool/supbose/homepage
+
+### 📝 其他
+
+- [cc2e484](/-/commit/cc2e4846f2db062b903bd51bc0779524bc32f669) 合并来自: 合并来自 auto/fix-github-sync-0113 的合并请求 #7
+
+### 👷 CI/CD
+
+- [200b25e](/-/commit/200b25e011ce1e07169cea2b9db758054e5726e3) CI(.cnb.yml): 切换 CNB 部署方式为 EdgeOne Webhook 通知模式 (.cnb.yml, .workbuddy/memory/2026-12-08.md)
+
 ## [0.0.12] - 2026-12-08
 ### 👷 CI/CD
 
