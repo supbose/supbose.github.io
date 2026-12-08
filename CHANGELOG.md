@@ -7,6 +7,28 @@
 
 
 
+
+## [0.0.11] - 2026-12-08
+### 🚀 新增功能
+
+- [49ec39e](/-/commit/49ec39e817dbf58b589617b73928c2187b7d21fa) 新增(core): 重构项目为 Vue3 多布局展示的个人主页 (.cnb.yml, .github/workflows/deploy.yml, .gitignore, .vscode/extensions.json, index.html, netlify.toml, package.json, page/README.md, page/package.json, public/favicon.ico, public/favicon.svg, public/icons/.gitkeep, public/icons/innokit.svg, public/icons/launcher.svg, public/icons/navpanel.svg, public/icons/qsc.svg, public/icons/qsm.svg, public/icons/qsplayer.svg, public/icons/rbump.svg, public/icons/uikit.svg, src/App.vue, src/assets/hero.png, src/assets/vite.svg, src/assets/vue.svg, src/config/site.js, src/main.js, src/router/index.js, src/style.less, src/views/Home.vue, src/views/ProjectDetail.vue, src/views/ProjectIcon.vue, src/views/layouts/LayoutA.vue, src/views/layouts/LayoutB.vue, src/views/layouts/LayoutC.vue, src/views/layouts/LayoutD.vue, src/views/layouts/LayoutSwitcher.vue, src/views/projects/InnoKit.vue, src/views/projects/Launcher.vue, src/views/projects/NavPanel.vue, src/views/projects/QsPlayer.vue, src/views/projects/Qsc.vue, src/views/projects/Qsm.vue, src/views/projects/Rbump.vue, src/views/projects/UiKit.vue, vite.config.js)
+
+### 🩹 修复 Bug
+
+- [89af037](/-/commit/89af0370ef53057e969896a951627eda0f46673a) 修复(ci): 修正 edgeone 触发器配置层级 (.cnb.yml)
+
+### 📝 其他
+
+- [4fd28d7](/-/commit/4fd28d746b3d0cb9024f5ab0dcbdda896ec78870) Merge: Merge branch 'main' of https://cnb.cool/supbose/homepage
+
+### 📝 其他
+
+- [b2ba7f2](/-/commit/b2ba7f257dfe89476fb43083b05b176c5d8edb1d) 合并来自: 合并来自 auto/fix-edgeone-trigger-68f9 的合并请求 #4
+
+### 👷 CI/CD
+
+- [7b968d9](/-/commit/7b968d92338124e5717aa96fe69a113e3de0fc07) CI(.cnb.yml): 添加腾讯云EdgeOne部署触发器及配置 (.cnb.yml, .cnb/web_trigger.yml, .workbuddy/memory/2026-12-08.md)
+
 ## [0.0.10] - 2026-12-08
 ### 🚀 新增功能
 
