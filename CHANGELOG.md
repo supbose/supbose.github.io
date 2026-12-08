@@ -1,6 +1,13 @@
 
 
 
+
+## [0.0.18-beta.0] - 2026-12-08
+### 👷 CI/CD
+
+- [4b92c39](/-/commit/4b92c39b4544f0406699f7c50168fb7a433254bd) CI(.cnb.yml): 重构 CNB 流水线配置，合并同步与 EdgeOne 通知锚点 (.cnb.yml)
+- [7b23176](/-/commit/7b23176731b99866fa65f57ebfe3897a712c6d4d) CI(ci): 修改部署触发条件为推送到 main 分支 (.github/workflows/deploy.yml)
+
 ## [0.0.17] - 2026-12-08
 ### 👷 CI/CD
 
