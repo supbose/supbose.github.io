@@ -29,6 +29,7 @@
           - https://api.edgeone.ai/eo/pages/hook/cnb
         method: POST
         content_type: application/json
+        debug: true
         template: |
           {
             "repoName": "{{ CNB_REPO_NAME }}",
@@ -44,9 +45,9 @@
             "pipelineName": "{{ CNB_PIPELINE_NAME }}"
           }
 
-# 推送不含 beta 的 v 开头版本 tag（如 v1.0.0）：自动同步 GitHub + 发布 EdgeOne
-# extglob 排除：tag 名中含 beta（如 v1.0.0-beta.1）不会触发本流水线
-'v!(*beta*)':
+# 推送 v 开头的版本 tag（如 v1.0.0）：自动同步 GitHub + 发布 EdgeOne
+# extglob 排除：tag 名含 beta / bate（含常见大小写变体）的预发布 tag 不触发本流水线（不做操作）
+'v!(*beta*|*bate*|*BETA*|*BATE*|*Beta*|*Bate*)':
   tag_push:
     - *sync_pipeline
     - *edgeone_pipeline
