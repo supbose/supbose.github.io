@@ -1,4 +1,14 @@
 
+
+## [0.0.16-beta.0] - 2026-12-08
+### 📝 文档更新
+
+- [e952c0f](/-/commit/e952c0f7b0f1c64077d0074e8b68785ba8b5441e) 文档(.workbuddy): 更新 2026-12-08 工作记录，添加 EdgeOne Makers Agent Skills 安装内容 (.workbuddy/memory/2026-12-08.md)
+
+### 👷 CI/CD
+
+- [d116913](/-/commit/d1169138262880d62e30c7a9fe990b51df82ba4c) CI(ci): 更新部署工作流，仅自动部署正式版本 tag (.github/workflows/deploy.yml)
+
 ## [0.0.15] - 2026-12-08
 ### 🩹 修复 Bug
 
