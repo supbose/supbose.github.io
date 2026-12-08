@@ -46,4 +46,14 @@ export default function onRequest(request, context) {
 }
 
 // 绑定到 /api/geo，与主站路径一致
-export const config = { path: '/api/geo' }
+// 限流：每访客 IP 60 秒内最多 30 次，超出由 Netlify 直接返回 429。
+// 前端 fetch 收到非 2xx 会静默降级（不弹窗、正常渲染），不影响真人访问。
+// 说明：GitHub Pages 站跨站调用也按访客 IP 聚合，正常用户 7 天只请求 1 次，不会被误伤。
+export const config = {
+  path: '/api/geo',
+  rateLimit: {
+    windowSize: 60,
+    windowLimit: 30,
+    aggregateBy: ['ip', 'domain'],
+  },
+}
