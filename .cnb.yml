@@ -24,10 +24,12 @@ web_trigger_edgeone:
     stages:
       - name: build
         image: node:22-alpine
-        script: npm install && npm run build
+        # 源码根目录在 page/，依赖也在 page/ 下，不能只在仓库根 npm install
+        script: cd page && npm install && npm run build
       - name: 部署生产环境
         image: tencentcom/deploy-eopages:latest
         settings:
           project_name: homepage
           api_token: $EDGEONE_PAGES_API_TOKEN
-          directory: ./dist
+          # vite 的 outDir 相对于 page/，产物落在 page/dist
+          directory: ./page/dist
