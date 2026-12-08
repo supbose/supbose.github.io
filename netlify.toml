@@ -2,16 +2,6 @@
   command = "npm install && npm run build"
   publish = "dist"
 
-# 国内用户（含港澳台）访问 foreign 站时跳回主站
-# Country 在 Netlify CDN 层判断，不消耗函数额度；ISO 3166 alpha-2 小写
-# force = true：即使命中静态文件也强制重定向
-[[redirects]]
-  from = "/"
-  to = "https://qingshu.work"
-  status = 302
-  force = true
-  conditions = { Country = ["cn", "hk", "mo", "tw"] }
-
 # SPA 路由回退
 [[redirects]]
   from = "/*"

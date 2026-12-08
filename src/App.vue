@@ -2,6 +2,7 @@
 import { RouterView, RouterLink, useRoute, useRouter } from 'vue-router'
 import { computed, ref, watch, onMounted } from 'vue'
 import { site } from './config/site'
+import RegionPrompt from './components/RegionPrompt.vue'
 
 // 公安备案查询链接：从备案号中提取数字部分
 const policeUrl = computed(() => {
@@ -148,6 +149,8 @@ const barTitle = computed(() => {
       <span class="arrow">↓</span>
       <span>SCROLL</span>
     </div>
+
+    <RegionPrompt />
 
     <footer class="site-footer">
       <span class="mono">© {{ site.name }} &nbsp;·&nbsp; home {{ site.version }}</span>
