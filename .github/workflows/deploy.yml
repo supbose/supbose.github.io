@@ -1,9 +1,15 @@
 name: Build and Deploy
 on:
+  # 推送 v 开头的版本 tag 自动部署（如 v1.2.0）
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
   build-and-deploy:
+    # beta 版本 tag（如 v1.2.0-beta.1）不自动执行；手动 Run workflow 不受限制
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.ref_name, 'beta') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
