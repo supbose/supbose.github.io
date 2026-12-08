@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: '导航网站 (NavPanel)',
-  icon: '🔖',
-  iconBg: 'linear-gradient(135deg, rgba(188,140,255,0.22), rgba(188,140,255,0.06))',
-  tagline: '自建导航面板，分组管理常用网站，支持访客只读访问和多用户',
-  tags: ['Web', 'Linux', 'Docker', '导航'],
-  platform: 'Linux / 自建服务器',
-  version: '最新版',
-  type: 'Web 应用',
-  lang: 'Python FastAPI + TypeScript'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

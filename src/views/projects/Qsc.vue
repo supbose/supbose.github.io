@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: '青数安全中心 (qsc)',
-  icon: '🛡️',
-  iconBg: 'linear-gradient(135deg, rgba(248,81,73,0.22), rgba(248,81,73,0.06))',
-  tagline: 'Android 动态验证码 App，替代 Google Authenticator，支持加密备份与扫码登录',
-  tags: ['移动端', 'Android', '安全', '2FA'],
-  platform: 'Android 手机',
-  version: 'v1.0.15',
-  type: '移动应用',
-  lang: 'Kotlin + Jetpack Compose'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

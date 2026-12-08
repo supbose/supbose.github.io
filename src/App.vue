@@ -47,7 +47,7 @@ onMounted(async () => {
   // 风格持久化：URL > localStorage > default（D Hero 增强）
   // 必须等初始导航完成，否则 route.path 还是 '/'，replace 会把项目页刷回首页
   await router.isReady()
-  const savedStyle = localStorage.getItem('supbose-homepage-style') || 'd'
+  const savedStyle = localStorage.getItem('supbose-homepage-style') || 'default'
   if (!route.query.style) {
     router.replace({ path: route.path, query: { ...route.query, style: savedStyle } })
   }
@@ -67,7 +67,7 @@ const STYLE_OPTIONS = [
   { value: 'd',       label: 'D · Hero 增强' }
 ]
 
-const currentStyle = computed(() => route.query.style || 'd')
+const currentStyle = computed(() => route.query.style || 'default')
 
 function onStyleChange(e) {
   const val = e.target.value

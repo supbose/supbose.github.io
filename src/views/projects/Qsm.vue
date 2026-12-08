@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: '聚合音乐 (QSM)',
-  icon: '🎵',
-  iconBg: 'linear-gradient(135deg, rgba(76,154,243,0.25), rgba(76,154,243,0.08))',
-  tagline: '聚合多个音乐源，一站式搜索、播放与下载的桌面音乐客户端',
-  tags: ['桌面端', 'Windows', 'Tauri', '音乐'],
-  platform: 'Windows x64',
-  version: '最新版',
-  type: '桌面应用',
-  lang: '前端 Vue3 / 后端 Rust + Python'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

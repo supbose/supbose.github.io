@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: 'rbump',
-  icon: '🔢',
-  iconBg: 'linear-gradient(135deg, rgba(165,214,255,0.22), rgba(165,214,255,0.06))',
-  tagline: '企业级版本管理工具，纯 Rust 实现、零 Node 依赖，支持单包和 Monorepo',
-  tags: ['CLI', 'Rust', '开发者工具', '版本管理'],
-  platform: 'Windows / Linux / macOS',
-  version: '最新版',
-  type: '命令行工具',
-  lang: 'Rust'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

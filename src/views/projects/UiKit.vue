@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: 'ui-kit (egui)',
-  icon: '🧩',
-  iconBg: 'linear-gradient(135deg, rgba(121,192,255,0.22), rgba(121,192,255,0.06))',
-  tagline: '基于 egui 的独立 UI 组件库，令牌化主题，52 个开箱即用组件',
-  tags: ['组件库', 'Rust', 'egui', '开发者工具'],
-  platform: '跨平台（egui 支持的系统）',
-  version: 'v0.0.1',
-  type: 'Rust Library',
-  lang: 'Rust + egui 0.37'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

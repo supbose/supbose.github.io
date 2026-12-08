@@ -9,36 +9,61 @@
 - **搜索与分类**：按项目名、描述、标签实时筛选；按播放/媒体、音乐/下载、安全/身份、工具/自动化等场景分类浏览。
 - **项目详情页**：每个项目都有独立路由页面，涵盖功能特性、使用场景与注意事项。
 - **深浅主题**：支持深色/浅色切换，偏好保存在本地；风格选择通过 URL 与 localStorage 持久化。
+- **地区分流**：根据访问者所在地区提示切换国内/国外站点，选择后 7 天内不再提示。
 - **自动化部署**：`.cnb.yml` 同步站点文件至 GitHub，`.github/workflows/deploy.yml` 构建并发布到 GitHub Pages。
 
 ## 技术栈
 
 Vue 3、Vue Router 4（hash 模式）、Vite 8、Less。
 
+## 目录结构
+
+```
+├── src/
+│   ├── App.vue                     # 顶栏、页脚、主题/风格/地区切换
+│   ├── config/site.js              # 站点与项目的唯一数据源
+│   ├── components/RegionPrompt.vue # 国内外访问分流弹窗
+│   ├── views/Home.vue              # 首页（默认工业列表 + 布局分发）
+│   ├── views/layouts/              # LayoutA~D 四套可选首页布局
+│   ├── views/ProjectDetail.vue     # 详情页共享外壳
+│   ├── views/ProjectIcon.vue       # 图标渲染（图片 / emoji）
+│   └── views/projects/             # 8 个项目详情页正文
+├── public/icons/                   # 项目图标（SVG）
+├── edge-functions/api/geo.js       # EdgeOne 边缘函数：/api/geo
+├── netlify/edge-functions/geo.js   # Netlify 边缘函数：/api/geo
+├── netlify.toml                    # Netlify 构建与缓存配置
+└── .cnb.yml                        # CNB 流水线（同步 GitHub + 通知 EdgeOne）
+```
+
 ## 安装与使用
 
-需要 Node.js 20 或以上版本。
+需要 Node.js 20 或以上版本（Vite 8 要求 `^20.19.0 || >=22.12.0`）。项目就在仓库根目录，无需 `--prefix`。
 
 ```bash
-# 安装页面依赖
-npm install --prefix page
+# 安装依赖
+npm install
 
 # 本地开发（默认 http://localhost:5173）
 npm run dev
 
-# 生产构建，产物在 page/dist/
+# 生产构建，产物在 dist/
 npm run build
 
 # 本地预览构建产物
 npm run preview
-```
 
-根 `package.json` 封装了上述脚本，直接执行即可。清理构建产物：
-
-```bash
+# 清理构建产物
 npm run clean
 ```
 
+> `package-lock.json` 因含私有源地址不入库（`.gitignore` 已忽略，CNB 同步白名单也排除），CI 使用 `npm install` 而非 `npm ci`。
+
+## 部署
+
+- **国内站（腾讯云 EdgeOne Makers）**：CNB 手动按钮「发布腾讯云 EdgeOne」或非 beta 的 `v*` tag 推送触发，webhook 通知 EdgeOne 按 `main` 分支构建。
+- **国外站（Netlify）**：GitHub `main` 推送后自动构建，`netlify.toml` 指定 `npm install && npm run build`、产物 `dist`。
+- **GitHub Pages**：GitHub Actions 构建 `dist/` 并发布到 `gh-pages` 分支。
+- **边缘函数**：主站用 `edge-functions/`（EdgeOne），国外站用 `netlify/edge-functions/`，路径均为 `/api/geo`，供地区分流弹窗判断访问者所在区域。
 
 ## 许可证
 

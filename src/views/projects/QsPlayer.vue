@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: '音视频播放器 (qsPlayer)',
-  icon: '🎬',
-  iconBg: 'linear-gradient(135deg, rgba(210,153,34,0.22), rgba(210,153,34,0.06))',
-  tagline: '基于 libmpv 的桌面音视频播放器，支持转码、裁剪与加密视频播放',
-  tags: ['桌面端', 'Windows', 'Rust', '播放器', 'ffmpeg'],
-  platform: 'Windows x64',
-  version: 'v1.2.16',
-  type: '桌面应用',
-  lang: 'Rust + egui + libmpv'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

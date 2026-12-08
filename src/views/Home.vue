@@ -6,7 +6,7 @@ import LayoutB from './layouts/LayoutB.vue'
 import LayoutC from './layouts/LayoutC.vue'
 import LayoutD from './layouts/LayoutD.vue'
 import ProjectIcon from './ProjectIcon.vue'
-import { projects, site } from '../config/site'
+import { projects, site, homeCategories as categories } from '../config/site'
 
 const route = useRoute()
 const router = useRouter()
@@ -40,44 +40,6 @@ onMounted(() => { mounted.value = true })
 const scenes = projects.map(p => ({ icon: p.icon, title: p.fullName, desc: p.desc, link: p.id }))
 
 // —— 功能分类索引 ——
-const categories = [
-  {
-    name: '播放 / 媒体',
-    items: [
-      { label: 'mpv 硬解播放器', id: 'qsplayer' },
-      { label: '视频裁剪',      id: 'qsplayer' },
-      { label: '视频转码压缩',  id: 'qsplayer' },
-      { label: '加密视频容器',  id: 'qsplayer' }
-    ]
-  },
-  {
-    name: '音乐 / 下载',
-    items: [
-      { label: '多音源搜索',   id: 'qsm' },
-      { label: '歌单解析',     id: 'qsm' },
-      { label: '音源测速',     id: 'qsm' },
-      { label: '批量下载',     id: 'qsm' }
-    ]
-  },
-  {
-    name: '安全 / 身份',
-    items: [
-      { label: 'TOTP 动态码',  id: 'qsc' },
-      { label: '应用锁',       id: 'qsc' },
-      { label: '加密备份',     id: 'qsc' },
-      { label: '扫码确认登录', id: 'qsc' }
-    ]
-  },
-  {
-    name: '工具 / 自动化',
-    items: [
-      { label: '启动器自更新', id: 'launcher' },
-      { label: '安装包制作',   id: 'innokit' },
-      { label: '版本号管理',   id: 'rbump' },
-      { label: 'Git Tag 发布', id: 'rbump' }
-    ]
-  }
-]
 </script>
 
 <template>

@@ -2,11 +2,7 @@
   command = "npm install && npm run build"
   publish = "dist"
 
-# SPA 路由回退
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# 站点为 hash 路由（/#/qsm），服务端只需返回静态文件，不需要 SPA 回退规则
 
 [[headers]]
   for = "/assets/*"

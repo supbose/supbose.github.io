@@ -3,21 +3,14 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { projects } from '../config/site'
 
-const props = defineProps({
-  project: {
-    type: Object,
-    required: true
-  }
-})
-
 const route = useRoute()
-// 路由路径即项目 id：/qsm → qsm，从 config/site 读取链接与版本
-const cfg = computed(() => projects.find(p => p.id === route.path.slice(1)) || {})
-const links = cfg
-// 配置里的版本号优先于页面写死的值
-const version = computed(() => cfg.value.version || props.project.version)
-// 图标优先读 site.js 配置，留空则回退页面定义
-const icon = computed(() => cfg.value.icon || props.project.icon)
+// 路由路径即项目 id：/qsm → qsm
+// 标题、标语、标签、平台、类型、技术栈、链接与版本全部来自 config/site.js
+const project = computed(() => projects.find(p => p.id === route.path.slice(1)) || {})
+const links = project
+const version = computed(() => project.value.version)
+// 图标支持图片路径或 emoji，均由 site.js 提供
+const icon = computed(() => project.value.icon)
 // 图片路径（png/svg/jpg/webp/gif）渲染 <img>，否则按 emoji 文本渲染
 const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.value || ''))
 </script>
@@ -36,7 +29,7 @@ const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.valu
       <header class="detail-header fade-up">
         <div class="header-main">
           <div class="header-icon">
-            <img v-if="iconIsImage" class="icon-img" :src="icon" :alt="project.name" />
+            <img v-if="iconIsImage" class="icon-img" :src="icon" :alt="project.detailTitle" />
             <span v-else class="icon-glyph">{{ icon }}</span>
           </div>
           <div class="header-info">
@@ -44,7 +37,7 @@ const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.valu
               <span class="accent">●</span>
               <span>// {{ project.id || 'project' }}</span>
             </div>
-            <h1 class="header-title">{{ project.name }}</h1>
+            <h1 class="header-title">{{ project.detailTitle || project.name }}</h1>
             <p class="header-tagline">{{ project.tagline }}</p>
             <div class="header-tags">
               <span v-for="tag in project.tags" :key="tag" class="tag-chip">{{ tag }}</span>

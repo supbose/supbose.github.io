@@ -31,4 +31,3 @@ jobs:
           github_token: ${{ secrets.ACCESS_TOKEN }}
           publish_branch: gh-pages
           publish_dir: dist
-          cname: supbose.github.io

@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: 'Inno Setup 打包工具 (inno-kit)',
-  icon: '📦',
-  iconBg: 'linear-gradient(135deg, rgba(255,166,87,0.22), rgba(255,166,87,0.06))',
-  tagline: '图形化 Windows 安装包制作工具，配置集中、打包一键完成',
-  tags: ['工具', 'Windows', '安装器', 'Rust'],
-  platform: 'Windows x64',
-  version: 'v1.1.6',
-  type: '开发者工具',
-  lang: 'Rust + Wind UI'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>

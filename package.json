@@ -3,12 +3,12 @@
   "dependencies": {
     "less": "^4.9.1",
     "vue": "^3.5.46",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.6.1"
   },
   "description": "supbose homepage",
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   },
   "keywords": [],
   "license": "MIT",

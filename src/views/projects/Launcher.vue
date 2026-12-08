@@ -1,21 +1,10 @@
 <script setup>
 import ProjectDetail from '../ProjectDetail.vue'
 
-const project = {
-  name: '通用启动器 (Launcher)',
-  icon: '🚀',
-  iconBg: 'linear-gradient(135deg, rgba(126,231,135,0.22), rgba(126,231,135,0.06))',
-  tagline: '通用程序下载安装器，支持自更新、必要库检测与离线安装',
-  tags: ['桌面端', 'Windows', 'Rust', '启动器'],
-  platform: 'Windows x64',
-  version: 'v1.1.4',
-  type: '桌面应用',
-  lang: 'Rust + Wind UI'
-}
 </script>
 
 <template>
-  <ProjectDetail :project="project">
+  <ProjectDetail>
     <section class="section-card">
       <h2>项目定位</h2>
       <p>
