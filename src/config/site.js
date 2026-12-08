@@ -19,7 +19,7 @@ export const site = {
 }
 
 // 项目列表（首页 4 套布局 + 详情页共享）
-// icon 支持 emoji 或图片路径/URL（png/svg/jpg/webp/gif 自动按图片渲染，本地图片放 page/public/icons/）
+// icon 支持 emoji 或图片路径/URL（png/svg/jpg/webp/gif 自动按图片渲染，本地图片放 public/icons/）
 // github / download / website / version 留空则详情页不显示对应项
 export const projects = [
   {

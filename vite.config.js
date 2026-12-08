@@ -3,8 +3,8 @@ import { defineConfig } from 'vite'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
 
-// 站点版本号统一由仓库根目录 package.json 管理
-const rootPkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf-8'))
+// 站点版本号统一由根目录 package.json 管理
+const rootPkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'))
 
 export default defineConfig({
   plugins: [vue()],

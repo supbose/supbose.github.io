@@ -4,11 +4,22 @@
   "keywords": [],
   "license": "MIT",
   "name": "supbose/homepage",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "npm --prefix page run build",
-    "clean": "node -e \"require('fs').rmSync('page/dist',{recursive:true,force:true}); console.log('dist 已清理')\"",
-    "dev": "npm --prefix page run dev",
-    "preview": "npm --prefix page run preview"
+    "build": "vite build",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); console.log('dist 已清理')\"",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "less": "^4.9.1",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.4.0"
   },
   "version": "0.0.10"
 }
