@@ -4,6 +4,12 @@
 
 
 
+
+## [0.0.21] - 2026-12-08
+### 👷 CI/CD
+
+- [b1ad536](/-/commit/b1ad536de8e72e0cd811274b0da5d95e42fd12dc) CI(.cnb.yml): 修复 EdgeOne Makers 部署的 tag 触发规则并添加调试配置 (.cnb.yml, .workbuddy/memory/2026-12-08.md)
+
 ## [0.0.20] - 2026-12-08
 ### 🚀 新增功能
 
