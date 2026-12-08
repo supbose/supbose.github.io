@@ -34,7 +34,7 @@
           {
             "repoName": "{{ CNB_REPO_NAME }}",
             "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
-            "branch": "{{ CNB_BRANCH }}",
+            "branch": "main",
             "commit": "{{ CNB_COMMIT_SHORT }}",
             "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
             "committer": "{{ CNB_COMMITTER }}",
