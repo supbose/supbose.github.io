@@ -8,6 +8,16 @@
 
 
 
+
+## [0.0.25] - 2026-12-08
+### 🩹 修复 Bug
+
+- [1a008d1](/-/commit/1a008d118667f1a0b37b51d16caa635f8ca58b5f) 修复(netlify): github 站跨站调用 geo 接口并加 CORS 头 (netlify/edge-functions/geo.js, src/components/RegionPrompt.vue)
+
+### 📝 文档更新
+
+- [c2442ae](/-/commit/c2442ae622cd93e4750bc442378d60720cb02ffc) 文档(.workbuddy): 记录 github 站 geo 404 坑与修复 (.workbuddy/memory/2026-12-08.md)
+
 ## [0.0.24] - 2026-12-08
 ### 🚀 新增功能
 
