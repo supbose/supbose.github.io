@@ -28,6 +28,8 @@ export default function onRequest(request, context) {
         'Content-Type': 'application/json; charset=utf-8',
         // 地理位置跟访问者绑定，禁止 CDN 共享缓存串给其他访客
         'Cache-Control': 'no-store',
+        // supbose.github.io 跨站调用本接口（GitHub Pages 跑不了边缘函数）
+        'Access-Control-Allow-Origin': '*',
       },
     }
   )

@@ -56,9 +56,13 @@ onMounted(async () => {
 
   const host = window.location.hostname
   const onForeign = host === site.domains.foreign || host === site.domains.github
+  // GitHub Pages 只托管静态文件，跑不了边缘函数；跨站调用 foreign 站的 geo 接口
+  const geoUrl = host === site.domains.github
+    ? `https://${site.domains.foreign}/api/geo`
+    : '/api/geo'
 
   try {
-    const res = await fetch('/api/geo')
+    const res = await fetch(geoUrl)
     if (!res.ok) return
     const geo = await res.json()
 
