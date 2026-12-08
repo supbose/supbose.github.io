@@ -7,6 +7,18 @@
 
 
 
+
+## [0.0.24] - 2026-12-08
+### 🚀 新增功能
+
+- [fe432da](/-/commit/fe432da86c5f199d97edab72db242df1ee372edb) 新增(core): 地区分流改为趣味弹窗提示（7天记忆） (.cnb.yml, netlify.toml, netlify/edge-functions/geo.js, src/App.vue, src/components/RegionPrompt.vue, src/main.js)
+- [a25b629](/-/commit/a25b62920d170bae98fbf0809e38f7bdc8ae66b1) 新增(.workbuddy): 按访问地区双向分流国内外域名 (.workbuddy/memory/2026-12-08.md, netlify.toml, src/main.js)
+- [4f4a1d1](/-/commit/4f4a1d1966f319513398299e89bdc39d066bc712) 新增(.workbuddy): 新增 /api/geo 边缘函数判断国内外访问 (.workbuddy/memory/2026-12-08.md, edge-functions/api/geo.js)
+
+### 📝 文档更新
+
+- [ae28359](/-/commit/ae2835917e51a83790ecf66e1337ee918d98626b) 文档(.workbuddy): 记录地区分流弹窗方案 (.workbuddy/memory/2026-12-08.md)
+
 ## [0.0.23] - 2026-12-08
 ### 👷 CI/CD
 
