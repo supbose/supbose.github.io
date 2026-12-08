@@ -1,3 +1,21 @@
+
+## [0.0.15] - 2026-12-08
+### 🩹 修复 Bug
+
+- [06851fd](/-/commit/06851fd6ef8ae1b3eae442a0810c7b156915cab2) 修复(.cnb.yml): 将 web_trigger_edgeone 事件挂到分支下 (.cnb.yml)
+
+### 📝 其他
+
+- [7ad7521](/-/commit/7ad7521f361f195e9359f56009cf9babf352bc41) Merge: Merge branch 'main' of https://cnb.cool/supbose/homepage
+
+### 📝 文档更新
+
+- [97c2f32](/-/commit/97c2f32548db9b57c7769c30bd5ac32344cc0a3d) 文档(CHANGELOG.md): remove unused directory structure section from readme and clean changelog (CHANGELOG.md, README.md)
+
+### 📝 其他
+
+- [89abb18](/-/commit/89abb18041c0468e887bc32cdd3a4065a1d320e7) 合并来自: 合并来自 auto/fix-edgeone-trigger-78c1 的合并请求 #9
+
 ## [0.0.14] - 2026-12-08
 ## [0.0.13] - 2026-12-08
 ### 🩹 修复 Bug
