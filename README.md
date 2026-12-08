@@ -39,20 +39,6 @@ npm run preview
 npm run clean
 ```
 
-## 目录结构
-
-```
-.
-├── page/                  # Vue 3 + Vite 站点源码
-│   ├── src/
-│   │   ├── views/         # 首页、项目详情页、多套布局
-│   │   ├── router/        # 路由定义
-│   │   └── style.less     # 全局样式与主题变量
-│   └── public/            # 静态资源
-├── page.md                # 项目清单与源码位置备注
-├── CHANGELOG.md           # 版本变更记录
-└── package.json           # 根脚本与元信息
-```
 
 ## 许可证
 
