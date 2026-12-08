@@ -12,6 +12,9 @@ const policeUrl = computed(() => {
 const route = useRoute()
 const router = useRouter()
 
+// 托管商标识：仅 foreign.qingshu.work 显示 Netlify，其余域名显示 Tencent EdgeOne
+const isNetlifyHost = window.location.hostname === 'foreign.qingshu.work'
+
 // —— 主题管理 ——
 const THEME_KEY = 'supbose-homepage-theme'
 const theme = ref('dark')
@@ -140,11 +143,17 @@ const barTitle = computed(() => {
         </svg>
         {{ site.police }}
       </a>
-      <a class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
+      <a v-if="isNetlifyHost" class="netlify-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
         <svg width="16" height="16" viewBox="0 0 38 38" fill="none" aria-hidden="true">
           <path d="M16.525 3.827 9.576 10.776h13.19l-6.24-6.95Zm-8.47 8.47L1.106 19.245h6.949v-6.948Zm2.545 18.876h14.73l-7.366-7.365-7.364 7.365ZM3.65 21.79l3.456 3.456 3.456-3.456H3.65Zm17.745 0 3.456 3.456 3.456-3.456H21.395Zm5.48-2.545 3.456-3.456h-6.949l3.493 3.456ZM22.766 3.827l-6.24 6.949h12.417l-6.177-6.95Z" fill="currentColor"/>
         </svg>
         <span class="mono">Netlify</span>
+      </a>
+      <a v-else class="netlify-badge" href="https://cloud.tencent.com/product/teo" target="_blank" rel="noopener" title="Powered by Tencent EdgeOne">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.4c1.3 0 2.5 1.1 3.2 2.9H4.8C5.5 3.5 6.7 2.4 8 2.4ZM2.5 8c0-.5.1-1 .2-1.5h10.6c.1.5.2 1 .2 1.5a5.5 5.5 0 0 1-11 0Zm2.3 3.1h6.4C10.5 12.9 9.3 13.6 8 13.6s-2.5-.7-3.2-2.5Z" fill="currentColor"/>
+        </svg>
+        <span class="mono">EdgeOne</span>
       </a>
     </footer>
   </div>
