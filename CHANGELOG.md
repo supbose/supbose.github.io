@@ -16,6 +16,17 @@
 
 
 
+
+## [1.0.2-beta.2] - 2026-12-09
+### 🚀 新增功能
+
+- [c975ad9](/-/commit/c975ad96fc00912b08551ea683ae15036074f761) 新增(home): 在首页 Hero 屏添加无规则散点漂浮图标阵列 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/theme/components/HomeContent.vue)
+
+### 📝 文档更新
+
+- [b8d0241](/-/commit/b8d0241825d20c774e981b05bddc74c1605efce8) 文档(docs): 更新页脚版权信息显示内容 (docs/.vitepress/theme/Layout.vue)
+- [2a7dc92](/-/commit/2a7dc92c200af11171a135eeccb6f66c7de383f5) 文档(docs): 移除首页版本一览屏并添加分类跳转滚动逻辑 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/theme/Layout.vue, docs/.vitepress/theme/components/HomeContent.vue)
+
 ## [1.0.2-beta.1] - 2026-12-09
 ### 📝 文档更新
 
