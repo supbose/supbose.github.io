@@ -24,6 +24,12 @@
 
 
 
+
+## [1.0.9] - 2026-12-09
+### 📝 文档更新
+
+- [ad0a9f1](/-/commit/ad0a9f1e46797e880ecb92219ba3ae47423c2945) 文档(docs): fix typo in index.md title (docs/index.md)
+
 ## [1.0.8] - 2026-12-09
 ### 📝 文档更新
 
