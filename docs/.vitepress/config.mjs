@@ -10,7 +10,8 @@ export default defineConfig({
   title: '项目使用指南',
   description: '个人项目主页与文档站：桌面端、Web、移动端与命令行工具的使用指南',
   lang: 'zh-CN',
-  // 关闭 cleanUrls：产物为真实 .html 文件（如 /qsm.html），三站纯静态零回退直达。
+  // 关闭 cleanUrls：项目主页 index.md 产物为 /projects/qsm/（目录 index.html），
+  // 未来功能页为真实 .html（如 /projects/qsm/features.html）；三站纯静态零回退直达。
   // 若开启，链接为 /qsm 但文件是 qsm.html，EdgeOne 的 SPA 回退会误返首页、GitHub Pages 会 404。
   cleanUrls: false,
   ignoreDeadLinks: true,

@@ -5,7 +5,7 @@ import { site, projects, homeCategories } from '../data/site.js'
 // 使用场景速览：由 projects 派生，图标与文案统一走 site.js
 const scenes = projects.map(p => ({ icon: p.icon, title: p.fullName, desc: p.desc, link: p.id }))
 
-const href = id => withBase('/' + id + '.html')
+const href = id => withBase('/projects/' + id + '/')
 </script>
 
 <template>

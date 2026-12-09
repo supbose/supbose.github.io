@@ -28,10 +28,12 @@ function toggleRegion() {
 
 // —— 顶栏标题：与原站一致 ——
 const barTitle = computed(() => {
-  const path = route.path.replace(/\.html$/, '')
-  if (path === '/' || path === '') return '// projects / home'
-  const match = path.match(/^\/([^/]+)/)
-  return match ? `// projects / ${match[1]}` : '// projects'
+  const path = route.path.replace(/\.html$/, '').replace(/\/+$/, '')
+  if (!path) return '// projects / home'
+  // 详情页位于 /projects/<id>/ 下，取项目 id；未来的功能页也归到同一项目名
+  const segments = path.split('/').filter(Boolean)
+  const id = segments[0] === 'projects' ? segments[1] : segments[0]
+  return id ? `// projects / ${id}` : '// projects'
 })
 
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
@@ -56,13 +58,13 @@ onMounted(() => {
   if (saved === 'dark' || saved === 'light') theme.value = saved
   applyTheme(theme.value)
 
-  // 旧链接兼容：/#/qsm → /qsm（原 Hash 路由的已发布链接）
+  // 旧链接兼容：/#/qsm → /projects/qsm/（原 Hash 路由的已发布链接）
   // 只取 hash 内的路径与查询，忽略 location.search（hash 路由下 search 恒为空）
   if (window.location.hash.startsWith('#/')) {
     const raw = window.location.hash.slice(1)
     const [path, qs] = raw.split('?')
     if (/^\/[a-z0-9-]+$/.test(path)) {
-      window.location.replace(withBase(path + '.html') + (qs ? '?' + qs : ''))
+      window.location.replace(withBase('/projects' + path + '/') + (qs ? '?' + qs : ''))
       return
     }
   }
