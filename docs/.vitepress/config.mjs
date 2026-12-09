@@ -42,6 +42,8 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        // 默认开启详细视图：结果项直接显示命中关键词的正文摘要，仍可点搜索框右侧按钮切回简洁
+        detailedView: true,
         translations: {
           button: { buttonText: '搜索项目名 / 描述 / 标签 ...', buttonAriaLabel: '搜索' },
           modal: {
