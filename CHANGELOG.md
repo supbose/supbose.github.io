@@ -30,6 +30,12 @@
 
 
 
+
+## [1.0.12-beta.2] - 2026-12-10
+### 📝 文档更新
+
+- [d88673d](/-/commit/d88673d05202bcd5447d1e380b2c7349b09f780d) 文档(theme.bak): 备份旧主题并新建 theme2 应用 A-B 布局方案 (.workbuddy/memory/2026-12-10.md, docs/.vitepress/config.mjs, docs/.vitepress/theme/index.js, theme.bak/Layout.vue, theme.bak/components/HomeContent.vue, theme.bak/components/ProjectHeader.vue, theme.bak/components/ProjectIcon.vue, theme.bak/components/RegionPrompt.vue, theme.bak/data/projects.js, theme.bak/data/site.js, theme.bak/data/ui-state.js, theme.bak/index.js, theme.bak/style.css, theme.bak/style.css.before-template, theme.bak/style.css.detail-skin.bak, theme/style.css, theme/style.css.before-template, theme2/Layout.vue, theme2/components/HomeContent.vue, theme2/components/ProjectHeader.vue, theme2/components/ProjectIcon.vue, theme2/components/RegionPrompt.vue, theme2/data/projects.js, theme2/data/site.js, theme2/data/ui-state.js, theme2/index.js, theme2/style.css)
+
 ## [1.0.12-beta.1] - 2026-12-10
 ### 💄 代码格式
 
