@@ -26,6 +26,12 @@
 
 
 
+
+## [1.0.10-beta.1] - 2026-12-09
+### 📝 文档更新
+
+- [b0032aa](/-/commit/b0032aa756735996a601c8b55fc2280bbc3877a4) 文档(docs): 为多个项目文档添加使用示例与配置模板 (docs/projects/innokit/index.md, docs/projects/launcher/index.md, docs/projects/navpanel/index.md, docs/projects/qsc/index.md, docs/projects/qsm/index.md, docs/projects/qsplayer/index.md, docs/projects/rbump/index.md, docs/projects/uikit/index.md)
+
 ## [1.0.10-beta.0] - 2026-12-09
 ### 📝 文档更新
 
