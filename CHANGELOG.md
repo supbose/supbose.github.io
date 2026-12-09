@@ -20,6 +20,12 @@
 
 
 
+
+## [1.0.5] - 2026-12-09
+### 🩹 修复 Bug
+
+- [4793984](/-/commit/4793984e0b953ed110057875169c8b5296662c0b) 修复(Layout.vue): 修复页脚 Powered by 域名切换不生效问题 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/theme/Layout.vue)
+
 ## [1.0.3] - 2026-12-09
 ### 📝 文档更新
 
