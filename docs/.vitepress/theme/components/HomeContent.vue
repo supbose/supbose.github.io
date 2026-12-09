@@ -1,282 +1,339 @@
 <script setup>
+import { computed } from 'vue'
 import { withBase } from 'vitepress'
-import { site, projects, homeCategories } from '../data/site.js'
-
-// 使用场景速览：由 projects 派生，图标与文案统一走 site.js
-const scenes = projects.map(p => ({ icon: p.icon, title: p.fullName, desc: p.desc, link: p.id }))
+import { projects } from '../data/site.js'
+import { uiState, matchType } from '../data/ui-state.js'
 
 const href = id => withBase('/projects/' + id + '/')
+
+// 分类状态来自顶栏（ui-state 共享），切到详情页再点分类会跳回首页
+const visible = computed(() => projects.filter(p => matchType(p, uiState.filter)))
+
+// 统计数字全部由数据源派生，补零对齐效果图的 08 / 06 / 08
+const pad = n => String(n).padStart(2, '0')
+const stats = computed(() => [
+  { label: '收录项目', value: pad(projects.length) },
+  { label: '应用类型', value: pad(new Set(projects.map(p => p.type)).size) },
+  { label: '开源项目', value: pad(projects.filter(p => p.github).length) }
+])
+
+// 版本一览：按项目原始顺序，空版本显示为 —
+const versionList = computed(() => projects.map(p => ({
+  name: p.name,
+  fullName: p.fullName,
+  version: p.version || '—',
+  hasVersion: !!p.version,
+  href: href(p.id)
+})))
 </script>
 
 <template>
   <div class="home-page">
+   <div class="bento-wrap">
     <!-- Hero -->
-    <section class="hero fade-up">
-      <div class="hero-meta mono">
-        <span>// projects / home</span>
-        <span class="dot">·</span>
-        <span class="count">{{ projects.length }} projects</span>
-        <span class="dot">·</span>
-        <span class="accent">v{{ site.version }}</span>
-      </div>
-      <h1 class="hero-title">项目使用指南</h1>
+    <header class="hero fade-up">
+      <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
       <p class="hero-sub">
-        个人开发的工具与应用集合，涵盖桌面端、Web、移动端与命令行。
-        面向终端用户的功能介绍、操作流程与使用示例。使用顶部搜索框可按项目名、描述与标签检索。
+        桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
       </p>
-    </section>
-
-    <!-- 项目列表 -->
-    <section class="list-section">
-      <h2 class="section-title fade-up">ARCHITECTURE · 项目</h2>
-      <div class="project-list">
-        <a
-          v-for="(p, i) in projects"
-          :key="p.id"
-          class="project-row fade-up"
-          :href="href(p.id)"
-        >
-          <span class="row-num">{{ String(i + 1).padStart(2, '0') }}</span>
-          <span class="row-icon" :style="{ background: p.accent + '1a' }">
-            <ProjectIcon :icon="p.icon" :size="22" />
-          </span>
-          <span class="row-main">
-            <span class="row-title">{{ p.name }} · {{ p.fullName }}</span>
-            <span class="row-desc">{{ p.desc }}</span>
-            <span class="row-tags">
-              <span v-for="t in p.tags" :key="t" class="tag-chip">{{ t }}</span>
-            </span>
-          </span>
-          <span class="row-action mono">view →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 使用场景速览 -->
-    <section class="scene-section">
-      <h2 class="section-title">SCENES · 使用场景速览</h2>
-      <div class="scene-grid">
-        <a
-          v-for="(s, i) in scenes"
-          :key="s.title"
-          class="scene-card fade-up"
-          :href="href(s.link)"
-        >
-          <span class="scene-num mono">0{{ i + 1 }}</span>
-          <span class="scene-icon"><ProjectIcon :icon="s.icon" :size="28" /></span>
-          <span class="scene-title">{{ s.title }}</span>
-          <span class="scene-desc">{{ s.desc }}</span>
-          <span class="scene-link mono">view →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 功能分类索引 -->
-    <section class="cat-section">
-      <h2 class="section-title">INDEX · 功能分类</h2>
-      <div class="cat-list">
-        <div v-for="cat in homeCategories" :key="cat.name" class="cat-row">
-          <span class="cat-name mono">// {{ cat.name }}</span>
-          <span class="cat-items">
-            <a
-              v-for="item in cat.items"
-              :key="item.label"
-              class="cat-chip mono"
-              :class="{ clickable: item.id }"
-              :href="item.id ? href(item.id) : undefined"
-            >{{ item.label }}</a>
-          </span>
+      <div class="facts">
+        <div v-for="s in stats" :key="s.label" class="fact">
+          <div class="fact-n">{{ s.value }}</div>
+          <div class="fact-l">{{ s.label }}</div>
         </div>
       </div>
-    </section>
+    </header>
+
+    <!-- 项目 Bento 网格（分类筛选已移至顶栏） -->
+    <div class="sec-head fade-up">
+      <h2>全部项目</h2>
+      <span>按类型排列 · {{ visible.length }} 个</span>
+    </div>
+    <div class="bento">
+      <a
+        v-for="(p, idx) in visible"
+        :key="p.id"
+        class="tile fade-up"
+        :class="{
+          wide: (uiState.filter === 'all' && p.id === 'qsm') || (uiState.filter !== 'all' && idx === 0),
+          feature: uiState.filter === 'all' && p.id === 'qsm'
+        }"
+        :href="href(p.id)"
+      >
+        <span class="ver">{{ p.version || '—' }}</span>
+        <span class="badge" :style="{ background: p.accent + '24' }">
+          <ProjectIcon :icon="p.icon" :size="24" />
+        </span>
+        <h3>{{ p.name }}</h3>
+        <div class="full">{{ p.fullName }}</div>
+        <p>{{ p.desc }}</p>
+        <div class="tags">
+          <span v-for="t in p.tags" :key="t">{{ t }}</span>
+        </div>
+        <span class="arrow">{{ uiState.filter === 'all' && p.id === 'qsm' ? '↗' : '→' }}</span>
+      </a>
+    </div>
+
+    <!-- 版本一览 -->
+    <div class="sec-head fade-up">
+      <h2>版本一览</h2>
+      <span>数据来自 site.js</span>
+    </div>
+    <div class="version-card fade-up">
+      <div class="vgrid">
+        <a
+          v-for="v in versionList"
+          :key="v.name"
+          class="vrow"
+          :href="v.href"
+        >
+          <span class="n">{{ v.name }}</span>
+          <span class="v" :class="{ empty: !v.hasVersion }">{{ v.version }}</span>
+        </a>
+      </div>
+    </div>
+   </div>
   </div>
 </template>
 
 <style scoped>
+/* Bento 专用变量：浅色 1:1 还原效果图，深色做对应拼贴（站点默认深色） */
+:global(html) {
+  --bento-card: #14191f;
+  --bento-ink: #e9eef3;
+  --bento-ink-soft: #8b959f;
+  --bento-ink-mute: #626d78;
+  --bento-line: rgba(255, 255, 255, 0.08);
+  --bento-chip: rgba(255, 255, 255, 0.06);
+  --bento-accent: #22d3ee;
+  --bento-accent-soft: rgba(34, 211, 238, 0.1);
+  --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 28px rgba(0, 0, 0, 0.32);
+  --bento-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.25), 0 16px 44px rgba(0, 0, 0, 0.45);
+  --bento-feature: linear-gradient(135deg, #121820, #1d2630);
+}
+:global(html[data-theme="light"]) {
+  --bento-card: #ffffff;
+  --bento-ink: #1d1d1f;
+  --bento-ink-soft: #6e6e73;
+  --bento-ink-mute: #a1a1a6;
+  --bento-line: rgba(0, 0, 0, 0.06);
+  --bento-chip: rgba(0, 0, 0, 0.04);
+  --bento-accent: #0071e3;
+  --bento-accent-soft: rgba(0, 113, 227, 0.08);
+  --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --bento-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 16px 40px rgba(0, 0, 0, 0.1);
+  --bento-feature: linear-gradient(135deg, #1d1d1f, #2c2c2e);
+}
+
 .home-page {
   padding-top: 4px;
+}
+/* 居中容器：VitePress 文档层宽度限制已由 style.css 的 home-bento 规则解除，
+   这里接管 1120px 最大宽度与左右留白（与效果图一致） */
+.bento-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 
 /* —— Hero —— */
 .hero {
-  padding: 40px 0 32px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
+  text-align: center;
+  padding: 68px 0 8px;
 }
-.hero-meta {
-  font-size: 12px;
-  color: var(--text-mute);
-  letter-spacing: 0.04em;
-  margin-bottom: 20px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.hero-meta .dot { color: var(--border-strong); }
-.hero-meta .count { color: var(--text-dim); }
-.hero-meta .accent { color: var(--accent); }
 .hero-title {
-  font-size: 2.8em;
+  font-size: clamp(38px, 6.5vw, 60px);
   font-weight: 700;
-  letter-spacing: -0.025em;
-  margin-bottom: 14px;
+  letter-spacing: -0.045em;
   line-height: 1.1;
+  margin: 0 0 18px;
   border: none;
   padding: 0;
+  color: var(--bento-ink);
 }
+.hero-title span { color: var(--bento-accent); }
 .hero-sub {
-  max-width: 640px;
-  font-size: 14.5px;
-  color: var(--text-dim);
-  line-height: 1.7;
-  margin: 0;
-}
-
-/* —— 通用区块标题（覆盖 VitePress 默认 h2 边框） —— */
-.section-title {
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text);
-  margin: 0 0 18px;
-  padding: 0 0 10px;
-  border-bottom: 1px solid var(--border);
+  color: var(--bento-ink-soft);
+  line-height: 1.7;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.facts {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.fact {
+  background: var(--bento-card);
+  border: 1px solid var(--bento-line);
+  border-radius: 12px;
+  padding: 14px 24px;
+  min-width: 116px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.fact-n {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--bento-ink);
+  line-height: 1;
+}
+.fact-l {
+  font-size: 11.5px;
+  color: var(--bento-ink-mute);
+  margin-top: 6px;
 }
 
-/* —— 项目列表 —— */
-.list-section { margin-bottom: 32px; }
-.project-list { display: flex; flex-direction: column; gap: 2px; }
-.project-row {
+/* —— 区块标题 —— */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 44px 0 18px;
+}
+.sec-head h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: var(--bento-ink);
+}
+.sec-head span {
+  font-size: 12px;
+  color: var(--bento-ink-mute);
+}
+
+/* —— Bento 网格 —— */
+.bento {
   display: grid;
-  grid-template-columns: 34px 44px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 18px;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: inherit;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.tile {
+  background: var(--bento-card);
+  border: 1px solid var(--bento-line);
+  border-radius: 22px;
+  padding: 24px;
   text-decoration: none;
-  transition: all 0.18s;
+  color: var(--bento-ink);
+  box-shadow: var(--bento-shadow);
+  transition: all 0.28s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 212px;
 }
-.project-row:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  transform: translateX(3px);
+.tile:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--bento-shadow-hover);
 }
-.row-num {
-  font-size: 11px;
-  color: var(--text-mute);
-  letter-spacing: 0.1em;
-}
-.row-icon {
-  width: 40px;
-  height: 40px;
+.tile.wide { grid-column: span 2; }
+.tile .badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  margin-bottom: auto;
 }
-.row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.row-title { font-size: 14px; font-weight: 600; color: var(--text); }
-.row-desc { font-size: 12.5px; color: var(--text-dim); }
-.row-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.tag-chip {
+.tile h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 20px 0 0;
+  color: var(--bento-ink);
+}
+.tile .full {
+  font-size: 12.5px;
+  color: var(--bento-ink-mute);
+  margin-top: 3px;
+}
+.tile p {
+  font-size: 13px;
+  color: var(--bento-ink-soft);
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+.tile .tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.tile .tags span {
   font-size: 10.5px;
-  padding: 1px 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text-mute);
+  color: var(--bento-ink-soft);
+  background: var(--bento-chip);
+  padding: 4px 9px;
+  border-radius: 8px;
 }
-.row-action { font-size: 11px; color: var(--text-mute); transition: color 0.18s; }
-.project-row:hover .row-action { color: var(--accent); }
+.tile .ver {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bento-ink-mute);
+}
+.tile .arrow {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  font-size: 16px;
+  color: var(--bento-ink-mute);
+  transition: transform 0.25s;
+}
+.tile:hover .arrow { transform: translateX(3px); color: var(--bento-accent); }
 
-/* —— 场景速览 —— */
-.scene-section { margin-bottom: 32px; }
-.scene-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+/* 主推卡：两种主题下都是深色拼贴 */
+.tile.feature {
+  background: var(--bento-feature);
+  color: #fff;
+  border: none;
 }
-.scene-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 22px 22px 18px;
+.tile.feature h3 { color: #fff; }
+.tile.feature .full,
+.tile.feature p { color: rgba(255, 255, 255, 0.62); }
+.tile.feature .badge { background: rgba(255, 255, 255, 0.14); }
+.tile.feature .ver { color: rgba(255, 255, 255, 0.5); }
+.tile.feature .tags span { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.8); }
+.tile.feature:hover .arrow { transform: translate(3px, -3px); color: #fff; }
+
+/* —— 版本一览 —— */
+.version-card {
+  background: var(--bento-card);
+  border: 1px solid var(--bento-line);
+  border-radius: 22px;
+  padding: 26px 28px;
+  box-shadow: var(--bento-shadow);
+}
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px 24px;
+}
+.vrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bento-line);
+  font-size: 12.5px;
   color: inherit;
   text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-.scene-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--accent);
-  opacity: 0.35;
-  transition: opacity 0.2s;
-}
-.scene-card:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-}
-.scene-card:hover::before { opacity: 1; }
-.scene-card:hover .scene-num,
-.scene-card:hover .scene-link { color: var(--accent); }
-.scene-num {
-  display: block;
-  font-size: 10.5px;
-  color: var(--text-mute);
-  margin-bottom: 12px;
-  letter-spacing: 0.12em;
   transition: color 0.18s;
 }
-.scene-icon { display: block; font-size: 26px; margin-bottom: 8px; }
-.scene-title { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
-.scene-desc { display: block; font-size: 12.5px; color: var(--text-dim); line-height: 1.6; margin-bottom: 14px; }
-.scene-link { display: block; font-size: 11px; color: var(--text-mute); transition: color 0.18s; }
-
-/* —— 功能分类索引 —— */
-.cat-section { margin-bottom: 32px; }
-.cat-list {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.cat-row {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--border);
-}
-.cat-row:last-child { border-bottom: none; }
-.cat-name { color: var(--accent); font-size: 12px; letter-spacing: 0.05em; }
-.cat-items { display: flex; flex-wrap: wrap; gap: 8px; }
-.cat-chip {
-  font-size: 12.5px;
-  padding: 4px 14px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: all 0.18s;
-}
-.cat-chip.clickable { cursor: pointer; }
-.cat-chip.clickable:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-dim);
-  transform: translateY(-1px);
-}
+.vrow:hover .n { color: var(--bento-accent); }
+.vrow .n { color: var(--bento-ink-soft); }
+.vrow .v { font-weight: 600; color: var(--bento-accent); }
+.vrow .v.empty { color: var(--bento-ink-mute); }
 
 /* —— 入场动画：SSR 首屏即显示，不依赖 JS —— */
 .fade-up { animation: home-fade-up 0.5s ease both; }
@@ -285,13 +342,15 @@ const href = id => withBase('/projects/' + id + '/')
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 640px) {
-  .hero { padding: 28px 0 20px; }
-  .hero-title { font-size: 2em; }
-  .project-row { grid-template-columns: 28px 36px 1fr; gap: 10px; padding: 12px; }
-  .row-icon { width: 32px; height: 32px; }
-  .row-action { display: none; }
-  .cat-row { grid-template-columns: 1fr; gap: 10px; align-items: start; }
-  .scene-grid { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .tile.wide { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .bento-wrap { padding: 0 18px; }
+  .hero { padding: 36px 0 0; }
+  .bento { grid-template-columns: 1fr; }
+  .tile.wide { grid-column: span 1; }
+  .sec-head { margin: 36px 0 16px; }
 }
 </style>

@@ -1,12 +1,14 @@
 <script setup>
 import { computed, ref, watch, onMounted } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import { useData, useRoute, withBase } from 'vitepress'
+import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { site } from './data/site'
+import { uiState, filters } from './data/ui-state'
 import RegionPrompt from './components/RegionPrompt.vue'
 
 const { Layout } = DefaultTheme
 const route = useRoute()
+const router = useRouter()
 const { page } = useData()
 
 // —— 公安备案查询链接：从备案号中提取数字部分 ——
@@ -26,15 +28,15 @@ function toggleRegion() {
   window.location.href = `${window.location.protocol}//${target}${window.location.pathname}${window.location.search}${window.location.hash}`
 }
 
-// —— 顶栏标题：与原站一致 ——
-const barTitle = computed(() => {
+// —— 是否在首页：详情页点分类需先跳回首页再筛选 ——
+const isHome = computed(() => {
   const path = route.path.replace(/\.html$/, '').replace(/\/+$/, '')
-  if (!path) return '// projects / home'
-  // 详情页位于 /projects/<id>/ 下，取项目 id；未来的功能页也归到同一项目名
-  const segments = path.split('/').filter(Boolean)
-  const id = segments[0] === 'projects' ? segments[1] : segments[0]
-  return id ? `// projects / ${id}` : '// projects'
+  return path === '' || path === '/'
 })
+function setFilter(key) {
+  uiState.filter = key
+  if (!isHome.value) router.go(withBase('/'))
+}
 
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
 const THEME_KEY = 'supbose-homepage-theme'
@@ -73,12 +75,20 @@ onMounted(() => {
 
 <template>
   <Layout>
-    <!-- 顶栏：品牌标题置于站点名之后 -->
-    <template #nav-bar-title-after>
-      <span class="gp-bar-title mono">{{ barTitle }}</span>
+    <!-- 顶栏中部：分类导航（设计稿中间三块布局：品牌 / 分类 / 圆按钮） -->
+    <template #nav-bar-content-before>
+      <nav class="gp-cats" aria-label="项目分类">
+        <button
+          v-for="f in filters"
+          :key="f.key"
+          class="gp-cat"
+          :class="{ active: uiState.filter === f.key }"
+          @click="setFilter(f.key)"
+        >{{ f.label }}</button>
+      </nav>
     </template>
 
-    <!-- 顶栏右侧：地区 / 主题切换（搜索按钮由 VitePress 默认提供） -->
+    <!-- 顶栏右侧：地区 / 主题切换（搜索按钮由 VitePress 默认提供，样式压成圆按钮） -->
     <template #nav-bar-content-after>
       <button
         class="gp-toggle region-toggle"
@@ -136,16 +146,74 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.gp-bar-title {
-  font-size: 12px;
-  color: var(--text-mute);
-  letter-spacing: 0.03em;
-  margin-left: 14px;
-  padding-left: 14px;
-  border-left: 1px solid var(--border);
+/* —— 顶栏中部：分类导航（绝对定位居中，脱离 VitePress 的 flex-end 流） —— */
+.gp-cats {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
 }
-@media (max-width: 720px) {
-  .gp-bar-title { display: none; }
+.gp-cat {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  background: transparent;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.gp-cat:hover { color: var(--text); }
+.gp-cat.active {
+  background: var(--bg-hover);
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .gp-cats { display: none; }
+}
+
+/* —— 搜索按钮归位到右侧按钮组（设计稿：搜索 / 地区 / 主题 三枚圆按钮并排）——
+   VitePress 默认给 .VPNavBarSearch 加了 flex-grow:1 + padding-left，
+   会把搜索按钮顶到右侧区域最左端；清掉后它自然收拢到 after 插槽按钮左侧。 */
+:global(.VPNavBar .VPNavBarSearch.search) {
+  flex-grow: 0;
+  padding-left: 0;
+}
+
+/* —— 搜索按钮压成圆形图标按钮（对齐设计稿右侧） —— */
+:global(.VPNavBar .VPNavBarSearch .DocSearch-Button) {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-elev);
+  justify-content: center;
+}
+:global(.VPNavBar .DocSearch-Button-Placeholder),
+:global(.VPNavBar .DocSearch-Button-Keys) { display: none; }
+/* VitePress 在 ≥768px 给图标加了 top:1px + margin-right:8px（本为旁边的 Search 文字留位），
+   文字/快捷键隐藏后这 8px 会把图标顶离圆心，归零并改回 16px 保证真正居中 */
+:global(.VPNavBar .DocSearch-Button .DocSearch-Search-Icon) {
+  top: 0;
+  margin-right: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+}
+:global(.VPNavBar .DocSearch-Button:hover) {
+  border-color: var(--accent);
+  box-shadow: none;
+  background: var(--accent-dim);
 }
 
 .gp-toggle {

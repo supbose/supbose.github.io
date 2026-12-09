@@ -34,6 +34,8 @@ export default defineConfig({
   },
 
   themeConfig: {
+    // 顶栏品牌按设计稿显示 projects.；页面 title 仍用站点完整标题
+    siteTitle: 'projects<span class="gp-dot">.</span>',
     nav: [],
     sidebar: false,
     // footer 由自定义 Layout 的 layout-bottom 插槽渲染（含备案与托管徽章）

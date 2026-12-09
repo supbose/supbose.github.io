@@ -713,6 +713,8 @@ body::before {
 .VPFooter {
   background-color: var(--bg);
 }
+/* 顶栏品牌 projects. 的圆点（siteTitle 走 v-html，需全局样式） */
+.gp-dot { color: var(--accent); }
 
 /* ============================================================
    阶段3：详情页正文样式（原各 SFC scoped style 抽出为全局）
@@ -884,4 +886,20 @@ body::before {
 }
 .kbd-table-wrap tr:last-child td {
   border-bottom: none;
+}
+
+/* 首页 Bento：解除 VitePress 文档容器 688px 限制与右侧 aside 占位，
+   让 HomeContent 内的 1120px 居中容器生效（pageClass 来自 index.md frontmatter，SSR 即生效） */
+.Layout.home-bento .VPDoc {
+  padding-left: 0;
+  padding-right: 0;
+}
+.Layout.home-bento .VPDoc .container,
+.Layout.home-bento .VPDoc .content,
+.Layout.home-bento .VPDoc .content-container {
+  max-width: none;
+  width: 100%;
+}
+.Layout.home-bento .VPDoc .aside {
+  display: none;
 }
