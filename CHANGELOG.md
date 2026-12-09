@@ -21,6 +21,12 @@
 
 
 
+
+## [1.0.6] - 2026-12-09
+### 🔧 工具变更
+
+- [571564d](/-/commit/571564dd74024c2e468d91b4ba8c8c1809666745) 工具(.workbuddy): 清理多余的缓存配置规则 (.workbuddy/memory/2026-12-09.md, edgeone.json, netlify.toml)
+
 ## [1.0.5] - 2026-12-09
 ### 🩹 修复 Bug
 
