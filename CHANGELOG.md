@@ -19,6 +19,16 @@
 
 
 
+
+## [1.0.3] - 2026-12-09
+### 📝 文档更新
+
+- [e9d2693](/-/commit/e9d2693b3e6a33e9793bda515625fdf461eebc25) 文档(docs): 迁移旧 Vue SPA 为 VitePress 文档站并更新配置 (.cnb.yml, .workbuddy/memory/2026-12-09.md, README.md, docs/.vitepress/theme/components/ProjectHeader.vue, docs/.vitepress/theme/data/site.js, docs/.vitepress/theme/index.js, docs/.vitepress/theme/style.css, edgeone.json, package.json)
+
+### 🔧 工具变更
+
+- [65863ee](/-/commit/65863ee334d1ede2d09954e5acc9bf78be6ff3ac) 工具(core): 删除旧版 Vue 前端项目的所有相关文件 (index.html, public/favicon.ico, public/favicon.svg, public/icons/.gitkeep, public/icons/innokit.svg, public/icons/launcher.svg, public/icons/navpanel.svg, public/icons/qsc.svg, public/icons/qsm.svg, public/icons/qsplayer.svg, public/icons/rbump.svg, public/icons/uikit.svg, src/App.vue, src/components/RegionPrompt.vue, src/config/site.js, src/main.js, src/router/index.js, src/style.less, src/views/Home.vue, src/views/ProjectDetail.vue, src/views/ProjectIcon.vue, src/views/layouts/LayoutA.vue, src/views/layouts/LayoutB.vue, src/views/layouts/LayoutC.vue, src/views/layouts/LayoutD.vue, src/views/projects/InnoKit.vue, src/views/projects/Launcher.vue, src/views/projects/NavPanel.vue, src/views/projects/QsPlayer.vue, src/views/projects/Qsc.vue, src/views/projects/Qsm.vue, src/views/projects/Rbump.vue, src/views/projects/UiKit.vue, vite.config.js)
+
 ## [1.0.2-beta.4] - 2026-12-09
 ### 🔧 工具变更
 
