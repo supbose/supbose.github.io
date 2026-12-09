@@ -16,23 +16,54 @@ const stats = computed(() => [
   { label: '应用类型', value: pad(new Set(projects.map(p => p.type)).size) },
   { label: '开源项目', value: pad(projects.filter(p => p.github).length) }
 ])
+
+// 右侧图标无规则散点：位置(x/y 为容器左上角百分比)与漂浮节奏各自不同
+const scatter = [
+  { x: 4, y: 8, d: 0 },
+  { x: 38, y: 0, d: 0.7 },
+  { x: 72, y: 14, d: 1.4 },
+  { x: 16, y: 40, d: 0.35 },
+  { x: 54, y: 34, d: 1.05 },
+  { x: 84, y: 48, d: 1.75 },
+  { x: 6, y: 68, d: 0.55 },
+  { x: 46, y: 74, d: 1.25 }
+]
 </script>
 
 <template>
   <div class="home-page">
    <div class="bento-wrap">
-    <!-- 第 1 屏：Hero -->
+    <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
-        <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
-        <p class="hero-sub">
-          桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
-        </p>
-        <div class="facts">
-          <div v-for="s in stats" :key="s.label" class="fact">
-            <div class="fact-n">{{ s.value }}</div>
-            <div class="fact-l">{{ s.label }}</div>
+        <div class="hero-copy">
+          <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
+          <p class="hero-sub">
+            桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
+          </p>
+          <div class="facts">
+            <div v-for="s in stats" :key="s.label" class="fact">
+              <div class="fact-n">{{ s.value }}</div>
+              <div class="fact-l">{{ s.label }}</div>
+            </div>
           </div>
+        </div>
+
+        <!-- 无规则散点：图标错落漂浮，点击进项目详情 -->
+        <div class="wave-grid" aria-label="项目图标">
+          <a
+            v-for="(p, i) in projects"
+            :key="p.id"
+            class="wave-cell"
+            :href="href(p.id)"
+            :title="p.name"
+            :style="{ left: scatter[i].x + '%', top: scatter[i].y + '%', '--d': scatter[i].d + 's' }"
+          >
+            <span class="wave-inner">
+              <span class="wave-glow" :style="{ background: p.accent + '26' }"></span>
+              <ProjectIcon :icon="p.icon" :size="20" />
+            </span>
+          </a>
         </div>
       </header>
     </section>
@@ -129,36 +160,96 @@ const stats = computed(() => [
   padding: 0 32px;
 }
 
-/* —— Hero —— */
+/* —— Hero：左文案 + 右波浪图标阵列 —— */
 .hero {
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 40px;
+  text-align: left;
   /* snap-screen 已做垂直居中 + 顶栏补偿，这里不再叠加顶部大留白 */
   padding: 0;
 }
+.hero-copy { min-width: 0; }
 .hero-title {
-  font-size: clamp(38px, 6.5vw, 60px);
+  font-size: clamp(34px, 4.5vw, 52px);
   font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 1.1;
+  line-height: 1.12;
   margin: 0 0 18px;
   border: none;
   padding: 0;
   color: var(--bento-ink);
+  white-space: nowrap;
 }
 .hero-title span { color: var(--bento-accent); }
 .hero-sub {
   font-size: 15px;
   color: var(--bento-ink-soft);
   line-height: 1.7;
-  max-width: 540px;
-  margin: 0 auto;
+  max-width: 520px;
+  margin: 0;
 }
 .facts {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   margin-top: 34px;
   flex-wrap: wrap;
+}
+
+/* —— 无规则散点图标：错落漂浮，位置与节奏各自不同 —— */
+.wave-grid {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 340px;
+  justify-self: end;
+}
+/* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动 */
+.wave-cell {
+  position: absolute;
+  display: block;
+  width: 52px;
+  height: 52px;
+  text-decoration: none;
+  z-index: 1;
+}
+.wave-cell:hover { z-index: 3; }
+.wave-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bento-line);
+  border-radius: 50%;
+  background: var(--bento-card);
+  box-shadow: var(--bento-shadow);
+  /* 每枚图标用各自的负延迟与时长，错落漂浮而非统一波浪 */
+  animation: home-float 4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * -1);
+  animation-duration: calc(3.2s + var(--d) * 0.9);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.wave-cell:hover .wave-inner {
+  animation-play-state: paused;
+  box-shadow: var(--bento-shadow-hover);
+  border-color: var(--bento-accent);
+}
+.wave-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.wave-inner :deep(.p-icon) { position: relative; z-index: 1; }
+@keyframes home-float {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-inner { animation: none; }
 }
 .fact {
   background: var(--bento-card);
@@ -308,6 +399,11 @@ const stats = computed(() => [
 }
 
 @media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+  .hero-title { white-space: normal; }
+  .hero-sub { margin: 0 auto; }
+  .facts { justify-content: center; }
+  .wave-grid { justify-self: center; max-width: 380px; height: 300px; }
   .bento { grid-template-columns: repeat(2, 1fr); }
   .tile.wide { grid-column: span 2; }
 }
@@ -317,6 +413,8 @@ const stats = computed(() => [
   .bento { grid-template-columns: 1fr; }
   .tile.wide { grid-column: span 1; }
   .sec-head { margin: 36px 0 16px; }
+  .wave-grid { max-width: 300px; height: 240px; }
+  .wave-cell { width: 44px; height: 44px; border-radius: 50%; }
 }
 
 /* 矮屏 / 窄屏降级：内容会超出一屏，mandatory 吸附会卡住溢出内容，
