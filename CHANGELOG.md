@@ -13,6 +13,25 @@
 
 
 
+
+## [1.0.1] - 2026-12-09
+### 🚀 新增功能
+
+- [bad00b9](/-/commit/bad00b93f864e0f19c365d1bd36ce726074ae618) 新增(docs): 全局布局接入顶栏页脚主题与旧链接兼容 (docs/.vitepress/theme/Layout.vue)
+- [57f18d5](/-/commit/57f18d53da1c3d10e2493d91d07b3b59c5a31bc7) 新增(docs): 首页内容、图标与地区弹窗组件 (docs/.vitepress/theme/components/HomeContent.vue, docs/.vitepress/theme/components/ProjectIcon.vue, docs/.vitepress/theme/components/RegionPrompt.vue, docs/index.md)
+- [4cf42f6](/-/commit/4cf42f60cba364d775213fa3a8b4969dea2372e0) 新增(docs): 8 个详情页迁移为 Markdown (docs/.vitepress/theme/components/ProjectHeader.vue, docs/innokit.md, docs/launcher.md, docs/navpanel.md, docs/qsc.md, docs/qsm.md, docs/qsplayer.md, docs/rbump.md, docs/uikit.md)
+- [044a206](/-/commit/044a206f4cacd4968a7c550d0c2e6bc6f2322773) 新增(docs): 站点配置、数据源与工业主题样式 (docs/.vitepress/config.mjs, docs/.vitepress/theme/data/site.js, docs/.vitepress/theme/index.js, docs/.vitepress/theme/style.css, docs/public/favicon.ico, docs/public/favicon.svg, docs/public/icons/.gitkeep, docs/public/icons/innokit.svg, docs/public/icons/launcher.svg, docs/public/icons/navpanel.svg, docs/public/icons/qsc.svg, docs/public/icons/qsm.svg, docs/public/icons/qsplayer.svg, docs/public/icons/rbump.svg, docs/public/icons/uikit.svg)
+
+### 📝 文档更新
+
+- [40a6ef7](/-/commit/40a6ef76215c782c4da408b5974c3fee3dbedf8f) 文档(docs): 调整 VitePress 文档的 URL 结构与链接逻辑 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/config.mjs, docs/.vitepress/theme/Layout.vue, docs/.vitepress/theme/components/HomeContent.vue)
+- [f700ef7](/-/commit/f700ef7edb52d7320dca73635d9a60ce02ca47ef) 文档(docs): 新增多个项目文档到 projects 目录 (docs/projects/innokit/index.md, docs/projects/launcher/index.md, docs/projects/navpanel/index.md, docs/projects/qsc/index.md, docs/projects/qsm/index.md, docs/projects/qsplayer/index.md, docs/projects/rbump/index.md, docs/projects/uikit/index.md)
+
+### 🔧 工具变更
+
+- [660345d](/-/commit/660345d2a827d4ed2f604b5558725dcf788858ba) 工具(ci): 三站发布切换到 VitePress 产物 (.cnb.yml, .github/workflows/deploy.yml, .gitignore, .workbuddy/memory/2026-12-09.md, netlify.toml)
+- [b9d45b9](/-/commit/b9d45b94f423c1d50ec820d44284fe1826b3f9db) 工具(package.json): 引入 VitePress 依赖与 docs 构建脚本 (package.json)
+
 ## [1.0.0] - 2026-12-09
 ### 📝 文档更新
 

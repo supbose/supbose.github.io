@@ -19,11 +19,11 @@
     "build": "vite build",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); console.log('dist 已清理')\"",
     "dev": "vite",
-    "preview": "vite preview",
-    "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs",
+    "preview": "vite preview"
   },
   "type": "module",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
