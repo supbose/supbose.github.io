@@ -16,15 +16,6 @@ const stats = computed(() => [
   { label: '应用类型', value: pad(new Set(projects.map(p => p.type)).size) },
   { label: '开源项目', value: pad(projects.filter(p => p.github).length) }
 ])
-
-// 版本一览：按项目原始顺序，空版本显示为 —
-const versionList = computed(() => projects.map(p => ({
-  name: p.name,
-  fullName: p.fullName,
-  version: p.version || '—',
-  hasVersion: !!p.version,
-  href: href(p.id)
-})))
 </script>
 
 <template>
@@ -47,7 +38,7 @@ const versionList = computed(() => projects.map(p => ({
     </section>
 
     <!-- 第 2 屏：项目 Bento 网格（分类筛选已移至顶栏） -->
-    <section class="snap-screen screen-projects">
+    <section id="screen-projects" class="snap-screen screen-projects">
       <div class="sec-head fade-up">
         <h2>全部项目</h2>
         <span>按类型排列 · {{ visible.length }} 个</span>
@@ -75,27 +66,6 @@ const versionList = computed(() => projects.map(p => ({
         </div>
         <span class="arrow">{{ uiState.filter === 'all' && p.id === 'qsm' ? '↗' : '→' }}</span>
       </a>
-      </div>
-    </section>
-
-    <!-- 第 3 屏：版本一览 -->
-    <section class="snap-screen screen-versions">
-      <div class="sec-head fade-up">
-        <h2>版本一览</h2>
-        <span>数据来自 site.js</span>
-      </div>
-      <div class="version-card fade-up">
-        <div class="vgrid">
-          <a
-            v-for="v in versionList"
-            :key="v.name"
-            class="vrow"
-            :href="v.href"
-          >
-            <span class="n">{{ v.name }}</span>
-            <span class="v" :class="{ empty: !v.hasVersion }">{{ v.version }}</span>
-          </a>
-        </div>
       </div>
     </section>
    </div>
@@ -329,35 +299,6 @@ const versionList = computed(() => projects.map(p => ({
 .tile.feature .ver { color: rgba(255, 255, 255, 0.5); }
 .tile.feature .tags span { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.8); }
 .tile.feature:hover .arrow { transform: translate(3px, -3px); color: #fff; }
-
-/* —— 版本一览 —— */
-.version-card {
-  background: var(--bento-card);
-  border: 1px solid var(--bento-line);
-  border-radius: 22px;
-  padding: 26px 28px;
-  box-shadow: var(--bento-shadow);
-}
-.vgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px 24px;
-}
-.vrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--bento-line);
-  font-size: 12.5px;
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.18s;
-}
-.vrow:hover .n { color: var(--bento-accent); }
-.vrow .n { color: var(--bento-ink-soft); }
-.vrow .v { font-weight: 600; color: var(--bento-accent); }
-.vrow .v.empty { color: var(--bento-ink-mute); }
 
 /* —— 入场动画：SSR 首屏即显示，不依赖 JS —— */
 .fade-up { animation: home-fade-up 0.5s ease both; }
