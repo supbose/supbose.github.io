@@ -51,6 +51,21 @@ function scrollToProjects(tries = 0) {
     else if (tries < 20) setTimeout(() => scrollToProjects(tries + 1), 50)
   })
 }
+// 从内容页返回首页：VitePress 会按 history 里保存的详情页 scrollPosition 恢复滚动，
+// 而首页总高度比详情页小，位置被浏览器钳制到底部（页脚屏）。这里在切回首页时强制回到 Hero 首屏。
+function scrollHomeTop(tries = 0) {
+  nextTick(() => {
+    // 用 instant：scroll-snap mandatory 下 smooth 会被吸附打断
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    // scroll-snap / 异步渲染可能在随后把位置带走，短时重试校正（最多 ~0.5s）
+    if (tries < 8) {
+      setTimeout(() => {
+        if (isHome.value && window.scrollY > 4) scrollHomeTop(tries + 1)
+      }, 60)
+    }
+  })
+}
+
 let pendingScroll = false
 function setFilter(key) {
   uiState.filter = key
@@ -63,9 +78,13 @@ function setFilter(key) {
   }
 }
 watch(isHome, (home) => {
-  if (home && pendingScroll) {
+  if (!home) return
+  if (pendingScroll) {
     pendingScroll = false
     scrollToProjects()
+  } else {
+    // 普通返回首页（back-link / 浏览器后退 / 顶栏 logo）→ 回到 Hero 首屏
+    scrollHomeTop()
   }
 })
 

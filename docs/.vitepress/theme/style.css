@@ -708,10 +708,19 @@ body::before {
 .vp-doc a {
   color: var(--accent);
 }
-.VPSidebar,
 .VPNavBar,
 .VPFooter {
   background-color: var(--bg);
+}
+/* 常驻档（≥768px）侧边栏改为全透明：整页网格纹由 body::before 绘制
+   （z-index 0），侧栏任何不透明底色都会盖住网格、与正文区产生色带差。
+   透明后正文已被 padding-left 让开，不会透出滚动内容。
+   <768px 抽屉模式保持默认不透明底，避免抽屉叠在内容上穿帮 */
+@media (min-width: 768px) {
+  .VPSidebar,
+  .VPSidebar .curtain {
+    background-color: transparent !important;
+  }
 }
 /* 顶栏品牌 projects. 的圆点（siteTitle 走 v-html，需全局样式） */
 .gp-dot { color: var(--accent); }
@@ -916,4 +925,64 @@ html:has(.Layout.home-bento) .gp-footer {
   html:has(.Layout.home-bento) .gp-footer {
     min-height: 0;
   }
+}
+
+/* ============================================================
+   侧边栏常驻断点前移：960px → 768px
+   仅覆盖 768–959px 区间：默认主题 ≥960px 已有完整常驻布局
+   （≥1440px 还会加宽侧栏对齐版心），若不限定区间、用 !important
+   全局锁 272px，会把 1440+ 档的宽版心布局压坏、条目文字裁切。
+   <768px 保持原生抽屉。默认主题组件样式为 scoped（特异度 0,2,0），
+   覆盖统一加 !important 保证生效。
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 959px) {
+  /* 侧边栏常驻：取消抽屉的隐藏位移与浮层层级 */
+  .VPSidebar {
+    padding-top: var(--vp-nav-height) !important;
+    width: var(--vp-sidebar-width) !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    transform: translateX(0) !important;
+    /* <960px 默认 z-index 为 60（抽屉层，会盖住顶栏），
+       对齐默认主题 ≥960px 的 25 */
+    --vp-z-index-sidebar: 25;
+  }
+  /* 侧边栏顶部遮帘：与默认 ≥960px 行为一致 */
+  .VPSidebar .curtain {
+    position: sticky !important;
+    top: -64px;
+    left: 0;
+    z-index: 1;
+    margin-top: calc(var(--vp-nav-height) * -1) !important;
+    margin-right: -32px !important;
+    margin-left: -32px !important;
+    height: var(--vp-nav-height) !important;
+    background-color: transparent !important;
+  }
+  /* 内容区为常驻侧边栏让出左列 */
+  .VPContent {
+    padding-top: var(--vp-nav-height) !important;
+  }
+  .VPContent.has-sidebar {
+    margin: var(--vp-layout-top-height, 0px) 0 0 !important;
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+  .VPDoc {
+    padding: 48px 32px 0 !important;
+  }
+  .VPDoc .content {
+    padding: 0 32px 128px !important;
+  }
+  /* 顶部「打开侧边栏」条：默认 ≥960px 才隐藏，前移到 ≥768px */
+  .VPLocalNav {
+    display: none !important;
+  }
+}
+
+/* 正文加宽：默认 688px 上限对依赖大表格过于拥挤，放宽到 940px。
+   max-width 只是上限，窄视口下自然回落，不会溢出 */
+.VPDoc.has-aside .content-container {
+  max-width: 940px !important;
 }

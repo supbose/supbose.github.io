@@ -7,7 +7,7 @@ iconBg: 'linear-gradient(135deg, rgba(248,81,73,0.22), rgba(248,81,73,0.06))'
 github: https://cnb.cool/qingshu.work/Android/qsc
 download: https://qsc.us.ci/
 website: https://qsc.us.ci/
-version: v1.0.15
+version: v1.7.20
 platform: Android 手机
 type: 移动应用
 stack: 'Kotlin + Jetpack Compose'
@@ -15,137 +15,117 @@ stack: 'Kotlin + Jetpack Compose'
 
 <ProjectHeader />
 
-## 项目定位
+## 介绍
 
-青数安全中心（包名 com.qingshu.securitycenter）是一款本地优先的 Android 身份与隐私守护工具，可替代 Google Authenticator、Microsoft Authenticator 等同类工具。
+青数安全中心（包名 `com.qingshu.securitycenter`）是一款本地优先的 Android 身份与隐私守护 App，可替代 Google Authenticator、Microsoft Authenticator 等同类工具：在本机生成一次性验证码用于各类网站的二次验证，并提供扫码确认登录、应用锁、加密备份与在线升级等能力。所有令牌经 Room + SQLCipher 加密保存在本机，不上传任何第三方服务器。
 
-它在本机生成一次性验证码用于各类网站的二次验证，并提供扫码确认登录、应用锁、加密备份与在线升级等功能。所有密钥使用 SQLCipher 加密保存在本机，不上传任何第三方服务器。
+本工程是**单一构建单元**：`app/` 模块直接产出 APK；三个自建库以本地 AAR 形式随包引入——
 
-## 背景与目标
+- **udb**（`libs/udb-release.aar`）：云备份存储库，负责令牌备份到 GitHub / Gitee 私有仓库的存储层
+- **qup**（`libs/qup-release.aar`）：在线升级库，负责版本检查、APK 下载与安装校验
+- **scan**（`libs/scan-release.aar`，包名 `com.qingshu.scan`）：自建扫码库，封装 CameraX + ML Kit 的扫码能力
 
-立项背景：待补充。
+三库各自独立成仓、独立构建，经 `build_aars.py` 产出 AAR 后随包引入：
 
-目标是把「动态验证码 + 扫码登录 + 应用锁 + 令牌备份」集中到一个本地优先的 App 中，在替代短信验证码、防 SIM 卡劫持的同时，保证密钥不出本机，并支持换机不丢码与纯本地离线使用。
+| 子项目 | 说明 | 文档 |
+|---|---|---|
+| udb | 云备份存储库：GitHub / Gitee 私有仓库 contents API、写入队列与后台同步 | [云备份存储库](/projects/qsc/udb.html) |
+| qup | 在线升级库：多地址故障转移版本检查、APK 下载与摘要 / 身份校验 | [在线升级库](/projects/qsc/qup.html) |
+| scan | 自建扫码库：CameraX + ML Kit，单码自动 / 多码点选、图片批量识别 | [自建扫码库](/projects/qsc/scan.html) |
 
-## 主要功能
+App 源码按功能分包：`totp`（Base32 / TOTP / HOTP / SteamTotp / otpauth URI 解析）、`backup`（加密备份与仓库同步）、`auth`（应用锁与生物识别）、`ui/scan`（扫码登录与安全守卫）、`floating`（悬浮入口前台服务）、`settings`（纯本地模式开关）、`network`（网络闸门）、`data`（Room + SQLCipher 本地存储与 Retrofit 远端访问）。
 
-- **打开即出码** — 验证码在本机生成，不需要登录也不需要联网
-- **多种添加方式** — 扫码、粘贴 otpauth:// 链接、手动输入 Base32 密钥
-- **TOTP / HOTP / Steam** — 支持三种验证码格式，满足不同网站需求
-- **应用锁** — 系统验证（指纹 / 人脸 / 设备凭据）+ 应用锁密码双通道
-- **加密备份** — 本机加密 .qsc 文件，或同步到自建的 GitHub / Gitee 私有仓库
-- **扫码登录确认** — 手机确认 PC 端扫码登录请求，带来源校验、防钓鱼
-- **纯本地模式** — 关闭所有网络功能，只保留本地生成验证码
-- **在线升级** — 自动 + 手动检查更新，多地址故障转移，模态升级抽屉
-- **多主题与多语言** — 浅色 / 深色 / 跟随系统，多种主题色；简体中文 / English
+## 核心特性
 
-## 适用场景
+- **打开即出码** — TOTP / HOTP / Steam 三种验证码格式在本机生成，不需要登录也不需要联网；TOTP 每 30 秒刷新，HOTP 手动触发计数器 +1，Steam 为固定 30 秒字母码
+- **多种录入方式** — 扫码、粘贴 `otpauth://` 链接、手动输入 Base32 密钥，重复令牌自动去重
+- **应用锁** — 系统生物识别（`androidx.biometric`）+ 应用锁密码（PBKDF2 120,000 次迭代）双通道，进程级全屏遮挡，验证通过前任何内容不可见
+- **加密备份** — 本机加密 `.qsc` 文件导出，或经 udb 同步到自建 GitHub / Gitee 私有仓库；恢复按密钥去重合并
+- **扫码登录确认** — 手机确认 PC 端扫码登录请求，`QrLoginSecurity` 做域名白名单校验（防钓鱼中继），会话 120 秒过期
+- **在线升级** — 经 qup 自动 / 手动检查更新，多地址故障转移，release 包强制 APK 摘要比对、包名校验与签名校验
+- **纯本地模式** — `LocalOnlyPrefs` + `NetworkGate` 一键关闭全部网络功能，只保留本地出码
+- **悬浮入口** — `FloatingEntryService` 前台服务（specialUse 类型），最小化后在状态栏附近常驻防护状态入口
+- **多主题与多语言** — MaterialKolor 从种子色生成整套 Material 3 明暗配色；简体中文 / English（AppCompat 应用级语言切换）
+- **防截屏与剪贴板自清** — 令牌页开启窗口安全标志（截图 / 录屏为黑屏）；验证码复制后 30 秒自动从剪贴板清除
+
+## 使用场景
 
 - 为重要账号开启二次验证，替代短信验证码、防 SIM 卡劫持
-- 一个手机集中管理数十个网站的动态码
-- 在 PC 端扫码登录时，用手机免密确认，拒绝来源异常的钓鱼请求
-- 换手机 / 重装前备份令牌，并在多设备间通过私有仓库同步
-- 高隐私诉求或临时离线场景，开启纯本地模式仅保留本机功能
+- 一台手机集中管理数十个网站的动态码，全程离线可用
+- PC 端扫码登录时用手机免密确认，来源不在白名单的钓鱼请求直接拒绝
+- 换手机 / 重装前导出 `.qsc` 加密备份，或绑定私有仓库多设备同步
+- 高隐私诉求场景开启纯本地模式，仅保留本机功能
 
-## 核心特点
+## 快速上手
 
-- 令牌用 SQLCipher 本机加密，不上传任何第三方服务器
-- 进入「令牌」页开启防截屏（窗口安全标志），截图 / 录屏为黑屏，最近任务缩略图为空白
-- 验证码 / 扫码结果复制后 30 秒自动从剪贴板清除，降低长期滞留泄露风险
-- 应用锁是进程级全屏遮挡：验证通过前任何内容都不可见、不可交互
-- 升级抽屉为模态：下载中遮罩吞掉背景点击，只能通过抽屉内按钮关闭 / 取消
-- 恢复按密钥去重合并，已存在的令牌自动跳过，不重复添加
-
-## 使用前提
-
-<div class="info-grid">
-  <div class="info-item">
-    <div class="label">系统版本</div>
-    <div class="value">最低 Android 8.0（API 26）；推荐 / 目标版本 Android 16（API 36）</div>
-  </div>
-  <div class="info-item">
-    <div class="label">所需权限</div>
-    <div class="value">相机（扫码时）、安装未知来源应用（升级安装时，由系统授予）</div>
-  </div>
-  <div class="info-item">
-    <div class="label">账号</div>
-    <div class="value">令牌功能无需登录；扫码确认登录、云备份授权才需要账号</div>
-  </div>
-  <div class="info-item">
-    <div class="label">云备份</div>
-    <div class="value">需自有 GitHub / Gitee 私有仓库及对应令牌（PAT / 私人令牌）</div>
-  </div>
-</div>
-
-## 基本操作步骤
-
-1. 安装后首次打开，进入首页「令牌」页
-2. 点右上角「+」，选择添加方式（推荐扫码），也可粘贴链接或手动填 Base32 密钥
-3. 对着网站上的二维码扫描，自动识别并入库（已存在会提示不重复添加）
-4. 验证码按周期自动刷新（TOTP 每 30 秒），轻点卡片即可复制
-5. 登录网站时粘贴验证码；需要保护时在「我的 → 应用锁」开启验证
-6. 换机前在「我的 → 云备份」导出本机 .qsc 或绑定私有仓库同步
-
-<div class="info-grid" style="margin-top: 16px;">
-  <div class="info-item">
-    <div class="label">TOTP（最常见）</div>
-    <div class="value">每 30 秒自动刷新，卡片右上圆环显示剩余时间</div>
-  </div>
-  <div class="info-item">
-    <div class="label">HOTP（事件型）</div>
-    <div class="value">不自动刷新，点「使用此码」手动触发，计数器 +1</div>
-  </div>
-  <div class="info-item">
-    <div class="label">Steam</div>
-    <div class="value">Steam 专用格式，固定 30 秒、字母码</div>
-  </div>
-</div>
-
-## 配套工具（分发方）
-
-- **AAR 构建**：仓库根 `build_aars.py` 为独立库 udb / qup / scan 执行 `assembleRelease`，把 AAR 复制到 `app/libs/` 并维护 MD5 清单；支持只打指定库、跳过 Gradle 直接用现有产物、仅校验 MD5、允许 / 禁止 Gradle daemon
-- **发布打包**：`scripts/package_release.py` 一键完成自动升版本、同步配置、构建 release APK、生成更新器消费的 `version.json`
-- **发布前检查**：后端地址、扫码白名单、升级地址、官方下载页、版本名、GitHub 授权、混淆、许可清单与签名，清单见仓库《开发说明.md》
-
-### 示例
+**环境要求**：JDK 21 工具链（Gradle 自动探测 / foojay 下载，字节码目标 17）、Android SDK（compileSdk 36）、NDK r28c（`28.2.13676358`）。
 
 ```bash
-# AAR 闭环构建（可放工作区根或 qsc 内，脚本自动定位）
-python build_aars.py                    # 三库全打 + 覆盖 libs/ + 更新 MD5 清单
-python build_aars.py --lib udb,qup      # 只打指定库
-python build_aars.py --check            # 仅校验现有 AAR 与 MD5SUMS.md5
-python build_aars.py --no-build         # 跳过 gradle，用现有产物覆盖
+# 调试构建（qsc 仓库根目录）
+./gradlew assembleDebug
 
-# 发布打包（qsc 仓库根）
-python scripts/package_release.py                 # 升版 + 同步 + 构建 APK + 生成 version.json
-python scripts/package_release.py --no-build      # 仅用已有 APK 重新生成 version.json
-python scripts/package_release.py --bump minor --force --changelog "安全修复"
+# 发布构建（默认未签名；gradle.properties 配齐 QSC_KEYSTORE_* 四项则自动签名）
+./gradlew assembleRelease
+
+# 真机验证包：走 release 同款 R8 混淆规则，但用 debug 签名可直接 adb install
+./gradlew installMinifiedDebug
+
+# 开源许可清单校验（已挂到 check 任务）
+./gradlew checkLicenses
 ```
 
-`versionCode` 始终由 `versionName` 派生（major×10000 + minor×100 + patch），与 APK 实际版本号保持同步。
+三个 AAR 库的产物由根目录 `build_aars.py` 统一构建并维护 MD5 清单：
 
-## 典型应用示例
+```bash
+python build_aars.py                    # udb / qup / scan 全打 + 覆盖 app/libs/ + 更新 MD5SUMS.md5
+python build_aars.py --lib udb,qup      # 只打指定库
+python build_aars.py --check            # 仅校验现有 AAR 与 MD5SUMS.md5
+python scripts/package_release.py       # 发布打包：升版本 + 同步配置 + 构建 release APK + 生成 version.json
+```
 
-场景一：为重要账号开启二次验证 → 用扫一扫录入令牌 → 登录网站时粘贴 6 位动态码；公共场合注意遮挡屏幕，解锁后验证码以明文显示。
+**日常使用**：安装后打开「令牌」页 → 点「+」扫码或粘贴 `otpauth://` 链接录入 → 验证码自动刷新，轻点卡片复制（30 秒后自动清除）→ 在「我的」中开启应用锁、配置云备份或检查更新。
 
-场景二：在 PC 网页点「扫码登录」→ 手机扫二维码 → 应用弹出来源确认卡片 → 核对网站 / 设备是本人操作后点「确认登录」；若来源不在可信白名单会被直接拒绝，可随时取消（二维码约 120 秒有效）。
+## 配置
 
-场景三：换机前在「我的 → 云备份」绑定自己的 GitHub 私有仓库并设置备份密码，联网自动同步；新机登录后「恢复最近备份」，已存在令牌自动跳过。
+构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...` 临时覆盖），发版前只需改配置、不动构建脚本：
+
+| 属性 | 默认值 | 用途 |
+| --- | --- | --- |
+| `QSC_BASE_URL` | 内网联调地址 | 后端 API 地址（登录 / 扫码白名单等） |
+| `QSC_VERSION_NAME` | `1.7.20` | 版本名单一事实源，`versionCode` 由它派生（major×10000 + minor×100 + patch） |
+| `QSC_UPDATE_SERVER_URLS` | qsc.us.ci / GitHub Pages / CDN 三地址 | qup 版本检查地址列表，按序故障转移 |
+| `QSC_OFFICIAL_SITE_URL` | 官方下载页 | 所有更新地址不可用时前台引导入口 |
+| `QSC_CDN_BASE_URL` | `https://qsc.cdn.qcsm.ltd/down/` | 相对 downloadUrl 拼接为完整下载地址，支持多地址 |
+| `QSC_GITHUB_API_URL` / `QSC_GITEE_API_URL` | 官方公开 API | 云备份令牌预检基地址 |
+| `QSC_REQUIRE_HTTPS` | `false` | 置 true 则 release 构建强制 https 并禁止明文流量 |
+| `QSC_UPDATE_CHECK_INTERVAL_HOURS` 等 4 项 | 24 / true / true / true | qup 行为开关（检查间隔 / 强制升级 / 后台检查 / 仅 WiFi 下载） |
+| `QSC_DEBUG_UPDATE_*` 3 项 | true | 升级安全校验开关，**仅 debug 变体生效**，release / minifiedDebug 编译期硬锁 true |
+| `QSC_KEYSTORE_*` 4 项 | 未配置 | 提供完整四项则 release 自动签名 |
+
+所有 URL 类属性在构建期做形状校验（`^https?://`），坏地址直接构建失败、绝不进包。
+
+## 第三方依赖
+
+完整清单（库 | 版本 | 协议 | 用途）见 [第三方依赖页](/projects/qsc/deps.html)。
 
 ## 注意事项
 
 <div class="faq">
   <div class="faq-item">
     <h4>备份密码忘了怎么办？</h4>
-    <p>备份密码是唯一解密钥匙，不保存在远端、无任何找回手段，遗忘后对应备份永久无法解密。请记在可靠的密码管理器中，并在导出后立刻试恢复一次验证可用性。</p>
+    <p>备份密码是唯一解密钥匙，不保存在远端、无任何找回手段，遗忘后对应备份永久无法解密。建议导出后立刻试恢复一次验证可用性。</p>
   </div>
   <div class="faq-item">
-    <h4>删除令牌 / 删除仓库配置会怎样？</h4>
-    <p>删除令牌只移除本机记录，历史备份文件不会被删除；删除仓库配置只清本机配置与授权令牌，远端仓库里的备份文件仍在。</p>
+    <h4>为什么 release 包关不掉升级安全校验？</h4>
+    <p>requireChecksum / verifyApkIdentity / verifyApkSignature 三项在 release 与 minifiedDebug 变体编译期硬锁 true，任何属性都关不掉——关掉任意一项等于允许安装未经摘要比对 / 包名校验 / 签名校验的 APK。内网联调请改用 debug 变体的 <code>QSC_DEBUG_UPDATE_*</code> 属性。</p>
   </div>
   <div class="faq-item">
-    <h4>应用锁保护什么？忘记密码怎么办？</h4>
-    <p>它是「进入门槛」、不加密数据本身，解锁后验证码仍明文显示。忘记密码可用系统验证兜底关闭 / 改密码；若设备也无系统验证，只能清除应用数据（会丢失本机令牌，务必提前备份）。</p>
+    <h4>APK 只包含 arm64-v8a？</h4>
+    <p>是的，P0 包体积优化仅打包 64 位真机 ABI（剔除 armeabi-v7a 约 4.1 MB 与 x86 模拟器 ABI）。代价是放弃仅 32 位的旧机（Android 8–10 的 32 位设备）。</p>
+  </div>
+  <div class="faq-item">
+    <h4>新增 / 升级依赖有什么约束？</h4>
+    <p>必须同步更新「开源许可」页清单：先跑 <code>python scripts/gen_licenses.py</code> 重新生成 ThirdPartyLicenses.kt 并提交，否则 <code>./gradlew checkLicenses</code>（已挂在 check 任务上）会直接构建失败。</p>
   </div>
   <div class="faq-item">
     <h4>纯本地模式的影响？</h4>
@@ -153,4 +133,4 @@ python scripts/package_release.py --bump minor --force --changelog "安全修复
   </div>
 </div>
 
-<p class="tip tip-qsc">⚠️ 密钥即凭证：删除应用或重装前务必先备份令牌。若二维码来源不在可信白名单，应用会提示「来源校验未通过」，请务必确认确认卡片中的网站是本人主动操作的。</p>
+<p class="tip tip-qsc">⚠️ 密钥即凭证：删除应用或重装前务必先备份令牌。扫码确认时请核对卡片中的网站是本人主动操作的——来源不在可信白名单的请求会被直接拒绝。</p>

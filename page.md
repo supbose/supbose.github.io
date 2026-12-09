@@ -11,6 +11,9 @@
  - E:\cnb.cool\supbose\rust\wind-ui\inno-setup-rust
 # 安全中心
  - D:\WorkspaceProject\cnb\qingshu.work\Android\qsc
+ - D:\WorkspaceProject\cnb\qingshu.work\Android\udb
+ - D:\WorkspaceProject\cnb\qingshu.work\Android\qup
+ - D:\WorkspaceProject\cnb\qingshu.work\Android\scan
 # rbump
  - D:\WorkspaceProject\cnb\mznjs\rbump
 # ui-kit

@@ -15,165 +15,140 @@ stack: 'Rust + Wind UI'
 
 <ProjectHeader />
 
-## 项目定位
+## 介绍
 
-inno-kit 是基于 Inno Setup 6.7.3（Unicode）的 Windows 客户端安装包制作模板。它内置 Inno Setup 编译器，提供 Rust / windui 图形化配置台，让制作安装包变得简单直观、开箱即用。
+inno-kit（仓库内项目名 `inno-build-lite`）是基于 **Inno Setup 6.7.3（Unicode）** 的 Windows 安装包制作模板，唯一构建单元是 `gui-rust/` 下的 **Rust 配置台**（crate `inno-build-gui`，windui 桌面 GUI）。设计理念是「配置集中，模板不动」：所有可配置项集中在 `release/inno/build.json`，主安装脚本 `Main.iss` 是模板文件、永不修改。
 
-## 背景与目标
+发布目录 `release/` 自包含：配置台 exe + 配置模板 + 随包 Inno Setup 编译器（最小集约 12 MB）+ 产物目录，拷走即用，目标机器无需 Python / Node，也无需另装 Inno Setup。
 
-设计理念是「配置集中，模板不动」——所有可配置项集中在 `build.json`，主安装脚本 `Main.iss` 是模板文件、永不修改。
+## 核心特性
 
-目标是让打包可复现且安全：每次打包生成临时脚本，编译成功后才写回配置，失败或超时保持原值，不会污染原始配置；发布目录自包含，拷走即可用。
+- **图形化配置台**：顶部项目栏 → 左侧表单（版本 / GUID、应用信息、编译开关）+ 附加来源列表 → 右侧配置摘要与打包操作 → 底部实时日志与进度条；release 版无控制台窗口，启动错误走原生 MessageBox
+- **多项目管理**：`release/inno/profiles/` 下每项目一个 JSON + `active.txt` 记录激活项，支持切换 / 另存为 / 重命名 / 删除，切换前未保存修改会提示
+- **版本与 GUID 操作**：主 / 次 / 修订号 +1、生成新 GUID；换 GUID 等于发布全新应用（与旧版共存），不是升级覆盖
+- **后台线程打包**：ISCC 在子进程编译（`CREATE_NO_WINDOW` 不弹黑框），进度条按编译阶段推进（预处理 8% → 编译 [Code] 35% → 生成安装文件 55% → 写入 / 压缩文件 70% → 版本信息 94% → 完成 100%），成功满格变绿、失败标红停在失败阶段；超时上限 300 秒
+- **配置不被污染**：每次打包生成临时脚本 `Main.temp.<pid>.<随机>.iss` 编译、结束自动清理；**只有编译成功才写回 `build.json` 与当前项目**，失败 / 超时保持原值
+- **编译器路径自动探测**：显式填写 → 随包 `release/Inno Setup/ISCC.exe` → `ISCC_PATH` 环境变量 → 常见安装目录 → `PATH`
+- **产物按版本命名**：`<name>_<version>.exe`，便携版自动加 `_Portable` 后缀；支持一键打开 `release/dist/`
 
-## 主要功能
+## 使用场景
 
-- 应用信息 / 版本 / GUID 配置，支持主版本、次版本、修订号 +1 与生成新 GUID
-- 编译开关：x64 构建、安装前清理旧版、文件关联、便携版、仅装新版本等
-- 附加来源 extraSources：主程序之外追加文件或目录，可指定目标子目录与是否递归
-- 多项目配置：profiles 目录管理多个项目，支持切换 / 另存为 / 重命名 / 删除
-- 图形化配置台：左侧表单、右侧配置摘要、底部实时日志与进度条，后台线程打包不卡顿
-- 编译器路径自动探测：随包 ISCC.exe → 环境变量 ISCC_PATH → 常见安装目录 → PATH
-- 产物按版本命名，便携版自动加 _Portable 后缀；支持打开 dist 与 /LOG 调试安装
+- 把 Windows 客户端 exe 打成标准安装包，供终端用户安装（默认 x64、装到 `{localappdata}` 每用户目录）
+- 同一套模板为多个产品 / 多个版本出包，配置经 profiles 彼此独立
+- 制作便携版（不写卸载注册表、最低权限、解压即用）与常规安装版
+- 安装包需附带 dll、配置、文档等额外文件（`extraSources`）
 
-## 适用场景
+## 快速上手
 
-- 把 Windows 客户端 exe 打成标准安装包，供终端用户安装
-- 同一套模板为多个产品 / 多个版本出包，配置彼此独立
-- 制作便携版（不写卸载注册表、解压即用）与常规安装版
-- 需要在安装包中附带 dll、配置、文档等额外文件的场景
+### 直接出包（无需构建）
 
-## 核心特点
-
-- `build.json` 是唯一数据源，`Main.iss` 永不改写；临时脚本编译后自动清理
-- 只有编译成功才写回配置，失败 / 超时保持原值，配置不被污染
-- Inno Setup 编译器随包携带（release/Inno Setup/，约 12 MB 最小集），目标机器无需另装
-- 打包在后台线程执行，进度条按 ISCC 编译阶段推进，成功变绿、失败标红并停在失败阶段
-- release/ 目录自包含：exe + 配置 + 编译器 + 产物，拷走即可使用
-
-## 使用前提
-
-<div class="info-grid">
-  <div class="info-item">
-    <div class="label">使用方式</div>
-    <div class="value">直接运行 release/inno-build-gui.exe，无需 Python / Node 环境</div>
-  </div>
-  <div class="info-item">
-    <div class="label">编译器</div>
-    <div class="value">随包携带 Inno Setup 6.7.3 Unicode，确认 release/Inno Setup/ISCC.exe 存在即可</div>
-  </div>
-  <div class="info-item">
-    <div class="label">目标系统</div>
-    <div class="value">默认 x64，安装到 {localappdata}（每用户目录）；无其它运行时依赖</div>
-  </div>
-  <div class="info-item">
-    <div class="label">重建配置台</div>
-    <div class="value">改了 gui-rust/ 源码后需 Rust 工具链，运行 py -3 scripts/build_gui_rust.py 重新构建</div>
-  </div>
-</div>
-
-## 基本操作步骤
-
-1. 解压后直接双击 `release/inno-build-gui.exe` 打开配置台
-2. 在界面中填写应用名称 / 中文名、版本号、发布者信息与 GUID
-3. 设置主程序 exe 路径（sourceMain 字段），确认文件存在
-4. 如需携带其他文件（dll、配置、文档），在「附加来源」里添加文件 / 目录
-5. 点「开始打包」（或「修订号 +1 并打包」），等待编译完成
-6. 产物自动输出到 `release/dist/`，命名为 launcherclient_&lt;version&gt;.exe
-
-<div class="ui-guide">
-  <div class="ui-item">
-    <strong>项目管理</strong>
-    <p>顶部工具栏切换不同项目配置，支持新建、重命名、删除。</p>
-  </div>
-  <div class="ui-item">
-    <strong>表单区</strong>
-    <p>左侧填写应用信息、版本、编译开关，实时校验。</p>
-  </div>
-  <div class="ui-item">
-    <strong>日志与进度</strong>
-    <p>底部实时显示编译日志和进度条，成功变绿、失败标红。</p>
-  </div>
-</div>
-
-## 工具使用方法（分发方）
-
-innokit 本体即打包工具：`release/inno-build-gui.exe` 图形配置台，随包携带 Inno Setup 6.7.3 编译器，目标机器无需 Python / Node。
-
-1. 确认 `release/Inno Setup/ISCC.exe` 存在（正常情况下无需处理）
-2. 双击 `inno-build-gui.exe` 打开配置台，修改应用信息 / 版本 / GUID，确认 `sourceMain` 指向要打包的客户端 exe
-3. 点「开始打包」或「修订号 +1 并打包」，产物生成在 `release/dist/`，命名 `{name}_{version}.exe`（便携版带 `_Portable` 后缀）
-
-关键约定：
-
-- `release/inno/build.json` 是唯一数据源，`Main.iss` 模板永不改写；每次打包生成临时脚本编译，**只有编译成功才写回配置**
-- 换 GUID 等于发布全新应用（与旧版共存），不是升级覆盖；递增版本号不会自动更新 `sourceMain` 里的路径，升级时需同步修改
-- 附加文件 / 目录通过 `extraSources` 配置（`path` / `dest` / `recursive`，不支持通配符，非法路径会被拒绝）
-- 编译器路径探测顺序：显式填写 → 随包 `ISCC.exe` → `ISCC_PATH` 环境变量 → 常见安装目录 → `PATH`
-- 排查安装问题：产物加 `/LOG=install-debug.log` 参数运行
-- 多项目：配置台支持切换 / 另存为 / 重命名 / 删除项目（`profiles/` 目录）；旧版 Python 脚本因配置路径已迁移不再可用
-
-### 配置模板（build.json）
-
-```json
-{
-  "version": "1.1.6",
-  "guid": "{85D77D5C-5A80-4523-843A-5A434100DFB8}",
-  "app": {
-    "name": "myapp",
-    "nameZh": "我的应用",
-    "exeName": "myapp.exe",
-    "publisher": "supbose",
-    "publisherUrl": "https://example.com/",
-    "copyrightYear": "2026",
-    "iconFile": ".\\resource\\icon.ico",
-    "licenseUrl": "https://example.com/license",
-    "clientExeName": "myapp.exe",
-    "sourceMain": "E:\\build\\myapp.exe"
-  },
-  "switches": {
-    "x64Build": true,
-    "UninstallBefore": true,
-    "RegisteAssociations": false,
-    "PortableBuild": false,
-    "OnlyInstallNewVersion": false
-  },
-  "extraSources": [
-    { "path": "D:\\build\\readme.txt", "dest": "doc", "recursive": false },
-    { "path": "D:\\build\\plugins", "dest": "plugins", "recursive": true }
-  ],
-  "compilerPath": ""
-}
-```
+1. 确认 `release/Inno Setup/ISCC.exe` 存在（随包携带，正常情况下无需处理）
+2. 双击 `release/inno-build-gui.exe` 打开配置台
+3. 填写应用名称 / 中文名、版本号、发布者与 GUID，确认 `sourceMain` 指向要打包的客户端 exe
+4. 如需携带其他文件，在「附加来源」里添加文件 / 目录（`path` / `dest` / `recursive`）
+5. 点「开始打包」（或「修订号 +1 并打包」「新 GUID 并打包」），产物输出到 `release/dist/`
 
 排查安装问题时给产物加日志参数：
 
 ```bat
-myapp_1.1.6.exe /LOG=install-debug.log
+launcherclient_1.1.6.exe /LOG=install-debug.log
 ```
 
-## 典型应用示例
+### 重新构建配置台
 
-场景一：为「音乐聚合」客户端出包——把 nameZh 设为「音乐聚合」、version 设为 1.1.6、sourceMain 指向 qsmlauncherclient.exe，勾选「安装前清理旧版」，点「开始打包」得到 launcherclient_1.1.6.exe，升级安装时自动清理旧目录。
+改了 `gui-rust/` 源码后需要 Rust 工具链（cargo 在 PATH 中）：
 
-场景二：制作便携版——在编译开关中勾选「便携版」，产物名自动加 _Portable 后缀，不写卸载注册表、解压即用。
+```bash
+# 推荐：release 构建并复制到 release/，同时校验 release/inno/ 资源齐全
+py -3 scripts/build_gui_rust.py
+py -3 scripts/build_gui_rust.py --debug   # debug 构建（带控制台，便于调试）
+
+# 或直接 cargo（在 gui-rust/ 目录内）
+cd gui-rust
+cargo run            # debug：带控制台窗口
+cargo build --release # 产物在 gui-rust/target/release/inno-build-gui.exe
+```
+
+::: warning 旧版 Python 工具不可用
+`scripts/build.py` 与 `scripts/build_gui.py` 的配置路径仍写死为项目根（`ROOT/build.json`），而当前配置已迁移到 `release/inno/`，这两个脚本及 `package.json` 里对应的 `npm run build*` 命令**无法直接使用**；日常打包请用 Rust 配置台。
+:::
+
+## 配置
+
+### build.json（唯一数据源，位于 `release/inno/`）
+
+```json
+{
+  "version": "1.1.8",
+  "guid": "{85D77D5C-5A80-4523-843A-5A434100DFB8}",
+  "app": {
+    "name": "launcherclient",
+    "nameZh": "音乐聚合",
+    "exeName": "qsmlauncherclient.exe",
+    "publisher": "supbose",
+    "publisherUrl": "https://qsw.us.ci/",
+    "copyrightYear": "2026",
+    "iconFile": ".\\resource\\icon.ico",
+    "licenseUrl": "https://qsw.us.ci/license",
+    "clientExeName": "qsmlauncherclient.exe",
+    "sourceMain": "E:\\...\\qsmlauncherclient.exe"
+  },
+  "switches": {
+    "x64Build": true,
+    "UninstallBefore": true,
+    "Windows7SP1AndNewer": false,
+    "RegisteAssociations": false,
+    "PortableBuild": false,
+    "OnlyInstallNewVersion": false
+  },
+  "extraSources": [],
+  "compilerPath": ""
+}
+```
+
+| 字段组 | 说明 |
+| --- | --- |
+| `version` / `guid` | 产品版本 `x.y.z`（决定产物文件名与安装信息）；AppId，换 GUID = 新应用 |
+| `app.name` / `nameZh` / `exeName` | 英文标识（安装目录名 `{localappdata}\<name>`、产物前缀）/ 中文显示名 / 安装后的主程序文件名 |
+| `app.clientExeName` | 安装前检测并结束的同名进程 |
+| `app.sourceMain` | 要打包的主程序 exe 本机绝对路径；**递增 version 不会自动改它**，升级时需同步修改 |
+| `switches.x64Build` | `true` 仅构建 64 位包；关闭走 x86 旧版检测路径 |
+| `switches.UninstallBefore` | 安装前清理旧版本目录与卸载注册表项 |
+| `switches.Windows7SP1AndNewer` | 预留开关，模板当前未使用 |
+| `switches.RegisteAssociations` | 文件关联：显示「设为默认」选项 |
+| `switches.PortableBuild` | 便携版：不写卸载注册、产物名带 `_Portable` |
+| `switches.OnlyInstallNewVersion` | 检测到已装更高版本时阻止安装 |
+| `extraSources[]` | 主程序之外追加的文件 / 目录：`path`（必填，不支持通配符）/ `dest`（相对 `{app}` 子目录）/ `recursive`（仅目录，默认 `true`）；目录按内容复制 |
+| `compilerPath` | 指定 ISCC.exe，留空自动探测；随项目保存 / 切换 |
+
+### 其它
+
+- **配置台根目录**：默认为 exe 同级的 `inno/` 子目录（发布布局自包含）；`INNO_ROOT` 环境变量可显式覆盖，仅用于测试 / 特殊部署
+- **产物目录**：exe 同级的 `dist/`（即 `release/dist/`）
+
+## 第三方依赖
+
+完整清单（库 | 版本 | 协议 | 用途）见 [第三方依赖页](/projects/innokit/deps.html)。
 
 ## 注意事项
 
 <div class="faq">
   <div class="faq-item">
     <h4>升级版本时要同步改什么？</h4>
-    <p>递增 version 不会自动改 sourceMain 里的版本号（如 dist\1.1.4\），升级时记得同步修改，否则会打到旧客户端。更换 GUID 等于新应用、与旧版共存，不是升级覆盖。</p>
+    <p>递增 <code>version</code> 不会自动改 <code>sourceMain</code> 里的版本号（如 <code>dist\1.1.4\</code>），升级时记得同步修改，否则会打到旧客户端。更换 GUID 等于新应用、与旧版共存，不是升级覆盖。</p>
   </div>
   <div class="faq-item">
     <h4>附加来源有哪些限制？</h4>
-    <p>主程序只由 sourceMain 指定；extraSources 的路径不支持通配符，非法目标目录（如 ..\evil）会被拒绝。目录按内容复制，recursive 控制是否含子目录。</p>
+    <p>主程序只由 <code>sourceMain</code> 指定；<code>extraSources</code> 的 <code>path</code> 不支持通配符，非法目标目录（如 <code>..\evil</code>）会被拒绝。目录按 <code>Source: "&lt;目录&gt;\*"</code> 复制内容而非目录本身。</p>
+  </div>
+  <div class="faq-item">
+    <h4>打包失败配置会变吗？</h4>
+    <p>不会。临时脚本编译失败或超时（300 秒）时 <code>build.json</code> 保持原值，只有编译成功才写回；「保存配置」（Ctrl+S）则先校验版本号 / GUID 合法性再落盘，非法值拒绝保存。</p>
   </div>
   <div class="faq-item">
     <h4>如何调试安装问题？</h4>
     <p>运行安装包时加 <code>/LOG=install-debug.log</code> 参数生成详细安装日志。安装器运行时行为（进程检测、旧版清理、卸载界面）需在测试机实测，静态编译无法验证。</p>
   </div>
-  <div class="faq-item">
-    <h4>旧版 Python 工具还能用吗？</h4>
-    <p>scripts/build.py 与 build_gui.py 的路径仍写死为项目根，当前配置已迁移到 release/inno/，因此无法直接使用；日常打包请用 Rust 配置台。</p>
-  </div>
 </div>
+
+<p class="tip">💡 配置台以 GUI 子系统启动（release 无控制台窗口）；ISCC 子进程用 <code>CREATE_NO_WINDOW</code> 创建，日志仍经管道实时回显到底部日志区。</p>

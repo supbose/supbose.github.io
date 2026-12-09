@@ -2,9 +2,31 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { projects } from './theme/data/projects.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
+
+// 侧边栏：每个产品固定包含「总览 + 子项目页 + 第三方依赖」目录树，
+// 子项目来自 projects.js 的 subprojects 字段，依赖专页统一为 /projects/<id>/deps.html
+const sidebar = {}
+for (const p of projects) {
+  const items = []
+  if (Array.isArray(p.subprojects) && p.subprojects.length > 0) {
+    items.push({
+      text: p.fullName || p.name,
+      collapsed: false,
+      items: [
+        { text: '总览', link: `/projects/${p.id}/` },
+        ...p.subprojects.map((s) => ({ text: s.name, link: s.path })),
+      ],
+    })
+  } else {
+    items.push({ text: '总览', link: `/projects/${p.id}/` })
+  }
+  items.push({ text: '第三方依赖', link: `/projects/${p.id}/deps.html` })
+  sidebar[`/projects/${p.id}/`] = items
+}
 
 export default defineConfig({
   title: '项目使用指南',
@@ -37,7 +59,7 @@ export default defineConfig({
     // 顶栏品牌按设计稿显示 projects.；页面 title 仍用站点完整标题
     siteTitle: 'projects<span class="gp-dot">.</span>',
     nav: [],
-    sidebar: false,
+    sidebar,
     // footer 由自定义 Layout 的 layout-bottom 插槽渲染（含备案与托管徽章）
     search: {
       provider: 'local',
