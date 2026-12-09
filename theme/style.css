@@ -1185,3 +1185,162 @@ html:has(.Layout.home-bento) .gp-footer {
 .Layout:not(.home-bento) ul.VPDocOutlineItem > li {
   padding-left: 0 !important;
 }
+
+/* ============================================================
+   内容样式模板 · 原生 markdown 全站通用
+   —— 对应页面模板正文区各样式块，全部作用于 markdown 渲染的
+      原生 DOM 或既有 class，不引入任何新组件。
+      页面模板：D:/tmp/page-template.html
+   ============================================================ */
+
+/* ① 正文段落 / 强调：正文偏灰、强调回白，与定稿 .prose 一致 */
+.Layout:not(.home-bento) .vp-doc > p {
+  color: var(--text-dim) !important;
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+}
+.Layout:not(.home-bento) .vp-doc strong {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+}
+.Layout:not(.home-bento) .vp-doc p code,
+.Layout:not(.home-bento) .vp-doc li code {
+  color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+  border-color: transparent !important;
+}
+
+/* ② 正文无序列表：菱形节点（覆盖全局 ›；右目录 li 已在上方清除） */
+.Layout:not(.home-bento) .vp-doc ul > li::before {
+  content: "" !important;
+  position: absolute;
+  top: 0.85em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--text-mute);
+  border-radius: 0 !important;
+  background: transparent;
+  transform: rotate(45deg);
+}
+
+/* ③ 表格：工业描边 + 电青表头分隔 */
+.Layout:not(.home-bento) .vp-doc table {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  width: 100%;
+}
+.Layout:not(.home-bento) .vp-doc th {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim) !important;
+  background: var(--bg-elev) !important;
+  border-bottom: 1px solid var(--border-strong) !important;
+}
+.Layout:not(.home-bento) .vp-doc td {
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 13px;
+}
+.Layout:not(.home-bento) .vp-doc tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ④ 卡片网格：info-grid / ui-guide / command-table / 子项目
+   —— 统一卡片底 + 描边 + 左上角电青角标（定稿 .subcard 视觉） */
+.Layout:not(.home-bento) .vp-doc .info-item,
+.Layout:not(.home-bento) .vp-doc .ui-item,
+.Layout:not(.home-bento) .vp-doc .cmd-row,
+.Layout:not(.home-bento) .vp-doc .subcard {
+  position: relative;
+  background: var(--bg-elev) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  transition: border-color 0.18s, background 0.18s;
+}
+.Layout:not(.home-bento) .vp-doc .info-item::before,
+.Layout:not(.home-bento) .vp-doc .ui-item::before,
+.Layout:not(.home-bento) .vp-doc .cmd-row::before,
+.Layout:not(.home-bento) .vp-doc .subcard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
+}
+.Layout:not(.home-bento) .vp-doc .info-item::after,
+.Layout:not(.home-bento) .vp-doc .ui-item::after,
+.Layout:not(.home-bento) .vp-doc .cmd-row::after,
+.Layout:not(.home-bento) .vp-doc .subcard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 14px;
+  background: var(--accent);
+}
+.Layout:not(.home-bento) .vp-doc .subcard:hover {
+  border-color: var(--border-strong) !important;
+  background: var(--bg-hover) !important;
+}
+
+/* ⑤ FAQ：卡片边框 + Q 前缀（覆盖阶段3 的旧 faq 皮肤） */
+.Layout:not(.home-bento) .vp-doc .faq {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+}
+.Layout:not(.home-bento) .vp-doc .faq .faq-item {
+  padding: 15px 20px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.Layout:not(.home-bento) .vp-doc .faq .faq-item:last-child {
+  border-bottom: none !important;
+}
+.Layout:not(.home-bento) .vp-doc .faq .faq-item h4 {
+  font-size: 13px !important;
+  margin: 0 0 6px !important;
+}
+.Layout:not(.home-bento) .vp-doc .faq .faq-item h4::before {
+  content: "Q ";
+  font-family: "Cascadia Code", Consolas, monospace;
+  color: var(--accent);
+}
+.Layout:not(.home-bento) .vp-doc .faq .faq-item p {
+  font-size: 12.5px !important;
+  color: var(--text-dim) !important;
+  line-height: 1.75 !important;
+}
+
+/* ⑥ 步骤列表：正文里的有序列表项加左侧电青条 */
+.Layout:not(.home-bento) .vp-doc ol > li {
+  padding-left: 14px !important;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ⑦ mermaid 图表容器：与页面模板 .figure 一致的框 + 角标 */
+.Layout:not(.home-bento) .vp-doc .mermaid,
+.Layout:not(.home-bento) .vp-doc .vp-mermaid {
+  position: relative;
+  background: var(--bg-elev) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 18px !important;
+}
+
+/* ⑧ 左边栏卡片感：导航区下边线 + 分组标题电青箭头 */
+@media (min-width: 960px) {
+  .Layout:not(.home-bento) .VPSidebar .nav {
+    border-bottom: 1px solid var(--border);
+  }
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-0 > .item > .text::before {
+    content: "▾ ";
+    color: var(--accent);
+    font-family: "Cascadia Code", Consolas, monospace;
+  }
+}

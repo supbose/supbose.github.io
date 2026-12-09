@@ -1,0 +1,1187 @@
+/* ============================================================
+   工业深色样式
+   - Less 嵌套已展开为原生 CSS
+   - 深色为默认（:root），浅色由 html[data-theme="light"] 覆盖
+   - --vp-c-* 映射到工业色板，让 VitePress 默认组件配色统一
+   - VitePress 自带 appearance 已关闭，阶段5接入自定义主题切换按钮
+   ============================================================ */
+
+:root {
+  /* —— 基底 */
+  --bg: #0b0d10;
+  --bg-elev: #111519;
+  --bg-elev-2: #161b20;
+  --bg-hover: #1b2128;
+
+  /* —— 边框 */
+  --border: #1d2329;
+  --border-strong: #262d35;
+
+  /* —— 文字 */
+  --text: #e6ebf0;
+  --text-dim: #7a848e;
+  --text-mute: #4d5660;
+
+  /* —— 单点强调：电青 */
+  --accent: #22d3ee;
+  --accent-dim: rgba(34, 211, 238, 0.12);
+  --accent-glow: rgba(34, 211, 238, 0.35);
+
+  /* —— 状态 */
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --err: #f87171;
+
+  /* —— 命令染色 */
+  --cmd: #22d3ee;
+  --cmd-comment: #56626e;
+  --cmd-punct: #6b7a8a;
+
+  /* —— 尺寸 */
+  --radius: 4px;
+  --radius-sm: 3px;
+  --bar-h: 56px;
+
+  /* —— VitePress 默认主题变量 → 工业色板（深色） */
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--bg-elev);
+  --vp-c-bg-elv: var(--bg-elev);
+  --vp-c-bg-soft: var(--bg-elev-2);
+  --vp-c-bg-mute: var(--bg-hover);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--border);
+  --vp-c-border: var(--border-strong);
+  --vp-c-text-1: var(--text);
+  --vp-c-text-2: var(--text-dim);
+  --vp-c-text-3: var(--text-mute);
+  --vp-c-text-4: var(--text-mute);
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-dim);
+}
+
+/* 字体：正文 Inter / Segoe，等宽 Cascadia Code 贯穿品牌/编号/命令 */
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 工业感网格底纹（极淡，不抢视觉） */
+html::before,
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 0;
+}
+
+/* 仅做安全的盒模型复位：不用 * { margin:0;padding:0 }，避免破坏 VitePress 默认组件 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+a:hover {
+  opacity: 0.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: 2.2em;
+  margin-bottom: 0.4em;
+}
+h2 {
+  font-size: 1.4em;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  position: relative;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+}
+
+p {
+  margin-bottom: 0.7em;
+  color: var(--text);
+}
+
+ul,
+ol {
+  padding-left: 1.3em;
+  margin-bottom: 0.8em;
+}
+ul {
+  list-style: none;
+}
+ul > li {
+  padding: 4px 0 4px 18px;
+  position: relative;
+  color: var(--text);
+}
+ul > li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* —— 代码染色：深色块 + 电青命令 + 灰色注释 —— */
+code {
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--bg-elev);
+  color: var(--cmd);
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 12px 0;
+  overflow-x: auto;
+}
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.92em;
+  color: var(--text);
+  line-height: 1.65;
+}
+pre .cmd {
+  color: var(--cmd);
+}
+pre .punct {
+  color: var(--cmd-punct);
+}
+pre .comment {
+  color: var(--cmd-comment);
+  font-style: italic;
+}
+pre .str {
+  color: #a5f3fc;
+}
+pre .arg {
+  color: #93c5fd;
+}
+
+kbd {
+  font-family: "Cascadia Code", Consolas, monospace;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.82em;
+  color: var(--text);
+}
+
+/* —— 等宽字体辅助类 —— */
+.mono {
+  font-family: "Cascadia Code", Consolas, Menlo, monospace;
+}
+.num {
+  font-family: "Cascadia Code", Consolas, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 通用容器 —— */
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  transition: all 0.15s;
+}
+.back-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* —— 入场 fadeUp 动画 —— */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+.fade-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-up:nth-child(2) { animation-delay: 0.1s; }
+.fade-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-up:nth-child(4) { animation-delay: 0.2s; }
+.fade-up:nth-child(5) { animation-delay: 0.25s; }
+.fade-up:nth-child(6) { animation-delay: 0.3s; }
+.fade-up:nth-child(7) { animation-delay: 0.35s; }
+.fade-up:nth-child(8) { animation-delay: 0.4s; }
+
+/* —— Sticky 毛玻璃 bar —— */
+.glass-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar-h);
+  background: rgba(11, 13, 16, 0.72);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.glass-bar-brand {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.glass-bar-brand .dot {
+  color: var(--accent);
+}
+
+.glass-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.glass-bar-nav {
+  display: flex;
+  gap: 4px;
+}
+.glass-bar-nav a {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color 0.15s;
+}
+.glass-bar-nav a:hover {
+  color: var(--text);
+}
+.glass-bar-nav a.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* —— 项目行（列表式，非卡片） —— */
+.project-row {
+  display: grid;
+  grid-template-columns: 56px 40px 1fr auto;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-elev);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  overflow: hidden;
+}
+/* 顶部电青条（hover 时滑入） */
+.project-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.project-row:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.project-row:hover::before {
+  width: 100%;
+}
+.project-row:hover .row-action {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+.project-row:hover .row-num {
+  color: var(--accent);
+}
+.project-row .row-num {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  align-self: center;
+  transition: color 0.18s;
+}
+.project-row .row-icon {
+  width: 40px;
+  height: 40px;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.project-row .row-main .row-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.project-row .row-main .row-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.project-row .row-main .row-tags {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.project-row .row-action {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  align-self: center;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.tag-chip {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text-dim);
+}
+
+/* —— scroll 底部指示 —— */
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  margin-top: 12px;
+  color: var(--text-mute);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+}
+.scroll-hint .arrow {
+  animation: scrollBounce 1.6s ease-in-out infinite;
+  color: var(--accent);
+  font-size: 14px;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* —— 详情页信息块 —— */
+.info-meta {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 28px;
+}
+.info-meta .meta-item .meta-label {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+.info-meta .meta-item .meta-value {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.feature-list {
+  list-style: none;
+}
+.feature-list li {
+  padding: 10px 14px 10px 30px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  position: relative;
+  transition: background 0.15s;
+}
+.feature-list li:hover {
+  background: var(--bg-hover);
+}
+.feature-list li::before {
+  content: "→";
+  position: absolute;
+  left: 12px;
+  color: var(--accent);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-weight: 700;
+}
+
+/* —— 表格（如快捷键） —— */
+.kbd-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.kbd-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.kbd-table td:last-child {
+  border-bottom: none;
+  color: var(--text-dim);
+}
+.kbd-table tr:last-child td {
+  border-bottom: none;
+}
+.kbd-table tr:hover td:first-child code {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* —— 命令行输出块 —— */
+.cmd-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin: 10px 0;
+  overflow-x: auto;
+  position: relative;
+}
+/* 左侧终端提示色条 */
+.cmd-block::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.cmd-block .prompt {
+  color: var(--cmd-comment);
+}
+.cmd-block .cmd {
+  color: var(--cmd);
+}
+.cmd-block .arg {
+  color: #93c5fd;
+}
+.cmd-block .path {
+  color: #fcd34d;
+}
+
+/* —— 分节标题装饰 —— */
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 48px;
+  margin-bottom: 20px;
+}
+h2.section-title::before {
+  content: "//";
+  color: var(--accent);
+}
+h2.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* —— 响应式 —— */
+@media (max-width: 640px) {
+  :root {
+    --bar-h: 48px;
+  }
+  .page-container {
+    padding: 20px 16px;
+  }
+  .glass-bar {
+    padding: 0 16px;
+  }
+  .glass-bar-nav a {
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .project-row {
+    grid-template-columns: 32px 32px 1fr auto;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .project-row .row-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+  h1 {
+    font-size: 1.7em;
+  }
+  h2 {
+    font-size: 1.2em;
+  }
+}
+
+/* —— 浅色主题覆盖（保持工业感，不做纯白苹果风） —— */
+html[data-theme="light"] {
+  /* 基底：冷白 + 细微暖调，避免刺眼纯白 */
+  --bg: #f3f4f5;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #fafbfc;
+  --bg-hover: #e9ecef;
+
+  /* 边框 */
+  --border: #e0e2e5;
+  --border-strong: #cdd1d6;
+
+  /* 文字（深灰而非纯黑，工业感延续）；mute 调到 4.57:1 以满足 WCAG AA */
+  --text: #0f1114;
+  --text-dim: #555a61;
+  --text-mute: #66707c;
+
+  /* 强调色：电青调深到 4.87:1 以满足 WCAG AA（dim/glow 为同色派生，同步更新） */
+  --accent: #0e7490;
+  --accent-dim: rgba(14, 116, 144, 0.1);
+  --accent-glow: rgba(14, 116, 144, 0.28);
+
+  /* 状态色略调深以保证对比度 */
+  --ok: #16a34a;
+  --warn: #d97706;
+  --err: #dc2626;
+}
+
+html[data-theme="light"] .glass-bar {
+  background: rgba(243, 244, 245, 0.78);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom-color: var(--border);
+}
+/* body 网格底纹，浅色下保留但透明度略降 */
+html[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+}
+/* 代码 / 命令块：深色块保留但降低存在感 */
+html[data-theme="light"] code {
+  background: #eef1f4;
+  color: var(--accent);
+  border-color: var(--border);
+}
+html[data-theme="light"] .cmd-block,
+html[data-theme="light"] pre {
+  background: #eef1f4;
+  border-color: var(--border);
+  color: var(--text);
+}
+html[data-theme="light"] .cmd-block .prompt,
+html[data-theme="light"] pre .prompt {
+  color: var(--text-mute);
+}
+html[data-theme="light"] .cmd-block .cmd,
+html[data-theme="light"] pre .cmd {
+  color: var(--accent);
+}
+
+/* 主题切换过渡（变量过渡成本低，全局 150ms） */
+:root,
+html[data-theme="light"] {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+body::before {
+  transition: opacity 0.18s ease;
+}
+
+/* VitePress 默认主题微调：让 nav / 搜索框 / 页脚融入工业深色 */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  color: var(--text);
+}
+.vp-doc a {
+  color: var(--accent);
+}
+.VPNavBar,
+.VPFooter {
+  background-color: var(--bg);
+}
+/* 常驻档（≥768px）侧边栏改为全透明：整页网格纹由 body::before 绘制
+   （z-index 0），侧栏任何不透明底色都会盖住网格、与正文区产生色带差。
+   透明后正文已被 padding-left 让开，不会透出滚动内容。
+   <768px 抽屉模式保持默认不透明底，避免抽屉叠在内容上穿帮 */
+@media (min-width: 768px) {
+  .VPSidebar,
+  .VPSidebar .curtain {
+    background-color: transparent !important;
+  }
+}
+/* 顶栏品牌 projects. 的圆点（siteTitle 走 v-html，需全局样式） */
+.gp-dot { color: var(--accent); }
+
+/* ============================================================
+   阶段3：详情页正文样式（原各 SFC scoped style 抽出为全局）
+   ============================================================ */
+
+/* info-grid：使用前提等信息格 */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.info-item {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.info-item .label {
+  font-size: 12px;
+  color: var(--text-mute);
+  margin-bottom: 4px;
+}
+.info-item .value {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ui-guide：界面分区说明 */
+.ui-guide {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.ui-item {
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.ui-item strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.ui-item p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* faq：注意事项问答 */
+.faq .faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.faq .faq-item:last-child {
+  border-bottom: none;
+}
+.faq .faq-item h4 {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0 0 6px 0;
+}
+.faq .faq-item p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* tip：警示条。各项目色不同，用 mod 类区分 */
+.tip {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.tip-qsm {
+  background: rgba(76, 154, 243, 0.1);
+  border: 1px solid rgba(76, 154, 243, 0.3);
+}
+.tip-launcher {
+  background: rgba(126, 231, 135, 0.1);
+  border: 1px solid rgba(126, 231, 135, 0.3);
+}
+.tip-qsplayer {
+  background: rgba(210, 153, 34, 0.1);
+  border: 1px solid rgba(210, 153, 34, 0.3);
+}
+.tip-qsc {
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+}
+.tip-rbump {
+  background: rgba(147, 197, 253, 0.1);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+}
+.tip-uikit {
+  background: rgba(121, 192, 255, 0.1);
+  border: 1px solid rgba(121, 192, 255, 0.3);
+}
+
+/* command-table：rbump 命令速查 */
+.command-table {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cmd-row {
+  display: flex;
+  gap: 16px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  align-items: center;
+}
+.cmd-row code {
+  flex-shrink: 0;
+  min-width: 200px;
+  text-align: left;
+}
+.cmd-row div {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+@media (max-width: 640px) {
+  .cmd-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .cmd-row code {
+    min-width: 0;
+  }
+}
+
+/* deploy-option：NavPanel 部署方式速览 */
+.deploy-option {
+  margin-bottom: 16px;
+}
+.deploy-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* kbd-table-wrap：qsPlayer 快捷键表格 */
+.kbd-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.kbd-table-wrap td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.kbd-table-wrap td:first-child {
+  width: 160px;
+}
+.kbd-table-wrap td:last-child {
+  color: var(--text-dim);
+}
+.kbd-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+/* 首页 Bento：解除 VitePress 文档容器 688px 限制与右侧 aside 占位，
+   让 HomeContent 内的 1120px 居中容器生效（pageClass 来自 index.md frontmatter，SSR 即生效） */
+.Layout.home-bento .VPDoc {
+  /* 全屏吸附：清掉 VPDoc 默认 32/24/96 padding，由各 .snap-screen 自身控制留白 */
+  padding: 0;
+}
+.Layout.home-bento .VPDoc .container,
+.Layout.home-bento .VPDoc .content,
+.Layout.home-bento .VPDoc .content-container {
+  max-width: none;
+  width: 100%;
+}
+.Layout.home-bento .VPDoc .aside {
+  display: none;
+}
+
+/* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
+   内容用 flex 垂直居中于整屏，无需顶栏补偿（顶栏仅 64px，不会遮挡居中的两行文字） */
+html:has(.Layout.home-bento) .gp-footer {
+  min-height: 100vh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (max-width: 960px), (max-height: 720px) {
+  html:has(.Layout.home-bento) .gp-footer {
+    min-height: 0;
+  }
+}
+
+/* ============================================================
+   侧边栏常驻断点前移：960px → 768px
+   仅覆盖 768–959px 区间：默认主题 ≥960px 已有完整常驻布局
+   （≥1440px 还会加宽侧栏对齐版心），若不限定区间、用 !important
+   全局锁 272px，会把 1440+ 档的宽版心布局压坏、条目文字裁切。
+   <768px 保持原生抽屉。默认主题组件样式为 scoped（特异度 0,2,0），
+   覆盖统一加 !important 保证生效。
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 959px) {
+  /* 侧边栏常驻：取消抽屉的隐藏位移与浮层层级 */
+  .VPSidebar {
+    padding-top: var(--vp-nav-height) !important;
+    width: var(--vp-sidebar-width) !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    transform: translateX(0) !important;
+    /* <960px 默认 z-index 为 60（抽屉层，会盖住顶栏），
+       对齐默认主题 ≥960px 的 25 */
+    --vp-z-index-sidebar: 25;
+  }
+  /* 侧边栏顶部遮帘：与默认 ≥960px 行为一致 */
+  .VPSidebar .curtain {
+    position: sticky !important;
+    top: -64px;
+    left: 0;
+    z-index: 1;
+    margin-top: calc(var(--vp-nav-height) * -1) !important;
+    margin-right: -32px !important;
+    margin-left: -32px !important;
+    height: var(--vp-nav-height) !important;
+    background-color: transparent !important;
+  }
+  /* 内容区为常驻侧边栏让出左列 */
+  .VPContent {
+    padding-top: var(--vp-nav-height) !important;
+  }
+  .VPContent.has-sidebar {
+    margin: var(--vp-layout-top-height, 0px) 0 0 !important;
+    padding-left: var(--vp-sidebar-width) !important;
+  }
+  .VPDoc {
+    padding: 48px 32px 0 !important;
+  }
+  .VPDoc .content {
+    padding: 0 32px 128px !important;
+  }
+  /* 顶部「打开侧边栏」条：默认 ≥960px 才隐藏，前移到 ≥768px */
+  .VPLocalNav {
+    display: none !important;
+  }
+}
+
+/* 正文加宽：默认 688px 上限对依赖大表格过于拥挤，放宽到 940px。
+   max-width 只是上限，窄视口下自然回落，不会溢出 */
+.VPDoc.has-aside .content-container {
+  max-width: 940px !important;
+}
+
+/* ============================================================
+   详情页工业控制台皮肤（全站通用，原生 markdown）
+   - 定稿：详情页-方案A-B布局.html（工业电青三栏）
+   - 作用域：.Layout:not(.home-bento) —— 排除首页，覆盖全部总览/子页/依赖页
+   - 只美化 VitePress 原生 DOM（VPSidebar / VPDocAside outline / vp-doc h2），
+     正文仍是 markdown，内容跟随各页 frontmatter 与 config.sidebar 自动生成
+   - 桌面 ≥960px 常驻三栏；窄屏回落原生抽屉，不破坏移动端
+   ============================================================ */
+
+/* ---------- 左：文档树卡片 + // DOC TREE 头 + 菱形节点 ---------- */
+/* 顶栏以下、侧栏加卡片描边；保留原生 fixed 定位与滚动 */
+@media (min-width: 960px) {
+  .Layout:not(.home-bento) .VPSidebar {
+    background: var(--bg-elev) !important;
+    border-right: 1px solid var(--border) !important;
+  }
+  /* 卡片头：// DOC TREE（贴在 curtain 下方，导航区） */
+  .Layout:not(.home-bento) .VPSidebar .curtain::after {
+    content: "// DOC TREE";
+    position: absolute;
+    left: 32px;
+    bottom: 6px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  /* 一级分组标题：电青箭头前缀、字距 */
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-0 > .item > .text {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px !important;
+    letter-spacing: 0.12em;
+    color: var(--text-dim) !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-0 > .item > .text::before {
+    content: "▾ ";
+    color: var(--accent);
+  }
+  /* 二级条目：菱形节点（替换原生圆点）+ hover/active 电青 */
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1 .item .indicator,
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1 .item::before {
+    border-radius: 0 !important;
+    transform: rotate(45deg) !important;
+    width: 5px !important;
+    height: 5px !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1.is-active > .item a,
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1.is-active > .item .text {
+    color: var(--accent) !important;
+    font-weight: 500;
+  }
+}
+
+/* ---------- 右：本页目录 // ON THIS PAGE + 01.. 编号 + 高亮 ---------- */
+/* 标题改造：原文 "On this page" 缩小隐藏，伪元素重建工业标题 */
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-title {
+  font-size: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 10px !important;
+  height: auto !important;
+}
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-title::before {
+  content: "// ON THIS PAGE";
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+/* 目录列表：自动编号 01 02 .. */
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root {
+  counter-reset: docsec;
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li {
+  counter-increment: docsec;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link {
+  font-family: "Cascadia Code", "Inter", sans-serif;
+  font-size: 11.5px !important;
+  border-left: 2px solid transparent !important;
+  padding: 7px 10px !important;
+  border-radius: 0 4px 4px 0;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link::before {
+  content: "0" counter(docsec);
+  font-size: 10px;
+  color: var(--text-mute);
+  margin-right: 9px;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link.active {
+  color: var(--accent) !important;
+  border-left-color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link.active::before {
+  color: var(--accent);
+}
+
+/* ---------- 正文 h2：01 编号 + 等宽小标题 + 下边框 ---------- */
+.Layout:not(.home-bento) .vp-doc {
+  counter-reset: bodysec;
+}
+.Layout:not(.home-bento) .vp-doc h2 {
+  counter-increment: bodysec;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px !important;
+  letter-spacing: 0.14em;
+  font-weight: 500 !important;
+  color: var(--text-dim) !important;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 44px !important;
+}
+.Layout:not(.home-bento) .vp-doc h2::before {
+  content: "0" counter(bodysec);
+  color: var(--accent);
+  margin-right: 12px;
+}
+/* h2 里的锚点图标不参与编号视觉 */
+.Layout:not(.home-bento) .vp-doc h2 .header-anchor {
+  color: var(--text-mute);
+}
+
+/* ---------- 正文提示框（::: tip / ::: warning）工业皮肤 ---------- */
+.Layout:not(.home-bento) .vp-doc .custom-block.tip,
+.Layout:not(.home-bento) .vp-doc .custom-block.warning {
+  border-left: 2px solid var(--accent);
+  background: var(--accent-dim);
+  border-radius: 0 4px 4px 0;
+}
+.Layout:not(.home-bento) .vp-doc .custom-block.tip .custom-block-title,
+.Layout:not(.home-bento) .vp-doc .custom-block.warning .custom-block-title {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* ---------- Hero 头部卡片：微调对齐定稿（仅总览页 .detail-page）---------- */
+.Layout:not(.home-bento) .detail-header {
+  border-color: var(--border-strong) !important;
+}
+.Layout:not(.home-bento) .detail-header .header-icon {
+  width: 72px !important;
+  height: 72px !important;
+  border-color: var(--border-strong) !important;
+}
+.Layout:not(.home-bento) .detail-header .header-icon .icon-img {
+  width: 40px !important;
+  height: 40px !important;
+}
+.Layout:not(.home-bento) .detail-header .header-title {
+  font-size: clamp(30px, 4vw, 44px) !important;
+  letter-spacing: -0.035em !important;
+}
+.Layout:not(.home-bento) .detail-header .header-meta {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+}
+@media (max-width: 720px) {
+  .Layout:not(.home-bento) .detail-header .header-meta {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ---------- 修正：隐藏右目录原生 marker（» 指示条）---------- */
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-marker {
+  display: none !important;
+}
+
+/* ---------- 修正：// DOC TREE 贴到侧栏导航顶部（原 curtain::after 定位偏低会串到顶栏）---------- */
+@media (min-width: 960px) {
+  .Layout:not(.home-bento) .VPSidebar .curtain::after {
+    content: none !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .nav::before {
+    content: "// DOC TREE";
+    display: block;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    padding: 10px 32px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- 修正：清除全局 ul>li::before(›) 对 VitePress 目录 li 的误伤 ---------- */
+.Layout:not(.home-bento) ul.VPDocOutlineItem > li::before {
+  content: none !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem > li {
+  padding-left: 0 !important;
+}
