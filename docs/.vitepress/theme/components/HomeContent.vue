@@ -37,7 +37,7 @@ const scatter = [
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
         <div class="hero-copy">
-          <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
+          <h1 class="hero-title">世界的尽头<span>就是没有尽头</span></h1>
           <p class="hero-sub">
             桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
           </p>
