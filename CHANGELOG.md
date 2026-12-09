@@ -17,6 +17,12 @@
 
 
 
+
+## [1.0.2-beta.3] - 2026-12-09
+### 📝 文档更新
+
+- [09f80ab](/-/commit/09f80ab3fca76d53cf72233a7c29d24dc89db7bc) 文档(.workbuddy): 修复浅色主题文本和强调色的对比度以满足 WCAG AA 标准 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/theme/style.css)
+
 ## [1.0.2-beta.2] - 2026-12-09
 ### 🚀 新增功能
 
