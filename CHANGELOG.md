@@ -15,6 +15,12 @@
 
 
 
+
+## [1.0.2-beta.1] - 2026-12-09
+### 📝 文档更新
+
+- [dc51f5f](/-/commit/dc51f5f427249a0e5f4a52997f20af31c0d12cfe) 文档(docs): 为首页添加全屏吸附滚动布局并更新页脚样式 (docs/.vitepress/theme/Layout.vue, docs/.vitepress/theme/components/HomeContent.vue, docs/.vitepress/theme/style.css)
+
 ## [1.0.2-beta.0] - 2026-12-09
 ### 🚀 新增功能
 
