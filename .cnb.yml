@@ -16,7 +16,7 @@
         clear_remote: true
         branch: main
         # 仅上传以下文件/目录（逗号分隔）
-        include: '.github/,src/,public/,netlify/,*.md,package.json,.gitignore,LICENSE,netlify.toml,index.html,vite.config.js'
+        include: '.github/,src/,docs/,public/,netlify/,*.md,package.json,.gitignore,LICENSE,netlify.toml,index.html,vite.config.js'
         exclude: 'page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
 
 # EdgeOne Makers 部署通知流水线（锚点复用：web 手动按钮 与 非 beta tag 推送 共用）

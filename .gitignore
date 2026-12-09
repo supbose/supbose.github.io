@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# VitePress 构建缓存（docs/.vitepress/cache，非构建产物 dist）
+docs/.vitepress/cache/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
