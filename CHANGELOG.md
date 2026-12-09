@@ -23,6 +23,13 @@
 
 
 
+
+## [1.0.8] - 2026-12-09
+### 📝 文档更新
+
+- [51eb98b](/-/commit/51eb98b228ddddb951c85b5f6b1c0535397fc66f) 文档(docs): update index.md title content (docs/index.md)
+- [46f5472](/-/commit/46f5472a601d663ee5a1e3d9f737f42f8204dfa4) 文档(docs): update home page hero title text (docs/.vitepress/theme/components/HomeContent.vue)
+
 ## [1.0.7] - 2026-12-09
 ### 📝 文档更新
 
