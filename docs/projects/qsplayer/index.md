@@ -97,6 +97,21 @@ qsPlayer 是一款基于 libmpv + egui 的桌面音视频播放器。解码、�
 
 </div>
 
+## 配套工具与协作机制
+
+qsPlayer 拆分为 6 个独立 exe，放在同一目录即可自动协作：
+
+| 程序 | 用途 | 启动方式 |
+| --- | --- | --- |
+| qsPlayer | 主播放器 | 双击 / 命令行 `qsPlayer.exe "D:\路径\影片.mp4"` / 拖放文件 |
+| qsTranscode | 转码压缩 | 播放器「转码」按钮拉起；未开窗口时以 `--add=<路径>` 冷启动，已开窗口则写收件箱目录 |
+| qsCut | 视频裁剪 | 工具箱「剪裁」拉起；同样支持 `--add=` 与 `qsCut-inbox` 收件箱 |
+| qsVault / qsVaultList | 加密容器 / 加密库列表 | 独立启动，产出 `.qsv`，经 `qsv://` 协议解锁播放 |
+| qsTray | 系统托盘 | 常驻后台，按标题查找已开窗口，找不到则冷启动同目录 exe |
+
+- **分发布局**：6 个 exe 与 `fonts/` 放主目录；`libmpv-2.dll`、`vulkan-1.dll`、`d3dcompiler_47.dll` 等 mpv/ffmpeg 运行时放 `bin/` 子目录，相对位置不能改
+- **发布打包**：`npm run package`（`scripts/package_release.py`）按白名单收集文件并校验 `bin/` 内 DLL 齐全；不要直接压缩整个 `dist/` 目录
+
 ## 典型应用示例
 
 场景一：播放 H.265 / 部分 MKV 等播放器内核不支持的格式时，点失败提示中的「本地转码后播放」，qsPlayer 用内置 ffmpeg 先转成兼容格式（如 H264 + MP4）再自动播放。

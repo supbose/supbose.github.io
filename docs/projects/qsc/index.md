@@ -101,6 +101,12 @@ stack: 'Kotlin + Jetpack Compose'
   </div>
 </div>
 
+## 配套工具（分发方）
+
+- **AAR 构建**：仓库根 `build_aars.py` 为独立库 udb / qup / scan 执行 `assembleRelease`，把 AAR 复制到 `app/libs/` 并维护 MD5 清单；支持只打指定库、跳过 Gradle 直接用现有产物、仅校验 MD5、允许 / 禁止 Gradle daemon
+- **发布打包**：`scripts/package_release.py` 一键完成自动升版本、同步配置、构建 release APK、生成更新器消费的 `version.json`
+- **发布前检查**：后端地址、扫码白名单、升级地址、官方下载页、版本名、GitHub 授权、混淆、许可清单与签名，清单见仓库《开发说明.md》
+
 ## 典型应用示例
 
 场景一：为重要账号开启二次验证 → 用扫一扫录入令牌 → 登录网站时粘贴 6 位动态码；公共场合注意遮挡屏幕，解锁后验证码以明文显示。

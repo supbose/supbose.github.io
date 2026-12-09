@@ -82,6 +82,18 @@ NavPanel 是一款自托管的导航面板应用（FastAPI + SQLite）。你可�
 5. 需要对访客开放时，进入「面板设置 → 访客」开启站点与账号两层访客开关
 6. 用 / 快捷聚焦搜索，按需切换主题与布局；改动前端源码后需重新构建产物
 
+## 配套工具（部署方）
+
+- **一键安装 / 升级**：`sudo bash deploy/install.sh`（终端无参执行自动进入交互向导：安装位置、管理员账号口令、pip 镜像源、域名 + Let's Encrypt HTTPS）。重复执行即升级，`.env` 与数据目录不动；加 `--force` 才重建 `.env`。覆盖代码前自动快照到 `/var/backups/navpanel/upgrade-*`（保留 3 份），任一步失败自动回滚并重启服务
+- **卸载**：`deploy/uninstall.sh` 停服务、删 systemd 单元与代码目录；数据默认保留，`--purge-data` 才删除
+- **常用开关**：`--port` / `--data-dir` / `--no-user` / `--no-systemd` / `--no-deps`（离线预装）/ `--no-start` / `--pip-index`
+- **自动备份**：装服务时同步安装 `-backup.service` + `-backup.timer`，每天 03:17 ± 5 分钟全库快照到数据目录 `backups/`，保留 14 份（`pre-restore-*` 安全副本永不自动删）；手动执行 `python scripts/auto_backup.py --keep 14`
+- **生产启动**：`python scripts/serve_html.py --host 0.0.0.0 --port 8000`，启动前校验 `dist/html` 与 `frontend/` 同步，过期直接退出码 1；参数含 `--web-dir` / `--source` / `--no-check` / `--reload`
+- **数据导入**：`python scripts/import_navpanel.py <JSON>`，按分组结构导入站点数据，`--dry-run` 只读预览
+- **前端构建**：`npm run build:html`（Vite，产物 11 个固定文件名）；CI 里加 `npm run build:html:check` 防止漏重建上线旧资源
+- **容器部署**：仓库自带 `Dockerfile` + `docker-compose.yml`，宿主机端口由 `NAVPANEL_PORT` 控制
+- **配置**：全部走环境变量 / `.env`（`NAVPANEL_*` 系列：管理员、`SECRET_KEY`、数据库、Redis、访客模式、反代信任、HSTS、日志轮转等）
+
 ## 典型应用示例
 
 场景一：管理员建分组、加卡片并一键抓取 favicon → 在「面板设置 → 访客」开启访客访问，得到只读分享面板 → 公开面板不会输出卡片的内网地址，也不会展示标记「仅登录」的分组与卡片。

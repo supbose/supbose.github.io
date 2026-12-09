@@ -89,6 +89,46 @@ rbump 是一款版本号升级工具（独立 Rust 实现，行为对齐原 TS �
   <div class="cmd-row"><code>rbump -P / --publish</code><div>更新后按配置的白名单命令发布</div></div>
 </div>
 
+## 使用方法与命令参考
+
+rbump 本体即命令行工具，纯 Rust 实现、零 Node 依赖。
+
+**安装**：`cargo build --release` 产出 `target/release/rbump(.exe)`；`cargo install --path .` 装入 PATH 后直接使用 `rbump` 命令。
+
+**单包项目（零配置）**：
+
+```bash
+rbump patch          # 升级补丁版本（自动识别 package.json / Cargo.toml）
+rbump minor          # 升级小版本
+rbump -r patch       # 显式 Rust 项目模式（含 Cargo.toml 的目录建议加 -r）
+rbump                # 交互式选择版本类型
+```
+
+**Monorepo**：项目根创建 `.rbump.config.toml`（`[packagePaths]` 包路径表、`[git]` tag 前缀 / 推送 / changelog、`[publish]` 发布命令白名单）：
+
+```bash
+rbump cli patch      # 更新指定包
+rbump all minor      # 批量更新所有包
+rbump all            # 逐包交互式选择
+rbump --show-config  # 查看合并后的配置
+```
+
+**路径模式**：`rbump ./packages/my-pkg patch`、`rbump ./backend -r minor`。
+
+**常用选项**：
+
+| 选项 | 说明 |
+| --- | --- |
+| `-d, --dry-run` | 预览模式，不落盘 |
+| `-n, --no-commit` / `-p, --no-push` | 禁用自动提交 / 推送 |
+| `--no-tag` / `--no-changelog` | 禁用打 tag / CHANGELOG |
+| `--custom 1.2.3` | 指定自定义版本号 |
+| `-P, --publish` | 更新后发布 |
+| `-u, --allow-uncommitted` | 容忍脏工作区 |
+| `-v, --verbose` | 详细输出 |
+
+九种升级类型：`major / minor / patch / next / pre-patch / pre-minor / pre-major / as-is / conventional`；Git 自动 commit + tag（`v{ver}` 或 `{name}@{ver}`）+ 推送，CHANGELOG 按 conventional commit 解析并分组。
+
 ## 典型应用示例
 
 场景一（Monorepo 发版）：在根目录配置 [packagePaths]（default / cli / lib）、[git]（tagPrefix = "v"、push = true、changelog = true）与 [publish] 命令，先执行 `rbump all minor -d` 预览，确认后执行 `rbump all minor`：批量升级版本、按 conventional commit 生成 CHANGELOG、自动 commit、打 v 标签并推送。

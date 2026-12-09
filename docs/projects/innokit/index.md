@@ -95,6 +95,23 @@ inno-kit 是基于 Inno Setup 6.7.3（Unicode）的 Windows 客户端安装包�
   </div>
 </div>
 
+## 工具使用方法（分发方）
+
+innokit 本体即打包工具：`release/inno-build-gui.exe` 图形配置台，随包携带 Inno Setup 6.7.3 编译器，目标机器无需 Python / Node。
+
+1. 确认 `release/Inno Setup/ISCC.exe` 存在（正常情况下无需处理）
+2. 双击 `inno-build-gui.exe` 打开配置台，修改应用信息 / 版本 / GUID，确认 `sourceMain` 指向要打包的客户端 exe
+3. 点「开始打包」或「修订号 +1 并打包」，产物生成在 `release/dist/`，命名 `{name}_{version}.exe`（便携版带 `_Portable` 后缀）
+
+关键约定：
+
+- `release/inno/build.json` 是唯一数据源，`Main.iss` 模板永不改写；每次打包生成临时脚本编译，**只有编译成功才写回配置**
+- 换 GUID 等于发布全新应用（与旧版共存），不是升级覆盖；递增版本号不会自动更新 `sourceMain` 里的路径，升级时需同步修改
+- 附加文件 / 目录通过 `extraSources` 配置（`path` / `dest` / `recursive`，不支持通配符，非法路径会被拒绝）
+- 编译器路径探测顺序：显式填写 → 随包 `ISCC.exe` → `ISCC_PATH` 环境变量 → 常见安装目录 → `PATH`
+- 排查安装问题：产物加 `/LOG=install-debug.log` 参数运行
+- 多项目：配置台支持切换 / 另存为 / 重命名 / 删除项目（`profiles/` 目录）；旧版 Python 脚本因配置路径已迁移不再可用
+
 ## 典型应用示例
 
 场景一：为「音乐聚合」客户端出包——把 nameZh 设为「音乐聚合」、version 设为 1.1.6、sourceMain 指向 qsmlauncherclient.exe，勾选「安装前清理旧版」，点「开始打包」得到 launcherclient_1.1.6.exe，升级安装时自动清理旧目录。

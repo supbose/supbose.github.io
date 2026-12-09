@@ -91,6 +91,16 @@ if tabs::tabs(ui, &mut tab, &["全部", "进行中", "已完成"]) { reload(tab)
 toast::toast_msg(&ctx, "kit_toast", "已保存", true);
 ```
 
+## 使用方法（集成方）
+
+ui-kit 本体是纯 Rust 组件库（基于 egui / eframe 0.37），无独立可执行程序，通过 Cargo 依赖引入：
+
+1. 在项目的 `Cargo.toml` 添加 ui-kit 依赖（本地路径或仓库地址）
+2. 应用启动时安装 ui-kit 主题，统一设计令牌（颜色、圆角、字体等）
+3. 在 `App::ui` 渲染入口中按需调用组件，支持按需编译、只链接用到的部分
+
+具体组件清单与调用示例以仓库 README 与源码文档注释为准。
+
 ## 典型应用示例
 
 场景一：超大表格——用 `table_virtual(ui, &columns, total_rows, viewport_h, ...)` 只构建视口行，10 万行与 100 行成本相当。
