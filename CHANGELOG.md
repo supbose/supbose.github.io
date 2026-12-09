@@ -12,6 +12,13 @@
 
 
 
+
+## [1.0.0] - 2026-12-09
+### 📝 文档更新
+
+- [7f7b254](/-/commit/7f7b254faabcec53475939aaa4807faccc908fb9) 文档(.workbuddy): 追加关于路由模式选择和VitePress迁移的结论 (.workbuddy/memory/2026-12-09.md)
+- [3707576](/-/commit/3707576f49ecc27a83dd45d9aebe6aefbf69ba08) 文档(.workbuddy): add history mode migration evaluation document (.workbuddy/memory/2026-12-09.md)
+
 ## [0.0.28] - 2026-12-09
 ### ♻️ 代码重构
 
