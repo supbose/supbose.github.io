@@ -18,6 +18,12 @@
 
 
 
+
+## [1.0.2-beta.4] - 2026-12-09
+### 🔧 工具变更
+
+- [13261d8](/-/commit/13261d839b34b5d28bf9efe54414f7a13be26d42) 工具(.gitignore): 新增 design-previews/ 到 .gitignore (.gitignore)
+
 ## [1.0.2-beta.3] - 2026-12-09
 ### 📝 文档更新
 
