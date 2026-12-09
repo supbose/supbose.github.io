@@ -1,0 +1,215 @@
+<script setup>
+import { computed, ref, watch, onMounted } from 'vue'
+import DefaultTheme from 'vitepress/theme'
+import { useData, useRoute, withBase } from 'vitepress'
+import { site } from './data/site'
+import RegionPrompt from './components/RegionPrompt.vue'
+
+const { Layout } = DefaultTheme
+const route = useRoute()
+const { page } = useData()
+
+// —— 公安备案查询链接：从备案号中提取数字部分 ——
+const policeUrl = computed(() => {
+  const code = (site.police || '').match(/\d+/)?.[0]
+  return code ? `https://beian.mps.gov.cn/#/query/webSearch?code=${code}` : 'https://beian.mps.gov.cn'
+})
+
+// —— 托管商标识 ——
+const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
+const isForeignHost = hostname === site.domains.foreign || hostname === site.domains.github
+const isGithubHost = hostname === site.domains.github
+
+function toggleRegion() {
+  const target = isForeignHost ? site.domains.cn : site.domains.foreign
+  if (hostname === target) return
+  window.location.href = `${window.location.protocol}//${target}${window.location.pathname}${window.location.search}${window.location.hash}`
+}
+
+// —— 顶栏标题：与原站一致 ——
+const barTitle = computed(() => {
+  const path = route.path.replace(/\.html$/, '')
+  if (path === '/' || path === '') return '// projects / home'
+  const match = path.match(/^\/([^/]+)/)
+  return match ? `// projects / ${match[1]}` : '// projects'
+})
+
+// —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
+const THEME_KEY = 'supbose-homepage-theme'
+const theme = ref('dark')
+
+function applyTheme(t) {
+  if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
+}
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+}
+
+watch(theme, (t) => {
+  applyTheme(t)
+  localStorage.setItem(THEME_KEY, t)
+})
+
+onMounted(() => {
+  // 还原用户偏好，默认深色不跟随系统
+  const saved = localStorage.getItem(THEME_KEY)
+  if (saved === 'dark' || saved === 'light') theme.value = saved
+  applyTheme(theme.value)
+
+  // 旧链接兼容：/#/qsm → /qsm（原 Hash 路由的已发布链接）
+  // 只取 hash 内的路径与查询，忽略 location.search（hash 路由下 search 恒为空）
+  if (window.location.hash.startsWith('#/')) {
+    const raw = window.location.hash.slice(1)
+    const [path, qs] = raw.split('?')
+    if (/^\/[a-z0-9-]+$/.test(path)) {
+      window.location.replace(withBase(path + '.html') + (qs ? '?' + qs : ''))
+      return
+    }
+  }
+})
+</script>
+
+<template>
+  <Layout>
+    <!-- 顶栏：品牌标题置于站点名之后 -->
+    <template #nav-bar-title-after>
+      <span class="gp-bar-title mono">{{ barTitle }}</span>
+    </template>
+
+    <!-- 顶栏右侧：地区 / 主题切换（搜索按钮由 VitePress 默认提供） -->
+    <template #nav-bar-content-after>
+      <button
+        class="gp-toggle region-toggle"
+        @click="toggleRegion"
+        :title="isForeignHost ? '切换到国内站点（www.qingshu.work）' : '切换到国外站点'"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.4c1.3 0 2.5 1.1 3.2 2.9H4.8C5.5 3.5 6.7 2.4 8 2.4ZM2.5 8c0-.5.1-1 .2-1.5h10.6c.1.5.2 1 .2 1.5a5.5 5.5 0 0 1-11 0Zm2.3 3.1h6.4C10.5 12.9 9.3 13.6 8 13.6s-2.5-.7-3.2-2.5Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button
+        class="gp-toggle"
+        @click="toggleTheme"
+        :title="theme === 'dark' ? '切换到浅色' : '切换到深色'"
+      >
+        <span v-if="theme === 'dark'" class="icon sun">☀</span>
+        <span v-else class="icon moon">☾</span>
+      </button>
+    </template>
+
+    <!-- 页脚 + 地区弹窗：备案与托管徽章（替代默认 footer） -->
+    <template #layout-bottom>
+      <footer class="gp-footer">
+        <span class="mono">© projects &nbsp;·&nbsp; {{ site.version }}</span>
+        <a v-if="site.icp" class="gp-link mono" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
+        <a v-if="site.police" class="gp-link mono" :href="policeUrl" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0 1 3v5c0 4 3 7 7 8 4-1 7-4 7-8V3L8 0Zm0 2.2 5 2.1V8c0 3-2.3 5.5-5 6.4-2.7-.9-5-3.4-5-6.4V4.3l5-2.1Z"/>
+            <path d="M8 4.5 5.5 6v2.2c0 1.6 1.1 2.9 2.5 3.3 1.4-.4 2.5-1.7 2.5-3.3V6L8 4.5Z"/>
+          </svg>
+          {{ site.police }}
+        </a>
+        <a v-if="isGithubHost" class="gp-badge" :href="site.githubUrl" target="_blank" rel="noopener" title="Powered by GitHub Pages">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-0.015 0-0.029 0.001-0.044 0.002-0.305 0.039-0.605 0.089-0.9 0.145-0.295-0.056-0.595-0.106-0.9-0.145-0.015-0.001-0.029-0.002-0.044-0.002C9.012.297 8.512.297 8 .297c-4.418 0-8 3.582-8 8 0 3.535 2.292 6.533 5.473 7.597 0.4 0.073 0.547-0.173 0.547-0.385 0-0.19-0.008-0.82-0.012-1.49-2.226 0.484-2.695-1.073-2.695-1.073-0.364-0.924-0.89-1.17-0.89-1.17-0.725-0.496 0.056-0.486 0.056-0.486 0.802 0.057 1.225 0.824 1.225 0.824 0.714 1.223 1.874 0.87 2.33 0.665 0.072-0.517 0.28-0.87 0.508-1.07-1.777-0.202-3.645-0.888-3.645-3.954 0-0.873 0.312-1.587 0.823-2.147-0.082-0.202-0.357-1.015 0.077-2.117 0 0 0.67-0.214 2.197 0.82 0.637-0.177 1.32-0.265 2.003-0.268 0.682 0.003 1.365 0.09 2.003 0.268 1.526-1.034 2.197-0.82 2.197-0.82 0.435 1.102 0.16 1.915 0.078 2.117 0.512 0.56 0.822 1.274 0.822 2.147 0 3.073-1.87 3.75-3.653 3.947 0.287 0.247 0.543 0.735 0.543 1.482 0 1.07-0.01 1.933-0.01 2.195 0 0.213 0.143 0.462 0.55 0.384 3.18-1.064 5.47-4.06 5.47-7.596 0-4.418-3.582-8-8-8z"/>
+          </svg>
+          <span class="mono">GitHub</span>
+        </a>
+        <a v-else-if="hostname === site.domains.foreign" class="gp-badge" href="https://www.netlify.com" target="_blank" rel="noopener" title="Powered by Netlify">
+          <svg width="16" height="16" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <path d="M16.525 3.827 9.576 10.776h13.19l-6.24-6.95Zm-8.47 8.47L1.106 19.245h6.949v-6.948Zm2.545 18.876h14.73l-7.366-7.365-7.364 7.365ZM3.65 21.79l3.456 3.456 3.456-3.456H3.65Zm17.745 0 3.456 3.456 3.456-3.456H21.395Zm5.48-2.545 3.456-3.456h-6.949l3.493 3.456ZM22.766 3.827l-6.24 6.949h12.417l-6.177-6.95Z" fill="currentColor"/>
+          </svg>
+          <span class="mono">Netlify</span>
+        </a>
+        <a v-else class="gp-badge" href="https://cloud.tencent.com/product/teo" target="_blank" rel="noopener" title="Powered by Tencent EdgeOne">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.4c1.3 0 2.5 1.1 3.2 2.9H4.8C5.5 3.5 6.7 2.4 8 2.4ZM2.5 8c0-.5.1-1 .2-1.5h10.6c.1.5.2 1 .2 1.5a5.5 5.5 0 0 1-11 0Zm2.3 3.1h6.4C10.5 12.9 9.3 13.6 8 13.6s-2.5-.7-3.2-2.5Z" fill="currentColor"/>
+          </svg>
+          <span class="mono">EdgeOne</span>
+        </a>
+      </footer>
+      <RegionPrompt />
+    </template>
+  </Layout>
+</template>
+
+<style scoped>
+.gp-bar-title {
+  font-size: 12px;
+  color: var(--text-mute);
+  letter-spacing: 0.03em;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+@media (max-width: 720px) {
+  .gp-bar-title { display: none; }
+}
+
+.gp-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.gp-toggle .icon { font-size: 15px; line-height: 1; display: block; }
+.gp-toggle .sun { color: #fbbf24; }
+.gp-toggle .moon { color: #94a3b8; }
+.gp-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.gp-toggle:active { transform: scale(0.92); }
+
+.gp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  padding: 28px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-mute);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.gp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 14px;
+  color: var(--text-mute);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.gp-link svg { display: block; }
+.gp-link:hover { color: var(--accent); }
+.gp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 14px;
+  padding: 0;
+  color: var(--text-mute);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.gp-badge svg { display: block; }
+.gp-badge:hover { color: var(--accent); }
+</style>
