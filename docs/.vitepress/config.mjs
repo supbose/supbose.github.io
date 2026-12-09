@@ -1,0 +1,53 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
+import { defineConfig } from 'vitepress'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
+
+export default defineConfig({
+  title: '项目使用指南',
+  description: '个人项目主页与文档站：桌面端、Web、移动端与命令行工具的使用指南',
+  lang: 'zh-CN',
+  // 关闭 cleanUrls：产物为真实 .html 文件（如 /qsm.html），三站纯静态零回退直达。
+  // 若开启，链接为 /qsm 但文件是 qsm.html，EdgeOne 的 SPA 回退会误返首页、GitHub Pages 会 404。
+  cleanUrls: false,
+  ignoreDeadLinks: true,
+  // 关闭 VitePress 自带外观切换（html.dark），改用自定义 data-theme 机制保持工业深色为默认
+  appearance: false,
+
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'alternate icon', href: '/favicon.ico' }]
+  ],
+
+  vite: {
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version)
+    },
+    // 沙箱环境的批量删除保护会拦截 Vite 的 emptyDir，跳过自动清理直接覆盖
+    build: {
+      emptyOutDir: false
+    }
+  },
+
+  themeConfig: {
+    nav: [],
+    sidebar: false,
+    // footer 由自定义 Layout 的 layout-bottom 插槽渲染（含备案与托管徽章）
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索项目名 / 描述 / 标签 ...', buttonAriaLabel: '搜索' },
+          modal: {
+            noResultsText: '没有找到匹配项',
+            displayDetailsLabel: '显示详情',
+            resetButtonTitle: '重置搜索'
+          }
+        }
+      }
+    }
+  }
+})
