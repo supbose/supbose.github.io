@@ -11,6 +11,12 @@
 
 
 
+
+## [0.0.28] - 2026-12-09
+### ♻️ 代码重构
+
+- [5e099d7](/-/commit/5e099d7e27cc2e77ec84b7127fec7f9e68933708) 重构(core): projects (.workbuddy/memory/2026-12-09.md, README.md, index.html, package.json, src/App.vue, src/config/site.js, src/views/Home.vue, src/views/layouts/LayoutB.vue, src/views/layouts/LayoutC.vue, src/views/layouts/LayoutD.vue, vite.config.js)
+
 ## [0.0.27] - 2026-12-09
 ### 🚀 新增功能
 
