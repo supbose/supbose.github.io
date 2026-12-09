@@ -30,26 +30,29 @@ const versionList = computed(() => projects.map(p => ({
 <template>
   <div class="home-page">
    <div class="bento-wrap">
-    <!-- Hero -->
-    <header class="hero fade-up">
-      <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
-      <p class="hero-sub">
-        桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
-      </p>
-      <div class="facts">
-        <div v-for="s in stats" :key="s.label" class="fact">
-          <div class="fact-n">{{ s.value }}</div>
-          <div class="fact-l">{{ s.label }}</div>
+    <!-- 第 1 屏：Hero -->
+    <section class="snap-screen screen-hero">
+      <header class="hero fade-up">
+        <h1 class="hero-title">做过的东西，<span>都在这里</span></h1>
+        <p class="hero-sub">
+          桌面应用、Web 服务、移动端与命令行工具。点开任意一张卡片，查看功能说明与使用指南。
+        </p>
+        <div class="facts">
+          <div v-for="s in stats" :key="s.label" class="fact">
+            <div class="fact-n">{{ s.value }}</div>
+            <div class="fact-l">{{ s.label }}</div>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </section>
 
-    <!-- 项目 Bento 网格（分类筛选已移至顶栏） -->
-    <div class="sec-head fade-up">
-      <h2>全部项目</h2>
-      <span>按类型排列 · {{ visible.length }} 个</span>
-    </div>
-    <div class="bento">
+    <!-- 第 2 屏：项目 Bento 网格（分类筛选已移至顶栏） -->
+    <section class="snap-screen screen-projects">
+      <div class="sec-head fade-up">
+        <h2>全部项目</h2>
+        <span>按类型排列 · {{ visible.length }} 个</span>
+      </div>
+      <div class="bento">
       <a
         v-for="(p, idx) in visible"
         :key="p.id"
@@ -72,26 +75,29 @@ const versionList = computed(() => projects.map(p => ({
         </div>
         <span class="arrow">{{ uiState.filter === 'all' && p.id === 'qsm' ? '↗' : '→' }}</span>
       </a>
-    </div>
-
-    <!-- 版本一览 -->
-    <div class="sec-head fade-up">
-      <h2>版本一览</h2>
-      <span>数据来自 site.js</span>
-    </div>
-    <div class="version-card fade-up">
-      <div class="vgrid">
-        <a
-          v-for="v in versionList"
-          :key="v.name"
-          class="vrow"
-          :href="v.href"
-        >
-          <span class="n">{{ v.name }}</span>
-          <span class="v" :class="{ empty: !v.hasVersion }">{{ v.version }}</span>
-        </a>
       </div>
-    </div>
+    </section>
+
+    <!-- 第 3 屏：版本一览 -->
+    <section class="snap-screen screen-versions">
+      <div class="sec-head fade-up">
+        <h2>版本一览</h2>
+        <span>数据来自 site.js</span>
+      </div>
+      <div class="version-card fade-up">
+        <div class="vgrid">
+          <a
+            v-for="v in versionList"
+            :key="v.name"
+            class="vrow"
+            :href="v.href"
+          >
+            <span class="n">{{ v.name }}</span>
+            <span class="v" :class="{ empty: !v.hasVersion }">{{ v.version }}</span>
+          </a>
+        </div>
+      </div>
+    </section>
    </div>
   </div>
 </template>
@@ -125,8 +131,25 @@ const versionList = computed(() => projects.map(p => ({
   --bento-feature: linear-gradient(135deg, #1d1d1f, #2c2c2e);
 }
 
+/* —— 全屏吸附滚动：仅首页生效（home-bento class 来自 index.md frontmatter）——
+   html 是滚动容器；每屏 100vh，scroll-snap-stop 保证一次滚轮只翻一屏。
+   顶栏 fixed 占 64px，由各屏 padding-top 补偿，内容在剩余空间垂直居中。 */
+:global(html:has(.Layout.home-bento)) {
+  scroll-snap-type: y mandatory;
+}
 .home-page {
-  padding-top: 4px;
+  padding-top: 0;
+}
+.snap-screen {
+  height: 100vh;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-top: var(--vp-nav-height, 64px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 /* 居中容器：VitePress 文档层宽度限制已由 style.css 的 home-bento 规则解除，
    这里接管 1120px 最大宽度与左右留白（与效果图一致） */
@@ -139,7 +162,8 @@ const versionList = computed(() => projects.map(p => ({
 /* —— Hero —— */
 .hero {
   text-align: center;
-  padding: 68px 0 8px;
+  /* snap-screen 已做垂直居中 + 顶栏补偿，这里不再叠加顶部大留白 */
+  padding: 0;
 }
 .hero-title {
   font-size: clamp(38px, 6.5vw, 60px);
@@ -352,5 +376,19 @@ const versionList = computed(() => projects.map(p => ({
   .bento { grid-template-columns: 1fr; }
   .tile.wide { grid-column: span 1; }
   .sec-head { margin: 36px 0 16px; }
+}
+
+/* 矮屏 / 窄屏降级：内容会超出一屏，mandatory 吸附会卡住溢出内容，
+   故关掉吸附、恢复自然文档流（高度由内容撑开） */
+@media (max-width: 960px), (max-height: 720px) {
+  :global(html:has(.Layout.home-bento)) { scroll-snap-type: none; }
+  .snap-screen {
+    height: auto;
+    min-height: 100vh;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+  /* 项目屏内部需自然滚动时，sec-head 留白收紧 */
+  .screen-projects .sec-head { margin-top: 0; }
 }
 </style>

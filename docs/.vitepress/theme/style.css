@@ -891,8 +891,8 @@ body::before {
 /* 首页 Bento：解除 VitePress 文档容器 688px 限制与右侧 aside 占位，
    让 HomeContent 内的 1120px 居中容器生效（pageClass 来自 index.md frontmatter，SSR 即生效） */
 .Layout.home-bento .VPDoc {
-  padding-left: 0;
-  padding-right: 0;
+  /* 全屏吸附：清掉 VPDoc 默认 32/24/96 padding，由各 .snap-screen 自身控制留白 */
+  padding: 0;
 }
 .Layout.home-bento .VPDoc .container,
 .Layout.home-bento .VPDoc .content,
@@ -902,4 +902,18 @@ body::before {
 }
 .Layout.home-bento .VPDoc .aside {
   display: none;
+}
+
+/* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
+   内容用 flex 垂直居中于整屏，无需顶栏补偿（顶栏仅 64px，不会遮挡居中的两行文字） */
+html:has(.Layout.home-bento) .gp-footer {
+  min-height: 100vh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (max-width: 960px), (max-height: 720px) {
+  html:has(.Layout.home-bento) .gp-footer {
+    min-height: 0;
+  }
 }
