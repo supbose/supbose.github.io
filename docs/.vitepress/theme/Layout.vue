@@ -24,13 +24,15 @@ const versionLabel = computed(() => {
 })
 
 // —— 托管商标识 ——
-const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
-const isForeignHost = hostname === site.domains.foreign || hostname === site.domains.github
-const isGithubHost = hostname === site.domains.github
+// SSG 构建期无 window，hostname 必须等客户端挂载后取值并作为响应式，
+// 否则 SSR 产物会固化成空串、水合后也不重渲染，页脚永远显示默认分支（EdgeOne）
+const hostname = ref('')
+const isForeignHost = computed(() => hostname.value === site.domains.foreign || hostname.value === site.domains.github)
+const isGithubHost = computed(() => hostname.value === site.domains.github)
 
 function toggleRegion() {
-  const target = isForeignHost ? site.domains.cn : site.domains.foreign
-  if (hostname === target) return
+  const target = isForeignHost.value ? site.domains.cn : site.domains.foreign
+  if (hostname.value === target) return
   window.location.href = `${window.location.protocol}//${target}${window.location.pathname}${window.location.search}${window.location.hash}`
 }
 
@@ -84,6 +86,9 @@ watch(theme, (t) => {
 })
 
 onMounted(() => {
+  // 客户端拿到真实域名，驱动页脚 Powered by / 地区按钮按站点切换
+  hostname.value = window.location.hostname
+
   // 还原用户偏好，默认深色不跟随系统
   const saved = localStorage.getItem(THEME_KEY)
   if (saved === 'dark' || saved === 'light') theme.value = saved
