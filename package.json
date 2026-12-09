@@ -1,14 +1,10 @@
 {
   "author": "supbose",
   "dependencies": {
-    "less": "^4.9.1",
-    "vue": "^3.5.46",
-    "vue-router": "^5.6.1"
+    "vue": "^3.5.46"
   },
   "description": "项目使用指南",
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.11",
-    "vite": "^8.4.2",
     "vitepress": "^1.6.4"
   },
   "keywords": [],
@@ -16,13 +12,9 @@
   "name": "homepage",
   "private": true,
   "scripts": {
-    "build": "vite build",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true}); console.log('dist 已清理')\"",
-    "dev": "vite",
     "docs:build": "vitepress build docs",
     "docs:dev": "vitepress dev docs",
-    "docs:preview": "vitepress preview docs",
-    "preview": "vite preview"
+    "docs:preview": "vitepress preview docs"
   },
   "type": "module",
   "version": "1.0.2-beta.4"

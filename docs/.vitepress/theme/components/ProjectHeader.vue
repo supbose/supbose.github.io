@@ -1,5 +1,5 @@
 <script setup>
-// 阶段3：由 src/views/ProjectDetail.vue 的外壳迁移而来。
+// 项目详情页头部：读 frontmatter 渲染标题/标签/链接。
 // 原版按路由 id 从 site.js 取字段；VitePress 下改读当前页 frontmatter。
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'

@@ -5,7 +5,7 @@ import ProjectIcon from './components/ProjectIcon.vue'
 import HomeContent from './components/HomeContent.vue'
 import './style.css'
 
-// 站点数据源（阶段2 从 src/config/site.js 原样复用）
+// 站点数据源
 // version 由 config.mjs 的 vite.define 注入 __APP_VERSION__
 import { site, projects, homeCategories, navCategories } from './data/site.js'
 
