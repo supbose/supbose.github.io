@@ -29,6 +29,12 @@
 
 
 
+
+## [1.0.12-beta.1] - 2026-12-10
+### 💄 代码格式
+
+- [30383ce](/-/commit/30383cedb673bd1299e190632885df567593e4f9) 格式(theme): 为详情页追加工业三栏全局皮肤样式 (.workbuddy/memory/2026-12-10.md, theme/style.css, theme/style.css.detail-skin.bak)
+
 ## [1.0.12-beta.0] - 2026-12-10
 ### ♻️ 代码重构
 
