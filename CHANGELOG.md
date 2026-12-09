@@ -27,6 +27,12 @@
 
 
 
+
+## [1.0.11] - 2026-12-09
+### 📝 文档更新
+
+- [45b571f](/-/commit/45b571f607f4eafe283165a1bd50607efbb329c8) 文档(docs): 重构文档站为子项目多页化并添加依赖清单 (.trae/documents/docs-subproject-refactor.md, .workbuddy/memory/2026-12-09.md, docs/.vitepress/config.mjs, docs/.vitepress/theme/Layout.vue, docs/.vitepress/theme/data/projects.js, docs/.vitepress/theme/data/site.js, docs/.vitepress/theme/style.css, docs/projects/innokit/deps.md, docs/projects/innokit/index.md, docs/projects/launcher/client.md, docs/projects/launcher/deps.md, docs/projects/launcher/index.md, docs/projects/launcher/pkgtool.md, docs/projects/navpanel/backend.md, docs/projects/navpanel/deps.md, docs/projects/navpanel/frontend.md, docs/projects/navpanel/index.md, docs/projects/qsc/deps.md, docs/projects/qsc/index.md, docs/projects/qsc/qup.md, docs/projects/qsc/scan.md, docs/projects/qsc/udb.md, docs/projects/qsm/client.md, docs/projects/qsm/deps.md, docs/projects/qsm/index.md, docs/projects/qsm/server.md, docs/projects/qsplayer/deps.md, docs/projects/qsplayer/index.md, docs/projects/rbump/deps.md, docs/projects/rbump/index.md, docs/projects/uikit/deps.md, docs/projects/uikit/index.md, page.md)
+
 ## [1.0.10-beta.1] - 2026-12-09
 ### 📝 文档更新
 
