@@ -26,3 +26,4 @@ docs/.vitepress/cache/
 *.sln
 *.sw?
 package-lock.json
+design-previews/
