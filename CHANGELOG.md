@@ -22,6 +22,12 @@
 
 
 
+
+## [1.0.7] - 2026-12-09
+### 📝 文档更新
+
+- [38cc276](/-/commit/38cc27694a2e910d575bb1ba25c3639a906b0402) 文档(.workbuddy): 设置 VitePress 本地搜索默认开启详细视图 (.workbuddy/memory/2026-12-09.md, docs/.vitepress/config.mjs)
+
 ## [1.0.6] - 2026-12-09
 ### 🔧 工具变更
 
