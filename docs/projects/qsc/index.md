@@ -107,6 +107,23 @@ stack: 'Kotlin + Jetpack Compose'
 - **发布打包**：`scripts/package_release.py` 一键完成自动升版本、同步配置、构建 release APK、生成更新器消费的 `version.json`
 - **发布前检查**：后端地址、扫码白名单、升级地址、官方下载页、版本名、GitHub 授权、混淆、许可清单与签名，清单见仓库《开发说明.md》
 
+### 示例
+
+```bash
+# AAR 闭环构建（可放工作区根或 qsc 内，脚本自动定位）
+python build_aars.py                    # 三库全打 + 覆盖 libs/ + 更新 MD5 清单
+python build_aars.py --lib udb,qup      # 只打指定库
+python build_aars.py --check            # 仅校验现有 AAR 与 MD5SUMS.md5
+python build_aars.py --no-build         # 跳过 gradle，用现有产物覆盖
+
+# 发布打包（qsc 仓库根）
+python scripts/package_release.py                 # 升版 + 同步 + 构建 APK + 生成 version.json
+python scripts/package_release.py --no-build      # 仅用已有 APK 重新生成 version.json
+python scripts/package_release.py --bump minor --force --changelog "安全修复"
+```
+
+`versionCode` 始终由 `versionName` 派生（major×10000 + minor×100 + patch），与 APK 实际版本号保持同步。
+
 ## 典型应用示例
 
 场景一：为重要账号开启二次验证 → 用扫一扫录入令牌 → 登录网站时粘贴 6 位动态码；公共场合注意遮挡屏幕，解锁后验证码以明文显示。

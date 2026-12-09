@@ -112,6 +112,32 @@ stack: 'Rust + Wind UI'
 | `services` | 空 | 更新前需停止并卸载的 Windows 服务名列表 |
 | `name` | 「启动器」 | 窗口标题栏显示名 |
 
+### 配置模板（update.json）
+
+```json
+{
+  "app_name": "qsm",
+  "name": "",
+  "manifest_url": [
+    "https://cdn.example.com/update/qsm/version_2.json",
+    "https://origin.example.com/update/qsm/version.json"
+  ],
+  "fail_open": true,
+  "homepage": "https://qsm.us.ci",
+  "launch": "qsm.exe",
+  "retry_times": 5,
+  "parts_concurrency": 3,
+  "require_sha256": true,
+  "required_libs_enabled": true,
+  "max_extract_entry_mb": 512,
+  "max_extract_total_mb": 8192,
+  "max_versions": 3,
+  "services": ["QsmServer"]
+}
+```
+
+`manifest_url` 多个地址并发请求取最先返回者；`services` 列出的 Windows 服务会在更新前停止并删除。
+
 ## 打包工具 pkgtool（分发方）
 
 启动器配套图形化打包工具 `pkgtool.exe`（窗口「QsLtd 更新包打包工具」），用于制作启动器消费的更新包：分卷 zip + SHA256 + 版本清单。首次运行在 exe 同目录创建 `packtool.db`（SQLite）并生成「默认项目」。界面共六个 Tab：**打包 / 历史构建 / 日志 / 必要库 / 设置 / 关于**。
@@ -137,6 +163,33 @@ stack: 'Rust + Wind UI'
 - **历史构建页**只读扫描输出目录中的 `{app}_版本.zip*`，提供打开目录、复制清单、清理历史（保留当前 `version.json` 指向的发布包）；构建记录本身不写数据库
 - 底部栏可**新建 / 切换 / 重命名 / 删除项目**，每个项目独立保存一套配置；删除时至少保留一个项目，打包期间禁止切换
 - 校验规则：版本号 `x.y`~`x.y.z.w`；min_version 须三段 semver；SHA256 须 64 位十六进制；自定义库 id 限小写字母数字下划线且不得与内置重名；本地包哈希不一致会中止打包
+
+### 产物示例（version.json 清单）
+
+pkgtool 打包成功后在输出目录生成的清单，字段与客户端消费契约一致：
+
+```json
+{
+  "version": "2.1.2",
+  "update": true,
+  "size_bytes": 96468992,
+  "url": "https://cdn.example.com/qsm_2.1.2.zip",
+  "parts": ["qsm_2.1.2.zip.001", "qsm_2.1.2.zip.002"],
+  "part_sha256": ["<64位hex>", "<64位hex>"],
+  "sha256": "<64位hex>",
+  "force_update": false,
+  "min_version": "2.0.0",
+  "store_url": "https://example.com/store",
+  "release_date": "2026-12-09",
+  "changelog": ["修复下载超时问题", "新增必要库检测"],
+  "required_libs": [
+    { "id": "webview2", "sha256": "<64位hex>", "min_version": "100.0.0.0" },
+    { "id": "redis", "url": "https://example.test/redis", "name": "Redis" }
+  ]
+}
+```
+
+多下载前缀时首个写 `version.json`，其余写 `version_2.json`…，与客户端 `manifest_url` 数组一一对应。
 
 ## 典型应用示例
 

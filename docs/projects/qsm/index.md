@@ -201,6 +201,24 @@ SSE 接口以 `data: <JSON>` 事件流推送进度，以 `data: [DONE]` 结束�
 - **独立启动服务**：Windows 直接 `py -3.14 src-modular\app.py`；Linux 部署见仓库内《Linux启动服务.md》
 - **客户端打包**：`npm run build:tauri`（先经 `node scripts/clean-dist.js` 清理前端产物）；安装包模板在 `inno-build/Main.iss`（Inno Setup 6.7.3，默认 x64，WebView2 检测 / 打包可开关）。安装器只清理卸载旧服务，不再随包部署后端
 
+### 示例与模板
+
+```bash
+# 后端独立构建（musicdl-server 仓库内执行）
+py -3.14 src-modular/build.py --smoke   # 冒烟构建，验证打包链路
+py -3.14 src-modular/build.py           # 正式产出 dist/qsm-server.exe
+
+# 注册为 Windows 服务（管理员终端，nssm.exe 与 qsm-server.exe 放同目录）
+install.bat                             # 安装：开机自启 + 崩溃重启 + 日志重定向
+uninstall.bat                           # 卸载
+
+# 源码直接启动（默认端口 52341，可改）
+set BACKEND_PORT=52341 && py -3.14 src-modular\app.py
+
+# 客户端安装包构建（qsm 仓库根）
+npm run build:tauri                     # 内部先执行 node scripts/clean-dist.js
+```
+
 ## 常见问题
 
 <div class="faq">

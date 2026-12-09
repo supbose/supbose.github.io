@@ -112,6 +112,25 @@ qsPlayer 拆分为 6 个独立 exe，放在同一目录即可自动协作：
 - **分发布局**：6 个 exe 与 `fonts/` 放主目录；`libmpv-2.dll`、`vulkan-1.dll`、`d3dcompiler_47.dll` 等 mpv/ffmpeg 运行时放 `bin/` 子目录，相对位置不能改
 - **发布打包**：`npm run package`（`scripts/package_release.py`）按白名单收集文件并校验 `bin/` 内 DLL 齐全；不要直接压缩整个 `dist/` 目录
 
+### 示例与目录模板
+
+```bash
+qsPlayer.exe "D:\Media\影片.mkv"            # 命令行直接打开
+qsTranscode.exe --add="D:\Media\a.mp4"      # 冷启动转码工具并加入待转列表
+qsCut.exe --add="D:\Media\a.mp4"            # 冷启动裁剪工具
+npm run package                             # 按白名单生成分发包
+```
+
+分发目录结构（相对位置不可变）：
+
+```text
+qsPlayer 分发目录/
+├── qsPlayer.exe  qsTranscode.exe  qsCut.exe
+├── qsVault.exe   qsVaultList.exe  qsTray.exe
+├── fonts/                    # HarmonyOS Sans 字体（ttf）
+└── bin/                      # libmpv-2.dll、vulkan-1.dll、d3dcompiler_47.dll 等
+```
+
 ## 典型应用示例
 
 场景一：播放 H.265 / 部分 MKV 等播放器内核不支持的格式时，点失败提示中的「本地转码后播放」，qsPlayer 用内置 ffmpeg 先转成兼容格式（如 H264 + MP4）再自动播放。

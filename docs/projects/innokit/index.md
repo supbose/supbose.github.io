@@ -112,6 +112,45 @@ innokit 本体即打包工具：`release/inno-build-gui.exe` 图形配置台，�
 - 排查安装问题：产物加 `/LOG=install-debug.log` 参数运行
 - 多项目：配置台支持切换 / 另存为 / 重命名 / 删除项目（`profiles/` 目录）；旧版 Python 脚本因配置路径已迁移不再可用
 
+### 配置模板（build.json）
+
+```json
+{
+  "version": "1.1.6",
+  "guid": "{85D77D5C-5A80-4523-843A-5A434100DFB8}",
+  "app": {
+    "name": "myapp",
+    "nameZh": "我的应用",
+    "exeName": "myapp.exe",
+    "publisher": "supbose",
+    "publisherUrl": "https://example.com/",
+    "copyrightYear": "2026",
+    "iconFile": ".\\resource\\icon.ico",
+    "licenseUrl": "https://example.com/license",
+    "clientExeName": "myapp.exe",
+    "sourceMain": "E:\\build\\myapp.exe"
+  },
+  "switches": {
+    "x64Build": true,
+    "UninstallBefore": true,
+    "RegisteAssociations": false,
+    "PortableBuild": false,
+    "OnlyInstallNewVersion": false
+  },
+  "extraSources": [
+    { "path": "D:\\build\\readme.txt", "dest": "doc", "recursive": false },
+    { "path": "D:\\build\\plugins", "dest": "plugins", "recursive": true }
+  ],
+  "compilerPath": ""
+}
+```
+
+排查安装问题时给产物加日志参数：
+
+```bat
+myapp_1.1.6.exe /LOG=install-debug.log
+```
+
 ## 典型应用示例
 
 场景一：为「音乐聚合」客户端出包——把 nameZh 设为「音乐聚合」、version 设为 1.1.6、sourceMain 指向 qsmlauncherclient.exe，勾选「安装前清理旧版」，点「开始打包」得到 launcherclient_1.1.6.exe，升级安装时自动清理旧目录。

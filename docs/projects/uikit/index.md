@@ -101,6 +101,37 @@ ui-kit 本体是纯 Rust 组件库（基于 egui / eframe 0.37），无独立可
 
 具体组件清单与调用示例以仓库 README 与源码文档注释为准。
 
+### 集成示例
+
+```toml
+# Cargo.toml —— crate 名 egui_ui_kit，统一入口 kit 模块
+[dependencies]
+egui-ui-kit = "0.0.1"
+# 或 git = "https://cnb.cool/supbose/rust/egui-ui-kit" / path = "../egui-ui-kit"
+```
+
+```rust
+// 1. 启动时安装主题（只做一次）
+eframe::run_native("my-app", options, Box::new(|cc| {
+    kit::install(&cc.egui_ctx);          // 令牌 + 全局样式 + 控件四态
+    Ok(Box::new(App::default()))
+}));
+
+// 2. 0.37 的入口是 App::ui，CentralPanel 必须最后
+impl eframe::App for App {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::CentralPanel::default().show(ui, |ui| {
+            use egui_ui_kit::kit::{button::{button, Kind}, card, input, tabs, toast};
+            if button(ui, Kind::Primary, "保存").clicked() { /* ... */ }
+            input::switch_row(ui, "桌面通知", "任务结束时弹出提示", &mut notify);
+            if tabs::tabs(ui, &mut tab, &["全部", "进行中", "已完成"]) { /* ... */ }
+        });
+    }
+}
+```
+
+主题换肤只改 `src/kit/theme.rs` 的令牌；内置十二节气 × 明暗共 24 套预设（`kit::season`）可运行时切换。按需编译：每个组件对应一个 Cargo feature，默认 `full`。
+
 ## 典型应用示例
 
 场景一：超大表格——用 `table_virtual(ui, &columns, total_rows, viewport_h, ...)` 只构建视口行，10 万行与 100 行成本相当。

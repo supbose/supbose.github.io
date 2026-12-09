@@ -94,6 +94,48 @@ NavPanel 是一款自托管的导航面板应用（FastAPI + SQLite）。你可�
 - **容器部署**：仓库自带 `Dockerfile` + `docker-compose.yml`，宿主机端口由 `NAVPANEL_PORT` 控制
 - **配置**：全部走环境变量 / `.env`（`NAVPANEL_*` 系列：管理员、`SECRET_KEY`、数据库、Redis、访客模式、反代信任、HSTS、日志轮转等）
 
+### 示例与模板
+
+```bash
+# 一键安装 / 升级（可重复执行）
+sudo bash deploy/install.sh --port 8080 --data-dir /data/navpanel
+
+# 生产启动（自带产物同步校验）
+python scripts/serve_html.py --host 0.0.0.0 --port 8000
+
+# 数据导入：先预览再写库
+python scripts/import_navpanel.py ./export --dry-run
+python scripts/import_navpanel.py ./export
+
+# 手动跑一次备份
+sudo -u navpanel /opt/navpanel/.venv/bin/python /opt/navpanel/scripts/auto_backup.py --keep 14
+```
+
+`.env` 关键项模板（完整清单见仓库 `.env.example`，全部有默认值）：
+
+```ini
+NAVPANEL_ADMIN_USERNAME=admin
+NAVPANEL_ADMIN_PASSWORD=            # 留空自动生成，写入 data/initial_admin_password.txt
+NAVPANEL_SECRET_KEY=                # 生产建议固定写死，避免换目录后 token 全失效
+NAVPANEL_DATA_DIR=./data
+# NAVPANEL_DATABASE_URL=postgresql+psycopg://user:pass@127.0.0.1:5432/navpanel
+# NAVPANEL_REDIS_URL=redis://127.0.0.1:6379/0
+NAVPANEL_ALLOW_PRIVATE_ICONS=0      # SSRF 总开关，保持 0
+# NAVPANEL_TRUST_PROXY_HEADERS=1    # 仅反代后开启
+# NAVPANEL_TRUSTED_PROXY_IPS=127.0.0.1,::1
+```
+
+导入 JSON 模板（一个文件对应一个分组，同组内 URL 相同的卡片自动跳过）：
+
+```json
+{
+  "group": "常用",
+  "items": [
+    { "title": "GitHub", "url": "https://github.com", "description": "", "icon": "https://.../icon.svg" }
+  ]
+}
+```
+
 ## 典型应用示例
 
 场景一：管理员建分组、加卡片并一键抓取 favicon → 在「面板设置 → 访客」开启访客访问，得到只读分享面板 → 公开面板不会输出卡片的内网地址，也不会展示标记「仅登录」的分组与卡片。

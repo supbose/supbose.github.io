@@ -129,6 +129,32 @@ rbump --show-config  # 查看合并后的配置
 
 九种升级类型：`major / minor / patch / next / pre-patch / pre-minor / pre-major / as-is / conventional`；Git 自动 commit + tag（`v{ver}` 或 `{name}@{ver}`）+ 推送，CHANGELOG 按 conventional commit 解析并分组。
 
+### 配置模板（.rbump.config.toml）
+
+```toml
+[packagePaths]
+default = "package.json"
+cli = "packages/cli/package.json"
+core = "packages/core/package.json"
+
+[git]
+tagPrefix = "v"        # monorepo 逐包 tag 为 {name}@{ver}
+push = true
+changelog = true
+
+[publish]
+command = "pnpm publish --access public --no-git-checks"
+```
+
+### 典型工作流示例
+
+```bash
+rbump -d patch                 # 先 dry-run 预览将做的 commit/tag/发布
+rbump patch                    # 正式执行：改版本 → commit → tag v1.2.4 → push → 生成 CHANGELOG
+rbump all minor                # Monorepo 全量升小版本
+rbump --show-config            # 排查配置合并结果
+```
+
 ## 典型应用示例
 
 场景一（Monorepo 发版）：在根目录配置 [packagePaths]（default / cli / lib）、[git]（tagPrefix = "v"、push = true、changelog = true）与 [publish] 命令，先执行 `rbump all minor -d` 预览，确认后执行 `rbump all minor`：批量升级版本、按 conventional commit 生成 CHANGELOG、自动 commit、打 v 标签并推送。
