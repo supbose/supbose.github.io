@@ -142,7 +142,7 @@ onMounted(() => {
     <template #layout-bottom>
       <footer class="gp-footer">
         <div class="gp-foot-line">
-          <span>© projects <span class="gp-foot-ver">{{ versionLabel }}</span></span>
+          <span>© {{ site.author }} &nbsp;·&nbsp; {{ site.name }}&nbsp;<span class="gp-foot-ver">{{ versionLabel }}</span></span>
           <span class="gp-foot-sep">·</span>
           <a v-if="site.icp" class="gp-link" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
           <span v-if="site.police" class="gp-foot-sep">·</span>
