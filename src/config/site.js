@@ -4,7 +4,8 @@
 
 // 站点级信息（version 由 vite.config.js 从根目录 package.json 注入）
 export const site = {
-  name: 'supbose',
+  author: 'supbose',
+  name: 'projects',
   version: __APP_VERSION__,
   // ICP 备案号，留空则不显示
   icp: '蜀ICP备12005073号-3',

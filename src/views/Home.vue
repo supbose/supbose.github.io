@@ -53,7 +53,7 @@ const scenes = projects.map(p => ({ icon: p.icon, title: p.fullName, desc: p.des
       <!-- Hero -->
       <section class="hero fade-up">
         <div class="hero-meta mono">
-          <span>// supbose / home</span>
+          <span>// projects / home</span>
           <span class="dot">·</span>
           <span class="count">{{ projects.length }} projects</span>
           <span class="dot">·</span>

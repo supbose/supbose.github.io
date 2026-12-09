@@ -8,7 +8,7 @@ const router = useRouter()
 <template>
   <div class="gallery-page fade-up">
     <div class="g-hero">
-      <div class="g-meta mono"><span>//</span> <span>supbose / gallery</span> <span class="sep">·</span> <span>{{ projects.length }} projects</span></div>
+      <div class="g-meta mono"><span>//</span> <span>projects / gallery</span> <span class="sep">·</span> <span>{{ projects.length }} projects</span></div>
       <h1 class="g-title">Project Index</h1>
       <p class="g-sub">8 个工具集合 · 桌面端 / Web / 移动端 / CLI</p>
     </div>

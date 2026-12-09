@@ -90,9 +90,9 @@ const isActive = (path) => {
 }
 
 const barTitle = computed(() => {
-  if (route.path === '/') return '// supbose / home'
+  if (route.path === '/') return '// projects / home'
   const match = route.path.match(/^\/([^/]+)/)
-  return match ? `// supbose / ${match[1]}` : '// supbose'
+  return match ? `// projects / ${match[1]}` : '// projects'
 })
 </script>
 
@@ -153,7 +153,7 @@ const barTitle = computed(() => {
     <RegionPrompt />
 
     <footer class="site-footer">
-      <span class="mono">© {{ site.name }} &nbsp;·&nbsp; home {{ site.version }}</span>
+      <span class="mono">© {{ site.author }} &nbsp;·&nbsp; {{ site.name }} {{ site.version }}</span>
       <a v-if="site.icp" class="icp-link mono" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
       <a v-if="site.police" class="icp-link mono" :href="policeUrl" target="_blank" rel="noopener">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

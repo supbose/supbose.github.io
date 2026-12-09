@@ -19,7 +19,7 @@ const filtered = computed(() => projects.filter(p => !kw.value || (p.name + p.fu
         <div class="hero-content">
           <div class="mono hero-meta">
             <span class="dot">●</span>
-            <span>// supbose / home</span>
+            <span>// projects / home</span>
             <span class="sep">·</span>
             <span class="count">{{ projects.length }} projects</span>
           </div>
@@ -41,10 +41,10 @@ const filtered = computed(() => projects.filter(p => !kw.value || (p.name + p.fu
           <div class="deco-code mono">
             <div class="deco-head">
               <span class="deco-dot r"></span><span class="deco-dot y"></span><span class="deco-dot g"></span>
-              <span class="deco-title">user@home: ~/supbose</span>
+              <span class="deco-title">user@home: ~/projects</span>
             </div>
             <div class="deco-body">
-              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/supbose</span> $ <span class="cmd">ls</span> <span class="arg">./projects</span></div>
+              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/projects</span> $ <span class="cmd">ls</span> <span class="arg">./projects</span></div>
               <div class="deco-line"><span class="dim">qsm</span>          <span class="accent">🎵 聚合音乐</span>       <span class="dim">[Tauri]</span></div>
               <div class="deco-line"><span class="dim">launcher</span>     <span class="accent">🚀 通用启动器</span>     <span class="dim">[Rust]</span></div>
               <div class="deco-line"><span class="dim">qsPlayer</span>     <span class="accent">🎬 音视频播放器</span>   <span class="dim">[Rust]</span></div>
@@ -54,16 +54,16 @@ const filtered = computed(() => projects.filter(p => !kw.value || (p.name + p.fu
               <div class="deco-line"><span class="dim">rbump</span>        <span class="accent">🔢 版本管理</span>       <span class="dim">[Rust]</span></div>
               <div class="deco-line"><span class="dim">ui-kit</span>       <span class="accent">🧩 UI 组件库</span>      <span class="dim">[egui]</span></div>
               <div class="deco-line sep">—</div>
-              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/supbose</span> $ <span class="cmd">cat</span> <span class="arg">features/qsm.md</span></div>
+              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/projects</span> $ <span class="cmd">cat</span> <span class="arg">features/qsm.md</span></div>
               <div class="deco-line comment"># 聚合音乐 · 核心功能</div>
               <div class="deco-line">✓ <span class="str">多音源聚合搜索</span>  跨平台即时返回</div>
               <div class="deco-line">✓ <span class="str">歌单解析 & 测速</span>  自动匹配最优源</div>
               <div class="deco-line">✓ <span class="str">批量下载 / 收藏</span>    支持 FLAC · MP3</div>
               <div class="deco-line">✓ <span class="str">桌面端 Tauri</span>       Win · macOS · Linux</div>
               <div class="deco-line sep">—</div>
-              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/supbose</span> $ <span class="cmd">npm</span> <span class="arg">run dev</span></div>
+              <div class="deco-line"><span class="prompt">user@home</span>:<span class="path">~/projects</span> $ <span class="cmd">npm</span> <span class="arg">run dev</span></div>
               <div class="deco-line ok">✓ vite ready · http://localhost:5173</div>
-              <div class="deco-line blink"><span class="prompt">user@home</span>:<span class="path">~/supbose</span> $ <span class="cursor">▊</span></div>
+              <div class="deco-line blink"><span class="prompt">user@home</span>:<span class="path">~/projects</span> $ <span class="cursor">▊</span></div>
             </div>
           </div>
         </div>

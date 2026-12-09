@@ -18,7 +18,7 @@ const filteredProjects = computed(() => {
       <div class="sider-brand">
         <span class="dot">●</span>
         <div class="brand-text">
-          <div class="brand-logo mono">supbose</div>
+          <div class="brand-logo mono">projects</div>
           <div class="brand-sub mono">home / v0.1</div>
         </div>
       </div>
@@ -43,7 +43,7 @@ const filteredProjects = computed(() => {
       </nav>
 
       <div class="sider-foot mono">
-        <span>© supbose</span>
+        <span>© projects</span>
       </div>
     </aside>
 
@@ -51,7 +51,7 @@ const filteredProjects = computed(() => {
     <main class="sider-main">
       <div class="main-header">
         <div class="mono breadcrumb">
-          <span>// supbose</span>
+          <span>// projects</span>
           <span class="sep">›</span>
           <span>projects</span>
           <span class="sep">›</span>
