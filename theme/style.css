@@ -986,3 +986,202 @@ html:has(.Layout.home-bento) .gp-footer {
 .VPDoc.has-aside .content-container {
   max-width: 940px !important;
 }
+
+/* ============================================================
+   详情页工业控制台皮肤（全站通用，原生 markdown）
+   - 定稿：详情页-方案A-B布局.html（工业电青三栏）
+   - 作用域：.Layout:not(.home-bento) —— 排除首页，覆盖全部总览/子页/依赖页
+   - 只美化 VitePress 原生 DOM（VPSidebar / VPDocAside outline / vp-doc h2），
+     正文仍是 markdown，内容跟随各页 frontmatter 与 config.sidebar 自动生成
+   - 桌面 ≥960px 常驻三栏；窄屏回落原生抽屉，不破坏移动端
+   ============================================================ */
+
+/* ---------- 左：文档树卡片 + // DOC TREE 头 + 菱形节点 ---------- */
+/* 顶栏以下、侧栏加卡片描边；保留原生 fixed 定位与滚动 */
+@media (min-width: 960px) {
+  .Layout:not(.home-bento) .VPSidebar {
+    background: var(--bg-elev) !important;
+    border-right: 1px solid var(--border) !important;
+  }
+  /* 卡片头：// DOC TREE（贴在 curtain 下方，导航区） */
+  .Layout:not(.home-bento) .VPSidebar .curtain::after {
+    content: "// DOC TREE";
+    position: absolute;
+    left: 32px;
+    bottom: 6px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  /* 一级分组标题：电青箭头前缀、字距 */
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-0 > .item > .text {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 11px !important;
+    letter-spacing: 0.12em;
+    color: var(--text-dim) !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-0 > .item > .text::before {
+    content: "▾ ";
+    color: var(--accent);
+  }
+  /* 二级条目：菱形节点（替换原生圆点）+ hover/active 电青 */
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1 .item .indicator,
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1 .item::before {
+    border-radius: 0 !important;
+    transform: rotate(45deg) !important;
+    width: 5px !important;
+    height: 5px !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1.is-active > .item a,
+  .Layout:not(.home-bento) .VPSidebar .VPSidebarItem.level-1.is-active > .item .text {
+    color: var(--accent) !important;
+    font-weight: 500;
+  }
+}
+
+/* ---------- 右：本页目录 // ON THIS PAGE + 01.. 编号 + 高亮 ---------- */
+/* 标题改造：原文 "On this page" 缩小隐藏，伪元素重建工业标题 */
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-title {
+  font-size: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 10px !important;
+  height: auto !important;
+}
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-title::before {
+  content: "// ON THIS PAGE";
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+/* 目录列表：自动编号 01 02 .. */
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root {
+  counter-reset: docsec;
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li {
+  counter-increment: docsec;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link {
+  font-family: "Cascadia Code", "Inter", sans-serif;
+  font-size: 11.5px !important;
+  border-left: 2px solid transparent !important;
+  padding: 7px 10px !important;
+  border-radius: 0 4px 4px 0;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link::before {
+  content: "0" counter(docsec);
+  font-size: 10px;
+  color: var(--text-mute);
+  margin-right: 9px;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link.active {
+  color: var(--accent) !important;
+  border-left-color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem.root > li > a.outline-link.active::before {
+  color: var(--accent);
+}
+
+/* ---------- 正文 h2：01 编号 + 等宽小标题 + 下边框 ---------- */
+.Layout:not(.home-bento) .vp-doc {
+  counter-reset: bodysec;
+}
+.Layout:not(.home-bento) .vp-doc h2 {
+  counter-increment: bodysec;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px !important;
+  letter-spacing: 0.14em;
+  font-weight: 500 !important;
+  color: var(--text-dim) !important;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 44px !important;
+}
+.Layout:not(.home-bento) .vp-doc h2::before {
+  content: "0" counter(bodysec);
+  color: var(--accent);
+  margin-right: 12px;
+}
+/* h2 里的锚点图标不参与编号视觉 */
+.Layout:not(.home-bento) .vp-doc h2 .header-anchor {
+  color: var(--text-mute);
+}
+
+/* ---------- 正文提示框（::: tip / ::: warning）工业皮肤 ---------- */
+.Layout:not(.home-bento) .vp-doc .custom-block.tip,
+.Layout:not(.home-bento) .vp-doc .custom-block.warning {
+  border-left: 2px solid var(--accent);
+  background: var(--accent-dim);
+  border-radius: 0 4px 4px 0;
+}
+.Layout:not(.home-bento) .vp-doc .custom-block.tip .custom-block-title,
+.Layout:not(.home-bento) .vp-doc .custom-block.warning .custom-block-title {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* ---------- Hero 头部卡片：微调对齐定稿（仅总览页 .detail-page）---------- */
+.Layout:not(.home-bento) .detail-header {
+  border-color: var(--border-strong) !important;
+}
+.Layout:not(.home-bento) .detail-header .header-icon {
+  width: 72px !important;
+  height: 72px !important;
+  border-color: var(--border-strong) !important;
+}
+.Layout:not(.home-bento) .detail-header .header-icon .icon-img {
+  width: 40px !important;
+  height: 40px !important;
+}
+.Layout:not(.home-bento) .detail-header .header-title {
+  font-size: clamp(30px, 4vw, 44px) !important;
+  letter-spacing: -0.035em !important;
+}
+.Layout:not(.home-bento) .detail-header .header-meta {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+}
+@media (max-width: 720px) {
+  .Layout:not(.home-bento) .detail-header .header-meta {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ---------- 修正：隐藏右目录原生 marker（» 指示条）---------- */
+.Layout:not(.home-bento) .VPDocAsideOutline .outline-marker {
+  display: none !important;
+}
+
+/* ---------- 修正：// DOC TREE 贴到侧栏导航顶部（原 curtain::after 定位偏低会串到顶栏）---------- */
+@media (min-width: 960px) {
+  .Layout:not(.home-bento) .VPSidebar .curtain::after {
+    content: none !important;
+  }
+  .Layout:not(.home-bento) .VPSidebar .nav::before {
+    content: "// DOC TREE";
+    display: block;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    padding: 10px 32px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+}
+
+/* ---------- 修正：清除全局 ul>li::before(›) 对 VitePress 目录 li 的误伤 ---------- */
+.Layout:not(.home-bento) ul.VPDocOutlineItem > li::before {
+  content: none !important;
+}
+.Layout:not(.home-bento) ul.VPDocOutlineItem > li {
+  padding-left: 0 !important;
+}
