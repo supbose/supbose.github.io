@@ -14,6 +14,12 @@
 
 
 
+
+## [1.0.2-beta.0] - 2026-12-09
+### 🚀 新增功能
+
+- [55669cf](/-/commit/55669cfb5553bbf697b158a1876fd796883750c8) 新增(docs): 首页改版为 Bento 网格布局并添加分类导航 (.workbuddy/memory/2026-12-09.md, design-previews/方案A-工业控制台.html, design-previews/方案B-编辑式作品集.html, design-previews/方案C-Bento网格.html, docs/.vitepress/config.mjs, docs/.vitepress/theme/Layout.vue, docs/.vitepress/theme/components/HomeContent.vue, docs/.vitepress/theme/data/ui-state.js, docs/.vitepress/theme/style.css, docs/index.md)
+
 ## [1.0.1] - 2026-12-09
 ### 🚀 新增功能
 
