@@ -28,6 +28,12 @@
 
 
 
+
+## [1.0.12-beta.0] - 2026-12-10
+### ♻️ 代码重构
+
+- [c77a079](/-/commit/c77a0797c5172892629eb7db3a3e72423d3e53e4) 重构(theme): 主题目录独立到根 theme/ 并以薄入口转发 (.workbuddy/memory/2026-12-10.md, docs/.vitepress/config.mjs, docs/.vitepress/theme/index.js, theme/Layout.vue, theme/components/HomeContent.vue, theme/components/ProjectHeader.vue, theme/components/ProjectIcon.vue, theme/components/RegionPrompt.vue, theme/data/projects.js, theme/data/site.js, theme/data/ui-state.js, theme/index.js, theme/style.css)
+
 ## [1.0.11] - 2026-12-09
 ### 📝 文档更新
 
