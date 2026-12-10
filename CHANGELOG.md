@@ -45,6 +45,12 @@
 
 
 
+
+## [1.0.16-beta.0] - 2026-12-10
+### 🚀 新增功能
+
+- [4c970bd](/-/commit/4c970bd8287c0ac0e7d7efe829096a303d9ddada) 新增(theme): 首页新增竖排草书诗词动画效果 (.workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue, theme/fonts/verse-calligraphy.woff2)
+
 ## [1.0.15] - 2026-12-10
 ### 🩹 修复 Bug
 
