@@ -37,6 +37,16 @@
 
 
 
+
+## [1.0.13] - 2026-12-10
+### ♻️ 代码重构
+
+- [f61afce](/-/commit/f61afce139de25d3f1d5d1979cb594640aa68d56) 重构(theme): 迁移主题从 Less 到 SCSS 并更新相关配置 (.cnb.yml, .gitignore, .workbuddy/memory/2026-12-10.md, docs/.vitepress/config.mjs, docs/.vitepress/theme/index.js, package-lock.json.bak, package.json, theme.old/Layout.vue, theme.old/components/HomeContent.vue, theme.old/components/ProjectHeader.vue, theme.old/components/ProjectIcon.vue, theme.old/components/RegionPrompt.vue, theme.old/data/projects.js, theme.old/data/site.js, theme.old/data/ui-state.js, theme.old/index.js, theme.old/style.css, theme.old/style.css.before-template, theme.old/style.css.detail-skin.bak, theme/Layout.vue, theme/components/DocLayout.vue, theme/components/DocToc.vue, theme/components/DocTree.vue, theme/components/HomeContent.vue, theme/components/ProjectHeader.vue, theme/components/RegionPrompt.vue, theme/data/projects.js, theme/index.js, theme/src/00-tokens.scss, theme/src/01-base.scss, theme/src/02-code.scss, theme/src/03-layout.scss, theme/src/04-doc.scss, theme/src/05-vp-overrides.scss, theme/src/06-components.scss, theme/src/07-doc-page.scss, theme/src/08-final.scss, theme/src/theme.scss, theme2/components/ProjectHeader.vue, theme2/style.less)
+
+### 🔧 工具变更
+
+- [679cbb9](/-/commit/679cbb957e8119dc4b23b1f5867b9564a91bb849) 工具(.gitignore): 更新 .gitignore 忽略 package-lock.json.bak (.gitignore, package-lock.json.bak)
+
 ## [1.0.12-beta.8] - 2026-12-10
 ### 🚀 新增功能
 
