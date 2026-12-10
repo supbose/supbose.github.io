@@ -1,30 +1,47 @@
 /* 05-vp-overrides.scss — split from style.less (orig 806-904) */
+
+// 浅色主题颜色单一数据源（SCSS 基础色 + rgba 派生 + @each 展开）
+// 顺序即编译产物顺序，与历史保持一致以确保样式零变化
+$c-light-accent: #0e7490;
+$c-light-warn: #d97706;
+$c-light-err: #dc2626;
+
+$colors-light: (
+  '基底：冷白 + 细微暖调，避免刺眼纯白': (
+    bg: #f3f4f5,
+    bg-elev: #ffffff,
+    bg-elev-2: #fafbfc,
+    bg-hover: #e9ecef
+  ),
+  '边框': (
+    border: #e0e2e5,
+    border-strong: #cdd1d6
+  ),
+  '文字（深灰而非纯黑，工业感延续）；mute 调到 4.57:1 以满足 WCAG AA': (
+    text: #0f1114,
+    text-dim: #555a61,
+    text-mute: #66707c
+  ),
+  '强调色：电青调深到 4.87:1 以满足 WCAG AA（dim/glow 为同色派生，同步更新）': (
+    accent: $c-light-accent,
+    accent-dim: rgba($c-light-accent, 0.1),
+    accent-glow: rgba($c-light-accent, 0.28)
+  ),
+  '状态色略调深以保证对比度': (
+    ok: #16a34a,
+    warn: $c-light-warn,
+    err: $c-light-err
+  )
+);
+
 /* —— 浅色主题覆盖（保持工业感，不做纯白苹果风） —— */
 html[data-theme="light"] {
-  /* 基底：冷白 + 细微暖调，避免刺眼纯白 */
-  --bg: #f3f4f5;
-  --bg-elev: #ffffff;
-  --bg-elev-2: #fafbfc;
-  --bg-hover: #e9ecef;
-
-  /* 边框 */
-  --border: #e0e2e5;
-  --border-strong: #cdd1d6;
-
-  /* 文字（深灰而非纯黑，工业感延续）；mute 调到 4.57:1 以满足 WCAG AA */
-  --text: #0f1114;
-  --text-dim: #555a61;
-  --text-mute: #66707c;
-
-  /* 强调色：电青调深到 4.87:1 以满足 WCAG AA（dim/glow 为同色派生，同步更新） */
-  --accent: #0e7490;
-  --accent-dim: rgba(14, 116, 144, 0.1);
-  --accent-glow: rgba(14, 116, 144, 0.28);
-
-  /* 状态色略调深以保证对比度 */
-  --ok: #16a34a;
-  --warn: #d97706;
-  --err: #dc2626;
+  @each $group, $items in $colors-light {
+    /* #{$group} */
+    @each $name, $value in $items {
+      --#{$name}: #{$value};
+    }
+  }
 }
 
 :is(html[data-theme="light"], html[data-theme="warm"]) .glass-bar {
@@ -97,4 +114,3 @@ body::before {
 }
 /* 顶栏品牌 projects. 的圆点（siteTitle 走 v-html，需全局样式） */
 .gp-dot { color: var(--accent); }
-

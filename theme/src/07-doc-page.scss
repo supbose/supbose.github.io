@@ -6,6 +6,11 @@
       本段只放全站共用部分：顶栏、页脚与 markdown 正文样式块。
    ============================================================ */
 
+/* 等宽字体栈在正文中重复出现，抽为 SCSS mixin 单一维护 */
+@mixin mono-font {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+}
+
 /* 顶栏：模版 .nav 的下边框 */
 .VPNavBar {
   border-bottom: 1px solid var(--border);
@@ -35,12 +40,13 @@ html:has(.doc-page) .gp-footer {
   justify-content: space-between;
   gap: var(--sp-6) 24px;
   text-align: left;
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  @include mono-font;
   font-size: var(--fs-2xs);
   color: var(--text-mute);
-}
-html:has(.doc-page) .gp-footer .gp-foot-line {
-  justify-content: flex-start;
+
+  .gp-foot-line {
+    justify-content: flex-start;
+  }
 }
 
 /* ============================================================
@@ -56,358 +62,379 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   font-size: var(--fs-md-2);
   line-height: 1.9;
   color: var(--text-dim);
-}
-.doc-main .vp-doc > :first-child {
-  margin-top: 0;
-}
 
-/* ① 分节标题：等宽小字 + 01 编号 + 下边框（模版 .sec-head） */
+  > :first-child {
+    margin-top: 0;
+  }
 
-.doc-main .vp-doc {
+  /* ① 分节标题：等宽小字 + 01 编号 + 下边框（模版 .sec-head） */
   h2 {
-  counter-increment: bodysec;
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-12);
-  margin: var(--sp-44) 0 18px;
-  padding: 0 0 11px;
-  border-top: 0;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-base);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-  color: var(--text);
-  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
+    counter-increment: bodysec;
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-12);
+    margin: var(--sp-44) 0 18px;
+    padding: 0 0 11px;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+    @include mono-font;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    color: var(--text);
+    scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
+
+    &::before {
+      content: counter(bodysec, decimal-leading-zero);
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-anchor {
+      top: auto;
+      margin-left: 0;
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+    }
   }
-  h2::before {
-  content: counter(bodysec, decimal-leading-zero);
-  font-size: var(--fs-sm);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  }
+
   h3 {
-  margin: var(--sp-30) 0 10px;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0;
-  color: var(--text);
-  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
+    margin: var(--sp-30) 0 10px;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--text);
+    scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
+
+    .header-anchor {
+      top: auto;
+      margin-left: 0;
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+    }
   }
+
   h4 {
-  margin: var(--sp-22) 0 8px;
-  font-size: var(--fs-md-2);
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--text);
+    margin: var(--sp-22) 0 8px;
+    font-size: var(--fs-md-2);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text);
+
+    .header-anchor {
+      top: auto;
+      margin-left: 0;
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+    }
   }
-}
-.doc-main .vp-doc h2 .header-anchor,
-.doc-main .vp-doc h3 .header-anchor,
-.doc-main .vp-doc h4 .header-anchor {
-  top: auto;
-  margin-left: 0;
-  font-size: var(--fs-3xs);
-  color: var(--text-mute);
-}
 
-/* ② 段落与强调（模版 .prose） */
-
-.doc-main .vp-doc {
+  /* ② 段落与强调（模版 .prose） */
   p {
-  margin: var(--sp-12) 0;
-  font-size: var(--fs-md-2);
-  line-height: 1.9;
-  color: var(--text-dim);
+    margin: var(--sp-12) 0;
+    font-size: var(--fs-md-2);
+    line-height: 1.9;
+    color: var(--text-dim);
   }
+
   strong {
-  color: var(--text);
-  font-weight: 600;
+    color: var(--text);
+    font-weight: 600;
   }
+
   a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity 0.15s;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 0.82;
+    }
+
+    > code {
+      color: var(--accent);
+    }
   }
-  a:hover {
-  opacity: 0.82;
-  }
+
   hr {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: var(--sp-28) 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: var(--sp-28) 0;
   }
-}
 
-/* ③ 行内代码：电青芯片（模版 .prose code） */
-
-.doc-main .vp-doc {
+  /* ③ 行内代码：电青芯片（模版 .prose code） */
   :not(pre) > code {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-sm);
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: var(--sp-1) 5px;
-  white-space: nowrap;
+    @include mono-font;
+    font-size: var(--fs-sm);
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: var(--sp-1) 5px;
+    white-space: nowrap;
   }
-  a > code {
-  color: var(--accent);
-  }
-}
 
-/* ④ 列表：菱形节点，正文灰、强调白 */
-.doc-main .vp-doc ul,
-.doc-main .vp-doc ol {
-  margin: var(--sp-12) 0;
-  padding-left: 1.25rem;
-}
-
-.doc-main .vp-doc {
-  ul {
-  list-style: none;
-  }
-  li {
-  position: relative;
-  margin: var(--sp-6) 0;
-  padding-left: 14px;
-  font-size: var(--fs-md-2);
-  line-height: 1.85;
-  color: var(--text-dim);
-  }
-}
-
-.doc-main .vp-doc {
-  li > p {
-  margin: var(--sp-4) 0;
-  }
-  ul > li::before {
-  content: "";
-  position: absolute;
-  top: 0.82em;
-  left: 1px;
-  width: 5px;
-  height: 5px;
-  border: 1px solid var(--text-mute);
-  border-radius: 0;
-  background: transparent;
-  transform: rotate(45deg);
-  }
-  ul > li:hover::before {
-  border-color: var(--accent);
-  }
+  /* ④ 列表：菱形节点，正文灰、强调白 */
+  ul,
   ol {
-  list-style: decimal;
-  padding-left: 1.6rem;
+    margin: var(--sp-12) 0;
+    padding-left: 1.25rem;
   }
-  ol > li {
-  padding-left: 4px;
-  }
-  ol > li::before {
-  content: none;
-  }
-  ol > li::marker {
-  color: var(--accent);
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-xs);
-  }
-}
-.doc-main .vp-doc li > ul,
-.doc-main .vp-doc li > ol {
-  margin: var(--sp-6) 0 0;
-}
 
-/* ⑤ 表格：工业描边卡片 + 等宽小表头 */
+  ul {
+    list-style: none;
+  }
 
-.doc-main .vp-doc {
+  li {
+    position: relative;
+    margin: var(--sp-6) 0;
+    padding-left: 14px;
+    font-size: var(--fs-md-2);
+    line-height: 1.85;
+    color: var(--text-dim);
+
+    > p {
+      margin: var(--sp-4) 0;
+    }
+
+    > ul,
+    > ol {
+      margin: var(--sp-6) 0 0;
+    }
+  }
+
+  ul > li {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.82em;
+      left: 1px;
+      width: 5px;
+      height: 5px;
+      border: 1px solid var(--text-mute);
+      border-radius: 0;
+      background: transparent;
+      transform: rotate(45deg);
+    }
+
+    &:hover::before {
+      border-color: var(--accent);
+    }
+  }
+
+  ol {
+    list-style: decimal;
+    padding-left: 1.6rem;
+
+    > li {
+      padding-left: 4px;
+
+      &::before {
+        content: none;
+      }
+
+      &::marker {
+        color: var(--accent);
+        @include mono-font;
+        font-size: var(--fs-xs);
+      }
+    }
+  }
+
+  /* ⑤ 表格：工业描边卡片 + 等宽小表头 */
   table {
-  display: block;
-  width: 100%;
-  margin: var(--sp-14) 0;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  border-collapse: collapse;
-  font-size: var(--fs-sm-2);
+    display: block;
+    width: 100%;
+    margin: var(--sp-14) 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    border-collapse: collapse;
+    font-size: var(--fs-sm-2);
   }
+
   tr {
-  background: transparent;
-  border: 0;
-  transition: background 0.15s;
+    background: transparent;
+    border: 0;
+    transition: background 0.15s;
   }
-}
-.doc-main .vp-doc th,
-.doc-main .vp-doc td {
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  padding: var(--sp-9) 14px;
-  vertical-align: top;
-}
 
-.doc-main .vp-doc {
-  th {
-  text-align: left;
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-2xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  background: var(--bg-elev);
-  border-bottom: 1px solid var(--border-strong);
-  white-space: nowrap;
-  }
+  th,
   td {
-  font-size: var(--fs-sm-2);
-  line-height: 1.7;
-  color: var(--text-dim);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-9) 14px;
+    vertical-align: top;
   }
-  td code {
-  white-space: nowrap;
+
+  th {
+    text-align: left;
+    @include mono-font;
+    font-size: var(--fs-2xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
   }
+
+  td {
+    font-size: var(--fs-sm-2);
+    line-height: 1.7;
+    color: var(--text-dim);
+
+    code {
+      white-space: nowrap;
+    }
+  }
+
   tbody tr:last-child td {
-  border-bottom: 0;
+    border-bottom: 0;
   }
+
   tbody tr:hover {
-  background: var(--bg-hover);
+    background: var(--bg-hover);
   }
-}
 
-/* ⑥ 代码块：卡片框 + 语言标签条（模版 .figure / .tb 的工具栏语感） */
-
-.doc-main .vp-doc {
+  /* ⑥ 代码块：卡片框 + 语言标签条（模版 .figure / .tb 的工具栏语感） */
   div[class*='language-'] {
-  position: relative;
-  margin: var(--sp-14) 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-elev);
-  overflow: hidden;
-  }
-  div[class*='language-']::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 2px;
-  height: 34px;
-  background: var(--accent);
-  z-index: 2;
-  }
-}
-.doc-main .vp-doc div[class*='language-'] > span.lang {
-  position: static;
-  display: block;
-  height: 34px;
-  padding: 0 12px 0 14px;
-  line-height: 34px;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-3xs);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  background: var(--panel-soft);
-}
-.doc-main .vp-doc div[class*='language-'] > button.copy {
-  top: 7px;
-  right: 8px;
-  width: 26px;
-  height: 22px;
-  border-radius: var(--radius-sm);
-}
+    position: relative;
+    margin: var(--sp-14) 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elev);
+    overflow: hidden;
 
-.doc-main .vp-doc div[class*='language-'] {
-  pre {
-  margin: 0;
-  padding: var(--sp-14) 16px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  line-height: 1.75;
-  }
-  code {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-sm);
-  line-height: 1.75;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  white-space: pre;
-  }
-}
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 34px;
+      background: var(--accent);
+      z-index: 2;
+    }
 
-/* ⑦ 引用与 ::: 提示块：左侧电青宽条 + 淡底（模版 .tip） */
-.doc-main .vp-doc blockquote {
-  margin: var(--sp-16) 0;
-  padding: var(--sp-12) 16px;
-  border-left: 2px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  background: var(--accent-dim);
-  color: var(--text-dim);
-}
-.doc-main .vp-doc blockquote > p {
-  margin: 0;
-  font-size: var(--fs-sm-2);
-}
+    > span.lang {
+      position: static;
+      display: block;
+      height: 34px;
+      padding: 0 12px 0 14px;
+      line-height: 34px;
+      border-bottom: 1px solid var(--border);
+      @include mono-font;
+      font-size: var(--fs-3xs);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--panel-soft);
+    }
 
-.doc-main .vp-doc {
+    > button.copy {
+      top: 7px;
+      right: 8px;
+      width: 26px;
+      height: 22px;
+      border-radius: var(--radius-sm);
+    }
+
+    pre {
+      margin: 0;
+      padding: var(--sp-14) 16px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      line-height: 1.75;
+    }
+
+    code {
+      @include mono-font;
+      font-size: var(--fs-sm);
+      line-height: 1.75;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      white-space: pre;
+    }
+  }
+
+  /* ⑦ 引用与 ::: 提示块：左侧电青宽条 + 淡底（模版 .tip） */
+  blockquote {
+    margin: var(--sp-16) 0;
+    padding: var(--sp-12) 16px;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    background: var(--accent-dim);
+    color: var(--text-dim);
+
+    > p {
+      margin: 0;
+      font-size: var(--fs-sm-2);
+    }
+  }
+
   .custom-block {
-  margin: var(--sp-16) 0;
-  padding: var(--sp-12) 16px 13px;
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  background: var(--accent-dim);
-  font-size: var(--fs-sm-2);
-  line-height: 1.8;
-  color: var(--text-dim);
-  }
-  .custom-block .custom-block-title {
-  margin-bottom: 4px;
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  }
-  .custom-block p {
-  margin: var(--sp-6) 0;
-  font-size: var(--fs-sm-2);
-  }
-  .custom-block.warning {
-  border-left-color: var(--warn);
-  background: var(--warn-soft);
-  }
-  .custom-block.warning .custom-block-title {
-  color: var(--warn);
-  }
-  .custom-block.danger {
-  border-left-color: var(--err);
-  background: var(--err-soft);
-  }
-  .custom-block.danger .custom-block-title {
-  color: var(--err);
-  }
-}
+    margin: var(--sp-16) 0;
+    padding: var(--sp-12) 16px 13px;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    background: var(--accent-dim);
+    font-size: var(--fs-sm-2);
+    line-height: 1.8;
+    color: var(--text-dim);
 
-/* ⑧ 图片与 kbd */
+    .custom-block-title {
+      margin-bottom: 4px;
+      @include mono-font;
+      font-size: var(--fs-2xs);
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
 
-.doc-main .vp-doc {
+    p {
+      margin: var(--sp-6) 0;
+      font-size: var(--fs-sm-2);
+    }
+
+    &.warning {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+
+      .custom-block-title {
+        color: var(--warn);
+      }
+    }
+
+    &.danger {
+      border-left-color: var(--err);
+      background: var(--err-soft);
+
+      .custom-block-title {
+        color: var(--err);
+      }
+    }
+  }
+
+  /* ⑧ 图片与 kbd */
   img {
-  border-radius: var(--radius);
+    border-radius: var(--radius);
   }
+
   kbd {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-xs);
-  background: var(--bg-elev);
-  border: 1px solid var(--border-strong);
-  border-bottom-width: 2px;
-  border-radius: var(--radius-sm);
-  padding: var(--sp-1) 6px;
-  color: var(--text);
+    @include mono-font;
+    font-size: var(--fs-xs);
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    padding: var(--sp-1) 6px;
+    color: var(--text);
   }
 }
-

@@ -9,48 +9,49 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   margin-bottom: 28px;
-}
 
-.info-meta .meta-item {
-  .meta-label {
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: var(--fs-3xs);
-  color: var(--text-mute);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 2px;
-  }
-  .meta-value {
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: var(--fs-md);
-  color: var(--text);
+  .meta-item {
+    .meta-label {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: var(--fs-md);
+      color: var(--text);
+    }
   }
 }
 
 .feature-list {
   list-style: none;
-}
 
-.feature-list {
   li {
-  padding: var(--sp-10) 14px 10px 30px;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  margin-bottom: 8px;
-  position: relative;
-  transition: background 0.15s;
-  }
-  li:hover {
-  background: var(--bg-hover);
-  }
-  li::before {
-  content: "→";
-  position: absolute;
-  left: 12px;
-  color: var(--accent);
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-weight: 700;
+    padding: var(--sp-10) 14px 10px 30px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    position: relative;
+    transition: background 0.15s;
+
+    &:hover {
+      background: var(--bg-hover);
+    }
+
+    &::before {
+      content: "→";
+      position: absolute;
+      left: 12px;
+      color: var(--accent);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-weight: 700;
+    }
   }
 }
 
@@ -63,24 +64,25 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-}
 
-.kbd-table {
   td {
-  padding: var(--sp-10) 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--fs-md);
+    padding: var(--sp-10) 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-md);
+
+    &:last-child {
+      border-bottom: none;
+      color: var(--text-dim);
+    }
   }
-  td:last-child {
-  border-bottom: none;
-  color: var(--text-dim);
-  }
+
   tr:last-child td {
-  border-bottom: none;
+    border-bottom: none;
   }
+
   tr:hover td:first-child code {
-  border-color: var(--accent);
-  color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
@@ -96,30 +98,32 @@
   margin: var(--sp-10) 0;
   overflow-x: auto;
   position: relative;
-}
-/* 左侧终端提示色条 */
-.cmd-block::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--accent);
-}
 
-.cmd-block {
+  /* 左侧终端提示色条 */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
   .prompt {
-  color: var(--cmd-comment);
+    color: var(--cmd-comment);
   }
+
   .cmd {
-  color: var(--cmd);
+    color: var(--cmd);
   }
+
   .arg {
-  color: var(--cmd-arg);
+    color: var(--cmd-arg);
   }
+
   .path {
-  color: var(--cmd-path);
+    color: var(--cmd-path);
   }
 }
 
@@ -136,16 +140,18 @@ h2.section-title {
   letter-spacing: 0.08em;
   margin-top: 48px;
   margin-bottom: 20px;
-}
-h2.section-title::before {
-  content: "//";
-  color: var(--accent);
-}
-h2.section-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
+
+  &::before {
+    content: "//";
+    color: var(--accent);
+  }
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
 }
 
 /* —— 响应式 —— */
@@ -180,4 +186,3 @@ h2.section-title::after {
     font-size: 1.2em;
   }
 }
-

@@ -7,59 +7,247 @@
    - VitePress 自带 appearance 已关闭，阶段5接入自定义主题切换按钮
    ============================================================ */
 
+// 间距阶梯：SCSS 单一数据源，@each 展开为 --sp-* CSS 变量
+// 顺序即编译产物顺序，与历史保持一致以确保样式零变化
+$spacing-steps: 4, 6, 8, 9, 10, 12, 14, 16, 20, 22, 24, 28, 1, 2, 3, 5, 7, 18, 26, 30, 32, 36, 40, 44;
+
+// 字号阶梯：SCSS map（key=后缀，value=像素值），@each 展开为 --fs-* CSS 变量
+// 顺序即编译产物顺序，与历史保持一致以确保样式零变化
+$font-sizes: (
+  3xs: 10px,
+  xs: 11px,
+  sm: 12px,
+  md: 13px,
+  base: 14px,
+  lg: 15px,
+  xl: 16px,
+  2xl: 18px,
+  3xl: 19px,
+  4xl: 24px,
+  22: 22px,
+  34: 34px,
+  44: 44px,
+  2xs: 10.5px,
+  xs-2: 11.5px,
+  sm-2: 12.5px,
+  md-2: 13.5px
+);
+
+// 圆角阶梯：SCSS map（key=后缀，value=尺寸），@each 展开为 --radius-* CSS 变量
+$radius-steps: (
+  xs: 2px,
+  md: 5px,
+  lg: 8px,
+  xl: 10px,
+  2xl: 12px,
+  pill: 22px,
+  3xl: 14px,
+  full: 50%
+);
+
+// ============================================================
+// 颜色单一数据源
+// - 重复 RGB 定义为 SCSS 基础色变量，rgba 变体由 rgba($base, alpha) 派生
+// - 嵌套 map：外层 key = 分组注释标题，内层 key = CSS 变量名（不含 --）
+// - @each 双层展开，自动还原原注释位置；map 顺序即编译产物顺序
+// ============================================================
+
+// —— 重复 RGB 基础色（供 rgba 派生） ——
+$c-accent: #35a8bd;       // --accent / --cmd / --accent-fixed
+$c-warn: #fbbf24;
+$c-err: #f87171;
+$c-white: #ffffff;
+$c-black: #000000;
+$c-tag-blue: #4c9af3;
+$c-tag-green: #7ee787;
+$c-tag-amber: #d29922;
+$c-tag-red: #f85149;
+$c-tag-sky: #93c5fd;
+$c-tag-cyan: #79c0ff;
+$c-tag-purple: #bc8cff;
+$c-tag-orange: #ffa657;
+
+// —— 深色基础色表（:root 头部） ——
+$colors-core: (
+  '基底': (
+    bg: #0b0d10,
+    bg-elev: #111519,
+    bg-elev-2: #161b20,
+    bg-hover: #1b2128
+  ),
+  '边框': (
+    border: #1d2329,
+    border-strong: #262d35
+  ),
+  '文字': (
+    text: #e6ebf0,
+    text-dim: #7a848e,
+    text-mute: #4d5660
+  ),
+  '单点强调：电青': (
+    accent: $c-accent,
+    accent-dim: rgba($c-accent, 0.12),
+    accent-glow: rgba($c-accent, 0.35)
+  ),
+  '状态': (
+    ok: #4ade80,
+    warn: $c-warn,
+    err: $c-err
+  ),
+  '命令染色': (
+    cmd: $c-accent,
+    cmd-comment: #56626e,
+    cmd-punct: #6b7a8a
+  ),
+  '尺寸': (
+    radius: 4px,
+    radius-sm: 3px,
+    bar-h: 56px
+  ),
+  'VitePress 默认主题变量 → 工业色板（深色）': (
+    vp-c-bg: var(--bg),
+    vp-c-bg-alt: var(--bg-elev),
+    vp-c-bg-elv: var(--bg-elev),
+    vp-c-bg-soft: var(--bg-elev-2),
+    vp-c-bg-mute: var(--bg-hover),
+    vp-c-divider: var(--border),
+    vp-c-gutter: var(--border),
+    vp-c-border: var(--border-strong),
+    vp-c-text-1: var(--text),
+    vp-c-text-2: var(--text-dim),
+    vp-c-text-3: var(--text-mute),
+    vp-c-text-4: var(--text-mute),
+    vp-c-brand-1: var(--accent),
+    vp-c-brand-2: var(--accent),
+    vp-c-brand-3: var(--accent),
+    vp-c-brand-soft: var(--accent-dim)
+  )
+);
+
+// —— 深色扩展色表（Design Tokens 块） ——
+$colors-extended: (
+  '命令块语法色': (
+    cmd-str: #a5f3fc,
+    cmd-arg: #93c5fd,
+    cmd-path: #fcd34d
+  ),
+  '反白 / 深墨': (
+    ink-inverse: $c-white,
+    ink-on-accent: #04252b,
+    ink-on-accent-2: #06141a
+  ),
+  '浅色表面': (
+    surface-code: #eef1f4,
+    surface-code-warm: #ece0c8,
+    surface-block: #f7f9fa,
+    surface-row-hover: #f0f3f5
+  ),
+  '语义软背景': (
+    warn-soft: rgba($c-warn, 0.08),
+    err-soft: rgba($c-err, 0.08)
+  ),
+  '网格底纹': (
+    grid-dark: rgba($c-white, 0.015),
+    grid-light: rgba($c-black, 0.02),
+    grid-warm: rgba(120, 90, 40, 0.035)
+  ),
+  '覆盖层 / 玻璃 / 阴影': (
+    scrim: rgba(5, 8, 11, 0.68),
+    shadow-modal: var(--shadow-modal),
+    shadow-sm: 0 1px 2px rgba($c-black, 0.03),
+    glass-dark: rgba(11, 13, 16, 0.72),
+    glass-light: rgba(243, 244, 245, 0.78),
+    glass-warm: rgba(244, 236, 220, 0.78),
+    panel-soft: rgba($c-white, 0.012),
+    icon-moon: #94a3b8
+  ),
+  'feature 卡片反白文字': (
+    on-feature: $c-white,
+    on-feature-dim: rgba($c-white, 0.62),
+    on-feature-mute: rgba($c-white, 0.5),
+    on-feature-badge: rgba($c-white, 0.14),
+    on-feature-tag: rgba($c-white, 0.12),
+    on-feature-tag-ink: rgba($c-white, 0.8)
+  ),
+  '首页 Bento': (
+    bento-card-dark: #14191f,
+    bento-ink-dark: #e9eef3,
+    bento-ink-soft-dark: #8b959f,
+    bento-ink-mute-dark: #626d78,
+    bento-feature-dark-1: #121820,
+    bento-feature-dark-2: #1d2630,
+    bento-card-light: $c-white,
+    bento-ink-light: #1d1d1f,
+    bento-ink-soft-light: #6e6e73,
+    bento-ink-mute-light: #a1a1a6,
+    bento-feature-light-1: #1d1d1f,
+    bento-feature-light-2: #2c2c2e,
+    bento-accent-light: #0071e3,
+    bento-accent-soft-light: rgba(0, 113, 227, 0.08),
+    bento-accent-soft-dark: rgba($c-accent, 0.1),
+    bento-line-dark: rgba($c-white, 0.08),
+    bento-line-light: rgba($c-black, 0.06),
+    bento-chip-dark: rgba($c-white, 0.06),
+    bento-chip-light: rgba($c-black, 0.04),
+    bento-shadow-light: var(--bento-shadow-light),
+    bento-shadow-light-hover: var(--bento-shadow-light-hover),
+    bento-shadow-dark: var(--bento-shadow-dark),
+    bento-shadow-dark-hover: var(--bento-shadow-dark-hover)
+  ),
+  '项目标签色板': (
+    tag-blue: $c-tag-blue,
+    tag-green: $c-tag-green,
+    tag-amber: $c-tag-amber,
+    tag-red: $c-tag-red,
+    tag-sky: $c-tag-sky,
+    tag-cyan: $c-tag-cyan,
+    tag-purple: $c-tag-purple,
+    tag-orange: $c-tag-orange,
+    tag-blue-soft: rgba($c-tag-blue, 0.1),
+    tag-blue-line: rgba($c-tag-blue, 0.3),
+    tag-green-soft: rgba($c-tag-green, 0.1),
+    tag-green-line: rgba($c-tag-green, 0.3),
+    tag-amber-soft: rgba($c-tag-amber, 0.1),
+    tag-amber-line: rgba($c-tag-amber, 0.3),
+    tag-red-soft: rgba($c-tag-red, 0.1),
+    tag-red-line: rgba($c-tag-red, 0.3),
+    tag-sky-soft: rgba($c-tag-sky, 0.1),
+    tag-sky-line: rgba($c-tag-sky, 0.3),
+    tag-cyan-soft: rgba($c-tag-cyan, 0.1),
+    tag-cyan-line: rgba($c-tag-cyan, 0.3),
+    tag-blue-g1: rgba($c-tag-blue, 0.25),
+    tag-blue-g2: rgba($c-tag-blue, 0.08),
+    tag-green-g1: rgba($c-tag-green, 0.22),
+    tag-green-g2: rgba($c-tag-green, 0.06),
+    tag-amber-g1: rgba($c-tag-amber, 0.22),
+    tag-amber-g2: rgba($c-tag-amber, 0.06),
+    tag-red-g1: rgba($c-tag-red, 0.22),
+    tag-red-g2: rgba($c-tag-red, 0.06),
+    tag-sky-g1: rgba(165, 214, 255, 0.22),
+    tag-sky-g2: rgba(165, 214, 255, 0.06),
+    tag-cyan-g1: rgba($c-tag-cyan, 0.22),
+    tag-cyan-g2: rgba($c-tag-cyan, 0.06),
+    tag-purple-g1: rgba($c-tag-purple, 0.22),
+    tag-purple-g2: rgba($c-tag-purple, 0.06),
+    tag-orange-g1: rgba($c-tag-orange, 0.22),
+    tag-orange-g2: rgba($c-tag-orange, 0.06)
+  ),
+  '固定强调色（不随主题变）': (
+    accent-fixed: $c-accent,
+    accent-fixed-16: var(--accent-fixed-16),
+    accent-fixed-04: var(--accent-fixed-04),
+    accent-fixed-dim: rgba($c-accent, 0.12),
+    accent-fixed-glow: rgba($c-accent, 0.35)
+  )
+);
+
 :root {
-  /* —— 基底 */
-  --bg: #0b0d10;
-  --bg-elev: #111519;
-  --bg-elev-2: #161b20;
-  --bg-hover: #1b2128;
-
-  /* —— 边框 */
-  --border: #1d2329;
-  --border-strong: #262d35;
-
-  /* —— 文字 */
-  --text: #e6ebf0;
-  --text-dim: #7a848e;
-  --text-mute: #4d5660;
-
-  /* —— 单点强调：电青 */
-  --accent: #35a8bd;
-  --accent-dim: rgba(53, 168, 189, 0.12);
-  --accent-glow: rgba(53, 168, 189, 0.35);
-
-  /* —— 状态 */
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --err: #f87171;
-
-  /* —— 命令染色 */
-  --cmd: #35a8bd;
-  --cmd-comment: #56626e;
-  --cmd-punct: #6b7a8a;
-
-  /* —— 尺寸 */
-  --radius: 4px;
-  --radius-sm: 3px;
-  --bar-h: 56px;
-
-  /* —— VitePress 默认主题变量 → 工业色板（深色） */
-  --vp-c-bg: var(--bg);
-  --vp-c-bg-alt: var(--bg-elev);
-  --vp-c-bg-elv: var(--bg-elev);
-  --vp-c-bg-soft: var(--bg-elev-2);
-  --vp-c-bg-mute: var(--bg-hover);
-  --vp-c-divider: var(--border);
-  --vp-c-gutter: var(--border);
-  --vp-c-border: var(--border-strong);
-  --vp-c-text-1: var(--text);
-  --vp-c-text-2: var(--text-dim);
-  --vp-c-text-3: var(--text-mute);
-  --vp-c-text-4: var(--text-mute);
-  --vp-c-brand-1: var(--accent);
-  --vp-c-brand-2: var(--accent);
-  --vp-c-brand-3: var(--accent);
-  --vp-c-brand-soft: var(--accent-dim);
+  @each $group, $items in $colors-core {
+    /* —— #{$group} */
+    @each $name, $value in $items {
+      --#{$name}: #{$value};
+    }
+  }
 }
 
 /* ============================================================
@@ -70,172 +258,25 @@
    ============================================================ */
 :root {
   /* —— 字号阶梯 —— */
-  --fs-3xs: 10px;
-  --fs-xs: 11px;
-  --fs-sm: 12px;
-  --fs-md: 13px;
-  --fs-base: 14px;
-  --fs-lg: 15px;
-  --fs-xl: 16px;
-  --fs-2xl: 18px;
-  --fs-3xl: 19px;
-  --fs-4xl: 24px;
-  --fs-22: 22px;
-  --fs-34: 34px;
-  --fs-44: 44px;
-  --fs-2xs: 10.5px;
-  --fs-xs-2: 11.5px;
-  --fs-sm-2: 12.5px;
-  --fs-md-2: 13.5px;
+  @each $name, $value in $font-sizes {
+    --fs-#{$name}: #{$value};
+  }
 
   /* —— 间距阶梯（数字即像素值） —— */
-  --sp-4: 4px;
-  --sp-6: 6px;
-  --sp-8: 8px;
-  --sp-9: 9px;
-  --sp-10: 10px;
-  --sp-12: 12px;
-  --sp-14: 14px;
-  --sp-16: 16px;
-  --sp-20: 20px;
-  --sp-22: 22px;
-  --sp-24: 24px;
-  --sp-28: 28px;
-  --sp-1: 1px;
-  --sp-2: 2px;
-  --sp-3: 3px;
-  --sp-5: 5px;
-  --sp-7: 7px;
-  --sp-18: 18px;
-  --sp-26: 26px;
-  --sp-30: 30px;
-  --sp-32: 32px;
-  --sp-36: 36px;
-  --sp-40: 40px;
-  --sp-44: 44px;
+  @each $step in $spacing-steps {
+    --sp-#{$step}: #{$step}px;
+  }
 
   /* —— 圆角阶梯 —— */
-  --radius-xs: 2px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-pill: 22px;
-  --radius-3xl: 14px;
-  --radius-full: 50%;
+  @each $name, $value in $radius-steps {
+    --radius-#{$name}: #{$value};
+  }
 
   /* ===== 颜色 token（收敛组件内硬编码） ===== */
-  /* 命令块语法色 */
-  --cmd-str: #a5f3fc;
-  --cmd-arg: #93c5fd;
-  --cmd-path: #fcd34d;
-
-  /* 反白 / 深墨 */
-  --ink-inverse: #ffffff;
-  --ink-on-accent: #04252b;
-  --ink-on-accent-2: #06141a;
-
-  /* 浅色表面 */
-  --surface-code: #eef1f4;
-  --surface-code-warm: #ece0c8;
-  --surface-block: #f7f9fa;
-  --surface-row-hover: #f0f3f5;
-
-  /* 语义软背景 */
-  --warn-soft: rgba(251, 191, 36, 0.08);
-  --err-soft: rgba(248, 113, 113, 0.08);
-
-  /* 网格底纹 */
-  --grid-dark: rgba(255, 255, 255, 0.015);
-  --grid-light: rgba(0, 0, 0, 0.02);
-  --grid-warm: rgba(120, 90, 40, 0.035);
-
-  /* 覆盖层 / 玻璃 / 阴影 */
-  --scrim: rgba(5, 8, 11, 0.68);
-  --shadow-modal: var(--shadow-modal);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --glass-dark: rgba(11, 13, 16, 0.72);
-  --glass-light: rgba(243, 244, 245, 0.78);
-  --glass-warm: rgba(244, 236, 220, 0.78);
-  --panel-soft: rgba(255, 255, 255, 0.012);
-  --icon-moon: #94a3b8;
-
-  /* feature 卡片反白文字 */
-  --on-feature: #ffffff;
-  --on-feature-dim: rgba(255, 255, 255, 0.62);
-  --on-feature-mute: rgba(255, 255, 255, 0.5);
-  --on-feature-badge: rgba(255, 255, 255, 0.14);
-  --on-feature-tag: rgba(255, 255, 255, 0.12);
-  --on-feature-tag-ink: rgba(255, 255, 255, 0.8);
-
-  /* 首页 Bento */
-  --bento-card-dark: #14191f;
-  --bento-ink-dark: #e9eef3;
-  --bento-ink-soft-dark: #8b959f;
-  --bento-ink-mute-dark: #626d78;
-  --bento-feature-dark-1: #121820;
-  --bento-feature-dark-2: #1d2630;
-  --bento-card-light: #ffffff;
-  --bento-ink-light: #1d1d1f;
-  --bento-ink-soft-light: #6e6e73;
-  --bento-ink-mute-light: #a1a1a6;
-  --bento-feature-light-1: #1d1d1f;
-  --bento-feature-light-2: #2c2c2e;
-  --bento-accent-light: #0071e3;
-  --bento-accent-soft-light: rgba(0, 113, 227, 0.08);
-  --bento-accent-soft-dark: rgba(53, 168, 189, 0.1);
-  --bento-line-dark: rgba(255, 255, 255, 0.08);
-  --bento-line-light: rgba(0, 0, 0, 0.06);
-  --bento-chip-dark: rgba(255, 255, 255, 0.06);
-  --bento-chip-light: rgba(0, 0, 0, 0.04);
-  --bento-shadow-light: var(--bento-shadow-light);
-  --bento-shadow-light-hover: var(--bento-shadow-light-hover);
-  --bento-shadow-dark: var(--bento-shadow-dark);
-  --bento-shadow-dark-hover: var(--bento-shadow-dark-hover);
-
-  /* 项目标签色板 */
-  --tag-blue: #4c9af3;
-  --tag-green: #7ee787;
-  --tag-amber: #d29922;
-  --tag-red: #f85149;
-  --tag-sky: #93c5fd;
-  --tag-cyan: #79c0ff;
-  --tag-purple: #bc8cff;
-  --tag-orange: #ffa657;
-  --tag-blue-soft: rgba(76, 154, 243, 0.1);
-  --tag-blue-line: rgba(76, 154, 243, 0.3);
-  --tag-green-soft: rgba(126, 231, 135, 0.1);
-  --tag-green-line: rgba(126, 231, 135, 0.3);
-  --tag-amber-soft: rgba(210, 153, 34, 0.1);
-  --tag-amber-line: rgba(210, 153, 34, 0.3);
-  --tag-red-soft: rgba(248, 81, 73, 0.1);
-  --tag-red-line: rgba(248, 81, 73, 0.3);
-  --tag-sky-soft: rgba(147, 197, 253, 0.1);
-  --tag-sky-line: rgba(147, 197, 253, 0.3);
-  --tag-cyan-soft: rgba(121, 192, 255, 0.1);
-  --tag-cyan-line: rgba(121, 192, 255, 0.3);
-  --tag-blue-g1: rgba(76, 154, 243, 0.25);
-  --tag-blue-g2: rgba(76, 154, 243, 0.08);
-  --tag-green-g1: rgba(126, 231, 135, 0.22);
-  --tag-green-g2: rgba(126, 231, 135, 0.06);
-  --tag-amber-g1: rgba(210, 153, 34, 0.22);
-  --tag-amber-g2: rgba(210, 153, 34, 0.06);
-  --tag-red-g1: rgba(248, 81, 73, 0.22);
-  --tag-red-g2: rgba(248, 81, 73, 0.06);
-  --tag-sky-g1: rgba(165, 214, 255, 0.22);
-  --tag-sky-g2: rgba(165, 214, 255, 0.06);
-  --tag-cyan-g1: rgba(121, 192, 255, 0.22);
-  --tag-cyan-g2: rgba(121, 192, 255, 0.06);
-  --tag-purple-g1: rgba(188, 140, 255, 0.22);
-  --tag-purple-g2: rgba(188, 140, 255, 0.06);
-  --tag-orange-g1: rgba(255, 166, 87, 0.22);
-  --tag-orange-g2: rgba(255, 166, 87, 0.06);
-
-  /* 固定强调色（不随主题变） */
-  --accent-fixed: #35a8bd;
-  --accent-fixed-16: var(--accent-fixed-16);
-  --accent-fixed-04: var(--accent-fixed-04);
-  --accent-fixed-dim: rgba(53, 168, 189, 0.12);
-  --accent-fixed-glow: rgba(53, 168, 189, 0.35);
+  @each $group, $items in $colors-extended {
+    /* #{$group} */
+    @each $name, $value in $items {
+      --#{$name}: #{$value};
+    }
+  }
 }
-

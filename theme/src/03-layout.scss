@@ -25,10 +25,11 @@
   border-radius: var(--radius-sm);
   background: var(--bg-elev);
   transition: all 0.15s;
-}
-.back-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 }
 
 /* —— 入场 fadeUp 动画 —— */
@@ -36,17 +37,17 @@
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
 .fade-up {
   animation: fadeUp 0.5s ease both;
+
+  /* 8 级错峰延时：@for 生成，步长 0.05s */
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: $i * 0.05s;
+    }
+  }
 }
-.fade-up:nth-child(1) { animation-delay: 0.05s; }
-.fade-up:nth-child(2) { animation-delay: 0.1s; }
-.fade-up:nth-child(3) { animation-delay: 0.15s; }
-.fade-up:nth-child(4) { animation-delay: 0.2s; }
-.fade-up:nth-child(5) { animation-delay: 0.25s; }
-.fade-up:nth-child(6) { animation-delay: 0.3s; }
-.fade-up:nth-child(7) { animation-delay: 0.35s; }
-.fade-up:nth-child(8) { animation-delay: 0.4s; }
 
 /* —— Sticky 毛玻璃 bar —— */
 .glass-bar {
@@ -70,9 +71,10 @@
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0.04em;
-}
-.glass-bar-brand .dot {
-  color: var(--accent);
+
+  .dot {
+    color: var(--accent);
+  }
 }
 
 .glass-bar-right {
@@ -84,24 +86,24 @@
 .glass-bar-nav {
   display: flex;
   gap: var(--sp-4);
-}
 
-.glass-bar-nav {
   a {
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: var(--fs-sm-2);
-  color: var(--text-dim);
-  padding: var(--sp-6) 12px;
-  border-radius: var(--radius-sm);
-  position: relative;
-  transition: color 0.15s;
-  }
-  a:hover {
-  color: var(--text);
-  }
-  a.active {
-  color: var(--accent);
-  background: var(--accent-dim);
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: var(--fs-sm-2);
+    color: var(--text-dim);
+    padding: var(--sp-6) 12px;
+    border-radius: var(--radius-sm);
+    position: relative;
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &.active {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
   }
 }
 
@@ -119,82 +121,87 @@
   cursor: pointer;
   transition: all 0.18s ease;
   overflow: hidden;
-}
-/* 顶部电青条（hover 时滑入） */
-.project-row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.project-row:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-.project-row:hover::before {
-  width: 100%;
-}
 
-.project-row:hover {
-  .row-action {
-  color: var(--accent);
-  transform: translateX(4px);
+  /* 顶部电青条（hover 时滑入） */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .row-num {
-  color: var(--accent);
-  }
-}
 
-.project-row {
-  .row-num {
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: var(--fs-sm);
-  color: var(--text-mute);
-  align-self: center;
-  transition: color 0.18s;
+  &:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+
+    &::before {
+      width: 100%;
+    }
+
+    .row-action {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .row-num {
+      color: var(--accent);
+    }
   }
+
+  .row-num {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: var(--fs-sm);
+    color: var(--text-mute);
+    align-self: center;
+    transition: color 0.18s;
+  }
+
   .row-icon {
-  width: 40px;
-  height: 40px;
-  align-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
+    width: 40px;
+    height: 40px;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
   }
+
   .row-main {
-  .row-title {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 3px;
+    .row-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .row-desc {
+      font-size: var(--fs-md);
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .row-tags {
+      margin-top: 8px;
+      display: flex;
+      gap: var(--sp-6);
+      flex-wrap: wrap;
+    }
   }
-  .row-desc {
-  font-size: var(--fs-md);
-  color: var(--text-dim);
-  line-height: 1.5;
-  }
-  .row-tags {
-  margin-top: 8px;
-  display: flex;
-  gap: var(--sp-6);
-  flex-wrap: wrap;
-  }
-  }
+
   .row-action {
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: var(--fs-sm);
-  color: var(--text-mute);
-  align-self: center;
-  transition: all 0.18s;
-  white-space: nowrap;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: var(--fs-sm);
+    color: var(--text-mute);
+    align-self: center;
+    transition: all 0.18s;
+    white-space: nowrap;
   }
 }
 
@@ -220,14 +227,15 @@
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-2xs);
   letter-spacing: 0.15em;
+
+  .arrow {
+    animation: scrollBounce 1.6s ease-in-out infinite;
+    color: var(--accent);
+    font-size: var(--fs-base);
+  }
 }
-.scroll-hint .arrow {
-  animation: scrollBounce 1.6s ease-in-out infinite;
-  color: var(--accent);
-  font-size: var(--fs-base);
-}
+
 @keyframes scrollBounce {
   0%, 100% { transform: translateY(0); opacity: 0.4; }
   50% { transform: translateY(4px); opacity: 1; }
 }
-

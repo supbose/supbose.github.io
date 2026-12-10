@@ -1,5 +1,6 @@
 /* 01-base.scss — split from style.less (orig 241-349) */
 /* 字体：正文 Inter / Segoe，等宽 Cascadia Code 贯穿品牌/编号/命令 */
+
 html,
 body {
   height: 100%;
@@ -11,20 +12,19 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
 
-/* 工业感网格底纹（极淡，不抢视觉） */
-html::before,
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-dark) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-dark) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: 0;
+  /* 工业感网格底纹（极淡，不抢视觉） */
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-dark) 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 0;
+  }
 }
 
 /* 仅做安全的盒模型复位：不用 * { margin:0;padding:0 }，避免破坏 VitePress 默认组件 */
@@ -33,6 +33,7 @@ body::before {
 *::after {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
 }
@@ -46,30 +47,39 @@ a {
   color: var(--accent);
   text-decoration: none;
   transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.8;
+  }
 }
-a:hover {
-  opacity: 0.8;
+
+/* 标题共性：SCSS mixin 抽取，避免 h1~h4 重复声明 */
+@mixin heading-base {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  color: var(--text);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  @include heading-base;
 }
+
 h1 {
   font-size: 2.2em;
   margin-bottom: 0.4em;
 }
+
 h2 {
   font-size: 1.4em;
   margin-top: 1.6em;
   margin-bottom: 0.5em;
   position: relative;
 }
+
 h3 {
   font-size: 1.1em;
   margin-top: 1.2em;
@@ -86,20 +96,23 @@ ol {
   padding-left: 1.3em;
   margin-bottom: 0.8em;
 }
+
 ul {
   list-style: none;
-}
-ul > li {
-  padding: var(--sp-4) 0 4px 18px;
-  position: relative;
-  color: var(--text);
-}
-ul > li::before {
-  content: "›";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 700;
+
+  > li {
+    padding: var(--sp-4) 0 4px 18px;
+    position: relative;
+    color: var(--text);
+
+    &::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+  }
 }
 
 hr {
@@ -107,4 +120,3 @@ hr {
   border-top: 1px solid var(--border);
   margin: var(--sp-24) 0;
 }
-

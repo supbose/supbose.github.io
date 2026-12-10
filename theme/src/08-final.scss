@@ -321,30 +321,38 @@ html .VPNavBar > .wrapper > .container {
   }
 }
 
+// 暖色主题颜色单一数据源（SCSS 基础色 + rgba 派生 + @each 展开）
+// 顺序即编译产物顺序，与历史保持一致以确保样式零变化
+$c-warm-accent: #a35a11;
+$c-warm-warn: #b26a05;
+$c-warm-err: #b0341f;
+
+$colors-warm: (
+  bg: #f4ecdc,
+  bg-elev: #fbf6ea,
+  bg-elev-2: #f0e7d3,
+  bg-hover: #e9dec6,
+  border: #e0d4b8,
+  border-strong: #cbb994,
+  text: #3a3226,
+  text-dim: #6a5f4c,
+  text-mute: #8c8067,
+  accent: $c-warm-accent,
+  accent-dim: rgba($c-warm-accent, 0.12),
+  accent-glow: rgba($c-warm-accent, 0.28),
+  ok: #5a7a1e,
+  warn: $c-warm-warn,
+  err: $c-warm-err
+);
+
 /* ============================================================
    暖色护眼模式（data-theme="warm"）：米黄纸感 + 琥珀强调
    低蓝光取向：底色偏黄、文字偏褐、强调色收在暖色域
    ============================================================ */
 html[data-theme="warm"] {
-  --bg: #f4ecdc;
-  --bg-elev: #fbf6ea;
-  --bg-elev-2: #f0e7d3;
-  --bg-hover: #e9dec6;
-
-  --border: #e0d4b8;
-  --border-strong: #cbb994;
-
-  --text: #3a3226;
-  --text-dim: #6a5f4c;
-  --text-mute: #8c8067;
-
-  --accent: #a35a11;
-  --accent-dim: rgba(163, 90, 17, 0.12);
-  --accent-glow: rgba(163, 90, 17, 0.28);
-
-  --ok: #5a7a1e;
-  --warn: #b26a05;
-  --err: #b0341f;
+  @each $name, $value in $colors-warm {
+    --#{$name}: #{$value};
+  }
 }
 
 html[data-theme="warm"] .glass-bar {

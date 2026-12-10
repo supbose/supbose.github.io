@@ -3,6 +3,8 @@
    阶段3：详情页正文样式（原各 SFC scoped style 抽出为全局）
    ============================================================ */
 
+@use 'sass:list';
+
 /* info-grid：使用前提等信息格 */
 .info-grid {
   display: grid;
@@ -10,23 +12,23 @@
   gap: var(--sp-12);
   margin-top: 8px;
 }
+
 .info-item {
   padding: var(--sp-12) 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-}
 
-.info-item {
   .label {
-  font-size: var(--fs-sm);
-  color: var(--text-mute);
-  margin-bottom: 4px;
+    font-size: var(--fs-sm);
+    color: var(--text-mute);
+    margin-bottom: 4px;
   }
+
   .value {
-  font-size: var(--fs-md);
-  color: var(--text-dim);
-  line-height: 1.6;
+    font-size: var(--fs-md);
+    color: var(--text-dim);
+    line-height: 1.6;
   }
 }
 
@@ -36,54 +38,63 @@
   gap: var(--sp-12);
   margin-top: 8px;
 }
+
 .ui-item {
   padding: var(--sp-12) 16px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-}
 
-.ui-item {
   strong {
-  color: var(--text);
-  display: block;
-  margin-bottom: 4px;
-  font-size: var(--fs-base);
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--fs-base);
   }
+
   p {
-  margin: 0;
-  font-size: var(--fs-md);
-  color: var(--text-dim);
+    margin: 0;
+    font-size: var(--fs-md);
+    color: var(--text-dim);
   }
 }
 
 /* faq：注意事项问答 */
-
 .faq {
   .faq-item {
-  padding: var(--sp-14) 0;
-  border-bottom: 1px solid var(--border);
-  }
-  .faq-item:last-child {
-  border-bottom: none;
+    padding: var(--sp-14) 0;
+    border-bottom: 1px solid var(--border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    h4 {
+      font-size: var(--fs-base);
+      color: var(--text);
+      margin: 0 0 6px 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: var(--fs-base);
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
   }
 }
 
-.faq .faq-item {
-  h4 {
-  font-size: var(--fs-base);
-  color: var(--text);
-  margin: 0 0 6px 0;
-  }
-  p {
-  margin: 0;
-  font-size: var(--fs-base);
-  color: var(--text-dim);
-  line-height: 1.6;
-  }
-}
+/* tip：警示条。各项目色不同，用 mod 类区分。
+   配色映射抽为 SCSS map，@each 生成 .tip-* 变体（顺序即产物顺序） */
+$tip-colors: (
+  qsm: (blue-soft, blue-line),
+  launcher: (green-soft, green-line),
+  qsplayer: (amber-soft, amber-line),
+  qsc: (red-soft, red-line),
+  rbump: (sky-soft, sky-line),
+  uikit: (cyan-soft, cyan-line)
+);
 
-/* tip：警示条。各项目色不同，用 mod 类区分 */
 .tip {
   margin-top: 12px;
   padding: var(--sp-12) 16px;
@@ -91,29 +102,12 @@
   color: var(--text-dim);
   font-size: var(--fs-md);
 }
-.tip-qsm {
-  background: var(--tag-blue-soft);
-  border: 1px solid var(--tag-blue-line);
-}
-.tip-launcher {
-  background: var(--tag-green-soft);
-  border: 1px solid var(--tag-green-line);
-}
-.tip-qsplayer {
-  background: var(--tag-amber-soft);
-  border: 1px solid var(--tag-amber-line);
-}
-.tip-qsc {
-  background: var(--tag-red-soft);
-  border: 1px solid var(--tag-red-line);
-}
-.tip-rbump {
-  background: var(--tag-sky-soft);
-  border: 1px solid var(--tag-sky-line);
-}
-.tip-uikit {
-  background: var(--tag-cyan-soft);
-  border: 1px solid var(--tag-cyan-line);
+
+@each $name, $colors in $tip-colors {
+  .tip-#{$name} {
+    background: var(--tag-#{list.nth($colors, 1)});
+    border: 1px solid var(--tag-#{list.nth($colors, 2)});
+  }
 }
 
 /* command-table：rbump 命令速查 */
@@ -122,6 +116,7 @@
   gap: var(--sp-8);
   margin-top: 8px;
 }
+
 .cmd-row {
   display: flex;
   gap: var(--sp-16);
@@ -130,27 +125,28 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   align-items: center;
+
+  code {
+    flex-shrink: 0;
+    min-width: 200px;
+    text-align: left;
+  }
+
+  div {
+    font-size: var(--fs-base);
+    color: var(--text-dim);
+  }
 }
 
-.cmd-row {
-  code {
-  flex-shrink: 0;
-  min-width: 200px;
-  text-align: left;
-  }
-  div {
-  font-size: var(--fs-base);
-  color: var(--text-dim);
-  }
-}
 @media (max-width: 640px) {
   .cmd-row {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--sp-6);
-  }
-  .cmd-row code {
-    min-width: 0;
+
+    code {
+      min-width: 0;
+    }
   }
 }
 
@@ -166,26 +162,29 @@
 }
 
 /* kbd-table-wrap：qsPlayer 快捷键表格 */
-
 .kbd-table-wrap {
   table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
   }
+
   td {
-  padding: var(--sp-8) 12px;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--fs-base);
+    padding: var(--sp-8) 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-base);
+
+    &:first-child {
+      width: 160px;
+    }
+
+    &:last-child {
+      color: var(--text-dim);
+    }
   }
-  td:first-child {
-  width: 160px;
-  }
-  td:last-child {
-  color: var(--text-dim);
-  }
+
   tr:last-child td {
-  border-bottom: none;
+    border-bottom: none;
   }
 }
 
@@ -194,15 +193,17 @@
 .Layout.home-bento .VPDoc {
   /* 全屏吸附：清掉 VPDoc 默认 32/24/96 padding，由各 .snap-screen 自身控制留白 */
   padding: 0;
-}
-.Layout.home-bento .VPDoc .container,
-.Layout.home-bento .VPDoc .content,
-.Layout.home-bento .VPDoc .content-container {
-  max-width: none;
-  width: 100%;
-}
-.Layout.home-bento .VPDoc .aside {
-  display: none;
+
+  .container,
+  .content,
+  .content-container {
+    max-width: none;
+    width: 100%;
+  }
+
+  .aside {
+    display: none;
+  }
 }
 
 /* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
@@ -212,10 +213,8 @@ html:has(.Layout.home-bento) .gp-footer {
   box-sizing: border-box;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-}
-@media (max-width: 960px), (max-height: 720px) {
-  html:has(.Layout.home-bento) .gp-footer {
+
+  @media (max-width: 960px), (max-height: 720px) {
     min-height: 0;
   }
 }
-

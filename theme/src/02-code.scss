@@ -1,7 +1,12 @@
 /* 02-code.scss — split from style.less (orig 350-414) */
 /* —— 代码染色：深色块 + 电青命令 + 灰色注释 —— */
+
+/* 等宽字体栈抽出为 SCSS 变量，code / kbd / 辅助类共用 */
+$mono-ui: "Cascadia Code", Consolas, Menlo, monospace;
+$mono-code: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+
 code {
-  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+  font-family: $mono-code;
   font-size: 0.88em;
   background: var(--bg-elev);
   color: var(--cmd);
@@ -10,6 +15,7 @@ code {
   border: 1px solid var(--border);
 }
 
+/* 代码块内 token 染色：SCSS 嵌套展开为后代选择器 */
 pre {
   background: var(--bg-elev);
   border: 1px solid var(--border);
@@ -18,32 +24,35 @@ pre {
   padding: var(--sp-16) 20px;
   margin: var(--sp-12) 0;
   overflow-x: auto;
-}
 
-pre {
   code {
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-size: 0.92em;
-  color: var(--text);
-  line-height: 1.65;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.92em;
+    color: var(--text);
+    line-height: 1.65;
   }
+
   .cmd {
-  color: var(--cmd);
+    color: var(--cmd);
   }
+
   .punct {
-  color: var(--cmd-punct);
+    color: var(--cmd-punct);
   }
+
   .comment {
-  color: var(--cmd-comment);
-  font-style: italic;
+    color: var(--cmd-comment);
+    font-style: italic;
   }
+
   .str {
-  color: var(--cmd-str);
+    color: var(--cmd-str);
   }
+
   .arg {
-  color: var(--cmd-arg);
+    color: var(--cmd-arg);
   }
 }
 
@@ -59,11 +68,11 @@ kbd {
 }
 
 /* —— 等宽字体辅助类 —— */
-.mono {
-  font-family: "Cascadia Code", Consolas, Menlo, monospace;
-}
+.mono,
 .num {
-  font-family: "Cascadia Code", Consolas, Menlo, monospace;
-  font-variant-numeric: tabular-nums;
+  font-family: $mono-ui;
 }
 
+.num {
+  font-variant-numeric: tabular-nums;
+}
