@@ -32,6 +32,16 @@
 
 
 
+
+## [1.0.12-beta.4] - 2026-12-10
+### 🚀 新增功能
+
+- [dc74b2c](/-/commit/dc74b2c363fa6c01da9f0d624cae8aca1b51c094) 新增(theme): 添加主题切换的圆形扩散动画效果 (theme2/Layout.vue, theme2/style.css)
+
+### 💄 代码格式
+
+- [7753df1](/-/commit/7753df19feeb10bbfc27784a72ad6841b5221945) 格式(theme2): 调整网格尺寸和字体样式 (theme2/style.css)
+
 ## [1.0.12-beta.3] - 2026-12-10
 ### 📝 文档更新
 
