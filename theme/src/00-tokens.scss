@@ -12,7 +12,9 @@
 $spacing-steps: 4, 6, 8, 9, 10, 12, 14, 16, 20, 22, 24, 28, 1, 2, 3, 5, 7, 18, 26, 30, 32, 36, 40, 44;
 
 // 字号阶梯：SCSS map（key=后缀，value=像素值），@each 展开为 --fs-* CSS 变量
-// 顺序即编译产物顺序，与历史保持一致以确保样式零变化
+// 顺序即编译产物顺序，与历史保持一致。
+// 半像素档已向上归整为整数（2xs 10.5→11 / xs-2 11.5→12 / sm-2 12.5→13 /
+// md-2 13.5→14），消除浏览器取整发糊；正文 md-2 随之达到 14px。token 名与全部引用保持不变。
 $font-sizes: (
   3xs: 10px,
   xs: 11px,
@@ -27,10 +29,10 @@ $font-sizes: (
   22: 22px,
   34: 34px,
   44: 44px,
-  2xs: 10.5px,
-  xs-2: 11.5px,
-  sm-2: 12.5px,
-  md-2: 13.5px
+  2xs: 11px,
+  xs-2: 12px,
+  sm-2: 13px,
+  md-2: 14px
 );
 
 // 圆角阶梯：SCSS map（key=后缀，value=尺寸），@each 展开为 --radius-* CSS 变量
@@ -82,7 +84,7 @@ $colors-core: (
   '文字': (
     text: #e6ebf0,
     text-dim: #7a848e,
-    text-mute: #4d5660
+    text-mute: #76808b
   ),
   '单点强调：电青': (
     accent: $c-accent,

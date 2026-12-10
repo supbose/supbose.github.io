@@ -408,14 +408,14 @@ onMounted(() => {
   }
 }
 
-/* —— 页脚：C 方案两行居中纯文本（11.5px / 行高 1.9 / 无图标）—— */
+/* —— 页脚：C 方案两行居中纯文本（12px / 行高 1.9 / 无图标）—— */
 .gp-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: var(--sp-28) 24px;
-  /* 用 text-dim 而非 text-mute：C 方案的 11.5px 小字在深色底上需要更高对比度 */
+  /* 用 text-dim 而非 text-mute：C 方案的 12px 小字在深色底上需要更高对比度 */
   color: var(--text-dim);
   font-size: var(--fs-xs-2);
   line-height: 1.9;

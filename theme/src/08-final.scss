@@ -323,8 +323,8 @@ html .VPNavBar > .wrapper > .container {
 
 // 暖色主题颜色单一数据源（SCSS 基础色 + rgba 派生 + @each 展开）
 // 顺序即编译产物顺序，与历史保持一致以确保样式零变化
-$c-warm-accent: #a35a11;
-$c-warm-warn: #b26a05;
+$c-warm-accent: #984f0c;
+$c-warm-warn: #8f5304;
 $c-warm-err: #b0341f;
 
 $colors-warm: (
@@ -336,11 +336,11 @@ $colors-warm: (
   border-strong: #cbb994,
   text: #3a3226,
   text-dim: #6a5f4c,
-  text-mute: #8c8067,
+  text-mute: #736855,
   accent: $c-warm-accent,
   accent-dim: rgba($c-warm-accent, 0.12),
   accent-glow: rgba($c-warm-accent, 0.28),
-  ok: #5a7a1e,
+  ok: #4f6b18,
   warn: $c-warm-warn,
   err: $c-warm-err
 );

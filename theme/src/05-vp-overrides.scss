@@ -3,8 +3,8 @@
 // 浅色主题颜色单一数据源（SCSS 基础色 + rgba 派生 + @each 展开）
 // 顺序即编译产物顺序，与历史保持一致以确保样式零变化
 $c-light-accent: #0e7490;
-$c-light-warn: #d97706;
-$c-light-err: #dc2626;
+$c-light-warn: #b45309;
+$c-light-err: #b91c1c;
 
 $colors-light: (
   '基底：冷白 + 细微暖调，避免刺眼纯白': (
@@ -28,7 +28,7 @@ $colors-light: (
     accent-glow: rgba($c-light-accent, 0.28)
   ),
   '状态色略调深以保证对比度': (
-    ok: #16a34a,
+    ok: #15803d,
     warn: $c-light-warn,
     err: $c-light-err
   )
