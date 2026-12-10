@@ -46,6 +46,12 @@
 
 
 
+
+## [1.0.16-beta.1] - 2026-12-10
+### 🚀 新增功能
+
+- [fee603a](/-/commit/fee603a200aa3b312350a256fb7458ca8c85fd43) 新增(home): 诗词放大、仅PC显示并改为影子质感 (.workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue)
+
 ## [1.0.16-beta.0] - 2026-12-10
 ### 🚀 新增功能
 
