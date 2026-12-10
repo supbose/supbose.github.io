@@ -1,4 +1,4 @@
-/* 03-layout.less 鈥?split from style.less (orig 415-635) */ 
+/* 03-layout.scss — split from style.less (orig 415-635) */
 /* —— 通用容器 —— */
 .page-container {
   max-width: 1120px;
@@ -85,7 +85,9 @@
   display: flex;
   gap: var(--sp-4);
 }
-.glass-bar-nav a {
+
+.glass-bar-nav {
+  a {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-sm-2);
   color: var(--text-dim);
@@ -93,13 +95,14 @@
   border-radius: var(--radius-sm);
   position: relative;
   transition: color 0.15s;
-}
-.glass-bar-nav a:hover {
+  }
+  a:hover {
   color: var(--text);
-}
-.glass-bar-nav a.active {
+  }
+  a.active {
   color: var(--accent);
   background: var(--accent-dim);
+  }
 }
 
 /* —— 项目行（列表式，非卡片） —— */
@@ -136,21 +139,26 @@
 .project-row:hover::before {
   width: 100%;
 }
-.project-row:hover .row-action {
+
+.project-row:hover {
+  .row-action {
   color: var(--accent);
   transform: translateX(4px);
-}
-.project-row:hover .row-num {
+  }
+  .row-num {
   color: var(--accent);
+  }
 }
-.project-row .row-num {
+
+.project-row {
+  .row-num {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-sm);
   color: var(--text-mute);
   align-self: center;
   transition: color 0.18s;
-}
-.project-row .row-icon {
+  }
+  .row-icon {
   width: 40px;
   height: 40px;
   align-self: center;
@@ -160,31 +168,34 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--bg);
-}
-.project-row .row-main .row-title {
+  }
+  .row-main {
+  .row-title {
   font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text);
   margin-bottom: 3px;
-}
-.project-row .row-main .row-desc {
+  }
+  .row-desc {
   font-size: var(--fs-md);
   color: var(--text-dim);
   line-height: 1.5;
-}
-.project-row .row-main .row-tags {
+  }
+  .row-tags {
   margin-top: 8px;
   display: flex;
   gap: var(--sp-6);
   flex-wrap: wrap;
-}
-.project-row .row-action {
+  }
+  }
+  .row-action {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-sm);
   color: var(--text-mute);
   align-self: center;
   transition: all 0.18s;
   white-space: nowrap;
+  }
 }
 
 .tag-chip {

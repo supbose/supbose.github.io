@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { defineConfig } from 'vitepress'
-import { projects } from '../../theme2/data/projects.js'
+import { projects } from '../../theme/data/projects.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
@@ -48,6 +48,12 @@ export default defineConfig({
   vite: {
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version)
+    },
+    // 用 Dart Sass 现代 API 编译 scss，避免 legacy-js-api 弃用警告
+    css: {
+      preprocessorOptions: {
+        scss: { api: 'modern-compiler' }
+      }
     },
     // 沙箱环境的批量删除保护会拦截 Vite 的 emptyDir，跳过自动清理直接覆盖
     build: {

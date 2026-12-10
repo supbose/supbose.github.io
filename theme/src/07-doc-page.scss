@@ -1,4 +1,4 @@
-/* 07-doc-page.less 鈥?split from style.less (orig 1107-1485) */ 
+/* 07-doc-page.scss — split from style.less (orig 1107-1485) */
 /* ============================================================
    详情页布局（DocLayout）· 对齐设计模版 page-template.html
    —— 布局骨架（wrap / Hero / 三栏 / 文档树 / 目录）在
@@ -62,7 +62,9 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 
 /* ① 分节标题：等宽小字 + 01 编号 + 下边框（模版 .sec-head） */
-.doc-main .vp-doc h2 {
+
+.doc-main .vp-doc {
+  h2 {
   counter-increment: bodysec;
   display: flex;
   align-items: baseline;
@@ -78,14 +80,14 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   line-height: 1.5;
   color: var(--text);
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
-}
-.doc-main .vp-doc h2::before {
+  }
+  h2::before {
   content: counter(bodysec, decimal-leading-zero);
   font-size: var(--fs-sm);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-}
-.doc-main .vp-doc h3 {
+  }
+  h3 {
   margin: var(--sp-30) 0 10px;
   font-size: var(--fs-lg);
   font-weight: 600;
@@ -93,13 +95,14 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   letter-spacing: 0;
   color: var(--text);
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
-}
-.doc-main .vp-doc h4 {
+  }
+  h4 {
   margin: var(--sp-22) 0 8px;
   font-size: var(--fs-md-2);
   font-weight: 600;
   line-height: 1.6;
   color: var(--text);
+  }
 }
 .doc-main .vp-doc h2 .header-anchor,
 .doc-main .vp-doc h3 .header-anchor,
@@ -111,32 +114,37 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 
 /* ② 段落与强调（模版 .prose） */
-.doc-main .vp-doc p {
+
+.doc-main .vp-doc {
+  p {
   margin: var(--sp-12) 0;
   font-size: var(--fs-md-2);
   line-height: 1.9;
   color: var(--text-dim);
-}
-.doc-main .vp-doc strong {
+  }
+  strong {
   color: var(--text);
   font-weight: 600;
-}
-.doc-main .vp-doc a {
+  }
+  a {
   color: var(--accent);
   text-decoration: none;
   transition: opacity 0.15s;
-}
-.doc-main .vp-doc a:hover {
+  }
+  a:hover {
   opacity: 0.82;
-}
-.doc-main .vp-doc hr {
+  }
+  hr {
   border: 0;
   border-top: 1px solid var(--border);
   margin: var(--sp-28) 0;
+  }
 }
 
 /* ③ 行内代码：电青芯片（模版 .prose code） */
-.doc-main .vp-doc :not(pre) > code {
+
+.doc-main .vp-doc {
+  :not(pre) > code {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-sm);
   color: var(--accent);
@@ -145,9 +153,10 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   border-radius: var(--radius-sm);
   padding: var(--sp-1) 5px;
   white-space: nowrap;
-}
-.doc-main .vp-doc a > code {
+  }
+  a > code {
   color: var(--accent);
+  }
 }
 
 /* ④ 列表：菱形节点，正文灰、强调白 */
@@ -156,21 +165,26 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   margin: var(--sp-12) 0;
   padding-left: 1.25rem;
 }
-.doc-main .vp-doc ul {
+
+.doc-main .vp-doc {
+  ul {
   list-style: none;
-}
-.doc-main .vp-doc li {
+  }
+  li {
   position: relative;
   margin: var(--sp-6) 0;
   padding-left: 14px;
   font-size: var(--fs-md-2);
   line-height: 1.85;
   color: var(--text-dim);
+  }
 }
-.doc-main .vp-doc li > p {
+
+.doc-main .vp-doc {
+  li > p {
   margin: var(--sp-4) 0;
-}
-.doc-main .vp-doc ul > li::before {
+  }
+  ul > li::before {
   content: "";
   position: absolute;
   top: 0.82em;
@@ -181,24 +195,25 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   border-radius: 0;
   background: transparent;
   transform: rotate(45deg);
-}
-.doc-main .vp-doc ul > li:hover::before {
+  }
+  ul > li:hover::before {
   border-color: var(--accent);
-}
-.doc-main .vp-doc ol {
+  }
+  ol {
   list-style: decimal;
   padding-left: 1.6rem;
-}
-.doc-main .vp-doc ol > li {
+  }
+  ol > li {
   padding-left: 4px;
-}
-.doc-main .vp-doc ol > li::before {
+  }
+  ol > li::before {
   content: none;
-}
-.doc-main .vp-doc ol > li::marker {
+  }
+  ol > li::marker {
   color: var(--accent);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-xs);
+  }
 }
 .doc-main .vp-doc li > ul,
 .doc-main .vp-doc li > ol {
@@ -206,7 +221,9 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 
 /* ⑤ 表格：工业描边卡片 + 等宽小表头 */
-.doc-main .vp-doc table {
+
+.doc-main .vp-doc {
+  table {
   display: block;
   width: 100%;
   margin: var(--sp-14) 0;
@@ -215,11 +232,12 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   border-radius: var(--radius-md);
   border-collapse: collapse;
   font-size: var(--fs-sm-2);
-}
-.doc-main .vp-doc tr {
+  }
+  tr {
   background: transparent;
   border: 0;
   transition: background 0.15s;
+  }
 }
 .doc-main .vp-doc th,
 .doc-main .vp-doc td {
@@ -228,7 +246,9 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   padding: var(--sp-9) 14px;
   vertical-align: top;
 }
-.doc-main .vp-doc th {
+
+.doc-main .vp-doc {
+  th {
   text-align: left;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-2xs);
@@ -238,32 +258,35 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   background: var(--bg-elev);
   border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
-}
-.doc-main .vp-doc td {
+  }
+  td {
   font-size: var(--fs-sm-2);
   line-height: 1.7;
   color: var(--text-dim);
-}
-.doc-main .vp-doc td code {
+  }
+  td code {
   white-space: nowrap;
-}
-.doc-main .vp-doc tbody tr:last-child td {
+  }
+  tbody tr:last-child td {
   border-bottom: 0;
-}
-.doc-main .vp-doc tbody tr:hover {
+  }
+  tbody tr:hover {
   background: var(--bg-hover);
+  }
 }
 
 /* ⑥ 代码块：卡片框 + 语言标签条（模版 .figure / .tb 的工具栏语感） */
-.doc-main .vp-doc div[class*='language-'] {
+
+.doc-main .vp-doc {
+  div[class*='language-'] {
   position: relative;
   margin: var(--sp-14) 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-elev);
   overflow: hidden;
-}
-.doc-main .vp-doc div[class*='language-']::before {
+  }
+  div[class*='language-']::before {
   content: "";
   position: absolute;
   top: 0;
@@ -272,6 +295,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   height: 34px;
   background: var(--accent);
   z-index: 2;
+  }
 }
 .doc-main .vp-doc div[class*='language-'] > span.lang {
   position: static;
@@ -294,15 +318,17 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   height: 22px;
   border-radius: var(--radius-sm);
 }
-.doc-main .vp-doc div[class*='language-'] pre {
+
+.doc-main .vp-doc div[class*='language-'] {
+  pre {
   margin: 0;
   padding: var(--sp-14) 16px;
   background: transparent;
   border: 0;
   border-radius: 0;
   line-height: 1.75;
-}
-.doc-main .vp-doc div[class*='language-'] code {
+  }
+  code {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-sm);
   line-height: 1.75;
@@ -311,6 +337,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   padding: 0;
   color: inherit;
   white-space: pre;
+  }
 }
 
 /* ⑦ 引用与 ::: 提示块：左侧电青宽条 + 淡底（模版 .tip） */
@@ -326,7 +353,9 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   margin: 0;
   font-size: var(--fs-sm-2);
 }
-.doc-main .vp-doc .custom-block {
+
+.doc-main .vp-doc {
+  .custom-block {
   margin: var(--sp-16) 0;
   padding: var(--sp-12) 16px 13px;
   border: 1px solid var(--border);
@@ -336,38 +365,41 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   font-size: var(--fs-sm-2);
   line-height: 1.8;
   color: var(--text-dim);
-}
-.doc-main .vp-doc .custom-block .custom-block-title {
+  }
+  .custom-block .custom-block-title {
   margin-bottom: 4px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-2xs);
   letter-spacing: 0.08em;
   color: var(--accent);
-}
-.doc-main .vp-doc .custom-block p {
+  }
+  .custom-block p {
   margin: var(--sp-6) 0;
   font-size: var(--fs-sm-2);
-}
-.doc-main .vp-doc .custom-block.warning {
+  }
+  .custom-block.warning {
   border-left-color: var(--warn);
   background: var(--warn-soft);
-}
-.doc-main .vp-doc .custom-block.warning .custom-block-title {
+  }
+  .custom-block.warning .custom-block-title {
   color: var(--warn);
-}
-.doc-main .vp-doc .custom-block.danger {
+  }
+  .custom-block.danger {
   border-left-color: var(--err);
   background: var(--err-soft);
-}
-.doc-main .vp-doc .custom-block.danger .custom-block-title {
+  }
+  .custom-block.danger .custom-block-title {
   color: var(--err);
+  }
 }
 
 /* ⑧ 图片与 kbd */
-.doc-main .vp-doc img {
+
+.doc-main .vp-doc {
+  img {
   border-radius: var(--radius);
-}
-.doc-main .vp-doc kbd {
+  }
+  kbd {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-xs);
   background: var(--bg-elev);
@@ -376,5 +408,6 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   border-radius: var(--radius-sm);
   padding: var(--sp-1) 6px;
   color: var(--text);
+  }
 }
 

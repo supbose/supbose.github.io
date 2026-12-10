@@ -1,4 +1,4 @@
-/* 04-doc.less 鈥?split from style.less (orig 636-805) */ 
+/* 04-doc.scss — split from style.less (orig 636-805) */
 /* —— 详情页信息块 —— */
 .info-meta {
   display: flex;
@@ -10,24 +10,29 @@
   border-radius: var(--radius-sm);
   margin-bottom: 28px;
 }
-.info-meta .meta-item .meta-label {
+
+.info-meta .meta-item {
+  .meta-label {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-3xs);
   color: var(--text-mute);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 2px;
-}
-.info-meta .meta-item .meta-value {
+  }
+  .meta-value {
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: var(--fs-md);
   color: var(--text);
+  }
 }
 
 .feature-list {
   list-style: none;
 }
-.feature-list li {
+
+.feature-list {
+  li {
   padding: var(--sp-10) 14px 10px 30px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
@@ -35,17 +40,18 @@
   margin-bottom: 8px;
   position: relative;
   transition: background 0.15s;
-}
-.feature-list li:hover {
+  }
+  li:hover {
   background: var(--bg-hover);
-}
-.feature-list li::before {
+  }
+  li::before {
   content: "→";
   position: absolute;
   left: 12px;
   color: var(--accent);
   font-family: "Cascadia Code", Consolas, monospace;
   font-weight: 700;
+  }
 }
 
 /* —— 表格（如快捷键） —— */
@@ -58,21 +64,24 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
-.kbd-table td {
+
+.kbd-table {
+  td {
   padding: var(--sp-10) 16px;
   border-bottom: 1px solid var(--border);
   font-size: var(--fs-md);
-}
-.kbd-table td:last-child {
+  }
+  td:last-child {
   border-bottom: none;
   color: var(--text-dim);
-}
-.kbd-table tr:last-child td {
+  }
+  tr:last-child td {
   border-bottom: none;
-}
-.kbd-table tr:hover td:first-child code {
+  }
+  tr:hover td:first-child code {
   border-color: var(--accent);
   color: var(--accent);
+  }
 }
 
 /* —— 命令行输出块 —— */
@@ -98,17 +107,20 @@
   width: 3px;
   background: var(--accent);
 }
-.cmd-block .prompt {
+
+.cmd-block {
+  .prompt {
   color: var(--cmd-comment);
-}
-.cmd-block .cmd {
+  }
+  .cmd {
   color: var(--cmd);
-}
-.cmd-block .arg {
+  }
+  .arg {
   color: var(--cmd-arg);
-}
-.cmd-block .path {
+  }
+  .path {
   color: var(--cmd-path);
+  }
 }
 
 /* —— 分节标题装饰 —— */

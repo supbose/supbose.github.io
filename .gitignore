@@ -28,4 +28,4 @@ docs/.vitepress/cache/
 package-lock.json
 design-previews/
 .dumate/
-*.bak
+# *.bak

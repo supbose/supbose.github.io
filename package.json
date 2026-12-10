@@ -5,7 +5,7 @@
   },
   "description": "项目使用指南",
   "devDependencies": {
-    "less": "^4.9.1",
+    "sass": "^1.109.0",
     "vitepress": "^1.6.4"
   },
   "keywords": [],

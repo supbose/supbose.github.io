@@ -2,7 +2,7 @@
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
-import { site } from './data/site'
+import { site, projects } from './data/site'
 import { uiState, filters } from './data/ui-state'
 import RegionPrompt from './components/RegionPrompt.vue'
 
@@ -40,6 +40,17 @@ function toggleRegion() {
 const isHome = computed(() => {
   const path = route.path.replace(/\.html$/, '').replace(/\/+$/, '')
   return path === '' || path === '/'
+})
+
+// —— 详情页面包屑（模版顶栏 `// projects / qsm / overview`）——
+// 首页显示分类导航，文档页显示面包屑：项目 id + 页种类
+const crumb = computed(() => {
+  const path = route.path
+  const m = path.match(/^\/projects\/([^/]+)(?:\/|$)/)
+  if (!m) return { project: '', page: '' }
+  const id = m[1]
+  const seg = path.replace(/^\/projects\/[^/]+\/?/, '').replace(/\.html$/, '').replace(/\/$/, '')
+  return { project: id, page: !seg || seg === 'index' ? 'overview' : seg }
 })
 // 点击顶栏分类后滚回项目屏（Hero 独占首屏，否则筛选结果看不到）
 // 带重试：详情页跳回首页时首页组件异步挂载，nextTick 单次未必拿到元素
@@ -91,12 +102,45 @@ watch(isHome, (home) => {
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
 const THEME_KEY = 'supbose-homepage-theme'
 const theme = ref('dark')
+// 三态循环：深色 → 浅色 → 暖色护眼 → 深色
+const THEME_ORDER = ['dark', 'light', 'warm']
 
 function applyTheme(t) {
   if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
 }
 function toggleTheme() {
-  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(theme.value) + 1) % THEME_ORDER.length]
+  const run = async () => {
+    theme.value = next
+    await nextTick()
+  }
+  // 不支持 View Transition 或用户开启“减少动效”时直接切换
+  const reduce =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function' || reduce) {
+    run()
+    return
+  }
+  // 模糊溶解：旧主题渐糊，新主题由模糊转清晰并淡入覆盖
+  const transition = document.startViewTransition(run)
+  const timing = {
+    duration: 900,
+    easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)'
+  }
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        { filter: ['blur(0px)', 'blur(5px)'] },
+        Object.assign({ pseudoElement: '::view-transition-old(root)' }, timing)
+      )
+      document.documentElement.animate(
+        { filter: ['blur(8px)', 'blur(0px)'], opacity: [0, 1] },
+        Object.assign({ pseudoElement: '::view-transition-new(root)' }, timing)
+      )
+    })
+    .catch(() => {})
 }
 
 watch(theme, (t) => {
@@ -110,7 +154,7 @@ onMounted(() => {
 
   // 还原用户偏好，默认深色不跟随系统
   const saved = localStorage.getItem(THEME_KEY)
-  if (saved === 'dark' || saved === 'light') theme.value = saved
+  if (THEME_ORDER.includes(saved)) theme.value = saved
   applyTheme(theme.value)
 
   // 旧链接兼容：/#/qsm → /projects/qsm/（原 Hash 路由的已发布链接）
@@ -128,9 +172,9 @@ onMounted(() => {
 
 <template>
   <Layout>
-    <!-- 顶栏中部：分类导航（设计稿中间三块布局：品牌 / 分类 / 圆按钮） -->
+    <!-- 顶栏中部：首页显示分类导航；文档页显示模版式面包屑 -->
     <template #nav-bar-content-before>
-      <nav class="gp-cats" aria-label="项目分类">
+      <nav v-if="isHome" class="gp-cats" aria-label="项目分类">
         <button
           v-for="f in filters"
           :key="f.key"
@@ -139,6 +183,14 @@ onMounted(() => {
           @click="setFilter(f.key)"
         >{{ f.label }}</button>
       </nav>
+      <div v-else class="gp-crumb" aria-label="面包屑">
+        <b>//</b>
+        <span>projects</span>
+        <span class="sep">/</span>
+        <span>{{ crumb.project }}</span>
+        <span v-if="crumb.page" class="sep">/</span>
+        <span v-if="crumb.page">{{ crumb.page }}</span>
+      </div>
     </template>
 
     <!-- 顶栏右侧：地区 / 主题切换（搜索按钮由 VitePress 默认提供，样式压成圆按钮） -->
@@ -155,9 +207,10 @@ onMounted(() => {
       <button
         class="gp-toggle"
         @click="toggleTheme"
-        :title="theme === 'dark' ? '切换到浅色' : '切换到深色'"
+        :title="theme === 'dark' ? '切换到浅色' : theme === 'light' ? '切换到暖色护眼' : '切换到深色'"
       >
         <span v-if="theme === 'dark'" class="icon sun">☀</span>
+        <span v-else-if="theme === 'light'" class="icon warm">◐</span>
         <span v-else class="icon moon">☾</span>
       </button>
     </template>
@@ -212,18 +265,18 @@ onMounted(() => {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--radius-2xl);
   background: var(--bg-elev);
   border: 1px solid var(--border);
 }
 .gp-cat {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   color: var(--text-dim);
   background: transparent;
   border: none;
-  padding: 6px 15px;
+  padding: var(--sp-6) 15px;
   border-radius: 9px;
   cursor: pointer;
   white-space: nowrap;
@@ -235,6 +288,34 @@ onMounted(() => {
   color: var(--accent);
   font-weight: 600;
 }
+/* —— 顶栏中部：文档页面包屑（模版 .crumb：等宽小字 + 电青 // 与 / 分隔） —— */
+.gp-crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-left: 14px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gp-crumb b {
+  color: var(--accent);
+  font-weight: 500;
+}
+.gp-crumb .sep {
+  color: var(--border-strong);
+}
+@media (max-width: 720px) {
+  .gp-crumb {
+    font-size: var(--fs-xs);
+    gap: var(--sp-6);
+    margin-left: 8px;
+  }
+}
+
 @media (max-width: 960px) {
   .gp-cats { display: none; }
 }
@@ -255,7 +336,7 @@ onMounted(() => {
   margin: 0 0 0 4px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--bg-elev);
   justify-content: center;
 }
@@ -279,7 +360,7 @@ onMounted(() => {
 .gp-toggle {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-dim);
@@ -292,9 +373,9 @@ onMounted(() => {
   margin-left: 8px;
   vertical-align: middle;
 }
-.gp-toggle .icon { font-size: 15px; line-height: 1; display: block; }
-.gp-toggle .sun { color: #fbbf24; }
-.gp-toggle .moon { color: #94a3b8; }
+.gp-toggle .icon { font-size: var(--fs-lg); line-height: 1; display: block; }
+.gp-toggle .sun { color: var(--warn); }
+.gp-toggle .moon { color: var(--icon-moon); }
 .gp-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -308,10 +389,10 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 24px;
+  padding: var(--sp-28) 24px;
   /* 用 text-dim 而非 text-mute：C 方案的 11.5px 小字在深色底上需要更高对比度 */
   color: var(--text-dim);
-  font-size: 11.5px;
+  font-size: var(--fs-xs-2);
   line-height: 1.9;
   letter-spacing: 0;
 }
@@ -327,7 +408,7 @@ onMounted(() => {
 .gp-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--sp-5);
   color: var(--text-dim);
   text-decoration: none;
   transition: color 0.18s;

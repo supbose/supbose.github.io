@@ -108,20 +108,20 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--sp-24);
-  background: var(--scrim);
+  padding: 24px;
+  background: rgba(5, 8, 11, 0.68);
   backdrop-filter: blur(6px);
 }
 
 .region-card {
   position: relative;
   width: min(380px, 100%);
-  padding: var(--sp-32) 28px 26px;
+  padding: 32px 28px 26px;
   text-align: center;
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   background: linear-gradient(160deg, var(--bg-elev-2), var(--bg-elev));
-  box-shadow: 0 20px 60px var(--shadow-modal), 0 0 0 1px var(--accent-dim);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--accent-dim);
 }
 
 .region-close {
@@ -133,10 +133,10 @@ onMounted(async () => {
   border: none;
   background: transparent;
   color: var(--text-mute);
-  font-size: var(--fs-22);
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   transition: color 0.18s, background 0.18s;
 }
 .region-close:hover {
@@ -145,7 +145,7 @@ onMounted(async () => {
 }
 
 .region-emoji {
-  font-size: var(--fs-44);
+  font-size: 44px;
   line-height: 1;
   margin-bottom: 12px;
   animation: region-wobble 2.4s ease-in-out infinite;
@@ -153,7 +153,7 @@ onMounted(async () => {
 
 .region-title {
   margin: 0 0 10px;
-  font-size: var(--fs-2xl);
+  font-size: 18px;
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0.01em;
@@ -161,7 +161,7 @@ onMounted(async () => {
 
 .region-desc {
   margin: 0 0 24px;
-  font-size: var(--fs-md);
+  font-size: 13px;
   line-height: 1.75;
   color: var(--text-dim);
 }
@@ -169,13 +169,13 @@ onMounted(async () => {
 .region-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-10);
+  gap: 10px;
 }
 
 .region-btn {
   height: 40px;
-  border-radius: var(--radius-xl);
-  font-size: var(--fs-md);
+  border-radius: 10px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.16s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
@@ -184,7 +184,7 @@ onMounted(async () => {
 .region-btn.primary {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: var(--ink-on-accent-2);
+  color: #06141a;
   box-shadow: 0 6px 20px var(--accent-glow);
 }
 .region-btn.primary:hover {
