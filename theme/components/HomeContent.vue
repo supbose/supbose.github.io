@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import { projects } from '../data/site.js'
 import { uiState, matchType } from '../data/ui-state.js'
@@ -28,6 +28,38 @@ const scatter = [
   { x: 6, y: 68, d: 0.55 },
   { x: 46, y: 74, d: 1.25 }
 ]
+
+// —— 磁吸跟随：鼠标靠近时图标被轻微吸引，离开归位 ——
+// 用 rAF 节流，只在坐标变化时写 CSS 变量；触屏与「减少动态」下不启用。
+const waveGrid = ref(null)
+const canMagnet = typeof window !== 'undefined'
+  && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let waveFrame = 0
+function onWaveMove(e) {
+  if (!canMagnet || !waveGrid.value) return
+  const { clientX: mx, clientY: my } = e
+  cancelAnimationFrame(waveFrame)
+  waveFrame = requestAnimationFrame(() => {
+    waveGrid.value?.querySelectorAll('.wave-cell').forEach(cell => {
+      const r = cell.getBoundingClientRect()
+      const dx = r.left + r.width / 2 - mx
+      const dy = r.top + r.height / 2 - my
+      const dist = Math.hypot(dx, dy) || 1
+      const pull = Math.max(0, 1 - dist / 180) * 14
+      cell.style.setProperty('--mx', (-dx / dist * pull).toFixed(2) + 'px')
+      cell.style.setProperty('--my', (-dy / dist * pull).toFixed(2) + 'px')
+    })
+  })
+}
+function onWaveLeave() {
+  cancelAnimationFrame(waveFrame)
+  waveGrid.value?.querySelectorAll('.wave-cell').forEach(cell => {
+    cell.style.setProperty('--mx', '0px')
+    cell.style.setProperty('--my', '0px')
+  })
+}
+onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
 </script>
 
 <template>
@@ -50,7 +82,13 @@ const scatter = [
         </div>
 
         <!-- 无规则散点：图标错落漂浮，点击进项目详情 -->
-        <div class="wave-grid" aria-label="项目图标">
+        <div
+          ref="waveGrid"
+          class="wave-grid"
+          aria-label="项目图标"
+          @mousemove="onWaveMove"
+          @mouseleave="onWaveLeave"
+        >
           <a
             v-for="(p, i) in projects"
             :key="p.id"
@@ -61,6 +99,8 @@ const scatter = [
           >
             <span class="wave-inner">
               <span class="wave-glow" :style="{ background: p.accent + '26' }"></span>
+              <span class="wave-orbit"></span>
+              <span class="wave-ripple"></span>
               <ProjectIcon :icon="p.icon" :size="20" />
             </span>
           </a>
@@ -214,10 +254,27 @@ $bento-warm: (
   padding: 0;
   color: var(--bento-ink);
   white-space: nowrap;
+  /* 打字机：11 汉字逐字显现 → 停留 → 逐字擦除 → 空白，9s 循环；右边框作光标。文字完整在 DOM 中 */
+  width: 10.5em;
+  max-width: 100%;
+  overflow: hidden;
+  border-right: 2px solid var(--bento-accent);
+  animation: hero-type 9s linear 0.25s infinite, hero-caret 0.7s step-end infinite;
 
   span {
     color: var(--bento-accent);
   }
+}
+@keyframes hero-type {
+  /* 每段的 timing-function 写在起点关键帧上：0~27% 打字、27~70% 停留、70~92% 擦除、92~100% 空白 */
+  0% { width: 0; animation-timing-function: steps(11, end); }
+  27% { width: 10.5em; animation-timing-function: linear; }
+  70% { width: 10.5em; animation-timing-function: steps(11, end); }
+  92%, 100% { width: 0; }
+}
+@keyframes hero-caret {
+  0%, 49% { border-right-color: var(--bento-accent); }
+  50%, 100% { border-right-color: transparent; }
 }
 .hero-sub {
   font-size: var(--fs-lg);
@@ -242,7 +299,8 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
-/* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动 */
+/* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动。
+   磁吸位移加在 cell 上（transform），漂浮在 inner 上，两层动画互不覆盖。 */
 .wave-cell {
   position: absolute;
   display: block;
@@ -250,6 +308,8 @@ $bento-warm: (
   height: 52px;
   text-decoration: none;
   z-index: 1;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover {
     z-index: 3;
@@ -287,14 +347,52 @@ $bento-warm: (
   border-radius: var(--radius-full);
   pointer-events: none;
 }
+/* 轨道环：图标外一圈虚线，各自错峰缓慢旋转 */
+.wave-orbit {
+  position: absolute;
+  inset: -7px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--bento-accent);
+  opacity: 0.32;
+  pointer-events: none;
+  animation: home-orbit 7s linear infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+/* 涟漪脉冲：从图标边缘向外扩散的光环，错峰循环 */
+.wave-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--bento-accent);
+  pointer-events: none;
+  animation: home-ripple 3s ease-out infinite;
+  animation-delay: calc(var(--d) * -1);
+}
 @keyframes home-float {
   0%, 100% { transform: translateY(6px); }
   50% { transform: translateY(-8px); }
 }
+@keyframes home-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes home-ripple {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(1.65); opacity: 0; }
+}
+/* hover 时该图标的装饰动效一起暂停，与 inner 的漂浮暂停保持一致 */
+.wave-cell:hover .wave-orbit,
+.wave-cell:hover .wave-ripple {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
-  .wave-inner {
+  .wave-inner,
+  .wave-orbit,
+  .wave-ripple {
     animation: none;
   }
+  .wave-cell { transition: none; transform: none; }
+  .wave-orbit, .wave-ripple { display: none; }
+  .hero-title { animation: none; border-right-color: transparent; }
 }
 .fact {
   background: var(--bento-card);
@@ -485,7 +583,15 @@ $bento-warm: (
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: var(--sp-30); text-align: center; }
-  .hero-title { white-space: normal; }
+  /* 窄屏标题需要换行，关闭打字机避免固定宽度截断 */
+  .hero-title {
+    white-space: normal;
+    width: auto;
+    max-width: none;
+    overflow: visible;
+    animation: none;
+    border-right: none;
+  }
   .hero-sub { margin: 0 auto; }
   .facts { justify-content: center; }
   .wave-grid { justify-self: center; max-width: 380px; height: 300px; }
