@@ -1600,3 +1600,27 @@ html .VPNavBar > .wrapper > .container {
   max-width: 1500px !important;
   padding: 0 28px !important;
 }
+
+/* 主题切换动画：以按钮为圆心圆形扩散揭示新主题（View Transition API） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+/* 回退：不支持 View Transition 的浏览器用颜色过渡 */
+@supports not (view-transition-name: root) {
+  body,
+  .VPNavBar,
+  .gp-footer,
+  .sidebar,
+  .doc-toc,
+  .doc-main {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+}

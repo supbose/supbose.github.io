@@ -107,7 +107,38 @@ function applyTheme(t) {
   if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
 }
 function toggleTheme() {
-  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  const next = theme.value === 'dark' ? 'light' : 'dark'
+  const run = async () => {
+    theme.value = next
+    await nextTick()
+  }
+  // 不支持 View Transition 或用户开启“减少动效”时直接切换
+  const reduce =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function' || reduce) {
+    run()
+    return
+  }
+  // 模糊溶解：旧主题渐糊，新主题由模糊转清晰并淡入覆盖
+  const transition = document.startViewTransition(run)
+  const timing = {
+    duration: 900,
+    easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)'
+  }
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        { filter: ['blur(0px)', 'blur(5px)'] },
+        Object.assign({ pseudoElement: '::view-transition-old(root)' }, timing)
+      )
+      document.documentElement.animate(
+        { filter: ['blur(8px)', 'blur(0px)'], opacity: [0, 1] },
+        Object.assign({ pseudoElement: '::view-transition-new(root)' }, timing)
+      )
+    })
+    .catch(() => {})
 }
 
 watch(theme, (t) => {
