@@ -211,18 +211,22 @@ $bento-warm: (
 :global(html) {
   @include bento-vars($bento-dark);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-dark-1), var(--bento-feature-dark-2));
-  /* 诗词背景幕透明度：狂草需保证笔画可辨，略提亮但仍作淡影；浅色/暖色底高于深色 */
-  --verse-opacity: 0.12;
+  /* 诗词雕刻：淡度做在文字色 alpha 里（阴影独立显现，不被整体 opacity 淡化）。
+     阴刻加深 = B 双边凹陷（上暗下亮）+ D 柔光加深暗边；浅色/暖色底反向适配 */
+  --verse-ink: rgba(170, 182, 194, 0.21);
+  --verse-shadow: 0 -1px 1px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 2px rgba(160, 180, 200, 0.14);
 }
 :global(html[data-theme="light"]) {
   @include bento-vars($bento-light);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
-  --verse-opacity: 0.16;
+  --verse-ink: rgba(110, 110, 115, 0.22);
+  --verse-shadow: 0 -1px 1px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 2px rgba(0, 0, 0, 0.06);
 }
 :global(html[data-theme="warm"]) {
   @include bento-vars($bento-warm);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
-  --verse-opacity: 0.16;
+  --verse-ink: rgba(84, 75, 60, 0.22);
+  --verse-shadow: 0 -1px 1px rgba(60, 45, 25, 0.34), 0 1px 0 rgba(255, 252, 240, 0.9), 0 0 2px rgba(90, 70, 45, 0.08);
 }
 
 /* —— 全屏吸附滚动：仅首页生效（home-bento class 来自 index.md frontmatter）——
@@ -351,7 +355,9 @@ $bento-warm: (
   font-size: clamp(34px, 2.5vw, 48px);
   line-height: 1.32;
   letter-spacing: 0.04em;
-  color: var(--bento-ink-soft);
+  /* 雕刻阴刻：文字色带 alpha（淡度）+ 阴影独立显现凹陷质感 */
+  color: var(--verse-ink);
+  text-shadow: var(--verse-shadow);
   white-space: nowrap;
   /* 整列一次连贯写出：clip-path 从上往下平滑扫开（非逐字）。
      4 列严格串行——每列写完（1.6s）才轮到下一列：延迟 = 列序 * (时长 + 0.1s 间隔) */
@@ -360,9 +366,9 @@ $bento-warm: (
   animation-delay: calc(var(--col) * 1.7s + 0.3s);
 }
 @keyframes verse-write {
-  /* 背景幕水印：透明度按主题（深色 0.1 / 浅色暖色 0.14），写完只是淡淡痕迹 */
+  /* 书写淡入：淡度由文字色 alpha 决定（见 --verse-ink），opacity 只做写入淡入 */
   from { clip-path: inset(0 0 100% 0); opacity: 0; }
-  to { clip-path: inset(0 0 0 0); opacity: var(--verse-opacity); }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
 }
 
 /* —— 无规则散点图标：错落漂浮，位置与节奏各自不同 —— */
@@ -468,7 +474,7 @@ $bento-warm: (
   .wave-cell { transition: none; transform: none; }
   .wave-orbit, .wave-ripple { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
-  .verse-col { animation: none; clip-path: none; opacity: var(--verse-opacity); }
+  .verse-col { animation: none; clip-path: none; opacity: 1; }
 }
 .fact {
   background: var(--bento-card);
