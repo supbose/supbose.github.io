@@ -43,6 +43,12 @@
 
 
 
+
+## [1.0.14-beta.5] - 2026-12-10
+### 🚀 新增功能
+
+- [ea81e97](/-/commit/ea81e9707108da7e7c8fd491826358915ee82991) 新增(home): 添加散点图标区四种动态特效及打字机循环效果 (.workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue)
+
 ## [1.0.14-beta.4] - 2026-12-10
 ### 💄 代码格式
 
