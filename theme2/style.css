@@ -61,6 +61,183 @@
   --vp-c-brand-soft: var(--accent-dim);
 }
 
+/* ============================================================
+   Design Tokens（统一控制层）
+   - 颜色 token 见文件顶部 :root / light / warm 三套
+   - 本块集中定义尺寸类 token：字号 / 间距 / 圆角
+   - 改这里的值即可全站生效，组件内不再写裸数值
+   ============================================================ */
+:root {
+  /* —— 字号阶梯 —— */
+  --fs-3xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 16px;
+  --fs-2xl: 18px;
+  --fs-3xl: 19px;
+  --fs-4xl: 24px;
+  --fs-22: 22px;
+  --fs-34: 34px;
+  --fs-44: 44px;
+  --fs-2xs: 10.5px;
+  --fs-xs-2: 11.5px;
+  --fs-sm-2: 12.5px;
+  --fs-md-2: 13.5px;
+
+  /* —— 间距阶梯（数字即像素值） —— */
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-9: 9px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-22: 22px;
+  --sp-24: 24px;
+  --sp-28: 28px;
+  --sp-1: 1px;
+  --sp-2: 2px;
+  --sp-3: 3px;
+  --sp-5: 5px;
+  --sp-7: 7px;
+  --sp-18: 18px;
+  --sp-26: 26px;
+  --sp-30: 30px;
+  --sp-32: 32px;
+  --sp-36: 36px;
+  --sp-40: 40px;
+  --sp-44: 44px;
+
+  /* —— 圆角阶梯 —— */
+  --radius-xs: 2px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-pill: 22px;
+  --radius-3xl: 14px;
+  --radius-full: 50%;
+
+  /* ===== 颜色 token（收敛组件内硬编码） ===== */
+  /* 命令块语法色 */
+  --cmd-str: #a5f3fc;
+  --cmd-arg: #93c5fd;
+  --cmd-path: #fcd34d;
+
+  /* 反白 / 深墨 */
+  --ink-inverse: #ffffff;
+  --ink-on-accent: #04252b;
+  --ink-on-accent-2: #06141a;
+
+  /* 浅色表面 */
+  --surface-code: #eef1f4;
+  --surface-code-warm: #ece0c8;
+  --surface-block: #f7f9fa;
+  --surface-row-hover: #f0f3f5;
+
+  /* 语义软背景 */
+  --warn-soft: rgba(251, 191, 36, 0.08);
+  --err-soft: rgba(248, 113, 113, 0.08);
+
+  /* 网格底纹 */
+  --grid-dark: rgba(255, 255, 255, 0.015);
+  --grid-light: rgba(0, 0, 0, 0.02);
+  --grid-warm: rgba(120, 90, 40, 0.035);
+
+  /* 覆盖层 / 玻璃 / 阴影 */
+  --scrim: rgba(5, 8, 11, 0.68);
+  --shadow-modal: var(--shadow-modal);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --glass-dark: rgba(11, 13, 16, 0.72);
+  --glass-light: rgba(243, 244, 245, 0.78);
+  --glass-warm: rgba(244, 236, 220, 0.78);
+  --panel-soft: rgba(255, 255, 255, 0.012);
+  --icon-moon: #94a3b8;
+
+  /* feature 卡片反白文字 */
+  --on-feature: #ffffff;
+  --on-feature-dim: rgba(255, 255, 255, 0.62);
+  --on-feature-mute: rgba(255, 255, 255, 0.5);
+  --on-feature-badge: rgba(255, 255, 255, 0.14);
+  --on-feature-tag: rgba(255, 255, 255, 0.12);
+  --on-feature-tag-ink: rgba(255, 255, 255, 0.8);
+
+  /* 首页 Bento */
+  --bento-card-dark: #14191f;
+  --bento-ink-dark: #e9eef3;
+  --bento-ink-soft-dark: #8b959f;
+  --bento-ink-mute-dark: #626d78;
+  --bento-feature-dark-1: #121820;
+  --bento-feature-dark-2: #1d2630;
+  --bento-card-light: #ffffff;
+  --bento-ink-light: #1d1d1f;
+  --bento-ink-soft-light: #6e6e73;
+  --bento-ink-mute-light: #a1a1a6;
+  --bento-feature-light-1: #1d1d1f;
+  --bento-feature-light-2: #2c2c2e;
+  --bento-accent-light: #0071e3;
+  --bento-accent-soft-light: rgba(0, 113, 227, 0.08);
+  --bento-accent-soft-dark: rgba(53, 168, 189, 0.1);
+  --bento-line-dark: rgba(255, 255, 255, 0.08);
+  --bento-line-light: rgba(0, 0, 0, 0.06);
+  --bento-chip-dark: rgba(255, 255, 255, 0.06);
+  --bento-chip-light: rgba(0, 0, 0, 0.04);
+  --bento-shadow-light: var(--bento-shadow-light);
+  --bento-shadow-light-hover: var(--bento-shadow-light-hover);
+  --bento-shadow-dark: var(--bento-shadow-dark);
+  --bento-shadow-dark-hover: var(--bento-shadow-dark-hover);
+
+  /* 项目标签色板 */
+  --tag-blue: #4c9af3;
+  --tag-green: #7ee787;
+  --tag-amber: #d29922;
+  --tag-red: #f85149;
+  --tag-sky: #93c5fd;
+  --tag-cyan: #79c0ff;
+  --tag-purple: #bc8cff;
+  --tag-orange: #ffa657;
+  --tag-blue-soft: rgba(76, 154, 243, 0.1);
+  --tag-blue-line: rgba(76, 154, 243, 0.3);
+  --tag-green-soft: rgba(126, 231, 135, 0.1);
+  --tag-green-line: rgba(126, 231, 135, 0.3);
+  --tag-amber-soft: rgba(210, 153, 34, 0.1);
+  --tag-amber-line: rgba(210, 153, 34, 0.3);
+  --tag-red-soft: rgba(248, 81, 73, 0.1);
+  --tag-red-line: rgba(248, 81, 73, 0.3);
+  --tag-sky-soft: rgba(147, 197, 253, 0.1);
+  --tag-sky-line: rgba(147, 197, 253, 0.3);
+  --tag-cyan-soft: rgba(121, 192, 255, 0.1);
+  --tag-cyan-line: rgba(121, 192, 255, 0.3);
+  --tag-blue-g1: rgba(76, 154, 243, 0.25);
+  --tag-blue-g2: rgba(76, 154, 243, 0.08);
+  --tag-green-g1: rgba(126, 231, 135, 0.22);
+  --tag-green-g2: rgba(126, 231, 135, 0.06);
+  --tag-amber-g1: rgba(210, 153, 34, 0.22);
+  --tag-amber-g2: rgba(210, 153, 34, 0.06);
+  --tag-red-g1: rgba(248, 81, 73, 0.22);
+  --tag-red-g2: rgba(248, 81, 73, 0.06);
+  --tag-sky-g1: rgba(165, 214, 255, 0.22);
+  --tag-sky-g2: rgba(165, 214, 255, 0.06);
+  --tag-cyan-g1: rgba(121, 192, 255, 0.22);
+  --tag-cyan-g2: rgba(121, 192, 255, 0.06);
+  --tag-purple-g1: rgba(188, 140, 255, 0.22);
+  --tag-purple-g2: rgba(188, 140, 255, 0.06);
+  --tag-orange-g1: rgba(255, 166, 87, 0.22);
+  --tag-orange-g2: rgba(255, 166, 87, 0.06);
+
+  /* 固定强调色（不随主题变） */
+  --accent-fixed: #35a8bd;
+  --accent-fixed-16: var(--accent-fixed-16);
+  --accent-fixed-04: var(--accent-fixed-04);
+  --accent-fixed-dim: rgba(53, 168, 189, 0.12);
+  --accent-fixed-glow: rgba(53, 168, 189, 0.35);
+}
+
 /* 字体：正文 Inter / Segoe，等宽 Cascadia Code 贯穿品牌/编号/命令 */
 html,
 body {
@@ -69,7 +246,7 @@ body {
   color: var(--text);
   font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei",
     -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-size: var(--fs-base);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -83,8 +260,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    linear-gradient(var(--grid-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-dark) 1px, transparent 1px);
   background-size: 24px 24px;
   z-index: 0;
 }
@@ -152,7 +329,7 @@ ul {
   list-style: none;
 }
 ul > li {
-  padding: 4px 0 4px 18px;
+  padding: var(--sp-4) 0 4px 18px;
   position: relative;
   color: var(--text);
 }
@@ -167,7 +344,7 @@ ul > li::before {
 hr {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 24px 0;
+  margin: var(--sp-24) 0;
 }
 
 /* —— 代码染色：深色块 + 电青命令 + 灰色注释 —— */
@@ -176,8 +353,8 @@ code {
   font-size: 0.88em;
   background: var(--bg-elev);
   color: var(--cmd);
-  padding: 1px 6px;
-  border-radius: 2px;
+  padding: var(--sp-1) 6px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border);
 }
 
@@ -186,8 +363,8 @@ pre {
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 16px 20px;
-  margin: 12px 0;
+  padding: var(--sp-16) 20px;
+  margin: var(--sp-12) 0;
   overflow-x: auto;
 }
 pre code {
@@ -209,10 +386,10 @@ pre .comment {
   font-style: italic;
 }
 pre .str {
-  color: #a5f3fc;
+  color: var(--cmd-str);
 }
 pre .arg {
-  color: #93c5fd;
+  color: var(--cmd-arg);
 }
 
 kbd {
@@ -220,8 +397,8 @@ kbd {
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
-  border-radius: 3px;
-  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-1) 6px;
   font-size: 0.82em;
   color: var(--text);
 }
@@ -239,7 +416,7 @@ kbd {
 .page-container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 28px;
+  padding: var(--sp-24) 28px;
   position: relative;
   z-index: 1;
 }
@@ -251,13 +428,13 @@ kbd {
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-family: "Cascadia Code", Consolas, monospace;
   margin-bottom: 20px;
   border: 1px solid var(--border);
-  padding: 6px 12px;
+  padding: var(--sp-6) 12px;
   border-radius: var(--radius-sm);
   background: var(--bg-elev);
   transition: all 0.15s;
@@ -290,7 +467,7 @@ kbd {
   top: 0;
   z-index: 50;
   height: var(--bar-h);
-  background: rgba(11, 13, 16, 0.72);
+  background: var(--glass-dark);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--border);
@@ -302,7 +479,7 @@ kbd {
 
 .glass-bar-brand {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--fs-md);
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0.04em;
@@ -314,18 +491,18 @@ kbd {
 .glass-bar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--sp-16);
 }
 
 .glass-bar-nav {
   display: flex;
-  gap: 4px;
+  gap: var(--sp-4);
 }
 .glass-bar-nav a {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   color: var(--text-dim);
-  padding: 6px 12px;
+  padding: var(--sp-6) 12px;
   border-radius: var(--radius-sm);
   position: relative;
   transition: color 0.15s;
@@ -342,8 +519,8 @@ kbd {
 .project-row {
   display: grid;
   grid-template-columns: 56px 40px 1fr auto;
-  gap: 20px;
-  padding: 18px 20px;
+  gap: var(--sp-20);
+  padding: var(--sp-18) 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
@@ -381,7 +558,7 @@ kbd {
 }
 .project-row .row-num {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-mute);
   align-self: center;
   transition: color 0.18s;
@@ -394,29 +571,29 @@ kbd {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: var(--bg);
 }
 .project-row .row-main .row-title {
-  font-size: 15px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text);
   margin-bottom: 3px;
 }
 .project-row .row-main .row-desc {
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text-dim);
   line-height: 1.5;
 }
 .project-row .row-main .row-tags {
   margin-top: 8px;
   display: flex;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: wrap;
 }
 .project-row .row-action {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-mute);
   align-self: center;
   transition: all 0.18s;
@@ -425,11 +602,11 @@ kbd {
 
 .tag-chip {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 11px;
-  padding: 2px 8px;
+  font-size: var(--fs-xs);
+  padding: var(--sp-2) 8px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   color: var(--text-dim);
 }
 
@@ -438,18 +615,18 @@ kbd {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 20px;
+  gap: var(--sp-6);
+  padding: var(--sp-20);
   margin-top: 12px;
   color: var(--text-mute);
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.15em;
 }
 .scroll-hint .arrow {
   animation: scrollBounce 1.6s ease-in-out infinite;
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 @keyframes scrollBounce {
   0%, 100% { transform: translateY(0); opacity: 0.4; }
@@ -459,9 +636,9 @@ kbd {
 /* —— 详情页信息块 —— */
 .info-meta {
   display: flex;
-  gap: 28px;
+  gap: var(--sp-28);
   flex-wrap: wrap;
-  padding: 16px 20px;
+  padding: var(--sp-16) 20px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -469,7 +646,7 @@ kbd {
 }
 .info-meta .meta-item .meta-label {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   color: var(--text-mute);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -477,7 +654,7 @@ kbd {
 }
 .info-meta .meta-item .meta-value {
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text);
 }
 
@@ -485,7 +662,7 @@ kbd {
   list-style: none;
 }
 .feature-list li {
-  padding: 10px 14px 10px 30px;
+  padding: var(--sp-10) 14px 10px 30px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -516,9 +693,9 @@ kbd {
   overflow: hidden;
 }
 .kbd-table td {
-  padding: 10px 16px;
+  padding: var(--sp-10) 16px;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 .kbd-table td:last-child {
   border-bottom: none;
@@ -537,11 +714,11 @@ kbd {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 14px 18px;
+  padding: var(--sp-14) 18px;
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.7;
-  margin: 10px 0;
+  margin: var(--sp-10) 0;
   overflow-x: auto;
   position: relative;
 }
@@ -562,19 +739,19 @@ kbd {
   color: var(--cmd);
 }
 .cmd-block .arg {
-  color: #93c5fd;
+  color: var(--cmd-arg);
 }
 .cmd-block .path {
-  color: #fcd34d;
+  color: var(--cmd-path);
 }
 
 /* —— 分节标题装饰 —— */
 h2.section-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-12);
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text);
   text-transform: uppercase;
@@ -599,19 +776,19 @@ h2.section-title::after {
     --bar-h: 48px;
   }
   .page-container {
-    padding: 20px 16px;
+    padding: var(--sp-20) 16px;
   }
   .glass-bar {
     padding: 0 16px;
   }
   .glass-bar-nav a {
-    padding: 6px 8px;
-    font-size: 11.5px;
+    padding: var(--sp-6) 8px;
+    font-size: var(--fs-xs-2);
   }
   .project-row {
     grid-template-columns: 32px 32px 1fr auto;
-    gap: 12px;
-    padding: 14px 16px;
+    gap: var(--sp-12);
+    padding: var(--sp-14) 16px;
   }
   .project-row .row-icon {
     width: 32px;
@@ -655,7 +832,7 @@ html[data-theme="light"] {
 }
 
 :is(html[data-theme="light"], html[data-theme="warm"]) .glass-bar {
-  background: rgba(243, 244, 245, 0.78);
+  background: var(--glass-light);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border-bottom-color: var(--border);
@@ -663,18 +840,18 @@ html[data-theme="light"] {
 /* body 网格底纹，浅色下保留但透明度略降 */
 :is(html[data-theme="light"], html[data-theme="warm"]) body::before {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    linear-gradient(var(--grid-light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-light) 1px, transparent 1px);
 }
 /* 代码 / 命令块：深色块保留但降低存在感 */
 :is(html[data-theme="light"], html[data-theme="warm"]) code {
-  background: #eef1f4;
+  background: var(--surface-code);
   color: var(--accent);
   border-color: var(--border);
 }
 :is(html[data-theme="light"], html[data-theme="warm"]) .cmd-block,
 :is(html[data-theme="light"], html[data-theme="warm"]) pre {
-  background: #eef1f4;
+  background: var(--surface-code);
   border-color: var(--border);
   color: var(--text);
 }
@@ -733,22 +910,22 @@ body::before {
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
+  gap: var(--sp-12);
   margin-top: 8px;
 }
 .info-item {
-  padding: 12px 14px;
+  padding: var(--sp-12) 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 .info-item .label {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-mute);
   margin-bottom: 4px;
 }
 .info-item .value {
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text-dim);
   line-height: 1.6;
 }
@@ -756,11 +933,11 @@ body::before {
 /* ui-guide：界面分区说明 */
 .ui-guide {
   display: grid;
-  gap: 12px;
+  gap: var(--sp-12);
   margin-top: 8px;
 }
 .ui-item {
-  padding: 12px 16px;
+  padding: var(--sp-12) 16px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -769,30 +946,30 @@ body::before {
   color: var(--text);
   display: block;
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 .ui-item p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text-dim);
 }
 
 /* faq：注意事项问答 */
 .faq .faq-item {
-  padding: 14px 0;
+  padding: var(--sp-14) 0;
   border-bottom: 1px solid var(--border);
 }
 .faq .faq-item:last-child {
   border-bottom: none;
 }
 .faq .faq-item h4 {
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: var(--text);
   margin: 0 0 6px 0;
 }
 .faq .faq-item p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: var(--text-dim);
   line-height: 1.6;
 }
@@ -800,46 +977,46 @@ body::before {
 /* tip：警示条。各项目色不同，用 mod 类区分 */
 .tip {
   margin-top: 12px;
-  padding: 12px 16px;
+  padding: var(--sp-12) 16px;
   border-radius: var(--radius-sm);
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-md);
 }
 .tip-qsm {
-  background: rgba(76, 154, 243, 0.1);
-  border: 1px solid rgba(76, 154, 243, 0.3);
+  background: var(--tag-blue-soft);
+  border: 1px solid var(--tag-blue-line);
 }
 .tip-launcher {
-  background: rgba(126, 231, 135, 0.1);
-  border: 1px solid rgba(126, 231, 135, 0.3);
+  background: var(--tag-green-soft);
+  border: 1px solid var(--tag-green-line);
 }
 .tip-qsplayer {
-  background: rgba(210, 153, 34, 0.1);
-  border: 1px solid rgba(210, 153, 34, 0.3);
+  background: var(--tag-amber-soft);
+  border: 1px solid var(--tag-amber-line);
 }
 .tip-qsc {
-  background: rgba(248, 81, 73, 0.1);
-  border: 1px solid rgba(248, 81, 73, 0.3);
+  background: var(--tag-red-soft);
+  border: 1px solid var(--tag-red-line);
 }
 .tip-rbump {
-  background: rgba(147, 197, 253, 0.1);
-  border: 1px solid rgba(147, 197, 253, 0.3);
+  background: var(--tag-sky-soft);
+  border: 1px solid var(--tag-sky-line);
 }
 .tip-uikit {
-  background: rgba(121, 192, 255, 0.1);
-  border: 1px solid rgba(121, 192, 255, 0.3);
+  background: var(--tag-cyan-soft);
+  border: 1px solid var(--tag-cyan-line);
 }
 
 /* command-table：rbump 命令速查 */
 .command-table {
   display: grid;
-  gap: 8px;
+  gap: var(--sp-8);
   margin-top: 8px;
 }
 .cmd-row {
   display: flex;
-  gap: 16px;
-  padding: 10px 14px;
+  gap: var(--sp-16);
+  padding: var(--sp-10) 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -851,14 +1028,14 @@ body::before {
   text-align: left;
 }
 .cmd-row div {
-  font-size: 14px;
+  font-size: var(--fs-base);
   color: var(--text-dim);
 }
 @media (max-width: 640px) {
   .cmd-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: var(--sp-6);
   }
   .cmd-row code {
     min-width: 0;
@@ -870,7 +1047,7 @@ body::before {
   margin-bottom: 16px;
 }
 .deploy-label {
-  font-size: 14px;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text);
   margin-bottom: 8px;
@@ -883,9 +1060,9 @@ body::before {
   margin-top: 8px;
 }
 .kbd-table-wrap td {
-  padding: 8px 12px;
+  padding: var(--sp-8) 12px;
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  font-size: var(--fs-base);
 }
 .kbd-table-wrap td:first-child {
   width: 160px;
@@ -955,16 +1132,16 @@ html:has(.doc-page) .VPLocalNav {
 html:has(.doc-page) .gp-footer {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 22px 28px 44px;
+  padding: var(--sp-22) 28px 44px;
   border-top: 1px solid var(--border);
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 24px;
+  gap: var(--sp-6) 24px;
   text-align: left;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   color: var(--text-mute);
 }
 html:has(.doc-page) .gp-footer .gp-foot-line {
@@ -981,7 +1158,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc {
   padding: 0;
   counter-reset: bodysec;
-  font-size: 13.5px;
+  font-size: var(--fs-md-2);
   line-height: 1.9;
   color: var(--text-dim);
 }
@@ -994,13 +1171,13 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   counter-increment: bodysec;
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  margin: 44px 0 18px;
+  gap: var(--sp-12);
+  margin: var(--sp-44) 0 18px;
   padding: 0 0 11px;
   border-top: 0;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 14px;
+  font-size: var(--fs-base);
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1.5;
@@ -1009,13 +1186,13 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc h2::before {
   content: counter(bodysec, decimal-leading-zero);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .doc-main .vp-doc h3 {
-  margin: 30px 0 10px;
-  font-size: 15px;
+  margin: var(--sp-30) 0 10px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0;
@@ -1023,8 +1200,8 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
 }
 .doc-main .vp-doc h4 {
-  margin: 22px 0 8px;
-  font-size: 13.5px;
+  margin: var(--sp-22) 0 8px;
+  font-size: var(--fs-md-2);
   font-weight: 600;
   line-height: 1.6;
   color: var(--text);
@@ -1034,14 +1211,14 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc h4 .header-anchor {
   top: auto;
   margin-left: 0;
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   color: var(--text-mute);
 }
 
 /* ② 段落与强调（模版 .prose） */
 .doc-main .vp-doc p {
-  margin: 12px 0;
-  font-size: 13.5px;
+  margin: var(--sp-12) 0;
+  font-size: var(--fs-md-2);
   line-height: 1.9;
   color: var(--text-dim);
 }
@@ -1060,18 +1237,18 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc hr {
   border: 0;
   border-top: 1px solid var(--border);
-  margin: 28px 0;
+  margin: var(--sp-28) 0;
 }
 
 /* ③ 行内代码：电青芯片（模版 .prose code） */
 .doc-main .vp-doc :not(pre) > code {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--accent);
   background: var(--accent-dim);
   border: 1px solid transparent;
-  border-radius: 3px;
-  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-1) 5px;
   white-space: nowrap;
 }
 .doc-main .vp-doc a > code {
@@ -1081,7 +1258,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 /* ④ 列表：菱形节点，正文灰、强调白 */
 .doc-main .vp-doc ul,
 .doc-main .vp-doc ol {
-  margin: 12px 0;
+  margin: var(--sp-12) 0;
   padding-left: 1.25rem;
 }
 .doc-main .vp-doc ul {
@@ -1089,14 +1266,14 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc li {
   position: relative;
-  margin: 6px 0;
+  margin: var(--sp-6) 0;
   padding-left: 14px;
-  font-size: 13.5px;
+  font-size: var(--fs-md-2);
   line-height: 1.85;
   color: var(--text-dim);
 }
 .doc-main .vp-doc li > p {
-  margin: 4px 0;
+  margin: var(--sp-4) 0;
 }
 .doc-main .vp-doc ul > li::before {
   content: "";
@@ -1126,23 +1303,23 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc ol > li::marker {
   color: var(--accent);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 .doc-main .vp-doc li > ul,
 .doc-main .vp-doc li > ol {
-  margin: 6px 0 0;
+  margin: var(--sp-6) 0 0;
 }
 
 /* ⑤ 表格：工业描边卡片 + 等宽小表头 */
 .doc-main .vp-doc table {
   display: block;
   width: 100%;
-  margin: 14px 0;
+  margin: var(--sp-14) 0;
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
 }
 .doc-main .vp-doc tr {
   background: transparent;
@@ -1153,13 +1330,13 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc td {
   border: 0;
   border-bottom: 1px solid var(--border);
-  padding: 9px 14px;
+  padding: var(--sp-9) 14px;
   vertical-align: top;
 }
 .doc-main .vp-doc th {
   text-align: left;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--text-dim);
@@ -1168,7 +1345,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   white-space: nowrap;
 }
 .doc-main .vp-doc td {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.7;
   color: var(--text-dim);
 }
@@ -1185,9 +1362,9 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 /* ⑥ 代码块：卡片框 + 语言标签条（模版 .figure / .tb 的工具栏语感） */
 .doc-main .vp-doc div[class*='language-'] {
   position: relative;
-  margin: 14px 0;
+  margin: var(--sp-14) 0;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   background: var(--bg-elev);
   overflow: hidden;
 }
@@ -1209,22 +1386,22 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   line-height: 34px;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--panel-soft);
 }
 .doc-main .vp-doc div[class*='language-'] > button.copy {
   top: 7px;
   right: 8px;
   width: 26px;
   height: 22px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
 }
 .doc-main .vp-doc div[class*='language-'] pre {
   margin: 0;
-  padding: 14px 16px;
+  padding: var(--sp-14) 16px;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -1232,7 +1409,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc div[class*='language-'] code {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1.75;
   background: transparent;
   border: 0;
@@ -1243,8 +1420,8 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 
 /* ⑦ 引用与 ::: 提示块：左侧电青宽条 + 淡底（模版 .tip） */
 .doc-main .vp-doc blockquote {
-  margin: 16px 0;
-  padding: 12px 16px;
+  margin: var(--sp-16) 0;
+  padding: var(--sp-12) 16px;
   border-left: 2px solid var(--accent);
   border-radius: 0 4px 4px 0;
   background: var(--accent-dim);
@@ -1252,40 +1429,40 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc blockquote > p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
 }
 .doc-main .vp-doc .custom-block {
-  margin: 16px 0;
-  padding: 12px 16px 13px;
+  margin: var(--sp-16) 0;
+  padding: var(--sp-12) 16px 13px;
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
   border-radius: 0 4px 4px 0;
   background: var(--accent-dim);
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.8;
   color: var(--text-dim);
 }
 .doc-main .vp-doc .custom-block .custom-block-title {
   margin-bottom: 4px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.08em;
   color: var(--accent);
 }
 .doc-main .vp-doc .custom-block p {
-  margin: 6px 0;
-  font-size: 12.5px;
+  margin: var(--sp-6) 0;
+  font-size: var(--fs-sm-2);
 }
 .doc-main .vp-doc .custom-block.warning {
   border-left-color: var(--warn);
-  background: rgba(251, 191, 36, 0.08);
+  background: var(--warn-soft);
 }
 .doc-main .vp-doc .custom-block.warning .custom-block-title {
   color: var(--warn);
 }
 .doc-main .vp-doc .custom-block.danger {
   border-left-color: var(--err);
-  background: rgba(248, 113, 113, 0.08);
+  background: var(--err-soft);
 }
 .doc-main .vp-doc .custom-block.danger .custom-block-title {
   color: var(--err);
@@ -1293,16 +1470,16 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 
 /* ⑧ 图片与 kbd */
 .doc-main .vp-doc img {
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 .doc-main .vp-doc kbd {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
-  border-radius: 3px;
-  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-1) 6px;
   color: var(--text);
 }
 
@@ -1314,16 +1491,16 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 .doc-main .vp-doc .subgrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin: 14px 0;
+  gap: var(--sp-14);
+  margin: var(--sp-14) 0;
 }
 .doc-main .vp-doc .subcard {
   position: relative;
   display: block;
-  padding: 18px 20px;
+  padding: var(--sp-18) 20px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   color: inherit;
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s, transform 0.2s;
@@ -1338,34 +1515,34 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   top: 14px;
   right: 16px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--text-mute);
 }
 .doc-main .vp-doc .subcard h3 {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: var(--text);
 }
 .doc-main .vp-doc .subcard .path {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--accent);
   margin-bottom: 9px;
 }
 .doc-main .vp-doc .subcard p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.6;
 }
 
 .doc-main .vp-doc .steps {
   display: grid;
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--sp-10);
+  margin: var(--sp-14) 0;
   counter-reset: step;
 }
 .doc-main .vp-doc .step {
-  padding: 14px 18px;
+  padding: var(--sp-14) 18px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
@@ -1373,18 +1550,18 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc .step h4 {
   margin: 0 0 4px;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text);
 }
 .doc-main .vp-doc .step p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.7;
 }
 
 .doc-main .vp-doc .faq {
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 .doc-main .vp-doc .faq .faq-item {
@@ -1396,7 +1573,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc .faq .faq-item h4 {
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text);
 }
 .doc-main .vp-doc .faq .faq-item h4::before {
@@ -1406,51 +1583,51 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc .faq .faq-item p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.75;
 }
 
 .doc-main .vp-doc .tip {
-  margin: 16px 0;
-  padding: 12px 16px;
+  margin: var(--sp-16) 0;
+  padding: var(--sp-12) 16px;
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
   border-radius: 0 4px 4px 0;
   background: var(--accent-dim);
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.8;
   color: var(--text-dim);
 }
 .doc-main .vp-doc .tip b {
   margin-right: 8px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--accent);
 }
 
 .doc-main .vp-doc .figure {
   position: relative;
-  margin: 14px 0;
+  margin: var(--sp-14) 0;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 .doc-main .vp-doc .figure .tb {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   height: 42px;
   padding: 0 12px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.012);
+  background: var(--panel-soft);
 }
 .doc-main .vp-doc .figure .tb .lang {
-  padding: 2px 8px;
+  padding: var(--sp-2) 8px;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   letter-spacing: 0.08em;
   color: var(--accent);
 }
@@ -1462,21 +1639,21 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   align-items: center;
   justify-content: center;
   min-height: 250px;
-  padding: 26px 24px;
+  padding: var(--sp-26) 24px;
 }
 .doc-main .vp-doc .figure .cap {
   display: flex;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: var(--sp-10) 14px;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   color: var(--text-mute);
 }
 .doc-main .vp-doc .cfg {
   margin-top: 10px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   line-height: 1.7;
   color: var(--text-mute);
 }
@@ -1496,7 +1673,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   position: relative;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   transition: border-color 0.18s, background 0.18s;
 }
 .doc-main .vp-doc .info-item::before,
@@ -1528,31 +1705,31 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 .doc-main .vp-doc .info-item .label {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   letter-spacing: 0.1em;
   color: var(--text-mute);
   margin-bottom: 4px;
 }
 .doc-main .vp-doc .info-item .value {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   line-height: 1.65;
   color: var(--text-dim);
 }
 .doc-main .vp-doc .ui-item strong {
   display: block;
   margin-bottom: 4px;
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--text);
 }
 .doc-main .vp-doc .ui-item p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
 }
 .doc-main .vp-doc .cmd-row code {
   color: var(--accent);
 }
 .doc-main .vp-doc .cmd-row div {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   color: var(--text-dim);
 }
 
@@ -1572,7 +1749,7 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
   .doc-main .vp-doc .cmd-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: var(--sp-6);
   }
   .doc-main .vp-doc .cmd-row code {
     min-width: 0;
@@ -1581,13 +1758,13 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 
 /* 浅色主题：保证代码块 / 卡片底色不刺眼 */
 :is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] {
-  background: #f7f9fa;
+  background: var(--surface-block);
 }
 :is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] > span.lang {
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--grid-light);
 }
 :is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc tbody tr:hover {
-  background: #f0f3f5;
+  background: var(--surface-row-hover);
 }
 /* width unification: nav container / doc wrap / footer = 1500px + 28px */
 :root {
@@ -1652,15 +1829,15 @@ html[data-theme="warm"] {
 }
 
 html[data-theme="warm"] .glass-bar {
-  background: rgba(244, 236, 220, 0.78);
+  background: var(--glass-warm);
 }
 html[data-theme="warm"] body::before {
   background-image:
-    linear-gradient(rgba(120, 90, 40, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 90, 40, 0.035) 1px, transparent 1px);
+    linear-gradient(var(--grid-warm) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-warm) 1px, transparent 1px);
 }
 html[data-theme="warm"] code,
 html[data-theme="warm"] .cmd-block,
 html[data-theme="warm"] pre {
-  background: #ece0c8;
+  background: var(--surface-code-warm);
 }

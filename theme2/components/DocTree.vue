@@ -58,18 +58,18 @@ const deps = computed(() => ({
   top: calc(var(--vp-nav-height, 64px) + 20px);
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .sb-head {
-  padding: 14px 16px;
+  padding: var(--sp-14) 16px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sp-8);
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   letter-spacing: 0.14em;
   color: var(--text-mute);
 }
@@ -79,18 +79,18 @@ const deps = computed(() => ({
 }
 
 .sb-group {
-  padding: 14px 12px 8px;
+  padding: var(--sp-14) 12px 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--sp-8);
+  font-size: var(--fs-sm);
   color: var(--text-dim);
   min-height: 20px;
 }
 .sb-group .cv {
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
 }
 
 .sb-list {
@@ -109,11 +109,11 @@ const deps = computed(() => ({
 .sb-list a {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
+  gap: var(--sp-9);
+  padding: var(--sp-8) 10px;
   border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: 12.5px;
+  border-radius: var(--radius);
+  font-size: var(--fs-sm-2);
   color: var(--text-dim);
   text-decoration: none;
   transition: background 0.18s, color 0.18s, border-color 0.18s;
@@ -142,17 +142,17 @@ const deps = computed(() => ({
 .sb-list a .v {
   margin-left: auto;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   color: var(--text-mute);
 }
 
 .sb-foot {
   border-top: 1px solid var(--border);
-  padding: 12px 16px;
+  padding: var(--sp-12) 16px;
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   color: var(--text-mute);
 }
 .sb-foot b {
@@ -168,10 +168,10 @@ const deps = computed(() => ({
   .sb-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--sp-4);
   }
   .sb-list a {
-    padding: 6px 12px;
+    padding: var(--sp-6) 12px;
   }
 }
 </style>

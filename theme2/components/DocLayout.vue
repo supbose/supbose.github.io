@@ -83,10 +83,10 @@ const backText = computed(() =>
 .back {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 22px 0 0;
+  gap: var(--sp-8);
+  margin: var(--sp-22) 0 0;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--text-mute);
   text-decoration: none;
@@ -104,7 +104,7 @@ const backText = computed(() =>
 .shell {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr) 200px;
-  gap: 30px;
+  gap: var(--sp-30);
   align-items: start;
   margin-top: 26px;
 }
@@ -117,7 +117,7 @@ const backText = computed(() =>
 @media (max-width: 1080px) {
   .shell {
     grid-template-columns: 200px minmax(0, 1fr);
-    gap: 26px;
+    gap: var(--sp-26);
   }
   .shell :deep(.doc-toc) {
     display: none;
@@ -126,7 +126,7 @@ const backText = computed(() =>
 @media (max-width: 820px) {
   .shell {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: var(--sp-18);
   }
   .wrap {
     padding: 0 16px 60px;

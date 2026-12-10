@@ -111,11 +111,11 @@ const count = computed(() => list.value.length)
 .toc-t {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--sp-8);
   padding-bottom: 12px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   letter-spacing: 0.14em;
   color: var(--text-mute);
 }
@@ -133,7 +133,7 @@ ol {
 li {
   counter-increment: toc;
   display: flex;
-  gap: 9px;
+  gap: var(--sp-9);
   align-items: baseline;
   padding: 0;
   margin: 0;
@@ -145,11 +145,11 @@ li::before {
 }
 li a {
   display: flex;
-  gap: 9px;
+  gap: var(--sp-9);
   align-items: baseline;
   width: 100%;
-  padding: 7px 10px;
-  font-size: 11.5px;
+  padding: var(--sp-7) 10px;
+  font-size: var(--fs-xs-2);
   line-height: 1.5;
   color: var(--text-dim);
   text-decoration: none;
@@ -157,7 +157,7 @@ li a {
 }
 li a::before {
   content: counter(toc, decimal-leading-zero);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   color: var(--text-mute);
 }
 li:hover a {
@@ -179,7 +179,7 @@ li.active a::before {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-size: 10px;
+  font-size: var(--fs-3xs);
   line-height: 1.7;
   color: var(--text-mute);
 }

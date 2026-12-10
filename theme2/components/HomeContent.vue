@@ -106,30 +106,30 @@ const scatter = [
 <style scoped>
 /* Bento 专用变量：浅色 1:1 还原效果图，深色做对应拼贴（站点默认深色） */
 :global(html) {
-  --bento-card: #14191f;
-  --bento-ink: #e9eef3;
-  --bento-ink-soft: #8b959f;
-  --bento-ink-mute: #626d78;
-  --bento-line: rgba(255, 255, 255, 0.08);
-  --bento-chip: rgba(255, 255, 255, 0.06);
-  --bento-accent: #35a8bd;
-  --bento-accent-soft: rgba(53, 168, 189, 0.1);
-  --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 28px rgba(0, 0, 0, 0.32);
-  --bento-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.25), 0 16px 44px rgba(0, 0, 0, 0.45);
-  --bento-feature: linear-gradient(135deg, #121820, #1d2630);
+  --bento-card: var(--bento-card-dark);
+  --bento-ink: var(--bento-ink-dark);
+  --bento-ink-soft: var(--bento-ink-soft-dark);
+  --bento-ink-mute: var(--bento-ink-mute-dark);
+  --bento-line: var(--bento-line-dark);
+  --bento-chip: var(--bento-chip-dark);
+  --bento-accent: var(--accent-fixed);
+  --bento-accent-soft: var(--bento-accent-soft-dark);
+  --bento-shadow: var(--bento-shadow-dark);
+  --bento-shadow-hover: var(--bento-shadow-dark-hover);
+  --bento-feature: linear-gradient(135deg, var(--bento-feature-dark-1), var(--bento-feature-dark-2));
 }
 :global(html[data-theme="light"]) {
-  --bento-card: #ffffff;
-  --bento-ink: #1d1d1f;
-  --bento-ink-soft: #6e6e73;
-  --bento-ink-mute: #a1a1a6;
-  --bento-line: rgba(0, 0, 0, 0.06);
-  --bento-chip: rgba(0, 0, 0, 0.04);
-  --bento-accent: #0071e3;
-  --bento-accent-soft: rgba(0, 113, 227, 0.08);
-  --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
-  --bento-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 16px 40px rgba(0, 0, 0, 0.1);
-  --bento-feature: linear-gradient(135deg, #1d1d1f, #2c2c2e);
+  --bento-card: var(--bento-card-light);
+  --bento-ink: var(--bento-ink-light);
+  --bento-ink-soft: var(--bento-ink-soft-light);
+  --bento-ink-mute: var(--bento-ink-mute-light);
+  --bento-line: var(--bento-line-light);
+  --bento-chip: var(--bento-chip-light);
+  --bento-accent: var(--bento-accent-light);
+  --bento-accent-soft: var(--bento-accent-soft-light);
+  --bento-shadow: var(--bento-shadow-light);
+  --bento-shadow-hover: var(--bento-shadow-light-hover);
+  --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
 }
 
 /* —— 全屏吸附滚动：仅首页生效（home-bento class 来自 index.md frontmatter）——
@@ -165,7 +165,7 @@ const scatter = [
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: 40px;
+  gap: var(--sp-40);
   text-align: left;
   /* snap-screen 已做垂直居中 + 顶栏补偿，这里不再叠加顶部大留白 */
   padding: 0;
@@ -184,7 +184,7 @@ const scatter = [
 }
 .hero-title span { color: var(--bento-accent); }
 .hero-sub {
-  font-size: 15px;
+  font-size: var(--fs-lg);
   color: var(--bento-ink-soft);
   line-height: 1.7;
   max-width: 520px;
@@ -193,7 +193,7 @@ const scatter = [
 .facts {
   display: flex;
   justify-content: flex-start;
-  gap: 14px;
+  gap: var(--sp-14);
   margin-top: 34px;
   flex-wrap: wrap;
 }
@@ -223,7 +223,7 @@ const scatter = [
   align-items: center;
   justify-content: center;
   border: 1px solid var(--bento-line);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--bento-card);
   box-shadow: var(--bento-shadow);
   /* 每枚图标用各自的负延迟与时长，错落漂浮而非统一波浪 */
@@ -240,7 +240,7 @@ const scatter = [
 .wave-glow {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   pointer-events: none;
 }
 .wave-inner :deep(.p-icon) { position: relative; z-index: 1; }
@@ -254,20 +254,20 @@ const scatter = [
 .fact {
   background: var(--bento-card);
   border: 1px solid var(--bento-line);
-  border-radius: 12px;
-  padding: 14px 24px;
+  border-radius: var(--radius-2xl);
+  padding: var(--sp-14) 24px;
   min-width: 116px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
 }
 .fact-n {
-  font-size: 24px;
+  font-size: var(--fs-4xl);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--bento-ink);
   line-height: 1;
 }
 .fact-l {
-  font-size: 11.5px;
+  font-size: var(--fs-xs-2);
   color: var(--bento-ink-mute);
   margin-top: 6px;
 }
@@ -277,10 +277,10 @@ const scatter = [
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin: 44px 0 18px;
+  margin: var(--sp-44) 0 18px;
 }
 .sec-head h2 {
-  font-size: 19px;
+  font-size: var(--fs-3xl);
   font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0;
@@ -289,7 +289,7 @@ const scatter = [
   color: var(--bento-ink);
 }
 .sec-head span {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--bento-ink-mute);
 }
 
@@ -297,13 +297,13 @@ const scatter = [
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: var(--sp-14);
 }
 .tile {
   background: var(--bento-card);
   border: 1px solid var(--bento-line);
-  border-radius: 22px;
-  padding: 24px;
+  border-radius: var(--radius-pill);
+  padding: var(--sp-24);
   text-decoration: none;
   color: var(--bento-ink);
   box-shadow: var(--bento-shadow);
@@ -322,48 +322,48 @@ const scatter = [
 .tile .badge {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--radius-3xl);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: auto;
 }
 .tile h3 {
-  font-size: 18px;
+  font-size: var(--fs-2xl);
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin: 20px 0 0;
+  margin: var(--sp-20) 0 0;
   color: var(--bento-ink);
 }
 .tile .full {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   color: var(--bento-ink-mute);
   margin-top: 3px;
 }
 .tile p {
-  font-size: 13px;
+  font-size: var(--fs-md);
   color: var(--bento-ink-soft);
   line-height: 1.55;
-  margin: 10px 0 0;
+  margin: var(--sp-10) 0 0;
 }
 .tile .tags {
   display: flex;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: wrap;
   margin-top: 14px;
 }
 .tile .tags span {
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   color: var(--bento-ink-soft);
   background: var(--bento-chip);
-  padding: 4px 9px;
-  border-radius: 8px;
+  padding: var(--sp-4) 9px;
+  border-radius: var(--radius-lg);
 }
 .tile .ver {
   position: absolute;
   top: 22px;
   right: 22px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--bento-ink-mute);
 }
@@ -371,7 +371,7 @@ const scatter = [
   position: absolute;
   bottom: 22px;
   right: 22px;
-  font-size: 16px;
+  font-size: var(--fs-xl);
   color: var(--bento-ink-mute);
   transition: transform 0.25s;
 }
@@ -380,16 +380,16 @@ const scatter = [
 /* 主推卡：两种主题下都是深色拼贴 */
 .tile.feature {
   background: var(--bento-feature);
-  color: #fff;
+  color: var(--on-feature);
   border: none;
 }
-.tile.feature h3 { color: #fff; }
+.tile.feature h3 { color: var(--on-feature); }
 .tile.feature .full,
-.tile.feature p { color: rgba(255, 255, 255, 0.62); }
-.tile.feature .badge { background: rgba(255, 255, 255, 0.14); }
-.tile.feature .ver { color: rgba(255, 255, 255, 0.5); }
-.tile.feature .tags span { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.8); }
-.tile.feature:hover .arrow { transform: translate(3px, -3px); color: #fff; }
+.tile.feature p { color: var(--on-feature-dim); }
+.tile.feature .badge { background: var(--on-feature-badge); }
+.tile.feature .ver { color: var(--on-feature-mute); }
+.tile.feature .tags span { background: var(--on-feature-tag); color: var(--on-feature-tag-ink); }
+.tile.feature:hover .arrow { transform: translate(3px, -3px); color: var(--on-feature); }
 
 /* —— 入场动画：SSR 首屏即显示，不依赖 JS —— */
 .fade-up { animation: home-fade-up 0.5s ease both; }
@@ -399,7 +399,7 @@ const scatter = [
 }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+  .hero { grid-template-columns: 1fr; gap: var(--sp-30); text-align: center; }
   .hero-title { white-space: normal; }
   .hero-sub { margin: 0 auto; }
   .facts { justify-content: center; }
@@ -409,12 +409,12 @@ const scatter = [
 }
 @media (max-width: 560px) {
   .bento-wrap { padding: 0 18px; }
-  .hero { padding: 36px 0 0; }
+  .hero { padding: var(--sp-36) 0 0; }
   .bento { grid-template-columns: 1fr; }
   .tile.wide { grid-column: span 1; }
-  .sec-head { margin: 36px 0 16px; }
+  .sec-head { margin: var(--sp-36) 0 16px; }
   .wave-grid { max-width: 300px; height: 240px; }
-  .wave-cell { width: 44px; height: 44px; border-radius: 50%; }
+  .wave-cell { width: 44px; height: 44px; border-radius: var(--radius-full); }
 }
 
 /* 矮屏 / 窄屏降级：内容会超出一屏，mandatory 吸附会卡住溢出内容，

@@ -265,18 +265,18 @@ onMounted(() => {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--radius-2xl);
   background: var(--bg-elev);
   border: 1px solid var(--border);
 }
 .gp-cat {
-  font-size: 12.5px;
+  font-size: var(--fs-sm-2);
   color: var(--text-dim);
   background: transparent;
   border: none;
-  padding: 6px 15px;
+  padding: var(--sp-6) 15px;
   border-radius: 9px;
   cursor: pointer;
   white-space: nowrap;
@@ -292,10 +292,10 @@ onMounted(() => {
 .gp-crumb {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-8);
   margin-left: 14px;
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.04em;
   color: var(--text-mute);
   white-space: nowrap;
@@ -310,8 +310,8 @@ onMounted(() => {
 }
 @media (max-width: 720px) {
   .gp-crumb {
-    font-size: 11px;
-    gap: 6px;
+    font-size: var(--fs-xs);
+    gap: var(--sp-6);
     margin-left: 8px;
   }
 }
@@ -336,7 +336,7 @@ onMounted(() => {
   margin: 0 0 0 4px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--bg-elev);
   justify-content: center;
 }
@@ -360,7 +360,7 @@ onMounted(() => {
 .gp-toggle {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-dim);
@@ -373,9 +373,9 @@ onMounted(() => {
   margin-left: 8px;
   vertical-align: middle;
 }
-.gp-toggle .icon { font-size: 15px; line-height: 1; display: block; }
-.gp-toggle .sun { color: #fbbf24; }
-.gp-toggle .moon { color: #94a3b8; }
+.gp-toggle .icon { font-size: var(--fs-lg); line-height: 1; display: block; }
+.gp-toggle .sun { color: var(--warn); }
+.gp-toggle .moon { color: var(--icon-moon); }
 .gp-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -389,10 +389,10 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 24px;
+  padding: var(--sp-28) 24px;
   /* 用 text-dim 而非 text-mute：C 方案的 11.5px 小字在深色底上需要更高对比度 */
   color: var(--text-dim);
-  font-size: 11.5px;
+  font-size: var(--fs-xs-2);
   line-height: 1.9;
   letter-spacing: 0;
 }
@@ -408,7 +408,7 @@ onMounted(() => {
 .gp-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--sp-5);
   color: var(--text-dim);
   text-decoration: none;
   transition: color 0.18s;
