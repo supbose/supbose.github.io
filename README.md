@@ -5,16 +5,17 @@
 ## 核心能力
 
 - **项目一览**：收录 QSM 聚合音乐、Launcher 通用启动器、qsPlayer 播放器、NavPanel 导航面板、inno-kit 安装包工具、qsc 安全中心、rbump 版本管理、ui-kit 组件库等项目。
+- **首页动效**：标题打字机循环；右侧散点图标漂浮 + 鼠标磁吸；PC 端竖排狂草诗词背景幕（从右到左逐列书写、阴刻质感，仅桌面显示，尊重「减少动态」偏好）。
 - **顶栏分类**：全部 / 桌面 / Web / 移动 / 工具，点击即时筛选项目卡片。
 - **本地搜索**：VitePress 本地搜索，索引全部文档标题与正文。
 - **项目详情页**：每个项目独立页面与独立 `<title>`，涵盖功能特性、使用场景与注意事项。
-- **深浅主题**：深色（工业电青）为默认，可切换浅色，偏好保存在本地 `localStorage`。
+- **三套主题**：深色（工业电青）→ 浅色 → 暖色护眼三态循环，切换带模糊溶解过渡，偏好保存在本地 `localStorage`；代码块语法色随主题适配。
 - **地区分流**：根据访问者所在地区提示切换国内/国外站点，选择后 7 天内不再提示。
 - **自动化部署**：`.cnb.yml` 同步站点文件至 GitHub，`.github/workflows/deploy.yml` 构建并发布到 GitHub Pages。
 
 ## 技术栈
 
-VitePress 1.6.4、Vue 3、Vite 8、原生 CSS。
+VitePress 1.6.4、Vue 3、Vite 8、SCSS（Dart Sass）+ CSS 变量。主题样式按 `00-tokens.scss` → `08-final.scss` 分层组织。
 
 ## 目录结构
 
@@ -22,14 +23,21 @@ VitePress 1.6.4、Vue 3、Vite 8、原生 CSS。
 ├── docs/                                  # VitePress 站点根目录
 │   ├── index.md                           # 首页（Bento 网格 + 分类筛选）
 │   ├── projects/<id>/index.md             # 8 个项目详情页
+│   ├── public/                            # favicon + 项目图标（SVG）
 │   └── .vitepress/
-│       ├── config.mjs                     # 站点配置、搜索、版本号注入
-│       ├── theme/
-│       │   ├── Layout.vue                 # 顶栏/页脚/地区弹窗/主题切换
-│       │   ├── components/                # HomeContent / ProjectHeader 等
-│       │   ├── data/site.js               # 站点与项目的唯一数据源
-│       │   └── style.css                  # 工业深色 + 浅色主题
-├── docs/public/                           # favicon + 项目图标（SVG）
+│       ├── config.mjs                     # 配置/搜索/版本号；引用根 theme/data/projects.js
+│       └── theme/
+│           └── index.js                   # 薄转发层：export 根 theme/index.js
+├── theme/                                 # 主题实现（独立一份，改主题只动这里）
+│   ├── index.js                           # 主题入口：Layout / 组件 / 数据 / 样式
+│   ├── Layout.vue                         # 顶栏/页脚/地区弹窗/三主题切换
+│   ├── components/                        # HomeContent / DocTree / ProjectHeader 等
+│   ├── data/
+│   │   ├── site.js                        # 站点信息唯一数据源（re-export projects）
+│   │   ├── projects.js                    # 项目列表纯数据（config 与页面共用）
+│   │   └── ui-state.js                    # 顶栏筛选等共享 UI 状态
+│   ├── fonts/verse-calligraphy.woff2      # 首页竖排诗词字体子集（钟齐流江毛草）
+│   └── src/*.scss                         # 00-tokens → 08-final 分层样式与三主题色板
 ├── edge-functions/api/geo.js              # EdgeOne 边缘函数：/api/geo
 ├── netlify/edge-functions/geo.js          # Netlify 边缘函数：/api/geo
 ├── netlify.toml                           # Netlify 构建与缓存配置
