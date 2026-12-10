@@ -52,7 +52,7 @@ const deps = computed(() => ({
   </aside>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .sidebar {
   position: sticky;
   top: calc(var(--vp-nav-height, 64px) + 20px);
@@ -72,10 +72,11 @@ const deps = computed(() => ({
   font-size: var(--fs-3xs);
   letter-spacing: 0.14em;
   color: var(--text-mute);
-}
-.sb-head b {
-  color: var(--accent);
-  font-weight: 500;
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
 }
 
 .sb-group {
@@ -86,64 +87,73 @@ const deps = computed(() => ({
   font-size: var(--fs-sm);
   color: var(--text-dim);
   min-height: 20px;
-}
-.sb-group .cv {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  color: var(--accent);
-  font-size: var(--fs-3xs);
+
+  .cv {
+    font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+    color: var(--accent);
+    font-size: var(--fs-3xs);
+  }
 }
 
 .sb-list {
   list-style: none;
   margin: 0;
   padding: 0 8px 12px;
-}
-.sb-list li {
-  padding: 0;
-  margin: 0;
-}
-/* 菱形节点（覆盖全局 ul>li::before 的 ›） */
-.sb-list li::before {
-  content: none;
-}
-.sb-list a {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-9);
-  padding: var(--sp-8) 10px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: var(--fs-sm-2);
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: background 0.18s, color 0.18s, border-color 0.18s;
-}
-.sb-list a::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: none;
-  border: 1px solid var(--text-mute);
-  transform: rotate(45deg);
-}
-.sb-list a:hover {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-.sb-list a.active {
-  background: var(--accent-dim);
-  border-color: var(--border-strong);
-  color: var(--accent);
-}
-.sb-list a.active::before {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.sb-list a .v {
-  margin-left: auto;
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
-  font-size: var(--fs-3xs);
-  color: var(--text-mute);
+
+  li {
+    padding: 0;
+    margin: 0;
+
+    /* 菱形节点（覆盖全局 ul>li::before 的 ›） */
+    &::before {
+      content: none;
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-9);
+    padding: var(--sp-8) 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: var(--fs-sm-2);
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+
+    &::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex: none;
+      border: 1px solid var(--text-mute);
+      transform: rotate(45deg);
+    }
+
+    &:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    &.active {
+      background: var(--accent-dim);
+      border-color: var(--border-strong);
+      color: var(--accent);
+
+      &::before {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+    }
+
+    .v {
+      margin-left: auto;
+      font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+    }
+  }
 }
 
 .sb-foot {
@@ -154,10 +164,11 @@ const deps = computed(() => ({
   font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: var(--fs-3xs);
   color: var(--text-mute);
-}
-.sb-foot b {
-  color: var(--accent);
-  font-weight: 500;
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
 }
 
 /* 窄屏：卡片不再吸附，条目横排换行（模版 @820 行为） */
@@ -169,9 +180,10 @@ const deps = computed(() => ({
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-4);
-  }
-  .sb-list a {
-    padding: var(--sp-6) 12px;
+
+    a {
+      padding: var(--sp-6) 12px;
+    }
   }
 }
 </style>

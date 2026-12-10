@@ -65,7 +65,7 @@ const backText = computed(() =>
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .doc-page {
   padding-top: 4px;
 }
@@ -91,13 +91,15 @@ const backText = computed(() =>
   color: var(--text-mute);
   text-decoration: none;
   transition: color 0.18s;
-}
-.back b {
-  color: var(--accent);
-  font-weight: 500;
-}
-.back:hover {
-  color: var(--text-dim);
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  &:hover {
+    color: var(--text-dim);
+  }
 }
 
 /* 三栏：左 210 / 正文自适应 / 右 200，间距 30，顶对齐 */
@@ -118,9 +120,10 @@ const backText = computed(() =>
   .shell {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: var(--sp-26);
-  }
-  .shell :deep(.doc-toc) {
-    display: none;
+
+    :deep(.doc-toc) {
+      display: none;
+    }
   }
 }
 @media (max-width: 820px) {

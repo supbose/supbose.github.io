@@ -18,7 +18,7 @@ const src = computed(() => withBase(props.icon))
   <span v-else class="p-icon" :style="{ fontSize: size + 'px', lineHeight: 1 }">{{ icon }}</span>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .p-icon {
   display: inline-block;
   vertical-align: middle;

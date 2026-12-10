@@ -100,7 +100,7 @@ onMounted(async () => {
   </Transition>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .region-mask {
   position: fixed;
   inset: 0;
@@ -138,10 +138,11 @@ onMounted(async () => {
   cursor: pointer;
   border-radius: var(--radius-full);
   transition: color 0.18s, background 0.18s;
-}
-.region-close:hover {
-  color: var(--text);
-  background: var(--bg-hover);
+
+  &:hover {
+    color: var(--text);
+    background: var(--bg-hover);
+  }
 }
 
 .region-emoji {
@@ -179,26 +180,36 @@ onMounted(async () => {
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.16s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
-}
-.region-btn:active { transform: scale(0.97); }
-.region-btn.primary {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--ink-on-accent-2);
-  box-shadow: 0 6px 20px var(--accent-glow);
-}
-.region-btn.primary:hover {
-  box-shadow: 0 8px 26px var(--accent-glow);
-  transform: translateY(-1px);
-}
-.region-btn.ghost {
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text-dim);
-}
-.region-btn.ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  /* 按钮变体：primary / ghost 共用结构，@each 展开 */
+  @each $variant in (primary, ghost) {
+    &.#{$variant} {
+      @if $variant == primary {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--ink-on-accent-2);
+        box-shadow: 0 6px 20px var(--accent-glow);
+
+        &:hover {
+          box-shadow: 0 8px 26px var(--accent-glow);
+          transform: translateY(-1px);
+        }
+      } @else {
+        border: 1px solid var(--border-strong);
+        background: transparent;
+        color: var(--text-dim);
+
+        &:hover {
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+      }
+    }
+  }
 }
 
 @keyframes region-wobble {
@@ -206,25 +217,30 @@ onMounted(async () => {
   50% { transform: rotate(-8deg) translateY(-3px); }
 }
 
-.region-pop-enter-active,
-.region-pop-leave-active {
-  transition: opacity 0.22s ease;
+/* 过渡状态：进/出共用声明，用 @each 生成两组选择器 */
+@each $phase in (enter-active, leave-active) {
+  .region-pop-#{$phase} {
+    transition: opacity 0.22s ease;
+
+    .region-card {
+      transition: transform 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.22s ease;
+    }
+  }
 }
-.region-pop-enter-active .region-card,
-.region-pop-leave-active .region-card {
-  transition: transform 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.22s ease;
-}
-.region-pop-enter-from,
-.region-pop-leave-to {
-  opacity: 0;
-}
-.region-pop-enter-from .region-card,
-.region-pop-leave-to .region-card {
-  transform: translateY(18px) scale(0.94);
-  opacity: 0;
+@each $phase in (enter-from, leave-to) {
+  .region-pop-#{$phase} {
+    opacity: 0;
+
+    .region-card {
+      transform: translateY(18px) scale(0.94);
+      opacity: 0;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .region-emoji { animation: none; }
+  .region-emoji {
+    animation: none;
+  }
 }
 </style>

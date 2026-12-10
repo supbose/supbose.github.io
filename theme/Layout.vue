@@ -258,7 +258,7 @@ onMounted(() => {
   </Layout>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 /* —— 顶栏中部：分类导航（绝对定位居中，脱离 VitePress 的 flex-end 流） —— */
 .gp-cats {
   position: absolute;
@@ -281,12 +281,16 @@ onMounted(() => {
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.2s;
-}
-.gp-cat:hover { color: var(--text); }
-.gp-cat.active {
-  background: var(--bg-hover);
-  color: var(--accent);
-  font-weight: 600;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--bg-hover);
+    color: var(--accent);
+    font-weight: 600;
+  }
 }
 /* —— 顶栏中部：文档页面包屑（模版 .crumb：等宽小字 + 电青 // 与 / 分隔） —— */
 .gp-crumb {
@@ -300,13 +304,15 @@ onMounted(() => {
   color: var(--text-mute);
   white-space: nowrap;
   overflow: hidden;
-}
-.gp-crumb b {
-  color: var(--accent);
-  font-weight: 500;
-}
-.gp-crumb .sep {
-  color: var(--border-strong);
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .sep {
+    color: var(--border-strong);
+  }
 }
 @media (max-width: 720px) {
   .gp-crumb {
@@ -317,7 +323,9 @@ onMounted(() => {
 }
 
 @media (max-width: 960px) {
-  .gp-cats { display: none; }
+  .gp-cats {
+    display: none;
+  }
 }
 
 /* —— 搜索按钮归位到右侧按钮组（设计稿：搜索 / 地区 / 主题 三枚圆按钮并排）——
@@ -341,7 +349,9 @@ onMounted(() => {
   justify-content: center;
 }
 :global(.VPNavBar .DocSearch-Button-Placeholder),
-:global(.VPNavBar .DocSearch-Button-Keys) { display: none; }
+:global(.VPNavBar .DocSearch-Button-Keys) {
+  display: none;
+}
 /* VitePress 在 ≥768px 给图标加了 top:1px + margin-right:8px（本为旁边的 Search 文字留位），
    文字/快捷键隐藏后这 8px 会把图标顶离圆心，归零并改回 16px 保证真正居中 */
 :global(.VPNavBar .DocSearch-Button .DocSearch-Search-Icon) {
@@ -372,16 +382,31 @@ onMounted(() => {
   flex-shrink: 0;
   margin-left: 8px;
   vertical-align: middle;
+
+  .icon {
+    font-size: var(--fs-lg);
+    line-height: 1;
+    display: block;
+  }
+
+  .sun {
+    color: var(--warn);
+  }
+
+  .moon {
+    color: var(--icon-moon);
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
 }
-.gp-toggle .icon { font-size: var(--fs-lg); line-height: 1; display: block; }
-.gp-toggle .sun { color: var(--warn); }
-.gp-toggle .moon { color: var(--icon-moon); }
-.gp-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-dim);
-}
-.gp-toggle:active { transform: scale(0.92); }
 
 /* —— 页脚：C 方案两行居中纯文本（11.5px / 行高 1.9 / 无图标）—— */
 .gp-footer {
@@ -403,8 +428,12 @@ onMounted(() => {
   justify-content: center;
   gap: 0 6px;
 }
-.gp-foot-sep { color: var(--text-dim); }
-.gp-foot-ver { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+.gp-foot-sep {
+  color: var(--text-dim);
+}
+.gp-foot-ver {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
 .gp-link {
   display: inline-flex;
   align-items: center;
@@ -412,7 +441,14 @@ onMounted(() => {
   color: var(--text-dim);
   text-decoration: none;
   transition: color 0.18s;
+
+  svg {
+    display: block;
+    flex: none;
+  }
+
+  &:hover {
+    color: var(--accent);
+  }
 }
-.gp-link svg { display: block; flex: none; }
-.gp-link:hover { color: var(--accent); }
 </style>

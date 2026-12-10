@@ -101,7 +101,7 @@ const count = computed(() => list.value.length)
   </aside>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .doc-toc {
   position: sticky;
   top: calc(var(--vp-nav-height, 64px) + 20px);
@@ -118,10 +118,11 @@ const count = computed(() => list.value.length)
   font-size: var(--fs-3xs);
   letter-spacing: 0.14em;
   color: var(--text-mute);
-}
-.toc-t b {
-  color: var(--accent);
-  font-weight: 500;
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
 }
 
 ol {
@@ -130,6 +131,7 @@ ol {
   margin: 0;
   padding: 0;
 }
+
 li {
   counter-increment: toc;
   display: flex;
@@ -139,40 +141,47 @@ li {
   margin: 0;
   border-left: 2px solid transparent;
   cursor: pointer;
-}
-li::before {
-  content: none;
-}
-li a {
-  display: flex;
-  gap: var(--sp-9);
-  align-items: baseline;
-  width: 100%;
-  padding: var(--sp-7) 10px;
-  font-size: var(--fs-xs-2);
-  line-height: 1.5;
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: color 0.18s, background 0.18s;
-}
-li a::before {
-  content: counter(toc, decimal-leading-zero);
-  font-size: var(--fs-3xs);
-  color: var(--text-mute);
-}
-li:hover a {
-  color: var(--text);
-  background: var(--bg-hover);
-}
-li.active {
-  border-left-color: var(--accent);
-  background: var(--accent-dim);
-}
-li.active a {
-  color: var(--accent);
-}
-li.active a::before {
-  color: var(--accent);
+
+  &::before {
+    content: none;
+  }
+
+  a {
+    display: flex;
+    gap: var(--sp-9);
+    align-items: baseline;
+    width: 100%;
+    padding: var(--sp-7) 10px;
+    font-size: var(--fs-xs-2);
+    line-height: 1.5;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.18s, background 0.18s;
+
+    &::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: var(--fs-3xs);
+      color: var(--text-mute);
+    }
+  }
+
+  &:hover a {
+    color: var(--text);
+    background: var(--bg-hover);
+  }
+
+  &.active {
+    border-left-color: var(--accent);
+    background: var(--accent-dim);
+
+    a {
+      color: var(--accent);
+
+      &::before {
+        color: var(--accent);
+      }
+    }
+  }
 }
 
 .toc-foot {
@@ -182,9 +191,10 @@ li.active a::before {
   font-size: var(--fs-3xs);
   line-height: 1.7;
   color: var(--text-mute);
-}
-.toc-foot b {
-  color: var(--accent);
-  font-weight: 500;
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
 }
 </style>

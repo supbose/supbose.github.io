@@ -103,32 +103,46 @@ const scatter = [
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+/* Bento 主题变量映射：两套配色抽为 map + @each，消除逐条赋值 */
+$bento-dark: (
+  card: var(--bento-card-dark),
+  ink: var(--bento-ink-dark),
+  ink-soft: var(--bento-ink-soft-dark),
+  ink-mute: var(--bento-ink-mute-dark),
+  line: var(--bento-line-dark),
+  chip: var(--bento-chip-dark),
+  accent: var(--accent-fixed),
+  accent-soft: var(--bento-accent-soft-dark),
+  shadow: var(--bento-shadow-dark),
+  shadow-hover: var(--bento-shadow-dark-hover)
+);
+$bento-light: (
+  card: var(--bento-card-light),
+  ink: var(--bento-ink-light),
+  ink-soft: var(--bento-ink-soft-light),
+  ink-mute: var(--bento-ink-mute-light),
+  line: var(--bento-line-light),
+  chip: var(--bento-chip-light),
+  accent: var(--bento-accent-light),
+  accent-soft: var(--bento-accent-soft-light),
+  shadow: var(--bento-shadow-light),
+  shadow-hover: var(--bento-shadow-light-hover)
+);
+
+@mixin bento-vars($map) {
+  @each $key, $val in $map {
+    --bento-#{$key}: #{$val};
+  }
+}
+
 /* Bento 专用变量：浅色 1:1 还原效果图，深色做对应拼贴（站点默认深色） */
 :global(html) {
-  --bento-card: var(--bento-card-dark);
-  --bento-ink: var(--bento-ink-dark);
-  --bento-ink-soft: var(--bento-ink-soft-dark);
-  --bento-ink-mute: var(--bento-ink-mute-dark);
-  --bento-line: var(--bento-line-dark);
-  --bento-chip: var(--bento-chip-dark);
-  --bento-accent: var(--accent-fixed);
-  --bento-accent-soft: var(--bento-accent-soft-dark);
-  --bento-shadow: var(--bento-shadow-dark);
-  --bento-shadow-hover: var(--bento-shadow-dark-hover);
+  @include bento-vars($bento-dark);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-dark-1), var(--bento-feature-dark-2));
 }
 :global(html[data-theme="light"]) {
-  --bento-card: var(--bento-card-light);
-  --bento-ink: var(--bento-ink-light);
-  --bento-ink-soft: var(--bento-ink-soft-light);
-  --bento-ink-mute: var(--bento-ink-mute-light);
-  --bento-line: var(--bento-line-light);
-  --bento-chip: var(--bento-chip-light);
-  --bento-accent: var(--bento-accent-light);
-  --bento-accent-soft: var(--bento-accent-soft-light);
-  --bento-shadow: var(--bento-shadow-light);
-  --bento-shadow-hover: var(--bento-shadow-light-hover);
+  @include bento-vars($bento-light);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
 }
 
@@ -170,7 +184,9 @@ const scatter = [
   /* snap-screen 已做垂直居中 + 顶栏补偿，这里不再叠加顶部大留白 */
   padding: 0;
 }
-.hero-copy { min-width: 0; }
+.hero-copy {
+  min-width: 0;
+}
 .hero-title {
   font-size: clamp(34px, 4.5vw, 52px);
   font-weight: 700;
@@ -181,8 +197,11 @@ const scatter = [
   padding: 0;
   color: var(--bento-ink);
   white-space: nowrap;
+
+  span {
+    color: var(--bento-accent);
+  }
 }
-.hero-title span { color: var(--bento-accent); }
 .hero-sub {
   font-size: var(--fs-lg);
   color: var(--bento-ink-soft);
@@ -214,8 +233,11 @@ const scatter = [
   height: 52px;
   text-decoration: none;
   z-index: 1;
+
+  &:hover {
+    z-index: 3;
+  }
 }
-.wave-cell:hover { z-index: 3; }
 .wave-inner {
   position: absolute;
   inset: 0;
@@ -231,6 +253,11 @@ const scatter = [
   animation-delay: calc(var(--d) * -1);
   animation-duration: calc(3.2s + var(--d) * 0.9);
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
+
+  :deep(.p-icon) {
+    position: relative;
+    z-index: 1;
+  }
 }
 .wave-cell:hover .wave-inner {
   animation-play-state: paused;
@@ -243,13 +270,14 @@ const scatter = [
   border-radius: var(--radius-full);
   pointer-events: none;
 }
-.wave-inner :deep(.p-icon) { position: relative; z-index: 1; }
 @keyframes home-float {
   0%, 100% { transform: translateY(6px); }
   50% { transform: translateY(-8px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wave-inner { animation: none; }
+  .wave-inner {
+    animation: none;
+  }
 }
 .fact {
   background: var(--bento-card);
@@ -278,19 +306,21 @@ const scatter = [
   align-items: baseline;
   justify-content: space-between;
   margin: var(--sp-44) 0 18px;
-}
-.sec-head h2 {
-  font-size: var(--fs-3xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 0;
-  padding: 0;
-  border: none;
-  color: var(--bento-ink);
-}
-.sec-head span {
-  font-size: var(--fs-sm);
-  color: var(--bento-ink-mute);
+
+  h2 {
+    font-size: var(--fs-3xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: var(--bento-ink);
+  }
+
+  span {
+    font-size: var(--fs-sm);
+    color: var(--bento-ink-mute);
+  }
 }
 
 /* —— Bento 网格 —— */
@@ -313,86 +343,124 @@ const scatter = [
   display: flex;
   flex-direction: column;
   min-height: 212px;
-}
-.tile:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: var(--bento-shadow-hover);
-}
-.tile.wide { grid-column: span 2; }
-.tile .badge {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-3xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: auto;
-}
-.tile h3 {
-  font-size: var(--fs-2xl);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: var(--sp-20) 0 0;
-  color: var(--bento-ink);
-}
-.tile .full {
-  font-size: var(--fs-sm-2);
-  color: var(--bento-ink-mute);
-  margin-top: 3px;
-}
-.tile p {
-  font-size: var(--fs-md);
-  color: var(--bento-ink-soft);
-  line-height: 1.55;
-  margin: var(--sp-10) 0 0;
-}
-.tile .tags {
-  display: flex;
-  gap: var(--sp-6);
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.tile .tags span {
-  font-size: var(--fs-2xs);
-  color: var(--bento-ink-soft);
-  background: var(--bento-chip);
-  padding: var(--sp-4) 9px;
-  border-radius: var(--radius-lg);
-}
-.tile .ver {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--bento-ink-mute);
-}
-.tile .arrow {
-  position: absolute;
-  bottom: 22px;
-  right: 22px;
-  font-size: var(--fs-xl);
-  color: var(--bento-ink-mute);
-  transition: transform 0.25s;
-}
-.tile:hover .arrow { transform: translateX(3px); color: var(--bento-accent); }
 
-/* 主推卡：两种主题下都是深色拼贴 */
-.tile.feature {
-  background: var(--bento-feature);
-  color: var(--on-feature);
-  border: none;
+  &:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--bento-shadow-hover);
+  }
+
+  &.wide {
+    grid-column: span 2;
+  }
+
+  .badge {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-3xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: auto;
+  }
+
+  h3 {
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: var(--sp-20) 0 0;
+    color: var(--bento-ink);
+  }
+
+  .full {
+    font-size: var(--fs-sm-2);
+    color: var(--bento-ink-mute);
+    margin-top: 3px;
+  }
+
+  p {
+    font-size: var(--fs-md);
+    color: var(--bento-ink-soft);
+    line-height: 1.55;
+    margin: var(--sp-10) 0 0;
+  }
+
+  .tags {
+    display: flex;
+    gap: var(--sp-6);
+    flex-wrap: wrap;
+    margin-top: 14px;
+
+    span {
+      font-size: var(--fs-2xs);
+      color: var(--bento-ink-soft);
+      background: var(--bento-chip);
+      padding: var(--sp-4) 9px;
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .ver {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--bento-ink-mute);
+  }
+
+  .arrow {
+    position: absolute;
+    bottom: 22px;
+    right: 22px;
+    font-size: var(--fs-xl);
+    color: var(--bento-ink-mute);
+    transition: transform 0.25s;
+  }
+
+  &:hover .arrow {
+    transform: translateX(3px);
+    color: var(--bento-accent);
+  }
+
+  /* 主推卡：两种主题下都是深色拼贴 */
+  &.feature {
+    background: var(--bento-feature);
+    color: var(--on-feature);
+    border: none;
+
+    h3 {
+      color: var(--on-feature);
+    }
+
+    .full,
+    p {
+      color: var(--on-feature-dim);
+    }
+
+    .badge {
+      background: var(--on-feature-badge);
+    }
+
+    .ver {
+      color: var(--on-feature-mute);
+    }
+
+    .tags span {
+      background: var(--on-feature-tag);
+      color: var(--on-feature-tag-ink);
+    }
+
+    &:hover .arrow {
+      transform: translate(3px, -3px);
+      color: var(--on-feature);
+    }
+  }
 }
-.tile.feature h3 { color: var(--on-feature); }
-.tile.feature .full,
-.tile.feature p { color: var(--on-feature-dim); }
-.tile.feature .badge { background: var(--on-feature-badge); }
-.tile.feature .ver { color: var(--on-feature-mute); }
-.tile.feature .tags span { background: var(--on-feature-tag); color: var(--on-feature-tag-ink); }
-.tile.feature:hover .arrow { transform: translate(3px, -3px); color: var(--on-feature); }
 
 /* —— 入场动画：SSR 首屏即显示，不依赖 JS —— */
-.fade-up { animation: home-fade-up 0.5s ease both; }
+.fade-up {
+  animation: home-fade-up 0.5s ease both;
+}
 @keyframes home-fade-up {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }

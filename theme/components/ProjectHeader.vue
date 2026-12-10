@@ -86,7 +86,10 @@ const metaCells = computed(() =>
   </header>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+/* 等宽字体栈在 id / tag / btn / meta 重复，抽为 SCSS 变量（带引号，插值需保留） */
+$mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
+
 /* 通栏 Hero：位于三栏网格之上，占满 1240 版心 */
 .detail-header {
   position: relative;
@@ -96,23 +99,26 @@ const metaCells = computed(() =>
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-}
-/* 左上电青角标（横 32 / 竖 32） */
-.detail-header::before,
-.detail-header::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: var(--accent);
-}
-.detail-header::before {
-  width: 32px;
-  height: 2px;
-}
-.detail-header::after {
-  width: 2px;
-  height: 32px;
+
+  /* 左上电青角标（横 32 / 竖 32） */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--accent);
+  }
+
+  &::before {
+    width: 32px;
+    height: 2px;
+  }
+
+  &::after {
+    width: 2px;
+    height: 32px;
+  }
 }
 
 .h-main {
@@ -132,35 +138,40 @@ const metaCells = computed(() =>
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-2xl);
   position: relative;
-}
-.h-icon::before,
-.h-icon::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  background: var(--accent);
-}
-.h-icon::before {
-  width: 18px;
-  height: 2px;
-}
-.h-icon::after {
-  width: 2px;
-  height: 18px;
-}
-.h-icon .icon-img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  display: block;
-}
-.h-icon .glyph {
-  font-size: var(--fs-34);
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    background: var(--accent);
+  }
+
+  &::before {
+    width: 18px;
+    height: 2px;
+  }
+
+  &::after {
+    width: 2px;
+    height: 18px;
+  }
+
+  .icon-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .glyph {
+    font-size: var(--fs-34);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .h-info {
@@ -169,15 +180,16 @@ const metaCells = computed(() =>
 }
 
 .h-id {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-family: $mono;
   font-size: var(--fs-xs);
   letter-spacing: 0.1em;
   color: var(--text-mute);
   margin-bottom: 10px;
-}
-.h-id .dot {
-  color: var(--accent);
-  margin-right: 8px;
+
+  .dot {
+    color: var(--accent);
+    margin-right: 8px;
+  }
 }
 
 .h-title {
@@ -187,10 +199,11 @@ const metaCells = computed(() =>
   line-height: 1.1;
   margin: 0 0 12px;
   color: var(--text);
-}
-.h-title em {
-  font-style: normal;
-  color: var(--accent);
+
+  em {
+    font-style: normal;
+    color: var(--accent);
+  }
 }
 
 .h-tag {
@@ -206,8 +219,9 @@ const metaCells = computed(() =>
   flex-wrap: wrap;
   gap: var(--sp-6);
 }
+
 .tag {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-family: $mono;
   font-size: var(--fs-3xs);
   padding: var(--sp-3) 9px;
   border: 1px solid var(--border-strong);
@@ -222,6 +236,7 @@ const metaCells = computed(() =>
   gap: var(--sp-8);
   margin-top: 4px;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -230,27 +245,30 @@ const metaCells = computed(() =>
   padding: var(--sp-9) 16px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-family: $mono;
   font-size: var(--fs-sm);
   color: var(--text-dim);
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.18s, border-color 0.18s, background 0.18s;
-}
-.btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-dim);
-}
-.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink-on-accent);
-  font-weight: 700;
-}
-.btn.primary:hover {
-  filter: brightness(1.12);
-  color: var(--ink-on-accent);
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  &.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink-on-accent);
+    font-weight: 700;
+
+    &:hover {
+      filter: brightness(1.12);
+      color: var(--ink-on-accent);
+    }
+  }
 }
 
 /* 四列 meta 条 */
@@ -261,34 +279,40 @@ const metaCells = computed(() =>
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--sp-16);
+
+  /* 字段不足四列时（子页只有 STACK 等）按实际数量铺满，避免留空 */
+  &:has(.meta:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  &:has(.meta:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &:has(.meta:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-/* 字段不足四列时（子页只有 STACK 等）按实际数量铺满，避免留空 */
-.h-meta:has(.meta:only-child) {
-  grid-template-columns: 1fr;
-}
-.h-meta:has(.meta:nth-child(3):last-child) {
-  grid-template-columns: repeat(3, 1fr);
-}
-.h-meta:has(.meta:nth-child(2):last-child) {
-  grid-template-columns: repeat(2, 1fr);
-}
+
 .meta-k {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-family: $mono;
   font-size: var(--fs-3xs);
   letter-spacing: 0.12em;
   color: var(--text-mute);
   margin-bottom: 7px;
 }
+
 .meta-v {
-  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-family: $mono;
   font-size: var(--fs-sm);
   color: var(--text);
-}
-.meta-v.acc {
-  color: var(--accent);
+
+  &.acc {
+    color: var(--accent);
+  }
 }
 
-/* 子页/依赖页：紧凑档 */
+/* 子页/依赖页：紧凑档（平铺选择器，保持原特异性 0,2,0） */
 .detail-header.compact {
   padding: var(--sp-22) 26px;
 }
@@ -296,10 +320,11 @@ const metaCells = computed(() =>
   width: 60px;
   height: 60px;
   border-radius: var(--radius-xl);
-}
-.compact .h-icon .icon-img {
-  width: 32px;
-  height: 32px;
+
+  .icon-img {
+    width: 32px;
+    height: 32px;
+  }
 }
 .compact .h-title {
   font-size: clamp(22px, 2.6vw, 30px);
