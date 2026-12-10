@@ -40,6 +40,12 @@
 
 
 
+
+## [1.0.14-beta.2] - 2026-12-10
+### 🚀 新增功能
+
+- [f8a9502](/-/commit/f8a95024d9250f176382e3c5494d07e73bce9e85) 新增(theme): 优化配色对比度并统一全站等宽字体 (.cnb.yml, .workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue, theme/src/00-tokens.scss, theme/src/01-base.scss, theme/src/02-code.scss, theme/src/05-vp-overrides.scss, theme/src/06-components.scss, theme/src/07-doc-page.scss, theme/src/08-final.scss, 配色体检报告.md)
+
 ## [1.0.14-beta.1] - 2026-12-10
 ### 🩹 修复 Bug
 
