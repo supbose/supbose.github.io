@@ -335,14 +335,20 @@ $colors-warm: (
   border: #e0d4b8,
   border-strong: #cbb994,
   text: #3a3226,
-  text-dim: #6a5f4c,
-  text-mute: #736855,
+  text-dim: #544b3c,
+  text-mute: #6d6250,
   accent: $c-warm-accent,
-  accent-dim: rgba($c-warm-accent, 0.12),
+  accent-dim: rgba($c-warm-accent, 0.1),
   accent-glow: rgba($c-warm-accent, 0.28),
   ok: #4f6b18,
   warn: $c-warm-warn,
-  err: $c-warm-err
+  err: $c-warm-err,
+  // 暖色代码语法色：代码底换浅后覆盖深色的亮色值，避免压浅底不可见
+  cmd-comment: #4a5563,
+  cmd-punct: #4a5b6b,
+  cmd-str: #0c6b7a,
+  cmd-arg: #1d4ed8,
+  cmd-path: #854d0e
 );
 
 /* ============================================================

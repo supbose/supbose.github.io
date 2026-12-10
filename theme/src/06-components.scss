@@ -99,7 +99,8 @@ $tip-colors: (
   margin-top: 12px;
   padding: var(--sp-12) 16px;
   border-radius: var(--radius-sm);
-  color: var(--text-dim);
+  /* 文字用 text 而非 text-dim：深色下 dim 落在 tag 软背景最低仅 4.27:1，不达 AA */
+  color: var(--text);
   font-size: var(--fs-md);
 }
 

@@ -1,9 +1,9 @@
 /* 02-code.scss — split from style.less (orig 350-414) */
 /* —— 代码染色：深色块 + 电青命令 + 灰色注释 —— */
 
-/* 等宽字体栈抽出为 SCSS 变量，code / kbd / 辅助类共用 */
-$mono-ui: "Cascadia Code", Consolas, Menlo, monospace;
-$mono-code: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+/* 等宽字体栈统一走 --font-mono token（单一数据源），code / kbd / 辅助类共用 */
+$mono-ui: var(--font-mono);
+$mono-code: var(--font-mono);
 
 code {
   font-family: $mono-code;

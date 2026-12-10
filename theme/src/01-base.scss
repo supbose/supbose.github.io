@@ -1,13 +1,12 @@
 /* 01-base.scss — split from style.less (orig 241-349) */
-/* 字体：正文 Inter / Segoe，等宽 Cascadia Code 贯穿品牌/编号/命令 */
+/* 字体：全站统一等宽 —— 正文与品牌/编号/命令共用 --font-mono（Cascadia Code 优先） */
 
 html,
 body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei",
-    -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-mono);
   font-size: var(--fs-base);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;

@@ -129,6 +129,19 @@ $bento-light: (
   shadow: var(--bento-shadow-light),
   shadow-hover: var(--bento-shadow-light-hover)
 );
+/* 暖色护眼：米黄底必须配深色文字；沿用主题已有语义色 token，避免与全局配色脱节 */
+$bento-warm: (
+  card: var(--bento-card-light),
+  ink: #3a3226,
+  ink-soft: #544b3c,
+  ink-mute: #6d6250,
+  line: rgba(58, 50, 38, 0.10),
+  chip: rgba(58, 50, 38, 0.06),
+  accent: var(--accent),
+  accent-soft: rgba(152, 79, 12, 0.08),
+  shadow: var(--bento-shadow-light),
+  shadow-hover: var(--bento-shadow-light-hover)
+);
 
 @mixin bento-vars($map) {
   @each $key, $val in $map {
@@ -136,13 +149,17 @@ $bento-light: (
   }
 }
 
-/* Bento 专用变量：浅色 1:1 还原效果图，深色做对应拼贴（站点默认深色） */
+/* Bento 专用变量：浅色 1:1 还原效果图，深色做对应拼贴（站点默认深色）；暖色护眼单独映射 */
 :global(html) {
   @include bento-vars($bento-dark);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-dark-1), var(--bento-feature-dark-2));
 }
 :global(html[data-theme="light"]) {
   @include bento-vars($bento-light);
+  --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
+}
+:global(html[data-theme="warm"]) {
+  @include bento-vars($bento-warm);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
 }
 

@@ -371,7 +371,8 @@ html:has(.doc-page) .gp-footer {
     border-left: 2px solid var(--accent);
     border-radius: 0 4px 4px 0;
     background: var(--accent-dim);
-    color: var(--text-dim);
+    /* dim 文字落在 accent-dim 上最低 4.06:1（深色卡片底），改 text 保 AA */
+    color: var(--text);
 
     > p {
       margin: 0;

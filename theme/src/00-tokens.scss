@@ -83,8 +83,8 @@ $colors-core: (
   ),
   '文字': (
     text: #e6ebf0,
-    text-dim: #7a848e,
-    text-mute: #76808b
+    text-dim: #929ca6,
+    text-mute: #7a848f
   ),
   '单点强调：电青': (
     accent: $c-accent,
@@ -98,8 +98,8 @@ $colors-core: (
   ),
   '命令染色': (
     cmd: $c-accent,
-    cmd-comment: #56626e,
-    cmd-punct: #6b7a8a
+    cmd-comment: #74808b,
+    cmd-punct: #7b8b9b
   ),
   '尺寸': (
     radius: 4px,
@@ -259,6 +259,19 @@ $colors-extended: (
    - 改这里的值即可全站生效，组件内不再写裸数值
    ============================================================ */
 :root {
+  /* —— 字体族：全站统一等宽（英文/数字等宽 + 中文方块字等宽，工业控制台风格） ——
+     --font-mono 曾长期未定义，17 处 var(--font-mono, ...) 一直走 fallback；
+     此处正式定义，所有引用自动统一到同一栈。中文不指定专门等宽字体，
+     由系统方块字字体兜底（YaHei/PingFang），汉字天然等宽。 */
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "SFMono-Regular",
+    Consolas, Menlo, "Liberation Mono", "Courier New",
+    "Microsoft YaHei", "PingFang SC", monospace;
+
+  /* VitePress 内置组件走自己的 --vp-font-family-*，默认含 Inter；
+     统一覆盖为等宽栈，确保导航/表格/按钮等默认组件也跟随全站等宽。 */
+  --vp-font-family-base: var(--font-mono);
+  --vp-font-family-mono: var(--font-mono);
+
   /* —— 字号阶梯 —— */
   @each $name, $value in $font-sizes {
     --fs-#{$name}: #{$value};
