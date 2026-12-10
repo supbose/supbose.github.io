@@ -325,21 +325,21 @@ $bento-warm: (
   right: 0;
   /* bento-wrap 最大 1120 居中，宽屏右侧留白；按视口推向右缘，窄屏不位移避免溢出 */
   transform: translate(calc((100vw - 1120px) / 2), -50%);
-  display: flex;
+  /* 默认隐藏，仅 PC（宽屏 + 精确指针/鼠标）下由下方媒体查询开启；手机、平板一律不显示 */
+  display: none;
   /* 第一句在最右，按传统竖排从右往左读 */
   flex-direction: row-reverse;
-  gap: 6px;
-  height: 380px;
-  align-items: flex-start;
+  gap: 16px;
+  align-items: center;
   pointer-events: none;
 }
 .verse-col {
   /* 竖排写在列上（不能写父容器，否则 flex row 变垂直方向导致各列堆叠） */
   writing-mode: vertical-rl;
   font-family: 'VerseCalligraphy', 'STKaiti', 'KaiTi', cursive;
-  font-size: 20px;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
+  font-size: 38px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
   color: var(--bento-ink-soft);
   white-space: nowrap;
   /* 整列一次连贯写出：clip-path 从上往下平滑扫开（非逐字）。
@@ -348,13 +348,10 @@ $bento-warm: (
   animation: verse-write 1.6s cubic-bezier(0.33, 0.1, 0.35, 1) forwards;
   animation-delay: calc(var(--col) * 1.7s + 0.3s);
 }
-/* 尾列（最后显现）用主色，形成视觉落点 */
-.verse-col:last-child {
-  color: var(--bento-accent);
-}
 @keyframes verse-write {
-  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
-  to { clip-path: inset(0 0 0 0); opacity: 1; }
+  /* 影子/水印感：低透明度渲染，写完也只留淡淡的痕迹，不做主色高亮 */
+  from { clip-path: inset(0 0 100% 0); opacity: 0; }
+  to { clip-path: inset(0 0 0 0); opacity: 0.3; }
 }
 
 /* —— 无规则散点图标：错落漂浮，位置与节奏各自不同 —— */
@@ -459,7 +456,7 @@ $bento-warm: (
   .wave-cell { transition: none; transform: none; }
   .wave-orbit, .wave-ripple { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
-  .verse-col { animation: none; clip-path: none; opacity: 1; }
+  .verse-col { animation: none; clip-path: none; opacity: 0.3; }
 }
 .fact {
   background: var(--bento-card);
@@ -648,9 +645,14 @@ $bento-warm: (
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* 竖排诗词仅 PC 显示：足够宽的视口 + 精确指针（鼠标），平板/触屏/手机一律隐藏 */
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .hero-verse { display: flex; }
+}
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: var(--sp-30); text-align: center; }
-  /* 单列布局放不下竖排诗词，窄屏隐藏 */
+  /* 单列布局放不下竖排诗词，窄屏隐藏（默认已隐藏，这里再次明确） */
   .hero-verse { display: none; }
   /* 窄屏标题需要换行，关闭打字机避免固定宽度截断 */
   .hero-title {
