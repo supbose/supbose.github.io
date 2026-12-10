@@ -17,6 +17,14 @@ const stats = computed(() => [
   { label: '开源项目', value: pad(projects.filter(p => p.github).length) }
 ])
 
+// 右侧竖排诗词：4 句各一列（每句 14 字含中间空格断句），从右往左逐列显现
+const verseLines = [
+  '终是烟酒人了胃 一半清醒一半醉',
+  '一烟一酒一段情 半生回忆半生行',
+  '香烟到头都是灰 烈酒到头终是泪',
+  '红尘来去皆无痕 抽烟喝酒忘故人'
+]
+
 // 右侧图标无规则散点：位置(x/y 为容器左上角百分比)与漂浮节奏各自不同
 const scatter = [
   { x: 4, y: 8, d: 0 },
@@ -104,6 +112,16 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
               <ProjectIcon :icon="p.icon" :size="20" />
             </span>
           </a>
+        </div>
+
+        <!-- 竖排草书诗词：右侧叠加层；逐字书写，从右往左逐列写完；轻量无框 -->
+        <div class="hero-verse" aria-label="烟酒诗词">
+          <span
+            v-for="(line, i) in verseLines"
+            :key="i"
+            class="verse-col"
+            :style="{ '--col': i }"
+          >{{ line }}</span>
         </div>
       </header>
     </section>
@@ -231,8 +249,9 @@ $bento-warm: (
   padding: 0 32px;
 }
 
-/* —— Hero：左文案 + 右波浪图标阵列 —— */
+/* —— Hero：左文案 + 右波浪图标阵列（原始两列布局，诗词为绝对定位叠加层）—— */
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   align-items: center;
@@ -289,6 +308,53 @@ $bento-warm: (
   gap: var(--sp-14);
   margin-top: 34px;
   flex-wrap: wrap;
+}
+
+/* —— 竖排草书诗词：绝对定位叠加在最右留白，不占用 Hero 两列布局 ——
+   逐字书写：每个字沿竖排方向由上至下用 clip-path 展开，模拟落笔；列间错峰、字间递进 */
+@font-face {
+  font-family: 'VerseCalligraphy';
+  src: url('../fonts/verse-calligraphy.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.hero-verse {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  /* bento-wrap 最大 1120 居中，宽屏右侧留白；按视口推向右缘，窄屏不位移避免溢出 */
+  transform: translate(calc((100vw - 1120px) / 2), -50%);
+  display: flex;
+  /* 第一句在最右，按传统竖排从右往左读 */
+  flex-direction: row-reverse;
+  gap: 6px;
+  height: 380px;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.verse-col {
+  /* 竖排写在列上（不能写父容器，否则 flex row 变垂直方向导致各列堆叠） */
+  writing-mode: vertical-rl;
+  font-family: 'VerseCalligraphy', 'STKaiti', 'KaiTi', cursive;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--bento-ink-soft);
+  white-space: nowrap;
+  /* 整列一次连贯写出：clip-path 从上往下平滑扫开（非逐字）。
+     4 列严格串行——每列写完（1.6s）才轮到下一列：延迟 = 列序 * (时长 + 0.1s 间隔) */
+  clip-path: inset(0 0 100% 0);
+  animation: verse-write 1.6s cubic-bezier(0.33, 0.1, 0.35, 1) forwards;
+  animation-delay: calc(var(--col) * 1.7s + 0.3s);
+}
+/* 尾列（最后显现）用主色，形成视觉落点 */
+.verse-col:last-child {
+  color: var(--bento-accent);
+}
+@keyframes verse-write {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
 }
 
 /* —— 无规则散点图标：错落漂浮，位置与节奏各自不同 —— */
@@ -393,6 +459,7 @@ $bento-warm: (
   .wave-cell { transition: none; transform: none; }
   .wave-orbit, .wave-ripple { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
+  .verse-col { animation: none; clip-path: none; opacity: 1; }
 }
 .fact {
   background: var(--bento-card);
@@ -583,6 +650,8 @@ $bento-warm: (
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: var(--sp-30); text-align: center; }
+  /* 单列布局放不下竖排诗词，窄屏隐藏 */
+  .hero-verse { display: none; }
   /* 窄屏标题需要换行，关闭打字机避免固定宽度截断 */
   .hero-title {
     white-space: normal;
