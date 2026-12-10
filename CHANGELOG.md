@@ -47,6 +47,12 @@
 
 
 
+
+## [1.0.16-beta.2] - 2026-12-10
+### 🩹 修复 Bug
+
+- [4d2abb2](/-/commit/4d2abb2869ed6870671c92fe504dbaf5284e9cf9) 修复(home): 修正诗句用字并优化右侧诗词背景幕效果 (.workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue, theme/fonts/verse-calligraphy.woff2)
+
 ## [1.0.16-beta.1] - 2026-12-10
 ### 🚀 新增功能
 
