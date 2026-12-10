@@ -1,0 +1,359 @@
+/* 08-final.less 鈥?split from style.less (orig 1486-1843) */ 
+/* ============================================================
+   模版内容块 · 可直接在 markdown 中书写 class 复用
+   .subgrid/.subcard  .steps/.step  .faq  .tip  .figure  .cfg
+   ============================================================ */
+
+.doc-main .vp-doc .subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-14);
+  margin: var(--sp-14) 0;
+}
+.doc-main .vp-doc .subcard {
+  position: relative;
+  display: block;
+  padding: var(--sp-18) 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.doc-main .vp-doc .subcard:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+.doc-main .vp-doc .subcard .idx {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-xs);
+  color: var(--text-mute);
+}
+.doc-main .vp-doc .subcard h3 {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+.doc-main .vp-doc .subcard .path {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  margin-bottom: 9px;
+}
+.doc-main .vp-doc .subcard p {
+  margin: 0;
+  font-size: var(--fs-sm-2);
+  line-height: 1.6;
+}
+
+.doc-main .vp-doc .steps {
+  display: grid;
+  gap: var(--sp-10);
+  margin: var(--sp-14) 0;
+  counter-reset: step;
+}
+.doc-main .vp-doc .step {
+  padding: var(--sp-14) 18px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 5px 5px 0;
+}
+.doc-main .vp-doc .step h4 {
+  margin: 0 0 4px;
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.doc-main .vp-doc .step p {
+  margin: 0;
+  font-size: var(--fs-sm-2);
+  line-height: 1.7;
+}
+
+.doc-main .vp-doc .faq {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.doc-main .vp-doc .faq .faq-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.doc-main .vp-doc .faq .faq-item:last-child {
+  border-bottom: 0;
+}
+.doc-main .vp-doc .faq .faq-item h4 {
+  margin: 0 0 6px;
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.doc-main .vp-doc .faq .faq-item h4::before {
+  content: "Q ";
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  color: var(--accent);
+}
+.doc-main .vp-doc .faq .faq-item p {
+  margin: 0;
+  font-size: var(--fs-sm-2);
+  line-height: 1.75;
+}
+
+.doc-main .vp-doc .tip {
+  margin: var(--sp-16) 0;
+  padding: var(--sp-12) 16px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  background: var(--accent-dim);
+  font-size: var(--fs-sm-2);
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.doc-main .vp-doc .tip b {
+  margin-right: 8px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
+
+.doc-main .vp-doc .figure {
+  position: relative;
+  margin: var(--sp-14) 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.doc-main .vp-doc .figure .tb {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  height: 42px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-soft);
+}
+.doc-main .vp-doc .figure .tb .lang {
+  padding: var(--sp-2) 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.doc-main .vp-doc .figure .tb .sp {
+  flex: 1;
+}
+.doc-main .vp-doc .figure .diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: var(--sp-26) 24px;
+}
+.doc-main .vp-doc .figure .cap {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-10) 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-2xs);
+  color: var(--text-mute);
+}
+.doc-main .vp-doc .cfg {
+  margin-top: 10px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-2xs);
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+.doc-main .vp-doc .cfg span {
+  color: var(--accent);
+}
+
+/* ============================================================
+   既有页面自定义块 · 统一为模版卡片语感（左上电青角标）
+   .info-grid/.info-item  .ui-guide/.ui-item  .command-table/.cmd-row
+   .kbd-table-wrap  .tip-*（各项目色）
+   ============================================================ */
+
+.doc-main .vp-doc .info-item,
+.doc-main .vp-doc .ui-item,
+.doc-main .vp-doc .cmd-row {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.18s, background 0.18s;
+}
+.doc-main .vp-doc .info-item::before,
+.doc-main .vp-doc .ui-item::before,
+.doc-main .vp-doc .cmd-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
+}
+.doc-main .vp-doc .info-item::after,
+.doc-main .vp-doc .ui-item::after,
+.doc-main .vp-doc .cmd-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 14px;
+  background: var(--accent);
+}
+.doc-main .vp-doc .info-item:hover,
+.doc-main .vp-doc .ui-item:hover,
+.doc-main .vp-doc .cmd-row:hover {
+  border-color: var(--border-strong);
+}
+.doc-main .vp-doc .info-item .label {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  margin-bottom: 4px;
+}
+.doc-main .vp-doc .info-item .value {
+  font-size: var(--fs-sm-2);
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.doc-main .vp-doc .ui-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.doc-main .vp-doc .ui-item p {
+  margin: 0;
+  font-size: var(--fs-sm-2);
+}
+.doc-main .vp-doc .cmd-row code {
+  color: var(--accent);
+}
+.doc-main .vp-doc .cmd-row div {
+  font-size: var(--fs-sm-2);
+  color: var(--text-dim);
+}
+
+.doc-main .vp-doc .kbd-table-wrap table {
+  margin-top: 8px;
+}
+.doc-main .vp-doc .kbd-table-wrap td:first-child {
+  width: 160px;
+  white-space: nowrap;
+}
+
+/* 响应式：窄屏单列卡片 */
+@media (max-width: 720px) {
+  .doc-main .vp-doc .subgrid {
+    grid-template-columns: 1fr;
+  }
+  .doc-main .vp-doc .cmd-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-6);
+  }
+  .doc-main .vp-doc .cmd-row code {
+    min-width: 0;
+  }
+}
+
+/* 浅色主题：保证代码块 / 卡片底色不刺眼 */
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] {
+  background: var(--surface-block);
+}
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] > span.lang {
+  background: var(--grid-light);
+}
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc tbody tr:hover {
+  background: var(--surface-row-hover);
+}
+/* width unification: nav container / doc wrap / footer = 1500px + 28px */
+:root {
+  --vp-layout-max-width: 1500px;
+}
+html .VPNavBar > .wrapper {
+  padding: 0 !important;
+}
+html .VPNavBar > .wrapper > .container {
+  max-width: 1500px !important;
+  padding: 0 28px !important;
+}
+
+/* 主题切换动画：以按钮为圆心圆形扩散揭示新主题（View Transition API） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+/* 回退：不支持 View Transition 的浏览器用颜色过渡 */
+@supports not (view-transition-name: root) {
+  body,
+  .VPNavBar,
+  .gp-footer,
+  .sidebar,
+  .doc-toc,
+  .doc-main {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  }
+}
+
+/* ============================================================
+   暖色护眼模式（data-theme="warm"）：米黄纸感 + 琥珀强调
+   低蓝光取向：底色偏黄、文字偏褐、强调色收在暖色域
+   ============================================================ */
+html[data-theme="warm"] {
+  --bg: #f4ecdc;
+  --bg-elev: #fbf6ea;
+  --bg-elev-2: #f0e7d3;
+  --bg-hover: #e9dec6;
+
+  --border: #e0d4b8;
+  --border-strong: #cbb994;
+
+  --text: #3a3226;
+  --text-dim: #6a5f4c;
+  --text-mute: #8c8067;
+
+  --accent: #a35a11;
+  --accent-dim: rgba(163, 90, 17, 0.12);
+  --accent-glow: rgba(163, 90, 17, 0.28);
+
+  --ok: #5a7a1e;
+  --warn: #b26a05;
+  --err: #b0341f;
+}
+
+html[data-theme="warm"] .glass-bar {
+  background: var(--glass-warm);
+}
+html[data-theme="warm"] body::before {
+  background-image:
+    linear-gradient(var(--grid-warm) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-warm) 1px, transparent 1px);
+}
+html[data-theme="warm"] code,
+html[data-theme="warm"] .cmd-block,
+html[data-theme="warm"] pre {
+  background: var(--surface-code-warm);
+}

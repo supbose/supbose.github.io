@@ -1,0 +1,203 @@
+/* 06-components.less 鈥?split from style.less (orig 905-1106) */ 
+/* ============================================================
+   阶段3：详情页正文样式（原各 SFC scoped style 抽出为全局）
+   ============================================================ */
+
+/* info-grid：使用前提等信息格 */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-12);
+  margin-top: 8px;
+}
+.info-item {
+  padding: var(--sp-12) 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.info-item .label {
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+  margin-bottom: 4px;
+}
+.info-item .value {
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ui-guide：界面分区说明 */
+.ui-guide {
+  display: grid;
+  gap: var(--sp-12);
+  margin-top: 8px;
+}
+.ui-item {
+  padding: var(--sp-12) 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.ui-item strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-base);
+}
+.ui-item p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+}
+
+/* faq：注意事项问答 */
+.faq .faq-item {
+  padding: var(--sp-14) 0;
+  border-bottom: 1px solid var(--border);
+}
+.faq .faq-item:last-child {
+  border-bottom: none;
+}
+.faq .faq-item h4 {
+  font-size: var(--fs-base);
+  color: var(--text);
+  margin: 0 0 6px 0;
+}
+.faq .faq-item p {
+  margin: 0;
+  font-size: var(--fs-base);
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* tip：警示条。各项目色不同，用 mod 类区分 */
+.tip {
+  margin-top: 12px;
+  padding: var(--sp-12) 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  font-size: var(--fs-md);
+}
+.tip-qsm {
+  background: var(--tag-blue-soft);
+  border: 1px solid var(--tag-blue-line);
+}
+.tip-launcher {
+  background: var(--tag-green-soft);
+  border: 1px solid var(--tag-green-line);
+}
+.tip-qsplayer {
+  background: var(--tag-amber-soft);
+  border: 1px solid var(--tag-amber-line);
+}
+.tip-qsc {
+  background: var(--tag-red-soft);
+  border: 1px solid var(--tag-red-line);
+}
+.tip-rbump {
+  background: var(--tag-sky-soft);
+  border: 1px solid var(--tag-sky-line);
+}
+.tip-uikit {
+  background: var(--tag-cyan-soft);
+  border: 1px solid var(--tag-cyan-line);
+}
+
+/* command-table：rbump 命令速查 */
+.command-table {
+  display: grid;
+  gap: var(--sp-8);
+  margin-top: 8px;
+}
+.cmd-row {
+  display: flex;
+  gap: var(--sp-16);
+  padding: var(--sp-10) 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  align-items: center;
+}
+.cmd-row code {
+  flex-shrink: 0;
+  min-width: 200px;
+  text-align: left;
+}
+.cmd-row div {
+  font-size: var(--fs-base);
+  color: var(--text-dim);
+}
+@media (max-width: 640px) {
+  .cmd-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-6);
+  }
+  .cmd-row code {
+    min-width: 0;
+  }
+}
+
+/* deploy-option：NavPanel 部署方式速览 */
+.deploy-option {
+  margin-bottom: 16px;
+}
+.deploy-label {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* kbd-table-wrap：qsPlayer 快捷键表格 */
+.kbd-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.kbd-table-wrap td {
+  padding: var(--sp-8) 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-base);
+}
+.kbd-table-wrap td:first-child {
+  width: 160px;
+}
+.kbd-table-wrap td:last-child {
+  color: var(--text-dim);
+}
+.kbd-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+/* 首页 Bento：解除 VitePress 文档容器 688px 限制与右侧 aside 占位，
+   让 HomeContent 内的 1120px 居中容器生效（pageClass 来自 index.md frontmatter，SSR 即生效） */
+.Layout.home-bento .VPDoc {
+  /* 全屏吸附：清掉 VPDoc 默认 32/24/96 padding，由各 .snap-screen 自身控制留白 */
+  padding: 0;
+}
+.Layout.home-bento .VPDoc .container,
+.Layout.home-bento .VPDoc .content,
+.Layout.home-bento .VPDoc .content-container {
+  max-width: none;
+  width: 100%;
+}
+.Layout.home-bento .VPDoc .aside {
+  display: none;
+}
+
+/* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
+   内容用 flex 垂直居中于整屏，无需顶栏补偿（顶栏仅 64px，不会遮挡居中的两行文字） */
+html:has(.Layout.home-bento) .gp-footer {
+  min-height: 100vh;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (max-width: 960px), (max-height: 720px) {
+  html:has(.Layout.home-bento) .gp-footer {
+    min-height: 0;
+  }
+}
+

@@ -4,7 +4,7 @@ import ProjectHeader from './components/ProjectHeader.vue'
 import ProjectIcon from './components/ProjectIcon.vue'
 import HomeContent from './components/HomeContent.vue'
 import DocLayout from './components/DocLayout.vue'
-import './style.css'
+import './style.less'
 
 // 站点数据源
 // version 由 config.mjs 的 vite.define 注入 __APP_VERSION__

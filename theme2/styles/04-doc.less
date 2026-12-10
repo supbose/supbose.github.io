@@ -1,0 +1,171 @@
+/* 04-doc.less 鈥?split from style.less (orig 636-805) */ 
+/* —— 详情页信息块 —— */
+.info-meta {
+  display: flex;
+  gap: var(--sp-28);
+  flex-wrap: wrap;
+  padding: var(--sp-16) 20px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 28px;
+}
+.info-meta .meta-item .meta-label {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-3xs);
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+.info-meta .meta-item .meta-value {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+
+.feature-list {
+  list-style: none;
+}
+.feature-list li {
+  padding: var(--sp-10) 14px 10px 30px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  position: relative;
+  transition: background 0.15s;
+}
+.feature-list li:hover {
+  background: var(--bg-hover);
+}
+.feature-list li::before {
+  content: "→";
+  position: absolute;
+  left: 12px;
+  color: var(--accent);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-weight: 700;
+}
+
+/* —— 表格（如快捷键） —— */
+.kbd-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.kbd-table td {
+  padding: var(--sp-10) 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-md);
+}
+.kbd-table td:last-child {
+  border-bottom: none;
+  color: var(--text-dim);
+}
+.kbd-table tr:last-child td {
+  border-bottom: none;
+}
+.kbd-table tr:hover td:first-child code {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* —— 命令行输出块 —— */
+.cmd-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-14) 18px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm-2);
+  line-height: 1.7;
+  margin: var(--sp-10) 0;
+  overflow-x: auto;
+  position: relative;
+}
+/* 左侧终端提示色条 */
+.cmd-block::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.cmd-block .prompt {
+  color: var(--cmd-comment);
+}
+.cmd-block .cmd {
+  color: var(--cmd);
+}
+.cmd-block .arg {
+  color: var(--cmd-arg);
+}
+.cmd-block .path {
+  color: var(--cmd-path);
+}
+
+/* —— 分节标题装饰 —— */
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 48px;
+  margin-bottom: 20px;
+}
+h2.section-title::before {
+  content: "//";
+  color: var(--accent);
+}
+h2.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* —— 响应式 —— */
+@media (max-width: 640px) {
+  :root {
+    --bar-h: 48px;
+  }
+  .page-container {
+    padding: var(--sp-20) 16px;
+  }
+  .glass-bar {
+    padding: 0 16px;
+  }
+  .glass-bar-nav a {
+    padding: var(--sp-6) 8px;
+    font-size: var(--fs-xs-2);
+  }
+  .project-row {
+    grid-template-columns: 32px 32px 1fr auto;
+    gap: var(--sp-12);
+    padding: var(--sp-14) 16px;
+  }
+  .project-row .row-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+  h1 {
+    font-size: 1.7em;
+  }
+  h2 {
+    font-size: 1.2em;
+  }
+}
+

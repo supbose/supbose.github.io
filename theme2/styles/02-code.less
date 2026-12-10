@@ -1,0 +1,66 @@
+/* 02-code.less 鈥?split from style.less (orig 350-414) */ 
+/* —— 代码染色：深色块 + 电青命令 + 灰色注释 —— */
+code {
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--bg-elev);
+  color: var(--cmd);
+  padding: var(--sp-1) 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-16) 20px;
+  margin: var(--sp-12) 0;
+  overflow-x: auto;
+}
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.92em;
+  color: var(--text);
+  line-height: 1.65;
+}
+pre .cmd {
+  color: var(--cmd);
+}
+pre .punct {
+  color: var(--cmd-punct);
+}
+pre .comment {
+  color: var(--cmd-comment);
+  font-style: italic;
+}
+pre .str {
+  color: var(--cmd-str);
+}
+pre .arg {
+  color: var(--cmd-arg);
+}
+
+kbd {
+  font-family: "Cascadia Code", Consolas, monospace;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-1) 6px;
+  font-size: 0.82em;
+  color: var(--text);
+}
+
+/* —— 等宽字体辅助类 —— */
+.mono {
+  font-family: "Cascadia Code", Consolas, Menlo, monospace;
+}
+.num {
+  font-family: "Cascadia Code", Consolas, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+

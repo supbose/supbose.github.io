@@ -1,0 +1,222 @@
+/* 03-layout.less 鈥?split from style.less (orig 415-635) */ 
+/* —— 通用容器 —— */
+.page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--sp-24) 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  color: var(--text-dim);
+  font-size: var(--fs-md);
+  font-family: "Cascadia Code", Consolas, monospace;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  padding: var(--sp-6) 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  transition: all 0.15s;
+}
+.back-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* —— 入场 fadeUp 动画 —— */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+.fade-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-up:nth-child(2) { animation-delay: 0.1s; }
+.fade-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-up:nth-child(4) { animation-delay: 0.2s; }
+.fade-up:nth-child(5) { animation-delay: 0.25s; }
+.fade-up:nth-child(6) { animation-delay: 0.3s; }
+.fade-up:nth-child(7) { animation-delay: 0.35s; }
+.fade-up:nth-child(8) { animation-delay: 0.4s; }
+
+/* —— Sticky 毛玻璃 bar —— */
+.glass-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar-h);
+  background: var(--glass-dark);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.glass-bar-brand {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.glass-bar-brand .dot {
+  color: var(--accent);
+}
+
+.glass-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.glass-bar-nav {
+  display: flex;
+  gap: var(--sp-4);
+}
+.glass-bar-nav a {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm-2);
+  color: var(--text-dim);
+  padding: var(--sp-6) 12px;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: color 0.15s;
+}
+.glass-bar-nav a:hover {
+  color: var(--text);
+}
+.glass-bar-nav a.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* —— 项目行（列表式，非卡片） —— */
+.project-row {
+  display: grid;
+  grid-template-columns: 56px 40px 1fr auto;
+  gap: var(--sp-20);
+  padding: var(--sp-18) 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  background: var(--bg-elev);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  overflow: hidden;
+}
+/* 顶部电青条（hover 时滑入） */
+.project-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.project-row:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.project-row:hover::before {
+  width: 100%;
+}
+.project-row:hover .row-action {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+.project-row:hover .row-num {
+  color: var(--accent);
+}
+.project-row .row-num {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+  align-self: center;
+  transition: color 0.18s;
+}
+.project-row .row-icon {
+  width: 40px;
+  height: 40px;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+.project-row .row-main .row-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.project-row .row-main .row-desc {
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.project-row .row-main .row-tags {
+  margin-top: 8px;
+  display: flex;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+.project-row .row-action {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm);
+  color: var(--text-mute);
+  align-self: center;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.tag-chip {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-xs);
+  padding: var(--sp-2) 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-dim);
+}
+
+/* —— scroll 底部指示 —— */
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-20);
+  margin-top: 12px;
+  color: var(--text-mute);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.15em;
+}
+.scroll-hint .arrow {
+  animation: scrollBounce 1.6s ease-in-out infinite;
+  color: var(--accent);
+  font-size: var(--fs-base);
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
