@@ -654,36 +654,36 @@ html[data-theme="light"] {
   --err: #dc2626;
 }
 
-html[data-theme="light"] .glass-bar {
+:is(html[data-theme="light"], html[data-theme="warm"]) .glass-bar {
   background: rgba(243, 244, 245, 0.78);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border-bottom-color: var(--border);
 }
 /* body 网格底纹，浅色下保留但透明度略降 */
-html[data-theme="light"] body::before {
+:is(html[data-theme="light"], html[data-theme="warm"]) body::before {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
 }
 /* 代码 / 命令块：深色块保留但降低存在感 */
-html[data-theme="light"] code {
+:is(html[data-theme="light"], html[data-theme="warm"]) code {
   background: #eef1f4;
   color: var(--accent);
   border-color: var(--border);
 }
-html[data-theme="light"] .cmd-block,
-html[data-theme="light"] pre {
+:is(html[data-theme="light"], html[data-theme="warm"]) .cmd-block,
+:is(html[data-theme="light"], html[data-theme="warm"]) pre {
   background: #eef1f4;
   border-color: var(--border);
   color: var(--text);
 }
-html[data-theme="light"] .cmd-block .prompt,
-html[data-theme="light"] pre .prompt {
+:is(html[data-theme="light"], html[data-theme="warm"]) .cmd-block .prompt,
+:is(html[data-theme="light"], html[data-theme="warm"]) pre .prompt {
   color: var(--text-mute);
 }
-html[data-theme="light"] .cmd-block .cmd,
-html[data-theme="light"] pre .cmd {
+:is(html[data-theme="light"], html[data-theme="warm"]) .cmd-block .cmd,
+:is(html[data-theme="light"], html[data-theme="warm"]) pre .cmd {
   color: var(--accent);
 }
 
@@ -1580,13 +1580,13 @@ html:has(.doc-page) .gp-footer .gp-foot-line {
 }
 
 /* 浅色主题：保证代码块 / 卡片底色不刺眼 */
-html[data-theme="light"] .doc-main .vp-doc div[class*='language-'] {
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] {
   background: #f7f9fa;
 }
-html[data-theme="light"] .doc-main .vp-doc div[class*='language-'] > span.lang {
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc div[class*='language-'] > span.lang {
   background: rgba(0, 0, 0, 0.02);
 }
-html[data-theme="light"] .doc-main .vp-doc tbody tr:hover {
+:is(html[data-theme="light"], html[data-theme="warm"]) .doc-main .vp-doc tbody tr:hover {
   background: #f0f3f5;
 }
 /* width unification: nav container / doc wrap / footer = 1500px + 28px */
@@ -1623,4 +1623,44 @@ html .VPNavBar > .wrapper > .container {
   .doc-main {
     transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
   }
+}
+
+/* ============================================================
+   暖色护眼模式（data-theme="warm"）：米黄纸感 + 琥珀强调
+   低蓝光取向：底色偏黄、文字偏褐、强调色收在暖色域
+   ============================================================ */
+html[data-theme="warm"] {
+  --bg: #f4ecdc;
+  --bg-elev: #fbf6ea;
+  --bg-elev-2: #f0e7d3;
+  --bg-hover: #e9dec6;
+
+  --border: #e0d4b8;
+  --border-strong: #cbb994;
+
+  --text: #3a3226;
+  --text-dim: #6a5f4c;
+  --text-mute: #8c8067;
+
+  --accent: #a35a11;
+  --accent-dim: rgba(163, 90, 17, 0.12);
+  --accent-glow: rgba(163, 90, 17, 0.28);
+
+  --ok: #5a7a1e;
+  --warn: #b26a05;
+  --err: #b0341f;
+}
+
+html[data-theme="warm"] .glass-bar {
+  background: rgba(244, 236, 220, 0.78);
+}
+html[data-theme="warm"] body::before {
+  background-image:
+    linear-gradient(rgba(120, 90, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 90, 40, 0.035) 1px, transparent 1px);
+}
+html[data-theme="warm"] code,
+html[data-theme="warm"] .cmd-block,
+html[data-theme="warm"] pre {
+  background: #ece0c8;
 }

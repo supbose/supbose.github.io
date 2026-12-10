@@ -102,12 +102,14 @@ watch(isHome, (home) => {
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
 const THEME_KEY = 'supbose-homepage-theme'
 const theme = ref('dark')
+// 三态循环：深色 → 浅色 → 暖色护眼 → 深色
+const THEME_ORDER = ['dark', 'light', 'warm']
 
 function applyTheme(t) {
   if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
 }
 function toggleTheme() {
-  const next = theme.value === 'dark' ? 'light' : 'dark'
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(theme.value) + 1) % THEME_ORDER.length]
   const run = async () => {
     theme.value = next
     await nextTick()
@@ -152,7 +154,7 @@ onMounted(() => {
 
   // 还原用户偏好，默认深色不跟随系统
   const saved = localStorage.getItem(THEME_KEY)
-  if (saved === 'dark' || saved === 'light') theme.value = saved
+  if (THEME_ORDER.includes(saved)) theme.value = saved
   applyTheme(theme.value)
 
   // 旧链接兼容：/#/qsm → /projects/qsm/（原 Hash 路由的已发布链接）
@@ -205,9 +207,10 @@ onMounted(() => {
       <button
         class="gp-toggle"
         @click="toggleTheme"
-        :title="theme === 'dark' ? '切换到浅色' : '切换到深色'"
+        :title="theme === 'dark' ? '切换到浅色' : theme === 'light' ? '切换到暖色护眼' : '切换到深色'"
       >
         <span v-if="theme === 'dark'" class="icon sun">☀</span>
+        <span v-else-if="theme === 'light'" class="icon warm">◐</span>
         <span v-else class="icon moon">☾</span>
       </button>
     </template>
