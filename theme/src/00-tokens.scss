@@ -77,9 +77,9 @@ $colors-core: (
     bg-elev-2: #161b20,
     bg-hover: #1b2128
   ),
-  '边框（非文本边界 ≥3:1；strong ≥4.5:1，相对页面底/卡片底/卡片二级底）': (
-    border: #61676d,
-    border-strong: #7d8389
+  '边框（轻盈档：用户按截图选定，回到最初的浅色描边；对比度由卡片底色差兜底）': (
+    border: #1d2329,
+    border-strong: #262d35
   ),
   '文字': (
     text: #e6ebf0,
