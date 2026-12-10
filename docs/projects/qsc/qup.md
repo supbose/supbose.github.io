@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '在线升级库 (qup)'
 tagline: 'APK 在线升级：多地址故障转移版本检查、带进度下载、摘要与包名 / 版本 / 签名三重校验'
 parent: '/projects/qsc/'
 icon: /icons/qsc.svg
 stack: 'Kotlin + OkHttp Flow + WorkManager'
 ---
-
-[← 返回 青数安全中心](/projects/qsc/)
 
 ## 介绍
 

@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '音视频播放器 (qsPlayer)'
 tagline: '基于 libmpv 的桌面音视频播放器，支持转码、裁剪与加密视频播放'
 tags: [桌面端, Windows, Rust]
@@ -12,8 +14,6 @@ platform: Windows x64
 type: 桌面应用
 stack: 'Rust + egui + libmpv'
 ---
-
-<ProjectHeader />
 
 ## 介绍
 

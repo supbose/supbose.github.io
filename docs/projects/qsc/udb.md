@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '云备份存储库 (udb)'
 tagline: '通用 key-value 存储驱动库：GitHub / Gitee 私有仓库、本地缓存、写入队列与后台同步，纯客户端无需服务端'
 parent: '/projects/qsc/'
 icon: /icons/qsc.svg
 stack: 'Kotlin + OkHttp + WorkManager'
 ---
-
-[← 返回 青数安全中心](/projects/qsc/)
 
 ## 介绍
 

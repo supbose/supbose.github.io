@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: '通用启动器各构建单元的第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 ---
-
-[← 返回 通用启动器](/projects/launcher/)
 
 本页汇总 [launcherclient 客户端](/projects/launcher/client.html) 与 [pkgtool 打包工具](/projects/launcher/pkgtool.html) 两个构建单元的第三方依赖清单。口径说明：版本逐字取自各自 Cargo.lock（客户端为 workspace 根 Cargo.lock，pkgtool 为 src-pkgtool/Cargo.lock）；协议为 SPDX 标识，双许可写 `MIT OR Apache-2.0`；windui / qsltd-updater-core 等本地路径依赖单独标注。
 

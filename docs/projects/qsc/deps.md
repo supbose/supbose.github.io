@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: '青数安全中心各构建单元的第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/qsc/'
 icon: /icons/qsc.svg
 ---
-
-[← 返回 青数安全中心](/projects/qsc/)
 
 本页汇总青数安全中心四个构建单元（App 主体与 udb / qup / scan 三个随包引入的本地 AAR 库）的第三方依赖清单。口径：版本逐字取自各模块 build.gradle / lockfile；协议为 SPDX 标识；udb / qup / scan 为本地 AAR（Apache-2.0，用户确认口径）。
 

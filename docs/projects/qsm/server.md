@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '后端服务 (musicdl-server)'
 tagline: 'Flask + musicdl 本机 HTTP 服务：搜索、下载、测速、转码、自定义音源，产出 qsm-server.exe'
 parent: '/projects/qsm/'
 icon: /icons/qsm.svg
 stack: 'Python 3.14 / Flask / musicdl / waitress'
 ---
-
-[← 返回 聚合音乐](/projects/qsm/)
 
 ## 介绍
 

@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '青数安全中心 (qsc)'
 tagline: 'Android 动态验证码 App，替代 Google Authenticator，支持加密备份与扫码登录'
 tags: [移动端, Android, 安全]
@@ -12,8 +14,6 @@ platform: Android 手机
 type: 移动应用
 stack: 'Kotlin + Jetpack Compose'
 ---
-
-<ProjectHeader />
 
 ## 介绍
 

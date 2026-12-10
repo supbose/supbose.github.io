@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '导航网站 (NavPanel)'
 tagline: '自建导航面板，分组管理常用网站，支持访客只读访问和多用户'
 tags: [Web, Linux, Docker]
@@ -12,8 +14,6 @@ platform: 'Linux / 自建服务器'
 type: Web 应用
 stack: 'Python FastAPI + TypeScript'
 ---
-
-<ProjectHeader />
 
 ## 项目定位
 

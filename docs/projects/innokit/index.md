@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: 'Inno Setup 打包工具 (inno-kit)'
 tagline: '图形化 Windows 安装包制作工具，配置集中、打包一键完成'
 tags: [工具, Windows, 安装器]
@@ -12,8 +14,6 @@ platform: Windows x64
 type: 开发者工具
 stack: 'Rust + Wind UI'
 ---
-
-<ProjectHeader />
 
 ## 介绍
 

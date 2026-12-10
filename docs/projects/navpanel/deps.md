@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: '导航网站各构建单元的第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/navpanel/'
 icon: /icons/navpanel.svg
 ---
-
-[← 返回 导航网站](/projects/navpanel/)
 
 本页汇总 NavPanel 各构建单元（FastAPI 后端 `app/`、TypeScript 前端 `frontend/`）的第三方依赖清单。版本口径：Python 依赖逐字取自 `requirements.txt` / `requirements-dev.txt` / `constraints.txt`，Node 依赖取自根 `package.json` 与 `pnpm-lock.yaml`；协议列为 SPDX 标识。
 

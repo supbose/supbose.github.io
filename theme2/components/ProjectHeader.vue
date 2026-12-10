@@ -1,287 +1,329 @@
 <script setup>
-// 项目详情页头部：读 frontmatter 渲染标题/标签/链接。
-// 原版按路由 id 从 site.js 取字段；VitePress 下改读当前页 frontmatter。
+// 通栏 Hero 卡片（模版 .detail-header）：图标 / 编号 / 标题 / 描述 / 标签 / 操作按钮 / 四列 meta
+// 只读当前页 frontmatter，容器与返回链接由 DocLayout 负责，便于总览页与子页复用同一套视觉。
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
+
+const props = defineProps({
+  // 左上编号行，如 `QSM · OVERVIEW`；缺省回落到标题
+  label: { type: String, default: '' },
+  // 子页/依赖页用紧凑档：标题与内边距收一档
+  compact: { type: Boolean, default: false },
+})
 
 const { frontmatter } = useData()
 
 const fm = computed(() => frontmatter.value || {})
 const title = computed(() => fm.value.title || fm.value.name || 'project')
+// 标题尾部括号内容（如「聚合音乐 (QSM)」的 (QSM)）用强调色描出
+const titleMain = computed(() => (title.value.match(/^(.*?)\s*(\([^)]*\))\s*$/) || [])[1] || title.value)
+const titleAccent = computed(() => (title.value.match(/^(.*?)\s*(\([^)]*\))\s*$/) || [])[2] || '')
+
 const tagline = computed(() => fm.value.tagline || '')
 const tags = computed(() => fm.value.tags || [])
 const icon = computed(() => fm.value.icon || '')
-const iconBg = computed(() => fm.value.iconBg || 'var(--bg)')
+const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, rgba(34,211,238,.16), rgba(34,211,238,.04))')
 const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.value))
+
 const version = computed(() => fm.value.version || '')
 const platform = computed(() => fm.value.platform || '')
 const type = computed(() => fm.value.type || '')
 const stack = computed(() => fm.value.stack || fm.value.lang || '')
+
 const github = computed(() => fm.value.github || '')
 const download = computed(() => fm.value.download || '')
 const website = computed(() => fm.value.website || '')
+
 const hasLinks = computed(() => !!(download.value || github.value || website.value))
+const metaCells = computed(() =>
+  [
+    { k: 'PLATFORM', v: platform.value },
+    { k: 'VERSION', v: version.value, accent: true },
+    { k: 'TYPE', v: type.value },
+    { k: 'STACK', v: stack.value },
+  ].filter((c) => c.v)
+)
 </script>
 
 <template>
-  <div class="detail-page">
-    <div class="page-container">
-      <!-- Back link -->
-      <a :href="withBase('/')" class="back-link">
-        <span>//</span>
-        <span>return to index</span>
-      </a>
+  <header class="detail-header" :class="{ compact: props.compact }">
+    <div class="h-main">
+      <div class="h-icon" :style="{ background: iconBg }">
+        <img v-if="iconIsImage" class="icon-img" :src="withBase(icon)" :alt="title" />
+        <span v-else class="glyph">{{ icon }}</span>
+      </div>
 
-      <!-- Header -->
-      <header class="detail-header fade-up">
-        <div class="header-main">
-          <div class="header-icon" :style="{ background: iconBg }">
-            <img v-if="iconIsImage" class="icon-img" :src="withBase(icon)" :alt="title" />
-            <span v-else class="icon-glyph">{{ icon }}</span>
-          </div>
-          <div class="header-info">
-            <div class="header-id mono">
-              <span class="accent">●</span>
-              <span>// {{ title }}</span>
-            </div>
-            <h1 class="header-title">{{ title }}</h1>
-            <p class="header-tagline">{{ tagline }}</p>
-            <div class="header-tags">
-              <span v-for="tag in tags" :key="tag" class="tag-chip">{{ tag }}</span>
-            </div>
-          </div>
-          <div v-if="hasLinks" class="header-links">
-            <a v-if="download" class="link-btn primary" :href="download" target="_blank" rel="noopener">
-              <span>↓</span> 下载应用
-            </a>
-            <a v-if="github" class="link-btn" :href="github" target="_blank" rel="noopener">
-              <span>⌥</span> 源码仓库
-            </a>
-            <a v-if="website" class="link-btn" :href="website" target="_blank" rel="noopener">
-              <span>◉</span> 官方网站
-            </a>
-          </div>
+      <div class="h-info">
+        <div class="h-id"><span class="dot">●</span>// {{ label || title }}</div>
+        <h1 class="h-title">
+          {{ titleMain }}<em v-if="titleAccent"> {{ titleAccent }}</em>
+        </h1>
+        <p v-if="tagline" class="h-tag">{{ tagline }}</p>
+        <div v-if="tags.length" class="tags">
+          <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
         </div>
+      </div>
 
-        <!-- 底部元数据条 -->
-        <div class="header-meta">
-          <div class="meta-cell" v-if="platform">
-            <div class="meta-label mono">PLATFORM</div>
-            <div class="meta-value mono">{{ platform }}</div>
-          </div>
-          <div class="meta-cell" v-if="version">
-            <div class="meta-label mono">VERSION</div>
-            <div class="meta-value mono">{{ version }}</div>
-          </div>
-          <div class="meta-cell" v-if="type">
-            <div class="meta-label mono">TYPE</div>
-            <div class="meta-value mono">{{ type }}</div>
-          </div>
-          <div class="meta-cell" v-if="stack">
-            <div class="meta-label mono">STACK</div>
-            <div class="meta-value mono">{{ stack }}</div>
-          </div>
-        </div>
-      </header>
-
-      <slot />
+      <div v-if="hasLinks" class="h-links">
+        <a v-if="download" class="btn primary" :href="download" target="_blank" rel="noopener">
+          <span>↓</span> 下载应用
+        </a>
+        <a v-if="github" class="btn" :href="github" target="_blank" rel="noopener">
+          <span>⌥</span> 源码仓库
+        </a>
+        <a v-if="website" class="btn" :href="website" target="_blank" rel="noopener">
+          <span>◉</span> 官方网站
+        </a>
+      </div>
     </div>
-  </div>
+
+    <div v-if="metaCells.length" class="h-meta">
+      <div v-for="c in metaCells" :key="c.k" class="meta">
+        <div class="meta-k">{{ c.k }}</div>
+        <div class="meta-v" :class="{ acc: c.accent }">{{ c.v }}</div>
+      </div>
+    </div>
+  </header>
 </template>
 
 <style scoped>
-.detail-page {
-  padding-top: 12px;
-}
-
+/* 通栏 Hero：位于三栏网格之上，占满 1240 版心 */
 .detail-header {
+  position: relative;
+  margin-top: 16px;
   padding: 28px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  margin-bottom: 24px;
-  position: relative;
+  border-radius: 5px;
   overflow: hidden;
 }
-/* 左上电青角标 */
-.detail-header::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 2px;
-  background: var(--accent);
-}
+/* 左上电青角标（横 32 / 竖 32） */
+.detail-header::before,
 .detail-header::after {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 2px;
-  height: 32px;
   background: var(--accent);
 }
-
-.header-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
+.detail-header::before {
+  width: 32px;
+  height: 2px;
+}
+.detail-header::after {
+  width: 2px;
+  height: 32px;
 }
 
-.header-icon {
-  width: 64px;
-  height: 64px;
+.h-main {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.h-icon {
+  width: 72px;
+  height: 72px;
   flex: none;
   align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   position: relative;
 }
-.header-icon::before {
+.h-icon::before,
+.h-icon::after {
   content: "";
   position: absolute;
   top: -1px;
   left: -1px;
+  background: var(--accent);
+}
+.h-icon::before {
   width: 18px;
   height: 2px;
-  background: var(--accent);
 }
-.header-icon::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -1px;
+.h-icon::after {
   width: 2px;
   height: 18px;
-  background: var(--accent);
 }
-.header-icon .icon-glyph {
-  font-size: 32px;
-  line-height: 1;
-}
-.header-icon .icon-img {
+.h-icon .icon-img {
   width: 40px;
   height: 40px;
   object-fit: contain;
   display: block;
 }
+.h-icon .glyph {
+  font-size: 34px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-.header-info {
+.h-info {
   flex: 1;
   min-width: 0;
 }
 
-.header-id {
+.h-id {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: 11px;
+  letter-spacing: 0.1em;
   color: var(--text-mute);
-  letter-spacing: 0.08em;
   margin-bottom: 10px;
 }
-.header-id .accent {
+.h-id .dot {
   color: var(--accent);
-  margin-right: 6px;
+  margin-right: 8px;
 }
 
-.header-title {
-  font-size: 2em;
+.h-title {
+  font-size: clamp(30px, 4vw, 44px);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px 0;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+.h-title em {
+  font-style: normal;
+  color: var(--accent);
 }
 
-.header-tagline {
+.h-tag {
   font-size: 14px;
+  line-height: 1.65;
   color: var(--text-dim);
-  line-height: 1.6;
-  margin-bottom: 14px;
+  max-width: 620px;
+  margin: 0 0 16px;
 }
 
-.header-tags {
+.tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
+.tag {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: 10px;
+  padding: 3px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  color: var(--text-dim);
+}
 
-/* 右上按钮列（下载优先） */
-.header-links {
+.h-links {
   flex: none;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 8px;
   margin-top: 4px;
 }
-
-.link-btn {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-family: "Cascadia Code", Consolas, monospace;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: 12px;
   color: var(--text-dim);
   text-decoration: none;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
   white-space: nowrap;
   transition: color 0.18s, border-color 0.18s, background 0.18s;
 }
-.link-btn:hover {
+.btn:hover {
   color: var(--accent);
   border-color: var(--accent);
-  background: rgba(34, 211, 238, 0.06);
+  background: var(--accent-dim);
 }
-.link-btn.primary {
-  color: var(--bg);
+.btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  font-weight: 600;
+  color: #04252b;
+  font-weight: 700;
 }
-.link-btn.primary:hover {
-  filter: brightness(1.1);
-  color: var(--bg);
+.btn.primary:hover {
+  filter: brightness(1.12);
+  color: #04252b;
 }
 
-/* 底部元数据条 */
-.header-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  margin-top: 20px;
+/* 四列 meta 条 */
+.h-meta {
+  margin-top: 22px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
-.meta-cell .meta-label {
+/* 字段不足四列时（子页只有 STACK 等）按实际数量铺满，避免留空 */
+.h-meta:has(.meta:only-child) {
+  grid-template-columns: 1fr;
+}
+.h-meta:has(.meta:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.h-meta:has(.meta:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
+.meta-k {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: 10px;
+  letter-spacing: 0.12em;
   color: var(--text-mute);
-  letter-spacing: 0.1em;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
-.meta-cell .meta-value {
+.meta-v {
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
   font-size: 12px;
   color: var(--text);
 }
+.meta-v.acc {
+  color: var(--accent);
+}
 
-@media (max-width: 640px) {
-  .detail-header {
+/* 子页/依赖页：紧凑档 */
+.detail-header.compact {
+  padding: 22px 26px;
+}
+.compact .h-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+}
+.compact .h-icon .icon-img {
+  width: 32px;
+  height: 32px;
+}
+.compact .h-title {
+  font-size: clamp(22px, 2.6vw, 30px);
+  margin-bottom: 10px;
+}
+.compact .h-tag {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+  .detail-header,
+  .detail-header.compact {
     padding: 22px 18px;
   }
-  .header-title {
-    font-size: 1.6em;
-  }
-  .header-main {
+  .h-main {
     flex-wrap: wrap;
   }
-  .header-links {
+  .h-links {
     flex-direction: row;
     flex-wrap: wrap;
     width: 100%;
+  }
+  .h-meta {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 }
 </style>

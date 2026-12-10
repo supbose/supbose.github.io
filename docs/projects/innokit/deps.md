@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: 'inno-kit 第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/innokit/'
 icon: /icons/innokit.svg
 ---
-
-[← 返回 inno-kit](/projects/innokit/)
 
 本页清单逐库核实：版本逐字取自 `Cargo.lock`；协议为 SPDX 标识，双许可写作 `MIT OR Apache-2.0`；本地/路径依赖单独标注。
 

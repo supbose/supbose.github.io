@@ -27,3 +27,5 @@ docs/.vitepress/cache/
 *.sw?
 package-lock.json
 design-previews/
+.dumate/
+*.bak

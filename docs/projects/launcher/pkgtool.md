@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: 'src-pkgtool 打包工具'
 tagline: '图形化更新包制作：分卷 zip + SHA256 + 版本清单，多项目管理'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 stack: 'Rust + Wind UI + SQLite'
 ---
-
-[← 返回 通用启动器](/projects/launcher/)
 
 ## 介绍
 

@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '自建扫码库 (scan)'
 tagline: 'CameraX + ML Kit 扫码封装：单码自动 / 多码点选策略、检测框叠加层、导入图片批量识别'
 parent: '/projects/qsc/'
 icon: /icons/qsc.svg
 stack: 'Kotlin + CameraX + ML Kit'
 ---
-
-[← 返回 青数安全中心](/projects/qsc/)
 
 ## 介绍
 

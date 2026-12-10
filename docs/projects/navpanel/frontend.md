@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '前端 (frontend/)'
 tagline: '零框架 Vanilla TypeScript + Less，Vite 构建为面板 / 后台 / 数据库三个独立页面'
 parent: '/projects/navpanel/'
 icon: /icons/navpanel.svg
 stack: 'Vanilla TypeScript / Less / Vite 5'
 ---
-
-[← 返回 导航网站](/projects/navpanel/)
 
 ## 介绍
 

@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '桌面客户端 (qsm)'
 tagline: 'Tauri 2 壳 + Vue 3 前端：后端监管、搜索播放下载转码界面、随包 ffmpeg 本地转码'
 parent: '/projects/qsm/'
 icon: /icons/qsm.svg
 stack: 'Rust (Tauri 2) / Vue 3 / Vite 6'
 ---
-
-[← 返回 聚合音乐](/projects/qsm/)
 
 ## 介绍
 

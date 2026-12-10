@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: 'launcherclient 桌面客户端'
 tagline: '启动 + 联网升级的 Windows 客户端：自更新、必要库检测与离线放行'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 stack: 'Rust + Wind UI + Tokio'
 ---
-
-[← 返回 通用启动器](/projects/launcher/)
 
 ## 介绍
 

@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: '聚合音乐各构建单元的第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/qsm/'
 icon: /icons/qsm.svg
 ---
-
-[← 返回 聚合音乐](/projects/qsm/)
 
 本页聚合桌面客户端与后端服务的第三方依赖清单。口径：版本逐字取自 Cargo.lock / package-lock / requirements 等清单文件；协议为 SPDX 标识，双许可写 `MIT OR Apache-2.0`；本地/路径依赖单独标注。
 

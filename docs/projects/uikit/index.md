@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: 'ui-kit (egui)'
 tagline: '基于 egui 的独立 UI 组件库，令牌化主题，57 个按需编译组件模块'
 tags: [组件库, Rust, egui]
@@ -12,8 +14,6 @@ platform: '跨平台（egui 支持的系统）'
 type: Rust Library
 stack: 'Rust + egui 0.37'
 ---
-
-<ProjectHeader />
 
 ## 介绍
 

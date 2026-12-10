@@ -2,7 +2,7 @@
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
-import { site } from './data/site'
+import { site, projects } from './data/site'
 import { uiState, filters } from './data/ui-state'
 import RegionPrompt from './components/RegionPrompt.vue'
 
@@ -40,6 +40,17 @@ function toggleRegion() {
 const isHome = computed(() => {
   const path = route.path.replace(/\.html$/, '').replace(/\/+$/, '')
   return path === '' || path === '/'
+})
+
+// —— 详情页面包屑（模版顶栏 `// projects / qsm / overview`）——
+// 首页显示分类导航，文档页显示面包屑：项目 id + 页种类
+const crumb = computed(() => {
+  const path = route.path
+  const m = path.match(/^\/projects\/([^/]+)(?:\/|$)/)
+  if (!m) return { project: '', page: '' }
+  const id = m[1]
+  const seg = path.replace(/^\/projects\/[^/]+\/?/, '').replace(/\.html$/, '').replace(/\/$/, '')
+  return { project: id, page: !seg || seg === 'index' ? 'overview' : seg }
 })
 // 点击顶栏分类后滚回项目屏（Hero 独占首屏，否则筛选结果看不到）
 // 带重试：详情页跳回首页时首页组件异步挂载，nextTick 单次未必拿到元素
@@ -128,9 +139,9 @@ onMounted(() => {
 
 <template>
   <Layout>
-    <!-- 顶栏中部：分类导航（设计稿中间三块布局：品牌 / 分类 / 圆按钮） -->
+    <!-- 顶栏中部：首页显示分类导航；文档页显示模版式面包屑 -->
     <template #nav-bar-content-before>
-      <nav class="gp-cats" aria-label="项目分类">
+      <nav v-if="isHome" class="gp-cats" aria-label="项目分类">
         <button
           v-for="f in filters"
           :key="f.key"
@@ -139,6 +150,14 @@ onMounted(() => {
           @click="setFilter(f.key)"
         >{{ f.label }}</button>
       </nav>
+      <div v-else class="gp-crumb" aria-label="面包屑">
+        <b>//</b>
+        <span>projects</span>
+        <span class="sep">/</span>
+        <span>{{ crumb.project }}</span>
+        <span v-if="crumb.page" class="sep">/</span>
+        <span v-if="crumb.page">{{ crumb.page }}</span>
+      </div>
     </template>
 
     <!-- 顶栏右侧：地区 / 主题切换（搜索按钮由 VitePress 默认提供，样式压成圆按钮） -->
@@ -235,6 +254,34 @@ onMounted(() => {
   color: var(--accent);
   font-weight: 600;
 }
+/* —— 顶栏中部：文档页面包屑（模版 .crumb：等宽小字 + 电青 // 与 / 分隔） —— */
+.gp-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+  font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gp-crumb b {
+  color: var(--accent);
+  font-weight: 500;
+}
+.gp-crumb .sep {
+  color: var(--border-strong);
+}
+@media (max-width: 720px) {
+  .gp-crumb {
+    font-size: 11px;
+    gap: 6px;
+    margin-left: 8px;
+  }
+}
+
 @media (max-width: 960px) {
   .gp-cats { display: none; }
 }

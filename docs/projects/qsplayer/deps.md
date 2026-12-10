@@ -1,11 +1,11 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '第三方依赖'
 tagline: '音视频播放器 第三方依赖清单（库 | 版本 | 协议 | 用途）'
 parent: '/projects/qsplayer/'
 icon: /icons/qsplayer.svg
 ---
-
-[← 返回 音视频播放器](/projects/qsplayer/)
 
 本页清单逐库核实：版本逐字取自 `Cargo.lock`；协议为 SPDX 标识，双许可写作 `MIT OR Apache-2.0`；本地/路径依赖单独标注。
 

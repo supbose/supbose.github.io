@@ -1,4 +1,6 @@
 ---
+layout: DocLayout
+sidebar: false
 title: rbump
 tagline: '企业级版本管理工具，纯 Rust 实现、零 Node 依赖，支持单包和 Monorepo'
 tags: [CLI, Rust, 工具]
@@ -12,8 +14,6 @@ platform: 'Windows / Linux / macOS'
 type: 命令行工具
 stack: Rust
 ---
-
-<ProjectHeader />
 
 ## 介绍
 

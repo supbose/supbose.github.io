@@ -1,12 +1,12 @@
 ---
+layout: DocLayout
+sidebar: false
 title: '后端服务 (app/)'
 tagline: 'FastAPI + SQLAlchemy 单进程应用：REST API、鉴权、图标抓取、数据库管理与前端静态托管'
 parent: '/projects/navpanel/'
 icon: /icons/navpanel.svg
 stack: 'Python 3.11+ / FastAPI / SQLAlchemy / uvicorn'
 ---
-
-[← 返回 导航网站](/projects/navpanel/)
 
 ## 介绍
 
