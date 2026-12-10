@@ -35,6 +35,12 @@
 
 
 
+
+## [1.0.12-beta.7] - 2026-12-10
+### 💄 代码格式
+
+- [fdf511a](/-/commit/fdf511ab8a9f5d807a561cd743438aa08aa56e2b) 格式(theme2): 全站改用设计令牌统一管控尺寸与颜色变量 (theme2/Layout.vue, theme2/components/DocLayout.vue, theme2/components/DocToc.vue, theme2/components/DocTree.vue, theme2/components/HomeContent.vue, theme2/components/ProjectHeader.vue, theme2/components/RegionPrompt.vue, theme2/data/projects.js, theme2/style.css)
+
 ## [1.0.12-beta.6] - 2026-12-10
 ### 💄 代码格式
 
