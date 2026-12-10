@@ -31,6 +31,12 @@
 
 
 
+
+## [1.0.12-beta.3] - 2026-12-10
+### 📝 文档更新
+
+- [ba59f47](/-/commit/ba59f47bf18a7c3f01098442ce10410cccadb74e) 文档(docs): 为文档页新增 DocLayout 布局并统一配置 (.gitignore, .workbuddy/memory/2026-12-10.md, docs/projects/innokit/deps.md, docs/projects/innokit/index.md, docs/projects/launcher/client.md, docs/projects/launcher/deps.md, docs/projects/launcher/index.md, docs/projects/launcher/pkgtool.md, docs/projects/navpanel/backend.md, docs/projects/navpanel/deps.md, docs/projects/navpanel/frontend.md, docs/projects/navpanel/index.md, docs/projects/qsc/deps.md, docs/projects/qsc/index.md, docs/projects/qsc/qup.md, docs/projects/qsc/scan.md, docs/projects/qsc/udb.md, docs/projects/qsm/client.md, docs/projects/qsm/deps.md, docs/projects/qsm/index.md, docs/projects/qsm/server.md, docs/projects/qsplayer/deps.md, docs/projects/qsplayer/index.md, docs/projects/rbump/deps.md, docs/projects/rbump/index.md, docs/projects/uikit/deps.md, docs/projects/uikit/index.md, theme2/Layout.vue, theme2/components/DocLayout.vue, theme2/components/DocToc.vue, theme2/components/DocTree.vue, theme2/components/ProjectHeader.vue, theme2/index.js, theme2/style.css, 主题改造-方案A-B控制台.md)
+
 ## [1.0.12-beta.2] - 2026-12-10
 ### 📝 文档更新
 
