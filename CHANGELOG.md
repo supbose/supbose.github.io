@@ -42,6 +42,12 @@
 
 
 
+
+## [1.0.14-beta.4] - 2026-12-10
+### 💄 代码格式
+
+- [f602263](/-/commit/f602263e41c34480b776bcaa7ee5170120dbd757) 格式(theme): 按用户选定恢复边框原始轻盈色值并更新注释 (.workbuddy/memory/2026-12-10.md, theme/src/00-tokens.scss, theme/src/05-vp-overrides.scss, theme/src/08-final.scss, 配色体检报告.md)
+
 ## [1.0.14-beta.3] - 2026-12-10
 ### 🚀 新增功能
 
