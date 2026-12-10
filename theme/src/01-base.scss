@@ -45,10 +45,10 @@ body {
 a {
   color: var(--accent);
   text-decoration: none;
-  transition: opacity 0.15s;
+  transition: color 0.15s;
 
   &:hover {
-    opacity: 0.8;
+    color: var(--accent-hover);
   }
 }
 

@@ -76,3 +76,21 @@ kbd {
 .num {
   font-variant-numeric: tabular-nums;
 }
+
+/* —— VitePress Shiki 双主题接管 ——
+   VitePress 默认靠 html.dark 切换 --shiki-dark / --shiki-light，
+   本项目主题用 data-theme，暗色未命中 .dark → 一直套 github-light 的深色文字
+   压在暗底上（正文 #24292E 仅 1.25:1、字符串 #032F62 仅 1.39:1，几乎不可见）。
+   按我们自己的三套主题显式指定配色，light/warm 走浅色、dark 走暗色。 */
+html[data-theme="dark"] .vp-code span {
+  color: var(--shiki-dark, inherit) !important;
+}
+:is(html[data-theme="light"], html[data-theme="warm"]) .vp-code span {
+  color: var(--shiki-light, inherit) !important;
+}
+
+/* Shiki github 双主题的注释固定为 #6A737D（暗底 3.81 / 暖底 3.68，正文未达 AA），
+   按已有的 --cmd-comment（三主题各自验证 ≥4.5）覆盖，属性选择器仅命中注释 token。 */
+html[data-theme] .vp-code span[style*="#6A737D"] {
+  color: var(--cmd-comment) !important;
+}

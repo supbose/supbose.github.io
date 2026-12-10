@@ -13,9 +13,9 @@ $colors-light: (
     bg-elev-2: #fafbfc,
     bg-hover: #e9ecef
   ),
-  '边框': (
-    border: #e0e2e5,
-    border-strong: #cdd1d6
+  '边框（非文本边界 ≥3:1；strong ≥4.5:1，相对页面底/白卡/浅卡底）': (
+    border: #8b8d90,
+    border-strong: #6e7073
   ),
   '文字（深灰而非纯黑，工业感延续）；dim/mute 拉开层级且 mute 全背景达 AA': (
     text: #0f1114,
@@ -24,6 +24,7 @@ $colors-light: (
   ),
   '强调色：电青调深到 4.87:1 以满足 WCAG AA（dim/glow 为同色派生，同步更新）': (
     accent: $c-light-accent,
+    accent-hover: #0b5f75,
     accent-dim: rgba($c-light-accent, 0.05),
     accent-glow: rgba($c-light-accent, 0.28)
   ),

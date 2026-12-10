@@ -77,9 +77,9 @@ $colors-core: (
     bg-elev-2: #161b20,
     bg-hover: #1b2128
   ),
-  '边框': (
-    border: #1d2329,
-    border-strong: #262d35
+  '边框（非文本边界 ≥3:1；strong ≥4.5:1，相对页面底/卡片底/卡片二级底）': (
+    border: #61676d,
+    border-strong: #7d8389
   ),
   '文字': (
     text: #e6ebf0,
@@ -88,6 +88,7 @@ $colors-core: (
   ),
   '单点强调：电青': (
     accent: $c-accent,
+    accent-hover: #48b8cc,
     accent-dim: rgba($c-accent, 0.12),
     accent-glow: rgba($c-accent, 0.35)
   ),

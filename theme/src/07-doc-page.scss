@@ -148,10 +148,10 @@ html:has(.doc-page) .gp-footer {
   a {
     color: var(--accent);
     text-decoration: none;
-    transition: opacity 0.15s;
+    transition: color 0.15s;
 
     &:hover {
-      opacity: 0.82;
+      color: var(--accent-hover);
     }
 
     > code {
@@ -404,21 +404,34 @@ html:has(.doc-page) .gp-footer {
       font-size: var(--fs-sm-2);
     }
 
+    /* 色盲友好：warn/err 在红绿色盲下差异缩小，除颜色外再给
+       ① 标题文字前缀（[注意]/[危险]）② 左边框线型差异（虚线/加粗实线），
+       保证语义不依赖单一颜色通道。VitePress 生成的 WARNING/DANGER 标题保留。 */
     &.warning {
       border-left-color: var(--warn);
+      border-left-style: dashed;
       background: var(--warn-soft);
 
       .custom-block-title {
         color: var(--warn);
+
+        &::before {
+          content: "[注意] ";
+        }
       }
     }
 
     &.danger {
       border-left-color: var(--err);
+      border-left-width: 3px;
       background: var(--err-soft);
 
       .custom-block-title {
         color: var(--err);
+
+        &::before {
+          content: "[危险] ";
+        }
       }
     }
   }
