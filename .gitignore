@@ -29,3 +29,4 @@ package-lock.json
 design-previews/
 .dumate/
 # *.bak
+package-lock.json.bak
