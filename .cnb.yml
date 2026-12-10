@@ -17,7 +17,7 @@
         branch: main
         # 仅上传以下文件/目录（逗号分隔）
         include: '.github/,docs/,netlify/,theme,*.md,package.json,.gitignore,LICENSE,netlify.toml'
-        exclude: '样式布局色彩评估报告.md,配色体检报告.md,主题改造-方案A-B控制台.md,theme.bak,theme.bak,page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
+        exclude: '.workbuddy/,样式布局色彩评估报告.md,配色体检报告.md,主题改造-方案A-B控制台.md,theme.bak,theme.bak,page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json'
 
 # EdgeOne Makers 部署通知流水线（锚点复用：web 手动按钮 与 非 beta tag 推送 共用）
 .edgeone_pipeline: &edgeone_pipeline
