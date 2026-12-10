@@ -39,6 +39,12 @@
 
 
 
+
+## [1.0.14-beta.1] - 2026-12-10
+### 🩹 修复 Bug
+
+- [b244ccc](/-/commit/b244ccc984c70cb0e4bccfe861f92e00cf6c98ec) 修复(theme): 修复主题色对比度和字号渲染糊的问题 (.workbuddy/memory/2026-12-10.md, theme/Layout.vue, theme/src/00-tokens.scss, theme/src/05-vp-overrides.scss, theme/src/08-final.scss)
+
 ## [1.0.14-beta.0] - 2026-12-10
 ### ♻️ 代码重构
 
