@@ -41,6 +41,12 @@
 
 
 
+
+## [1.0.14-beta.3] - 2026-12-10
+### 🚀 新增功能
+
+- [d7c6c6c](/-/commit/d7c6c6c271ab79af42a748d3958d37820982bbdb) 新增(theme): 优化色彩对比度与可访问性，修复暗色代码块可读性问题 (.workbuddy/memory/2026-12-10.md, theme/src/00-tokens.scss, theme/src/01-base.scss, theme/src/02-code.scss, theme/src/05-vp-overrides.scss, theme/src/07-doc-page.scss, theme/src/08-final.scss, 配色体检报告.md)
+
 ## [1.0.14-beta.2] - 2026-12-10
 ### 🚀 新增功能
 
