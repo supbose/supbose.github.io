@@ -36,6 +36,12 @@
 
 
 
+
+## [1.0.12-beta.8] - 2026-12-10
+### 🚀 新增功能
+
+- [8123676](/-/commit/812367676cfeeef84b39dbbeb4751afb95029fa7) 新增(theme2): 新增 Less 样式文件并重构主题样式结构 (package.json, theme2/index.js, theme2/style.css, theme2/style.less, theme2/styles/00-tokens.less, theme2/styles/01-base.less, theme2/styles/02-code.less, theme2/styles/03-layout.less, theme2/styles/04-doc.less, theme2/styles/05-vp-overrides.less, theme2/styles/06-components.less, theme2/styles/07-doc-page.less, theme2/styles/08-final.less)
+
 ## [1.0.12-beta.7] - 2026-12-10
 ### 💄 代码格式
 
