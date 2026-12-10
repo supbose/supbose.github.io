@@ -145,6 +145,11 @@ const deps = computed(() => ({
         background: var(--accent);
         border-color: var(--accent);
       }
+
+      /* P1：mute 压 accent-dim 在深色仅 4.06，激活项角标跟随 accent（≥4.81） */
+      .v {
+        color: var(--accent);
+      }
     }
 
     .v {

@@ -452,3 +452,12 @@ html:has(.doc-page) .gp-footer {
     color: var(--text);
   }
 }
+
+/* P0 窄屏溢出兜底：长行内 code 不再 nowrap 撑宽 li → body。
+   仅 ≤720px 生效；桌面排版保持 nowrap 不变。 */
+@media (max-width: 720px) {
+  .doc-main .vp-doc :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -18,7 +18,7 @@
   gap: var(--sp-6);
   color: var(--text-dim);
   font-size: var(--fs-md);
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   margin-bottom: 20px;
   border: 1px solid var(--border);
   padding: var(--sp-6) 12px;
@@ -66,7 +66,7 @@
 }
 
 .glass-bar-brand {
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--text);
@@ -88,7 +88,7 @@
   gap: var(--sp-4);
 
   a {
-    font-family: "Cascadia Code", Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: var(--fs-sm-2);
     color: var(--text-dim);
     padding: var(--sp-6) 12px;
@@ -154,7 +154,7 @@
   }
 
   .row-num {
-    font-family: "Cascadia Code", Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: var(--fs-sm);
     color: var(--text-mute);
     align-self: center;
@@ -196,7 +196,7 @@
   }
 
   .row-action {
-    font-family: "Cascadia Code", Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: var(--fs-sm);
     color: var(--text-mute);
     align-self: center;
@@ -206,7 +206,7 @@
 }
 
 .tag-chip {
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   padding: var(--sp-2) 8px;
   background: var(--bg);
@@ -224,7 +224,7 @@
   padding: var(--sp-20);
   margin-top: 12px;
   color: var(--text-mute);
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   letter-spacing: 0.15em;
 

@@ -57,7 +57,7 @@ pre {
 }
 
 kbd {
-  font-family: "Cascadia Code", Consolas, monospace;
+  font-family: var(--font-mono);
   background: var(--bg-elev);
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;

@@ -349,7 +349,12 @@ $colors-warm: (
   cmd-punct: #4a5b6b,
   cmd-str: #0c6b7a,
   cmd-arg: #1d4ed8,
-  cmd-path: #854d0e
+  cmd-path: #854d0e,
+  // 暖色 accent 为调深琥珀，深墨文字反压仅 2.65，改白色（6.07）
+  ink-on-accent: #ffffff,
+  ink-on-accent-2: #ffffff,
+  // 月亮图标固定冷灰 #94a3b8 压暖底仅 2.18，收敛到 text-dim（7.30）
+  icon-moon: #544b3c
 );
 
 /* ============================================================

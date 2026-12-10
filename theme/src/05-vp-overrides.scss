@@ -39,6 +39,10 @@ $colors-light: (
     cmd-str: #0c6b7a,
     cmd-arg: #1d4ed8,
     cmd-path: #854d0e
+  ),
+  '按钮反白：浅色 accent 已调深到 4.87，深墨文字反压仅 3.00，改白色（5.36）': (
+    ink-on-accent: #ffffff,
+    ink-on-accent-2: #ffffff
   )
 );
 
