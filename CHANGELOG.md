@@ -34,6 +34,12 @@
 
 
 
+
+## [1.0.12-beta.6] - 2026-12-10
+### 💄 代码格式
+
+- [7329118](/-/commit/732911810e443f8656c25d6c4ea524a600605406) 格式(theme2): 更新主题强调色为新的青色调 (theme2/components/HomeContent.vue, theme2/components/ProjectHeader.vue, theme2/data/projects.js, theme2/style.css)
+
 ## [1.0.12-beta.5] - 2026-12-10
 ### 🚀 新增功能
 
