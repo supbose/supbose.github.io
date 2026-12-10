@@ -10,7 +10,7 @@ export const projects = [
   {
     id: 'qsm', name: 'QSM', fullName: '聚合音乐',
     desc: '多音源搜索 / 在线播放 / 一键下载',
-    tags: ['桌面端', 'Windows', 'Tauri'], accent: '#22d3ee',
+    tags: ['桌面端', 'Windows', 'Tauri'], accent: '#35a8bd',
     icon: '/icons/qsm.svg',
     github: 'https://cnb.cool/supbose/qsm',
     download: '',

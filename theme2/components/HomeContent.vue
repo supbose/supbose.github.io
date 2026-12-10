@@ -112,8 +112,8 @@ const scatter = [
   --bento-ink-mute: #626d78;
   --bento-line: rgba(255, 255, 255, 0.08);
   --bento-chip: rgba(255, 255, 255, 0.06);
-  --bento-accent: #22d3ee;
-  --bento-accent-soft: rgba(34, 211, 238, 0.1);
+  --bento-accent: #35a8bd;
+  --bento-accent-soft: rgba(53, 168, 189, 0.1);
   --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 28px rgba(0, 0, 0, 0.32);
   --bento-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.25), 0 16px 44px rgba(0, 0, 0, 0.45);
   --bento-feature: linear-gradient(135deg, #121820, #1d2630);

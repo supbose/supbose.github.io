@@ -22,7 +22,7 @@ const titleAccent = computed(() => (title.value.match(/^(.*?)\s*(\([^)]*\))\s*$/
 const tagline = computed(() => fm.value.tagline || '')
 const tags = computed(() => fm.value.tags || [])
 const icon = computed(() => fm.value.icon || '')
-const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, rgba(34,211,238,.16), rgba(34,211,238,.04))')
+const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, rgba(53, 168, 189,.16), rgba(53, 168, 189,.04))')
 const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.value))
 
 const version = computed(() => fm.value.version || '')

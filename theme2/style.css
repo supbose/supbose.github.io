@@ -23,9 +23,9 @@
   --text-mute: #4d5660;
 
   /* —— 单点强调：电青 */
-  --accent: #22d3ee;
-  --accent-dim: rgba(34, 211, 238, 0.12);
-  --accent-glow: rgba(34, 211, 238, 0.35);
+  --accent: #35a8bd;
+  --accent-dim: rgba(53, 168, 189, 0.12);
+  --accent-glow: rgba(53, 168, 189, 0.35);
 
   /* —— 状态 */
   --ok: #4ade80;
@@ -33,7 +33,7 @@
   --err: #f87171;
 
   /* —— 命令染色 */
-  --cmd: #22d3ee;
+  --cmd: #35a8bd;
   --cmd-comment: #56626e;
   --cmd-punct: #6b7a8a;
 
