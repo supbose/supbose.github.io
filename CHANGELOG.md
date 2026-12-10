@@ -38,6 +38,16 @@
 
 
 
+
+## [1.0.14-beta.0] - 2026-12-10
+### ♻️ 代码重构
+
+- [78edac8](/-/commit/78edac8c452d8dba31bcbf800d3dfcaab82d82a3) 重构(theme): 全部主题分片改用 SCSS 专属语法 (.cnb.yml, .workbuddy/memory/2026-12-10.md, theme/src/00-tokens.scss, theme/src/01-base.scss, theme/src/02-code.scss, theme/src/03-layout.scss, theme/src/04-doc.scss, theme/src/05-vp-overrides.scss, theme/src/06-components.scss, theme/src/07-doc-page.scss, theme/src/08-final.scss)
+
+### 💄 代码格式
+
+- [83cfb73](/-/commit/83cfb7316bffbaea76e0a1b4277eb21acd7a780b) 格式(theme): 将主题组件的样式改为 SCSS 嵌套语法 (.workbuddy/memory/2026-12-10.md, theme/Layout.vue, theme/components/DocLayout.vue, theme/components/DocToc.vue, theme/components/DocTree.vue, theme/components/HomeContent.vue, theme/components/ProjectHeader.vue, theme/components/ProjectIcon.vue, theme/components/RegionPrompt.vue)
+
 ## [1.0.13] - 2026-12-10
 ### ♻️ 代码重构
 
