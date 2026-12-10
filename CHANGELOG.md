@@ -48,6 +48,12 @@
 
 
 
+
+## [1.0.17] - 2026-12-10
+### 🚀 新增功能
+
+- [5240284](/-/commit/5240284eff0aa94b4d08ab3c1cdfe4aa0937a42d) 新增(诗词): 添加阴刻雕刻效果并优化暗色模式诗词亮度 (.workbuddy/memory/2026-12-10.md, theme/components/HomeContent.vue)
+
 ## [1.0.16-beta.2] - 2026-12-10
 ### 🩹 修复 Bug
 
