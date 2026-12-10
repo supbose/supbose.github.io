@@ -19,7 +19,7 @@ const stats = computed(() => [
 
 // 右侧竖排诗词：4 句各一列（每句 14 字含中间空格断句），从右往左逐列显现
 const verseLines = [
-  '终是烟酒人了胃 一半清醒一半醉',
+  '终是烟酒入了胃 一半清醒一半醉',
   '一烟一酒一段情 半生回忆半生行',
   '香烟到头都是灰 烈酒到头终是泪',
   '红尘来去皆无痕 抽烟喝酒忘故人'
@@ -211,14 +211,18 @@ $bento-warm: (
 :global(html) {
   @include bento-vars($bento-dark);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-dark-1), var(--bento-feature-dark-2));
+  /* 诗词背景幕透明度：狂草需保证笔画可辨，略提亮但仍作淡影；浅色/暖色底高于深色 */
+  --verse-opacity: 0.12;
 }
 :global(html[data-theme="light"]) {
   @include bento-vars($bento-light);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
+  --verse-opacity: 0.16;
 }
 :global(html[data-theme="warm"]) {
   @include bento-vars($bento-warm);
   --bento-feature: linear-gradient(135deg, var(--bento-feature-light-1), var(--bento-feature-light-2));
+  --verse-opacity: 0.16;
 }
 
 /* —— 全屏吸附滚动：仅首页生效（home-bento class 来自 index.md frontmatter）——
@@ -261,6 +265,8 @@ $bento-warm: (
   padding: 0;
 }
 .hero-copy {
+  position: relative;
+  z-index: 1; /* 浮在诗词背景幕之上 */
   min-width: 0;
 }
 .hero-title {
@@ -320,16 +326,20 @@ $bento-warm: (
   font-display: swap;
 }
 .hero-verse {
+  /* 方案B：诗词放大铺满右半作背景幕，文案与图标浮在其上 */
   position: absolute;
   top: 50%;
   right: 0;
-  /* bento-wrap 最大 1120 居中，宽屏右侧留白；按视口推向右缘，窄屏不位移避免溢出 */
-  transform: translate(calc((100vw - 1120px) / 2), -50%);
+  /* 宽度由 4 列内容撑开；右推到视口右侧但留 32px 安全边，字号放大后避免最右列被裁 */
+  width: max-content;
+  transform: translate(calc((100vw - 1120px) / 2 - 32px), -50%);
+  z-index: 0;
   /* 默认隐藏，仅 PC（宽屏 + 精确指针/鼠标）下由下方媒体查询开启；手机、平板一律不显示 */
   display: none;
   /* 第一句在最右，按传统竖排从右往左读 */
   flex-direction: row-reverse;
-  gap: 16px;
+  /* 列距缩小一半：4 列更集中成一组淡幕；宽度由内容撑开，gap 即实际间距 */
+  gap: clamp(12px, 1.8vw, 32px);
   align-items: center;
   pointer-events: none;
 }
@@ -337,9 +347,10 @@ $bento-warm: (
   /* 竖排写在列上（不能写父容器，否则 flex row 变垂直方向导致各列堆叠） */
   writing-mode: vertical-rl;
   font-family: 'VerseCalligraphy', 'STKaiti', 'KaiTi', cursive;
-  font-size: 38px;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
+  /* 背景幕字号：回升到约 48px，让草书笔意可辨，透明度仍低保持影子感 */
+  font-size: clamp(34px, 2.5vw, 48px);
+  line-height: 1.32;
+  letter-spacing: 0.04em;
   color: var(--bento-ink-soft);
   white-space: nowrap;
   /* 整列一次连贯写出：clip-path 从上往下平滑扫开（非逐字）。
@@ -349,14 +360,15 @@ $bento-warm: (
   animation-delay: calc(var(--col) * 1.7s + 0.3s);
 }
 @keyframes verse-write {
-  /* 影子/水印感：低透明度渲染，写完也只留淡淡的痕迹，不做主色高亮 */
+  /* 背景幕水印：透明度按主题（深色 0.1 / 浅色暖色 0.14），写完只是淡淡痕迹 */
   from { clip-path: inset(0 0 100% 0); opacity: 0; }
-  to { clip-path: inset(0 0 0 0); opacity: 0.3; }
+  to { clip-path: inset(0 0 0 0); opacity: var(--verse-opacity); }
 }
 
 /* —— 无规则散点图标：错落漂浮，位置与节奏各自不同 —— */
 .wave-grid {
   position: relative;
+  z-index: 1; /* 浮在诗词背景幕之上 */
   width: 100%;
   max-width: 420px;
   height: 340px;
@@ -456,7 +468,7 @@ $bento-warm: (
   .wave-cell { transition: none; transform: none; }
   .wave-orbit, .wave-ripple { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
-  .verse-col { animation: none; clip-path: none; opacity: 0.3; }
+  .verse-col { animation: none; clip-path: none; opacity: var(--verse-opacity); }
 }
 .fact {
   background: var(--bento-card);
