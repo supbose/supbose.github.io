@@ -33,6 +33,12 @@
 
 
 
+
+## [1.0.12-beta.5] - 2026-12-10
+### 🚀 新增功能
+
+- [8a7b899](/-/commit/8a7b899fc5c104b47936dbce7118a32f3125e4ca) 新增(theme): add warm eye-care theme and three-state theme toggle (theme2/Layout.vue, theme2/style.css)
+
 ## [1.0.12-beta.4] - 2026-12-10
 ### 🚀 新增功能
 
