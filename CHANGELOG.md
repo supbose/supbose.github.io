@@ -44,6 +44,20 @@
 
 
 
+
+## [1.0.15] - 2026-12-10
+### 🩹 修复 Bug
+
+- [7f04bc4](/-/commit/7f04bc4df5a614063b1bc5669ba1a868a15515aa) 修复(theme): 修复评估报告中的 P0/P1 问题并收敛字体栈 (theme/components/DocTree.vue, theme/src/02-code.scss, theme/src/03-layout.scss, theme/src/04-doc.scss, theme/src/05-vp-overrides.scss, theme/src/07-doc-page.scss, theme/src/08-final.scss)
+
+### 📝 文档更新
+
+- [76523c1](/-/commit/76523c179b12c72ed46668210996157f2fb14b6e) 文档(.cnb.yml): 添加样式布局色彩评估报告并更新 .gitignore 和 .cnb.yml (.cnb.yml, .gitignore, .workbuddy/memory/2026-12-10.md, 样式布局色彩评估报告.md)
+
+### 👷 CI/CD
+
+- [c2e0cd3](/-/commit/c2e0cd34634b39e8547363f7b0c7e2a072cd594d) CI(.cnb.yml): 更新 .cnb.yml 排除文件列表，添加 .workbuddy 排除项 (.cnb.yml)
+
 ## [1.0.14-beta.5] - 2026-12-10
 ### 🚀 新增功能
 
