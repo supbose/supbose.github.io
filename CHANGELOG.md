@@ -50,6 +50,12 @@
 
 
 
+
+## [1.0.19-beta.0] - 2026-12-11
+### 📝 文档更新
+
+- [a8927e6](/-/commit/a8927e62df8471278e6166304442303667d8a11d) 文档(docs): 新增 homepage-doc-writer skill 与完整项目文档包（含四类文章、站点接入） (.cnb.yml, .gitignore, .workbuddy/memory/2026-12-11.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/deps.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/assets/overview.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/subproject.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/topic.md.tpl, .workbuddy/skills/homepage-doc-writer/references/category-map.md, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, docs/projects/navpanel-1/backend.md, docs/projects/navpanel-1/deps.md, docs/projects/navpanel-1/frontend.md, docs/projects/navpanel-1/index.md, docs/projects/navpanel/README.md, docs/projects/navpanel/deploy/01-docker.md, docs/projects/navpanel/deploy/02-systemd-and-one-click.md, docs/projects/navpanel/deploy/03-nginx-and-https.md, docs/projects/navpanel/deploy/04-upgrade-backup-rollback.md, docs/projects/navpanel/dev/01-architecture.md, docs/projects/navpanel/dev/02-frontend.md, docs/projects/navpanel/dev/03-testing-and-ci.md, docs/projects/navpanel/dev/04-troubleshooting.md, docs/projects/navpanel/guide/01-getting-started.md, docs/projects/navpanel/guide/02-login-and-accounts.md, docs/projects/navpanel/guide/03-panel-usage.md, docs/projects/navpanel/guide/04-panel-settings.md, docs/projects/navpanel/guide/05-visitors-and-sharing.md, docs/projects/navpanel/guide/06-bookmarks-and-config.md, docs/projects/navpanel/guide/07-icons-and-backgrounds.md, docs/projects/navpanel/guide/08-admin-console.md, docs/projects/navpanel/guide/09-database-console.md, docs/projects/navpanel/index.md, docs/projects/navpanel/reference/01-api.md, docs/projects/navpanel/reference/02-configuration.md, docs/projects/navpanel/reference/03-data-model.md, docs/projects/navpanel/reference/04-scripts.md, docs/projects/navpanel/reference/05-security.md, docs/projects/navpanel/reference/06-limits-and-errors.md, 文档写作约定.md)
+
 ## [1.0.18] - 2026-12-10
 ### 📝 文档更新
 
