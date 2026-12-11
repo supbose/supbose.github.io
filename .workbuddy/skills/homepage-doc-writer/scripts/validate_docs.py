@@ -66,10 +66,19 @@ def strip_code_blocks(text):
 
 
 def has_placeholder(text):
-    """Detect unfinished {{...}} placeholders; ignore Docker Go templates {{.Field}}."""
+    """Detect unfinished {{...}} placeholders.
+
+    Skill templates use lowercase placeholders ({{title}}, {{id}}, {{tagline}}).
+    Ignore legitimate literal templates in docs: Docker Go templates {{.Field}}
+    and camelCase config variables like rbump's {{newVersion}}.
+    """
     for inner in re.findall(r"\{\{([^{}\n]*)\}\}", text):
-        if not inner.strip().startswith("."):
-            return True
+        s = inner.strip()
+        if s.startswith("."):
+            continue
+        if any(ch.isupper() for ch in s):
+            continue
+        return True
     return False
 
 
