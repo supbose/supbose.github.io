@@ -1,8 +1,9 @@
 <script setup>
 // 左栏文档树（模版 .sidebar）：卡片头 // DOC TREE + 当前项目分组 + 子页 + 第三方依赖 + BUILD 版本
-// 数据源与 config.mjs 生成侧边栏一致：projects.js 的 subprojects + /deps.html
-import { computed } from 'vue'
-import { withBase } from 'vitepress'
+// 数据源：config.mjs 构建期扫描注入的 theme.projectDocs（支持多目录分组）；
+// 未扫描到时回退 projects.js 的 subprojects，兼容老项目。
+import { computed, reactive } from 'vue'
+import { useData, withBase } from 'vitepress'
 
 const props = defineProps({
   project: { type: Object, required: true },
@@ -10,26 +11,76 @@ const props = defineProps({
   current: { type: String, default: 'overview' },
 })
 
+const { theme, page } = useData()
+
 // 子页 path（/projects/qsm/client.html）→ 页种类（client）
 function kindOf(path) {
   const seg = String(path).split('/').pop() || ''
   return seg.replace(/\.html$/, '') || 'index'
 }
 
-const items = computed(() => [
-  { kind: 'overview', name: '总览', href: withBase(`/projects/${props.project.id}/`) },
-  ...(props.project.subprojects || []).map((s) => ({
-    kind: kindOf(s.path),
+// 当前文章绝对路径（去 .html），用于多目录页的精确高亮。
+// 用 page.relativePath 推导：SSR/客户端都稳定存在（形如 projects/navpanel/guide/01-x.md）
+const currentPath = computed(() => {
+  const rel = String(page.value?.relativePath || '')
+  return rel ? '/' + rel.replace(/\.md$/, '') : ''
+})
+
+function toLink(href) {
+  return withBase(href).replace(/\.html$/, '')
+}
+
+// 扫描得到的项目文档数据
+const scanned = computed(() => (theme.value?.projectDocs || {})[props.project.id] || null)
+
+// 顶层子页（扫描优先，回退 subprojects）
+const topItems = computed(() => {
+  if (scanned.value && scanned.value.top.length) {
+    return scanned.value.top.map((it) => ({ ...it, path: toLink(it.href) }))
+  }
+  return (props.project.subprojects || []).map((s) => ({
     name: s.name,
-    href: withBase(s.path),
-  })),
-])
+    path: toLink(s.path),
+  }))
+})
+
+// 一级子目录分组（使用指南 / 参考手册 / 部署运维 / 开发维护 …）
+const groups = computed(() =>
+  (scanned.value?.groups || []).map((g) => ({
+    key: g.key || g.name,
+    name: g.name,
+    items: g.items.map((it) => ({ ...it, path: toLink(it.href) })),
+  }))
+)
+
+const overviewPath = computed(() => toLink(`/projects/${props.project.id}/`).replace(/\/$/, '') || '/')
 
 const deps = computed(() => ({
-  kind: 'deps',
   name: '第三方依赖',
-  href: withBase(`/projects/${props.project.id}/deps.html`),
+  path: toLink(`/projects/${props.project.id}/deps.html`),
 }))
+
+function isActive(item) {
+  return currentPath.value === item.path
+}
+
+// 分组折叠：默认全部折叠；仅当前文章所在分组自动展开，保证高亮项可见。
+// 用户手动点过之后以手动状态为准（用 key 记录，切项目/重载互不干扰）。
+const toggled = reactive({})
+
+function groupHasCurrent(g) {
+  return g.items.some((it) => isActive(it))
+}
+
+function isGroupOpen(g) {
+  // 必须用 `in`：它会触发 Vue 的 has 依赖收集；hasOwnProperty 是原生调用，
+  // 不会建立追踪，点击新增 key 时组件不会重渲染（表现为「点了没反应」）。
+  return g.key in toggled ? toggled[g.key] : groupHasCurrent(g)
+}
+
+function toggleGroup(g) {
+  toggled[g.key] = !isGroupOpen(g)
+}
 </script>
 
 <template>
@@ -38,11 +89,33 @@ const deps = computed(() => ({
 
     <div class="sb-group"><span class="cv">▾</span> {{ project.fullName }}</div>
     <ul class="sb-list">
-      <li v-for="it in items" :key="it.href">
-        <a :href="it.href" :class="{ active: current === it.kind }">{{ it.name }}</a>
+      <li>
+        <a :href="overviewPath" :class="{ active: current === 'overview' }">总览</a>
+      </li>
+      <li v-for="it in topItems" :key="it.path">
+        <a :href="it.path" :class="{ active: current === kindOf(it.path) || isActive(it) }">{{ it.name }}</a>
+      </li>
+      <li v-for="g in groups" :key="g.key" class="sb-section">
+        <button
+          class="sb-section-t"
+          type="button"
+          :aria-expanded="isGroupOpen(g)"
+          @click="toggleGroup(g)"
+        >
+          <span class="cv">{{ isGroupOpen(g) ? '▾' : '▸' }}</span>{{ g.name }}
+          <span class="n">{{ String(g.items.length).padStart(2, '0') }}</span>
+        </button>
+        <div v-show="isGroupOpen(g)" class="sb-section-items">
+          <a
+            v-for="it in g.items"
+            :key="it.path"
+            :href="it.path"
+            :class="{ active: isActive(it) }"
+          >{{ it.name }}</a>
+        </div>
       </li>
       <li>
-        <a :href="deps.href" :class="{ active: current === 'deps' }">
+        <a :href="deps.path" :class="{ active: current === 'deps' }">
           {{ deps.name }}<span class="v">DOC</span>
         </a>
       </li>
@@ -108,6 +181,49 @@ const deps = computed(() => ({
     &::before {
       content: none;
     }
+  }
+
+  /* 一级子目录分组：组标题 + 组内文章（次级缩进） */
+  .sb-section {
+    margin-top: 6px;
+  }
+
+  .sb-section-t {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: var(--sp-8) 10px 4px;
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 2px;
+    font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+    font-size: var(--fs-3xs);
+    letter-spacing: 0.12em;
+    color: var(--text-mute);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    .cv {
+      width: 10px;
+      flex: none;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+
+    .n {
+      margin-left: auto;
+      letter-spacing: 0;
+    }
+  }
+
+  .sb-section-items a {
+    padding-left: 26px;
   }
 
   a {
@@ -188,6 +304,20 @@ const deps = computed(() => ({
 
     a {
       padding: var(--sp-6) 12px;
+    }
+
+    .sb-section {
+      flex: 0 0 100%;
+
+      .sb-section-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-4);
+      }
+
+      a {
+        padding-left: 12px;
+      }
     }
   }
 }

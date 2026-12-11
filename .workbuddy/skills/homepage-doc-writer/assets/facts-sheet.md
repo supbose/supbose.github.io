@@ -43,12 +43,16 @@
 
 ## 5. 四类归位（每类至少一篇，文件名 NN-短英文.md）
 
-| 类别 | 目录 | 本项目拟写文章 | 取证来源 |
-| --- | --- | --- | --- |
-| 使用指南 | `guide/` | `01-getting-started.md`、{{}} | README / 操作流程 |
-| 参考手册 | `reference/` | `01-api.md`、{{}} | API 定义 / 配置 / 数据模型 |
-| 部署运维 | `deploy/` | `01-docker.md`、{{}} | compose / 脚本 / CI |
-| 开发维护 | `dev/` | `01-architecture.md`、{{}} | 源码结构 / 测试脚本 |
+按 navpanel 样板的主题菜单取证；每篇文章都要能指回下面的来源文件。
+
+| 类别 | 目录 | 标准主题 | 本项目拟写文章 | 取证来源 |
+| --- | --- | --- | --- | --- |
+| 使用指南 | `guide/` | 安装启动 / 账号 / 日常操作 / 设置 / 共享 / 迁移 | `01-getting-started.md`、{{}} | README / 操作流程 / 界面菜单 |
+| 参考手册 | `reference/` | API / 配置 / 数据模型 / 脚本 / 安全 / 限制与错误 | `01-api.md`、{{}} | 路由定义 / config / schema / scripts |
+| 部署运维 | `deploy/` | Docker / systemd 一键 / 反代 HTTPS / 升级备份回滚 | `01-docker.md`、{{}} | compose / install 脚本 / CI |
+| 开发维护 | `dev/` | 架构与请求链路 / 构建 / 测试 CI / 故障排查 | `01-architecture.md`、{{}} | 源码结构 / 构建脚本 / 测试 |
+
+配套：总览页 `index.md`、依赖页 `deps.md`、文档中心 `README.md`。不另建顶层子项目页。
 
 ## 6. 待确认清单
 

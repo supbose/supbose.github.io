@@ -1,6 +1,8 @@
 # 四类文档主题地图
 
-新项目的专题文章一律归入 `guide/`、`reference/`、`deploy/`、`dev/`。下表是标准主题菜单；按项目实际裁剪，但**每类至少一篇**。文件名 `NN-短英文.md`，类内从 `01` 连续编号，编号不复用。
+新项目的专题文章一律归入 `guide/`、`reference/`、`deploy/`、`dev/`。下表是标准主题菜单（取自权威样板 `docs/projects/navpanel/` 的实际文章）；按项目实际裁剪，但**每类至少一篇**。文件名 `NN-短英文.md`，类内从 `01` 连续编号，编号不复用。
+
+**所有四类文章都与总览页同布局**：frontmatter 写 `layout: DocLayout` / `sidebar: false` / `title` / `tagline` / `parent: '/projects/<id>/'` / `icon`，正文首行 `[← 返回 项目名](/projects/<id>/)`，首标题 `## 介绍`，主链为 `介绍 → 核心特性 → [使用场景] → [快速上手] → [配置] → 注意事项`。
 
 ## 使用指南 `guide/`（面向使用者与管理员）
 

@@ -5,6 +5,7 @@
 - **SKILL.md**：AI 执行用的流程与规则（机器可读，带 frontmatter）。
 - **本文件**：给人看的用法说明、命令速查、目录职责、维护方式。
 - **仓库根目录 `文档写作约定.md`**：写作规范的唯一权威来源；与 SKILL.md 冲突时以它为准。
+- **权威样板 `docs/projects/navpanel/`**：所有页面的 frontmatter、骨架、链接写法都照它来；规范与样板冲突时改规范。
 
 ---
 
@@ -34,17 +35,18 @@ docs/projects/demo/
 ├── index.md                      # 总览页（DocLayout，必须有）
 ├── deps.md                       # 第三方依赖页（必须有）
 ├── README.md                     # 文档中心：四类总索引 + 阅读路径
-├── <slug>.md                     # 子项目页，按构建单元拆分
 ├── guide/NN-slug.md              # 使用指南（至少一篇）
 ├── reference/NN-slug.md          # 参考手册（至少一篇）
 ├── deploy/NN-slug.md             # 部署运维（至少一篇）
 └── dev/NN-slug.md                # 开发维护（至少一篇）
 docs/public/icons/demo.svg        # 项目图标，缺失时按站点风格生成
-theme/data/projects.js            # 追加 demo 条目与 subprojects 路径
+theme/data/projects.js            # 追加 demo 条目；无顶层子页时 subprojects: []
 theme/data/site.js                # 可选：首页/顶栏归类
 ```
 
-四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`。
+四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`。样板 navpanel 没有顶层子项目页，新项目照此办理。
+
+**关键提醒**：四类文章和文档中心也用 `layout: DocLayout` + `sidebar: false`+ `parent`，正文首行 `[← 返回 …]`，首标题 `##`——不是默认布局、不是 `#` 开头。
 
 > 注意：只写文章、不登记 `projects.js` 视为**未完成**——页面存在但导航不到。
 
@@ -58,10 +60,10 @@ theme/data/site.js                # 可选：首页/顶栏归类
 | --- | --- |
 | `cleanUrls: false` | 跨页链接必须写真实 `.html` 路径，如 `/projects/demo/guide/01-getting-started.html` |
 | `ignoreDeadLinks: true` | 构建不会报死链，必须靠校验脚本自检 |
-| 侧边栏 / 文档树 | 由 `theme/data/projects.js` 的 `subprojects` + 固定 `deps.html` 生成，新子项目页必须登记 |
-| `layout: DocLayout` | Hero 已渲染 h1，正文首标题只能是 `##`；右目录只收 `h2` |
-| `parent:` frontmatter | 没有任何组件读取，写了无效 |
-| 提示块 | 项目色变体仅 `.tip-<id>`（qsm/launcher/qsplayer/qsc/rbump/uikit）；`<Tip>` 组件未注册，不保证渲染 |
+| 侧边栏 / 文档树 | 侧栏来自 `projects.js` 的 `subprojects` + 固定 `deps.html`；左树/右目录由 `config.mjs` 构建期扫描 `docs/projects/<id>/` 自动生成，新文章无需登记，分组默认折叠 |
+| `layout: DocLayout` | 总览、依赖、文档中心、**四类文章**都用；Hero 已渲染 h1，正文首标题只能是 `##`，右目录只收 `h2` |
+| `parent:` frontmatter | 没有组件读取，但样板统一写在四类文章与 README 上，作为归属标记；返回链接靠正文首行 `[← 返回]` |
+| 提示块 | 项目色变体仅 `.tip-<id>`（qsm/launcher/qsplayer/qsc/rbump/uikit）；其他项目用 `::: tip`；`<Tip>` 组件未注册，不要模仿 navpanel 总览页那处历史遗留 |
 | 文档目录 | `docs/` 下的任何备份目录/草稿都会被发布成页面，不要留在里面 |
 
 ---
@@ -71,7 +73,8 @@ theme/data/site.js                # 可选：首页/顶栏归类
 生成后必须跑这两条，任何 `[FAIL]` 都要修完再交付：
 
 ```bash
-# 校验新项目（四类结构、登记、frontmatter、图标、子页路径、站内链接、占位符、构建产物）
+# 校验新项目（登记、必需文件、总览/依赖/四类文章 frontmatter、图标、
+# 四类目录、README 文档中心、站内链接、占位符、构建产物）
 python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 
 # 生产构建
@@ -93,10 +96,11 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 ├── SKILL.md                     # AI 执行流程（入口，含 frontmatter）
 ├── README.md                    # 本文件：使用说明
 ├── assets/
-│   ├── overview.md.tpl          # 总览页模板
-│   ├── subproject.md.tpl        # 子项目页模板
-│   ├── deps.md.tpl              # 依赖页模板
-│   ├── topic.md.tpl             # 专题文章模板
+│   ├── overview.md.tpl          # 总览页模板（五行导航 + 部署速览 + FAQ）
+│   ├── deps.md.tpl              # 依赖页模板（库/版本/协议/用途 四列）
+│   ├── readme.md.tpl            # 文档中心模板（四类分类表 + 阅读路径）
+│   ├── topic.md.tpl             # 四类文章模板（DocLayout + 主链骨架）
+│   ├── subproject.md.tpl        # 顶层子项目页模板（仅老项目用，新项目不用）
 │   └── facts-sheet.md           # 源码事实采集表
 ├── references/
 │   └── category-map.md          # 四类文档的主题菜单与写作重点

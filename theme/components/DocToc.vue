@@ -2,18 +2,34 @@
 // 右栏「本页目录」（模版 .toc）：// ON THIS PAGE + 01.. 编号 + 滚动高亮 + 当前章节计数
 // 目录来源：useData().page.headers（构建期由 markdown 标题生成），一级 h2 平铺编号
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { onContentUpdated, useData, useRoute } from 'vitepress'
+import { onContentUpdated, useData } from 'vitepress'
 
-const { page } = useData()
-const route = useRoute()
+const { page, theme } = useData()
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// 章节来源：优先用 VitePress 页面数据 page.headers；自定义布局下该数据可能为空，
-// 此时回退到直接从正文 DOM 读取 h2（VitePress 已为每个标题生成 id 锚点）
-const headers = ref([])
+// 章节来源优先级：
+// 1) config.mjs 构建期注入的 h2（SSR 阶段即有目录，解决静态首屏为空）
+// 2) VitePress page.headers
+// 3) 客户端正文 DOM 的 h2（兜底）
+function scannedHeads() {
+  const rel = String(page.value?.relativePath || '')
+  const m = rel.match(/^projects\/([^/]+)\//)
+  if (!m) return []
+  const heads = theme.value?.projectDocs?.[m[1]]?.heads || {}
+  return heads['/' + rel.replace(/\.md$/, '')] || []
+}
 
-const list = computed(() => headers.value)
+const fallbackHeaders = ref([])
+
+// SSR 也取得到数据，故用 computed 而非空 ref
+const list = computed(() => {
+  const fromScan = scannedHeads()
+  if (fromScan.length) return fromScan
+  const fromData = (page.value.headers || []).filter((h) => h.level === 2)
+  if (fromData.length) return fromData
+  return fallbackHeaders.value
+})
 
 const active = ref(0)
 let els = []
@@ -24,22 +40,20 @@ function collect() {
     els = []
     return
   }
-  const fromData = (page.value.headers || []).filter((h) => h.level === 2)
-  if (fromData.length) {
-    headers.value = fromData
-  } else {
-    headers.value = Array.from(document.querySelectorAll('.doc-main .vp-doc h2')).map((el) => {
+  // 扫描数据与 page.headers 都缺时才回退到正文 DOM
+  if (!scannedHeads().length && !(page.value.headers || []).some((h) => h.level === 2)) {
+    fallbackHeaders.value = Array.from(document.querySelectorAll('.doc-main .vp-doc h2')).map((el) => {
       const clone = el.cloneNode(true)
       clone.querySelectorAll('.header-anchor').forEach((a) => a.remove())
       return {
         level: 2,
         slug: el.id,
-        title: (clone.textContent || '').replace(/s+/g, ' ').trim(),
+        title: (clone.textContent || '').replace(/\s+/g, ' ').trim(),
         link: '#' + el.id,
       }
     })
   }
-  els = headers.value.map((h) => document.getElementById(h.slug))
+  els = list.value.map((h) => document.getElementById(h.slug))
 }
 
 function measure() {
@@ -82,7 +96,7 @@ onUnmounted(() => {
 
 // 路由切换 / markdown 重渲染后重新取样
 onContentUpdated(() => refresh())
-watch(() => route.path, () => refresh())
+watch(() => page.value?.relativePath, () => refresh())
 
 const count = computed(() => list.value.length)
 </script>
@@ -92,7 +106,7 @@ const count = computed(() => list.value.length)
     <div class="toc-t"><span>// ON THIS PAGE</span><b>{{ pad(count) }}</b></div>
     <ol v-if="count">
       <li v-for="(h, i) in list" :key="h.slug" :class="{ active: active === i }">
-        <a :href="h.link">{{ h.title }}</a>
+        <a :href="h.link || ('#' + h.slug)">{{ h.title }}</a>
       </li>
     </ol>
     <div class="toc-foot">

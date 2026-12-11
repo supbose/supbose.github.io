@@ -1,11 +1,85 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { dirname, resolve } from 'node:path'
+import { dirname, resolve, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { projects } from '../../theme/data/projects.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
+
+// 项目文档树：构建期扫描 docs/projects/<id>/ 下的 md，按顶层子页与一级子目录分组，
+// 注入 themeConfig.projectDocs 供 DocTree 渲染；同时带出每篇的 h2 供 DocToc 在 SSR 阶段生成目录。
+// 这样新增文章（含 guide/reference/deploy/dev 多目录）无需登记 projects.js，目录自动出现。
+const SUBDIR_LABELS = {
+  guide: '使用指南', reference: '参考手册', deploy: '部署运维', dev: '开发维护',
+}
+const TOP_EXCLUDE = new Set(['index.md', 'deps.md', 'readme.md'])
+
+function fm(text, key) {
+  const m = text.match(new RegExp('^' + key + ":\\s*(.+)$", 'm'))
+  return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : ''
+}
+
+// 提取二级标题纯文本：去掉行内代码反引号、链接、加粗等常见 markdown 记号
+function h2s(text) {
+  const body = text.replace(/^---[\s\S]*?---\s*/, '')
+  const out = []
+  for (const line of body.split(/\r?\n/)) {
+    const m = line.match(/^##\s+(.+?)\s*$/)
+    if (!m) continue
+    const title = m[1]
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[`*_~]/g, '')
+      .trim()
+    const slug = title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-')
+    if (title) out.push({ level: 2, title, slug })
+  }
+  return out
+}
+
+function scanProjectDocs() {
+  const docsRoot = resolve(root, 'docs', 'projects')
+  const result = {}
+  for (const p of projects) {
+    const dir = join(docsRoot, p.id)
+    if (!existsSync(dir) || !statSync(dir).isDirectory()) continue
+    const entry = { top: [], groups: [], heads: {} }
+    for (const name of readdirSync(dir).sort()) {
+      const full = join(dir, name)
+      if (statSync(full).isDirectory()) {
+        const files = readdirSync(full).filter((f) => f.toLowerCase().endsWith('.md')).sort()
+        if (!files.length) continue
+        const items = []
+        for (const f of files) {
+          const text = readFileSync(join(full, f), 'utf-8')
+          const href = `/projects/${p.id}/${name}/${f.replace(/\.md$/, '.html')}`
+          const headKey = href.replace(/\.html$/, '')
+          items.push({ name: fm(text, 'title') || f.replace(/\.md$/, ''), href })
+          entry.heads[headKey] = h2s(text)
+        }
+        entry.groups.push({ key: name, name: SUBDIR_LABELS[name] || name, items })
+      } else if (name.toLowerCase().endsWith('.md')) {
+        if (TOP_EXCLUDE.has(name.toLowerCase())) continue
+        const text = readFileSync(full, 'utf-8')
+        const href = `/projects/${p.id}/${name.replace(/\.md$/, '.html')}`
+        const headKey = href.replace(/\.html$/, '')
+        entry.top.push({ name: fm(text, 'title') || name.replace(/\.md$/, ''), href })
+        entry.heads[headKey] = h2s(text)
+      }
+    }
+    // 按约定顺序排列四类，未知目录排最后
+    const order = Object.keys(SUBDIR_LABELS)
+    entry.groups.sort((a, b) => {
+      const ia = order.indexOf(a.key)
+      const ib = order.indexOf(b.key)
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
+    })
+    result[p.id] = entry
+  }
+  return result
+}
+
+const projectDocs = scanProjectDocs()
 
 // 侧边栏：每个产品固定包含「总览 + 子项目页 + 第三方依赖」目录树，
 // 子项目来自 projects.js 的 subprojects 字段，依赖专页统一为 /projects/<id>/deps.html
@@ -62,6 +136,8 @@ export default defineConfig({
   },
 
   themeConfig: {
+    // 构建期扫描得到的项目文档树（顶层子页 + 一级子目录分组）与每篇 h2
+    projectDocs,
     // 顶栏品牌按设计稿显示 projects.；页面 title 仍用站点完整标题
     siteTitle: 'projects<span class="gp-dot">.</span>',
     nav: [],

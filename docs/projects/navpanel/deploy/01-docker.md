@@ -21,7 +21,7 @@ Docker 部署由仓库根目录的 `Dockerfile` 与 `docker-compose.yml` 承担�
 - **端口固定 10000 → 8000** — `ports: "${NAVPANEL_PORT:-10000}:8000"`，容器内端口不可随环境变量变动
 - **命名卷存数据** — `navpanel-data:/app/data`，`--build` 重建容器不丢数据库与图标
 - **非 root 运行** — 容器内以 uid/gid `10001` 的 `navpanel` 用户运行，bind mount 目录需先改属主
-- **内置健康检查** — 镜像自带 `GET /api/health` 探针，`docker ps` 的 STATUS 显示 `healthy`，也可用 `docker inspect --format '{{.State.Health.Status}}' navpanel` 直接读
+- **内置健康检查** — 镜像自带 `GET /api/health` 探针，`docker ps` 的 STATUS 显示 `healthy`，也可用 <code v-pre>docker inspect --format '{{.State.Health.Status}}' navpanel</code> 直接读
 - **宿主产物可覆盖** — `docker-compose.override.yml` 只读挂载宿主 `./dist/html`，改前端只重启容器、不重建镜像
 - **镜像标签可切换** — compose 的 `image` 为 `.../navpanel:${NAVPANEL_IMAGE_TAG:-local}`，本地 `--build` 用 `local` 标签，拉发布镜像显式传 `NAVPANEL_IMAGE_TAG=<发布版本>`
 
@@ -72,7 +72,7 @@ docker run -d --name navpanel -p 10000:8000 \
 ```
 
 - 用 bind mount（`./data:/app/data`）时先 `sudo chown -R 10001:10001 data`，否则 SQLite 无法建库；
-- 健康检查已内置，`docker inspect --format '{{.State.Health.Status}}' navpanel` 可查；
+- 健康检查已内置，<code v-pre>docker inspect --format '{{.State.Health.Status}}' navpanel</code> 可查；
 - 数据目录、`NAVPANEL_DB_PATH` 已在 Dockerfile 固定为 `/app/data`，改路径要同时改 `ENV` 与挂载。
 
 ### 备份与恢复

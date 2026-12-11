@@ -60,6 +60,11 @@ def project_block(data, pid):
     return data[start:nxt if nxt > 0 else len(data)]
 
 
+def strip_code_blocks(text):
+    """Remove fenced code blocks so # inside shell comments is not mistaken for a heading."""
+    return re.sub(r"```.*?```", "", text, flags=re.S)
+
+
 def has_placeholder(text):
     """Detect unfinished {{...}} placeholders; ignore Docker Go templates {{.Field}}."""
     for inner in re.findall(r"\{\{([^{}\n]*)\}\}", text):
@@ -120,7 +125,8 @@ def main():
             elif expected and fm[key].strip("'\"") != expected:
                 bad(f"{name} frontmatter {key} 应为 {expected}，实际 {fm[key]}")
         body = path.read_text(encoding="utf-8")
-        if re.search(r"^# ", body, re.M):
+        prose = strip_code_blocks(body)
+        if re.search(r"^# ", prose, re.M):
             bad(f"{name} 正文含一级标题 #（DocLayout 的 Hero 已渲染 h1）")
         if has_placeholder(body):
             bad(f"{name} 仍含模板占位符 {{{{...}}}}")
@@ -161,6 +167,38 @@ def main():
                 bad(f"{category}/ 下没有 NN-slug.md 文章")
             else:
                 ok(f"{category}/ 有 {len(articles)} 篇文章")
+
+        # 四类文章与 README 都按 navpanel 样板使用 DocLayout + parent + 首行返回链接，
+        # 正文首标题必须是 ##（Hero 已渲染 h1）。
+        article_pages = [doc_dir / "README.md"]
+        for category in ("guide", "reference", "deploy", "dev"):
+            article_pages.extend(sorted((doc_dir / category).glob("[0-9][0-9]-*.md")))
+        for path in article_pages:
+            if not path.exists():
+                continue
+            rel = path.relative_to(ROOT)
+            fm = frontmatter(path)
+            if fm.get("layout", "").strip("'\"") != "DocLayout":
+                bad(f"{rel} frontmatter 缺少 layout: DocLayout（四类文章也与总览页同布局）")
+            if fm.get("sidebar", "").strip("'\"") != "false":
+                bad(f"{rel} frontmatter 缺少 sidebar: false")
+            if "title" not in fm or "tagline" not in fm:
+                bad(f"{rel} frontmatter 缺少 title / tagline")
+            if "parent" not in fm:
+                bad(f"{rel} frontmatter 缺少 parent: '/projects/{pid}/'")
+            if "icon" not in fm:
+                bad(f"{rel} frontmatter 缺少 icon")
+            body = path.read_text(encoding="utf-8")
+            if not re.search(r"\[←\s*返回[^\]]*\]\(/projects/" + re.escape(pid) + r"/\)", body):
+                bad(f"{rel} 正文首行缺少 [← 返回] 链接")
+            prose = strip_code_blocks(body)
+            if re.search(r"^# ", prose, re.M):
+                bad(f"{rel} 正文含一级标题 #（应一律用 ##）")
+            first_heading = next((ln for ln in prose.splitlines() if ln.startswith("#")), "")
+            if first_heading and not first_heading.startswith("##"):
+                bad(f"{rel} 首个标题不是 ##: {first_heading}")
+            if "<Tip>" in body:
+                bad(f"{rel} 使用了未注册的 <Tip>（改用 ::: tip 或 tip-<id>）")
 
         readme = doc_dir / "README.md"
         if not readme.exists():
