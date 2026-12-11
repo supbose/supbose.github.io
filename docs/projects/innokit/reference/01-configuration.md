@@ -93,6 +93,46 @@ stack: 'Rust + Wind UI + Inno Setup 6.7.3'
 | --- | --- |
 | `ISCC_PATH` | 编译器探测路径之一（在随包版本之后） |
 
+## 字段的分组与依赖
+
+`build.json` 的字段分四组，改动的影响面不同：
+
+| 组 | 字段 | 改动影响 |
+| --- | --- | --- |
+| 身份 | `guid`、`version` | GUID 决定应用身份（换=新应用）；version 决定升级覆盖 |
+| 应用信息 | `app`（名称/图标/发布者/URL 等） | 体现到安装包元数据与安装目录 |
+| 编译开关 | `switches`（6 项，如 `only_install_new_version`） | 改变安装行为；见下表 |
+| 附加来源 | `extraSources[]` | 主程序之外追加的文件/目录 |
+
+关键依赖：`version` 与 `guid` 由 config.rs 的 `bump_version` / `normalize_guid` 处理，界面上「修订号+1」「新 GUID」按钮直接调这两个函数——不要在 JSON 里手改出非法值。
+
+## 编译开关的行为语义
+
+| 开关 | 含义 | 注意 |
+| --- | --- | --- |
+| `only_install_new_version` | 禁止旧版覆盖新版，检测到更高版本时阻止安装 | 防"装旧包把新版降级" |
+| （其余 5 项） | 见 README 第 3.3 节与 config.rs 的 `SWITCH_LABELS` | 每项都有中文标签，界面按标签渲染 |
+
+开关值在 `config.rs` 里通过 `get_switch`/`set_switch` 按名读写（`SWITCH_LABELS` 提供中文名），新增开关要同步改 config.rs、README 第 3 节与本文档站——三处对齐才不会"界面有、配置不认"。
+
+## extraSources 的路径规则
+
+```json
+{ "path": "D:\\build\\plugins", "dest": "plugins", "recursive": true }
+```
+
+| 字段 | 必填 | 规则 |
+| --- | --- | --- |
+| `path` | 是 | 具体文件或目录；不接受通配符；不含双引号/控制字符；必须存在 |
+| `dest` | 否 | 相对 `{app}` 的子目录，`""` 为根目录，如 `bin`、`config\skin`；拒绝 `..`；≤200 字符 |
+| `recursive` | 否 | 目录是否递归复制 |
+
+目录按 `Source: "<目录>\*"` 处理——**复制的是目录内容，不是目录本身**。所以 `path=...\plugins` + `dest=plugins` 的结果是 `{app}\plugins\<原目录里的文件>`，而不是 `{app}\plugins\plugins\...`。
+
+## profiles 的配置文件位置
+
+多项目配置在 `release/inno/profiles/<项目名>.json`，`active.txt` 记录当前项目。切换项目前若有未保存修改会提示——配置台不会静默丢弃编辑。命令行 `-P<KEY>=...` 式的临时覆盖在 inno-kit 里主要靠界面「另存为」实现，没有像 gradle 那样的全局 -P 机制。
+
 ## 注意事项
 
 ::: warning 配置写回时机

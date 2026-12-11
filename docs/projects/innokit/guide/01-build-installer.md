@@ -100,6 +100,39 @@ launcherclient_1.1.6.exe /LOG=install-debug.log
 | `compilerPath` | 空（自动探测） | 显式填 ISCC.exe 路径优先级最高 |
 | `switches.x64Build` | `true` | 仅构建 64 位包 |
 
+## 从零打一个安装包的操作链
+
+```
+1. 准备：客户端 exe 已构建好，路径确定
+2. 启动 release/inno-build-gui.exe（居中窗口，release 无控制台）
+3. 确认/切换项目（顶部项目栏；多项目时看 active.txt）
+4. 填身份：version（x.y.z）、GUID
+      └─ 覆盖升级 → GUID 不变、version 递增
+      └─ 全新应用 → 「生成新 GUID」
+5. 填应用信息：名称/图标/发布者/URL
+6. 填编译开关（如 only_install_new_version）
+7. 追加来源：添加文件/目录 → 填 dest 与 recursive
+8. 右侧看配置摘要，确认无误
+9. 点「打包」/「修订号+1并打包」
+10. 底部看实时日志与阶段进度；成功满格变绿
+11. 到输出目录取安装包，验证安装
+```
+
+保存配置（Ctrl+S）与打包是两个动作：保存只写 build.json（先校验），打包才调 ISCC。打包时若配置有未保存修改，界面会先提示。
+
+## 验证安装包的三件事
+
+| 检查 | 方法 | 期望 |
+| --- | --- | --- |
+| 版本 | 装后看应用版本 | 与 build.json 的 version 一致 |
+| 主程序 | 启动客户端 | 能跑，不是旧版/错版 |
+| 附加文件 | 看 `{app}` 下各 dest 子目录 | 文件齐全、位置正确（注意目录复制的是内容） |
+| 覆盖升级 | 装新版本到同一目录 | 若 GUID 未变应覆盖，不出现两个应用 |
+
+::: warning 换 GUID 的后果
+"生成新 GUID"会让安装包被视为全新应用——与旧版**并存**，旧版数据不会迁移。仅在确实要开新应用时使用。
+:::
+
 ## 注意事项
 
 ::: warning version 与 sourceMain 不同步

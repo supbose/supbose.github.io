@@ -66,6 +66,44 @@ launcherclient_1.1.6.exe /LOG=install-debug.log
 
 安装器运行时行为（进程检测、旧版清理、卸载界面）需在测试机实测，静态编译无法验证。更多见[故障排查](/projects/innokit/dev/02-troubleshooting.html)。
 
+## 构建配置台本身
+
+Python 脚本只在**构建期**用，运行时不需要 Python：
+
+```
+py -3 scripts/build_gui_rust.py
+   ├─ cargo build（Rust 工具链需在 PATH）
+   ├─ 复制 exe 到 release/inno-build-gui.exe
+   └─ 校验 release/inno/ 资源齐全（ISCC.exe + Inno 运行时）
+```
+
+旧版 Python 工具（`scripts/build.py`）已被 Rust 配置台取代，但仓库里可能仍有残留。**两者语义不同**：新版"失败不写回配置"，旧版不同。发版用 Rust 配置台，不要把旧脚本当成等价替代。
+
+## 随包资源的完整性
+
+`release/inno/` 必须齐全，缺一项编译阶段就失败：
+
+| 资源 | 作用 | 缺失后果 |
+| --- | --- | --- |
+| `ISCC.exe` | Inno Setup 6.7.3 编译器（约 12MB 最小集） | 无法编译 |
+| `Main.iss` | 只读模板 | 无法渲染临时脚本 |
+| Inno 运行时 DLL / ICU | ISCC 运行依赖 | ISCC 启动失败 |
+| 编译输出目录 | 安装包落地 | 写盘失败 |
+
+构建脚本会校验这些资源，但**运行期改了 `release/inno/` 内容不会被发现**——排障"编译阶段失败"时先手工确认目录齐全。
+
+## 发版前核对清单
+
+| 检查 | 为什么 |
+| --- | --- |
+| 版本号 `x.y.z` 正确且递增 | 决定覆盖升级；写错会导致装不上或降级 |
+| GUID 未误改 | 换了就是新应用，与旧版共存 |
+| `sourceMain` 指向正确的客户端 exe | 打错主程序整个包作废 |
+| `extraSources` 路径都存在、dest 不越界 | 校验阶段会挡，但提前确认省一轮失败 |
+| 编译开关符合目标场景 | 尤其 `only_install_new_version` |
+| 目标项目配置在 profiles/ 中且为 active | 多项目时别打错项目 |
+| 编译成功后才写回 build.json | 失败时配置应保持原值 |
+
 ## 注意事项
 
 ::: warning 旧版 Python 工具不可用
