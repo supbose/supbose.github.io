@@ -68,10 +68,7 @@ export const projects = [
     version: 'v0.0.1',
     detailTitle: '导航网站 (NavPanel)',
     tagline: '自建导航面板，分组管理常用网站，支持访客只读访问和多用户',
-    subprojects: [
-      { name: '架构与请求链路', path: '/projects/navpanel/dev/01-architecture.html', desc: 'FastAPI 单体三角色、鉴权链路、数据层与可选 Redis' },
-      { name: '前端开发', path: '/projects/navpanel/dev/02-frontend.html', desc: 'Vanilla TS + Less 三入口构建、固定产物与版本化' },
-    ],
+    subprojects: [],
     iconBg: 'linear-gradient(135deg, var(--tag-purple-g1), var(--tag-purple-g2))',
     platform: 'Linux / 自建服务器',
     type: 'Web 应用',
