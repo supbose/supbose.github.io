@@ -54,6 +54,22 @@
 
 
 
+
+## [1.0.21-beta.0] - 2026-12-11
+### 🩹 修复 Bug
+
+- [27cbec6](/-/commit/27cbec6ef45aeea3a89e2067264e708681a99291) 修复(navpanel): 清空 subprojects 消除左树重复入口 (.workbuddy/skills/homepage-doc-writer/README.md, theme/data/projects.js)
+
+### 📝 文档更新
+
+- [62a2542](/-/commit/62a25420735b20adf232456edf6823578fb643f8) 文档(qsm): API 参考页按 navpanel 深度补专章 (.workbuddy/memory/2026-12-11.md, docs/projects/qsm/reference/01-api.md)
+- [281aa9e](/-/commit/281aa9e5d57b61e41739ea7091e68dd6786d0025) 文档(docs): 按详尽优先规范重做 7 个项目文档并升级 skill (.workbuddy/memory/2026-12-11.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/deps.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/assets/overview.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/readme.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/topic.md.tpl, .workbuddy/skills/homepage-doc-writer/references/category-map.md, docs/projects/innokit/README.md, docs/projects/innokit/deploy/01-build-and-release.md, docs/projects/innokit/dev/01-architecture.md, docs/projects/innokit/dev/02-troubleshooting.md, docs/projects/innokit/guide/01-build-installer.md, docs/projects/innokit/index.md, docs/projects/innokit/reference/01-configuration.md, docs/projects/launcher/deploy/01-build-and-release.md, docs/projects/launcher/dev/01-architecture.md, docs/projects/launcher/dev/02-troubleshooting.md, docs/projects/launcher/guide/01-end-user.md, docs/projects/launcher/reference/01-configuration.md, docs/projects/qsc/deploy/01-build-and-release.md, docs/projects/qsc/dev/01-architecture.md, docs/projects/qsc/dev/02-troubleshooting.md, docs/projects/qsc/guide/01-daily-use.md, docs/projects/qsc/guide/02-scan-login.md, docs/projects/qsm/deploy/02-backend-deploy.md, docs/projects/qsm/dev/03-troubleshooting.md, docs/projects/qsm/guide/01-getting-started.md, docs/projects/qsm/reference/01-api.md, docs/projects/qsplayer/deploy/01-build-and-package.md, docs/projects/qsplayer/dev/01-architecture.md, docs/projects/qsplayer/dev/03-troubleshooting.md, docs/projects/qsplayer/guide/01-playback.md, docs/projects/qsplayer/guide/02-transcode-cut-vault.md, docs/projects/rbump/README.md, docs/projects/rbump/deploy/01-install-and-verify.md, docs/projects/rbump/dev/01-architecture.md, docs/projects/rbump/dev/02-troubleshooting.md, docs/projects/rbump/guide/01-getting-started.md, docs/projects/rbump/index.md, docs/projects/rbump/reference/01-cli-and-config.md, docs/projects/uikit/README.md, docs/projects/uikit/deploy/01-build-and-release.md, docs/projects/uikit/dev/01-architecture.md, docs/projects/uikit/dev/02-known-limits.md, docs/projects/uikit/guide/01-getting-started.md, docs/projects/uikit/index.md, docs/projects/uikit/reference/01-components-and-config.md, 文档写作约定.md)
+
+### 🔧 工具变更
+
+- [13a05e0](/-/commit/13a05e0944647d4a4b5c80583361600aa2eefcdf) 工具(.workbuddy): 记录 navpanel 左树重复入口修复 (.workbuddy/memory/2026-12-11.md)
+- [79fb2d1](/-/commit/79fb2d1bcdad86aa8e8516d9c7fc14867cfec607) 工具(.workbuddy): 记录文档详尽化重做与提交信息 (.workbuddy/memory/2026-12-11.md)
+
 ## [1.0.20] - 2026-12-11
 ### 🩹 修复 Bug
 
