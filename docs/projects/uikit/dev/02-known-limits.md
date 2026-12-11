@@ -26,7 +26,7 @@ stack: 'Rust + egui 0.37'
 | 类别 | 典型边界 | 能否绕过 | 处理 |
 | --- | --- | --- | --- |
 | 工具链 | MSRV 1.99.1、edition 2024、egui 0.37 新字体栈 | 能（升级工具链） | `rustup update stable` |
-| 状态与浮层 | Toast 固定 Id 只显一条、主题静态常量不生效 | 能（改用法） | Vec<Toast>+独立 Id / `Tokens::store` |
+| 状态与浮层 | Toast 固定 Id 只显一条、主题静态常量不生效 | 能（改用法） | `Vec<Toast>` + 独立 Id / `Tokens::store` |
 | 无障碍 | toggle 纯自绘无键盘焦点与无障碍节点 | 能（换组件） | 改用 `egui::Checkbox::without_text` 再自绘轨道 |
 | 字体许可 | HarmonyOS Sans SC 华为自定义协议 | **不能**（合规约束） | 保留声明、不改字体、商用前评估 |
 
