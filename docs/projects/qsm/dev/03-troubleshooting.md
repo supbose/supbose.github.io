@@ -64,6 +64,49 @@ powershell -command "Get-Content '%LOCALAPPDATA%\qsm\logs\qsm-YYYYMMDD.log' -Tai
 
 排查时常用的覆盖项：`BACKEND_PORT`（端口）、`QSM_DATA_DIR`（独立数据目录）、`QSM_BACKEND_URL`（只连远端）、`QSM_USE_SERVICE=0`（跳过服务走进程兜底）、`QSM_SERVER_READY_TIMEOUT`（就绪等待上限）。完整清单见[配置项](/projects/qsm/reference/02-configuration.html)。
 
+## 分阶段排查树
+
+按启动→连接→功能三个阶段走，不同阶段看不同证据，别一上来就重装：
+
+```
+【阶段 1：启动不起来】
+  ├─ 双击没反应 → release 是 GUI 子系统无控制台 → 看 %LOCALAPPDATA%\qsm\logs\ 当日日志
+  ├─ dev 启动秒退 → 已有 qsm 实例（单实例机制）→ 退出生产版再 npm run dev:tauri
+  └─ 长时间无响应 → onefile 首次解压数秒 → 等，别反复双击
+
+【阶段 2：连不上后端】
+  ├─ curl /api/health 不通
+  │    ├─ netstat 看端口 → 被占：结束进程或设 BACKEND_PORT
+  │    ├─ 没监听 → 后端进程/服务没起来：设置页手动启动
+  │    └─ 监听在 0.0.0.0 → 配置被改坏，安全前提破坏
+  └─ health 通但界面红点 → 远端 API 模式（壳不探活）→ 看前端 fetch 报错
+
+【阶段 3：功能异常】
+  ├─ 所有源失败 → 代理变量：应清空系统代理、只认 QSM_PROXY
+  ├─ 单源失败 → 正常，换源；看 SSE source_error.error
+  ├─ .js 源导入失败 → PATH 有 node 吗
+  ├─ 下载解析失败 → 条目没原样回传，删了 source/标识字段
+  ├─ 播放缓存 404 → v2 起成品不剪切；若仍见"已被剪切走"是旧版或缓存被手动清
+  └─ 音质不符 → 超限 dropped / 无货 quality_fallback，查 SSE 事件
+```
+
+## 证据清单与获取命令
+
+报问题时附这几项，能省掉一轮往返：
+
+| 证据 | 命令 / 位置 |
+| --- | --- |
+| 两端版本 | `curl .../api/health` 的 `version` / `musicdl_version` / `api_version`；应用「关于」页版本 |
+| 端口与绑定 | `netstat -ano \| findstr :52341` |
+| 服务端日志尾部 | `powershell -command "Get-Content '%ProgramData%\qsm\logs\server.log' -Tail 30"` |
+| 壳当日日志 | `powershell -command "Get-Content '%LOCALAPPDATA%\qsm\logs\qsm-YYYYMMDD.log' -Tail 30"` |
+| 数据目录 | `dir "%ProgramData%\qsm\"` 看 config.json / history.db 是否存在 |
+| 环境变量 | `set QSM_` / `set BACKEND_PORT`（确认有没有残留覆盖） |
+
+::: warning release 无控制台
+exe 是 GUI 子系统，panic 与后端启动失败只进日志文件，不会弹窗也不会输出到命令行。从终端启动看不到任何错误是正常的——要去读日志。
+:::
+
 ## 注意事项
 
 ::: tip 排查顺序

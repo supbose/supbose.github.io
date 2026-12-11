@@ -71,6 +71,38 @@ pnpm build:modular:smoke     # 打包后冒烟
 - 后端锁 Python 3.14（Windows py launcher），依赖来自 `requirements.txt`（musicdl 走 pip 发行包 ≥2.14.2）。
 - 安装包用 Inno Setup 6.7.3（`inno-build/Main.iss`），见[桌面端安装与发版](/projects/qsm/deploy/01-desktop-install.html)。
 
+## 四条验证管线与各自职责
+
+四个"验证"命令看着像，实则守不同东西，发版前都应跑：
+
+| 命令 | 验证什么 | 失败意味着 | 耗时 |
+| --- | --- | --- | --- |
+| `npm run check:tauri` | Rust 壳 `cargo check` 编译通过 | 类型/借用错误 | 快 |
+| `npm run test:tauri` | Rust 单元测试 | 壳逻辑回归 | 中 |
+| `pnpm build:modular:check` | 后端入口/语法/导入/7 个运行时依赖 | 打包产物会缺依赖 | 快 |
+| `pnpm verify:modular` | 模块化版与旧单文件接口**逐字等价** | 重构改坏了契约 | 中 |
+
+另有 `pnpm build:modular:smoke`：真正打包出 `qsm-server.exe` 后拉起，打 `/api/health` 与 `/api/sources`——验证的是"打包后能跑"，前几个验证不了这层。
+
+## 构建产物落点
+
+| 产物 | 生成命令 | 位置 | 说明 |
+| --- | --- | --- | --- |
+| 前端静态资源 | `npm run build` | `frontend/dist/` | Vite 产物 |
+| Rust 壳 exe | `cargo tauri build` | `src-tauri/target/release/` | GUI 子系统，无控制台 |
+| 后端单文件 exe | `pnpm build:modular` | `dist/qsm-server.exe` | PyInstaller onefile |
+| 安装包 | Inno Setup 6.7.3 | `inno-build/` 输出 | 装后四件套同目录 |
+
+四件套同目录是启动前提：`qsm.exe` 按同级找 `qsm-server.exe`（`QSM_SERVER_EXE` 可覆盖）、ffmpeg 与 `launcherclient.exe`。少一个就走不同的失败分支——后端 exe 缺失停在"无法连接后端"，ffmpeg 缺失只在视频转码时报错。
+
+## 版本一致性校验
+
+`build.py` 会比对 `constants.SERVER_VERSION` 与根 `package.json` 的版本，不一致直接报错。这是防止"壳显示 v1.1.6、后端报 v1.1.5"这类难查的版本漂移。前端还有 `EXPECTED_API_VERSION` 与后端 `/api/health` 的 `api_version` 对齐断言——版本数字与契约版本是两回事，前者随发版变、后者只在接口结构不兼容时 +1。
+
+::: tip 开发 iteration 的快路径
+改前端只跑 `npm run dev:vite`（5173，`/api` 代理到后端），不用起 Tauri；改后端只跑 `pnpm dev:modular`。完整联调才用 `npm run dev:tauri`——它会检测并阻止已有生产实例（单实例机制）。
+:::
+
 ## 注意事项
 
 - **`dev:tauri` 前退出生产版 qsm**：单实例机制会让 dev 启动秒退，脚本已内置检测提示。

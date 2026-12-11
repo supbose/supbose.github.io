@@ -81,6 +81,53 @@ py -3.14 src-modular/build.py --smoke        # 打包后拉起 exe 冒烟打 /ap
 
 完整变量见[配置项](/projects/qsm/reference/02-configuration.html)。
 
+## 三种形态的选型决策
+
+| 维度 | 源码运行 | 单文件 exe | NSSM 服务 |
+| --- | --- | --- | --- |
+| 适合 | 开发调试、改代码 | 随桌面端分发、临时常驻 | 生产常驻、开机自启 |
+| 启动 | `py -3.14 app.py` | 双击/命令行拉起 | `nssm start QsmMusicDlServer` |
+| 账户 | 当前用户 | 当前用户 | SYSTEM |
+| 数据目录 | `%ProgramData%\qsm\` | 同左 | 同左（**不能**用 home） |
+| 日志 | stdout | stdout | 重定向到文件 |
+| 崩溃恢复 | 无 | 无 | 延迟 5s 自动重启 |
+| 冷启动 | 快 | onefile 解压数秒 | 同 exe |
+
+**SYSTEM 账户的坑**：`Path.home()` 在 SYSTEM 下解析到 System32，所以数据目录固定 `%ProgramData%\qsm`，默认下载目录也不能由服务端推算——必须由桌面壳算出用户目录后经 `/api/settings` 下发。这是"独立部署时下载目录要手动设"的根因。
+
+## NSSM 服务的注册链条
+
+`install.bat` 一键完成的事，展开看是这几步（明白顺序才能手工修复）：
+
+```
+1. 清理旧服务   nssm stop/remove QsmMusicDlServer（忽略不存在）
+2. nssm install QsmMusicDlServer <路径>\qsm-server.exe
+3. 设置工作目录 ApplicationDirectory（相对路径依赖它）
+4. 日志重定向   AppStdout / AppStderr → %ProgramData%\qsm\logs\
+5. UTF-8 环境   PYTHONIOENCODING=utf-8、PYTHONUTF8=1
+               ← 不设则 SYSTEM 下 stdout 是 GBK，日志中文全乱码
+6. 开机自启     Start=SERVICE_AUTO_START
+7. 崩溃恢复     AppRestartDelay=5000（5s）
+8. nssm start → nssm status 应为 SERVICE_RUNNING
+```
+
+注意服务名 **不一致**：NSSM 注册的是 `QsmMusicDlServer`，桌面壳默认管理的是 `QsmServer`。想让壳接管已注册的服务，必须设 `QSM_SERVER_SERVICE_NAME=QsmMusicDlServer`——否则壳找不到服务，会走"直接拉起进程"兜底，可能出现双实例抢端口。
+
+## 部署后的验证矩阵
+
+| 检查 | 命令 | 期望 |
+| --- | --- | --- |
+| 进程活着 | `nssm status QsmMusicDlServer` / 任务管理器 | SERVICE_RUNNING |
+| 健康 | `curl .../api/health` | `ok=true`、`api_version=2`、`sources_count>0` |
+| 配置可读 | `curl .../api/settings` | 返回完整配置对象 |
+| 端口绑定 | `netstat -ano \| findstr :52341` | `127.0.0.1`，**不是** `0.0.0.0` |
+| 数据落点 | `dir "%ProgramData%\qsm\"` | `config.json`、`history.db`、`logs\` 已生成 |
+| 编码正常 | 看 `logs\server.log` 中文 | 非 `??` 或替换符 |
+
+::: danger 服务化更要守住回环
+以 SYSTEM 常驻时端口若被对外放行，任何能访问该主机的人都能调全部接口（无认证）。Host/Origin 防护只挡浏览器，不挡外部直连。
+:::
+
 ## 注意事项
 
 ::: danger 安全前提

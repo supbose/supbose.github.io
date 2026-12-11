@@ -87,6 +87,49 @@ icon: /icons/qsm.svg
 
 完整清单见[配置项](/projects/qsm/reference/02-configuration.html)。
 
+## 配置的三层落点与优先级
+
+"改了设置不生效"多数是改错了层。QSM 配置分三处，各有写入方与生命周期：
+
+| 层 | 存储 | 写入方 | 典型内容 | 生命周期 |
+| --- | --- | --- | --- | --- |
+| 本机偏好 | localStorage / `%LOCALAPPDATA%\qsm\` | 前端 / 壳 | 主题、字号、连播、歌词样式、API 地址 | 清缓存/重装客户端可能丢失 |
+| 服务端配置 | `%ProgramData%\qsm\config.json` | `/api/settings` 部分更新 | 下载目录、测速范围、缓存参数、转码档案、搜索条数 | 随数据目录保留 |
+| 环境变量 | 启动时进程环境 | 用户 / 服务定义 | `QSM_PROXY`、`BACKEND_PORT`、`QSM_DATA_DIR` | 改动需重启生效 |
+
+优先级共同约定：**环境变量 > 代码常量**（如 `BACKEND_PORT` > `conn.SERVER_PORT`）；关闭类变量普遍接受 `0`/`false`/`off`/`no`。`/api/settings` 是部分更新——不传的字段保持原值，所以设置页分两次提交（改目录 / 改测速范围）不会互相清空。
+
+## 自定义源的加载与刷新链
+
+导入的源不是"放个文件就生效"，而是经过 loader 的计划计算与缓存失效链：
+
+```
+导入 .py/.js → custom_sources/ 目录
+   │
+   ├─ .py：继承 musicdl BaseMusicClient，服务端直接加载
+   └─ .js：Node.js 子进程 worker 运行（段错误/OOM 隔离、可自动重启）
+         依赖 PATH 上有 node（缺失时导入报明确提示）
+   │
+   ▼
+loader 计算「标签计划」(_label_plan)：
+   用户命名 > 脚本头 @name > 文件名人话化
+   │
+   ▼
+任一变更（导入/改名/启停/删除）→ 缓存失效
+   │
+   ▼
+/api/sources 即时反映：
+   labels        — 注册名 → 中文名（仅启用且加载成功）
+   custom        — 全部自定义源注册名（含已禁用）
+   custom_groups — 按脚本文件分组，搜索页渲染两层结构
+```
+
+判「是不是自定义源」只认 `custom` 表——已禁用源仍在 `custom` 里但从 `labels` 缺席，用 `labels` 的键判断会漏。社区源（`_repo_*.js`，默认仓库 `github.com/pdone/lx-music-source`）默认启动时自动同步，可用 `QSM_LX_REPO_AUTO_SYNC=0` 关掉改手动。
+
+::: danger 自定义源即代码执行
+导入即在服务端以本机权限运行脚本。洛雪 .js worker 的进程隔离只防崩溃，不防恶意代码读取本机资源。只导入可信来源。
+:::
+
 ## 注意事项
 
 - **本机 vs 服务端要分清**：本机偏好清缓存/重装客户端可能丢失，服务端配置随数据目录保留。

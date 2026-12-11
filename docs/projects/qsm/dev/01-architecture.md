@@ -67,6 +67,36 @@ qsm.exe（Tauri 壳，src-tauri/）
 
 数据落点：服务端 `%ProgramData%\qsm\`（配置、历史、缓存、自定义源、日志），壳侧 `%LOCALAPPDATA%\qsm\`；端口真源 `conn.py` 的 `SERVER_PORT=52341`。详见[数据模型与文件布局](/projects/qsm/reference/03-data-model.html)与[配置项](/projects/qsm/reference/02-configuration.html)。
 
+## 后端分层与模块职责
+
+后端从 3700+ 行单文件 `src/server.py` 重构成包，接口逐字等价，靠 `verify_parity.py` 自动比对守护。`src-modular/qsm_server/` 分三层：
+
+| 层 | 模块 | 职责 | 不该做什么 |
+| --- | --- | --- | --- |
+| 路由层 | `routes/`（12 蓝图：health/search/download/speedtest/cache/history/transcode/settings/custom_sources/suggest/open_folder） | 解析请求、组装响应、流式推送 | 不写业务逻辑 |
+| 领域层 | `music` / `quality` / `speedtest` / `cache` / `history` / `transcode` / `customsources` / `security` / `sse` | 业务实现、状态维护、调度 | 不直接依赖 Flask 请求对象 |
+| 基础层 | `bootstrap` / `conn` / `config` / `constants` | 目录初始化、端口、配置读写、常量 | 不含业务判断 |
+
+入口 `app.py` 只做初始化与启动，业务全在包内。改接口后跑 `pnpm verify:modular`（即 `verify_parity.py --auto`），确保模块化版与旧单文件实现逐字等价，避免悄悄破坏契约。
+
+## 关键设计决策与理由
+
+| 决策 | 理由 | 代价 |
+| --- | --- | --- |
+| 壳不中转业务数据，前端直连后端 | 少一跳、SSE 流不经过 Rust、后端可独立部署 | 前端要知道后端地址；跨域靠 Origin 白名单 |
+| 用 SSE 而非 WebSocket/轮询 | 单向进度推送足够；基于 HTTP、可复用 REST 鉴权与网关、断线重连成本低 | 只能服务端推客户端，双向交互要另走 POST |
+| 后端模块化但保留 parity 守护 | 3700 行单文件难维护，重构又怕改坏接口 | 维护两套比对的复杂度 |
+| 缓存文件名可推导、无索引表 | 少一个要保持一致的状态源 | 文件名规则变更要使旧缓存失效 |
+| 后端崩溃不自愈 | 自动重启会掩盖反复崩溃根因 | 用户要手动重启 |
+
+## 并发与线程模型
+
+- **搜索**：`ThreadPoolExecutor` 并发跑所选源；`_quality_cap` 用全局引用计数 + 串行锁保护进程级档位表，单请求内多源仍并发
+- **测速**：常驻守护线程每 24h 一轮（"距上次满 24h"而非固定钟点，免处理时区/夏令时/休眠）；忙碌超 30 分钟兑底清零
+- **缓存 TTL**：守护线程每 1h 扫描；非阻塞锁保证同时只有一轮；读时也做单文件过期检查
+- **.js 自定义源**：Node.js 子进程 worker，段错误/OOM 隔离、可自动重启
+- **转码**：任务队列 + 并发上限（视频线程 / 音频线程分账）
+
 ## 注意事项
 
 - **壳不拥有后端**：退出应用不 kill 后端、不调 `/api/shutdown`；崩溃只监控不自动重启，需用户在设置页手动重启。

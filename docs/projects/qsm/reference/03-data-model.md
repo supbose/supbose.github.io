@@ -65,6 +65,49 @@ powershell -command "Get-Content '%ProgramData%\qsm\logs\server.log' -Tail 30"
 
 数据目录来源优先级：`QSM_DATA_DIR` 环境变量 > 默认 `%ProgramData%\qsm`（Windows）/ `~/.qsm`（其它）。默认下载目录不由服务端推算，而是壳计算后下发（服务端跑在 SYSTEM 账户下算不出正确用户目录）。
 
+## 缓存文件的命名与推导
+
+QSM 不维护缓存索引表——文件名本身就是索引：
+
+```
+qsmcache_<key 哈希>[.part]     播放成品 / 半成品
+qsmcache_<key 哈希>.lrc        歌词
+```
+
+- **可推导**：给定歌曲 key 能算出文件名，命中查找直接 `CACHE_DIR / name`，无需查库
+- **`.part` 语义**：下载中的半成品；`GET /api/cache-file` 会双向回退（请求成品名但只有 `.part` → 服务半成品，请求 `.part` 但成品已定稿 → 服务成品）
+- **前缀约束**：缓存接口只接受 `qsmcache_` 前缀的纯文件名，拒绝路径分隔与 `..`——缓存目录里还有 musicdl 的中间文件（如 `download_results.pkl`），不该对外暴露
+- **成品不剪切**：v2 起成品始终留在缓存，磁盘占用由 `cache_limit_mb` 兜底
+
+## history.db 的写入语义
+
+下载历史是**服务端权威**，只有后端写，前端只读：
+
+| 操作 | 接口 | 语义 |
+| --- | --- | --- |
+| 写入 | 下载流程 `emit_item` 终态 | UPSERT（同一 key 重复下载更新而非插新行） |
+| 查询 | `GET /api/history?offset=&limit=&with_keys=1` | 倒序分页；`with_keys=1` 返回全量已成功 key（前端「已下载」判定，不受分页窗口限制） |
+| 清空 | `DELETE /api/history` | **只清记录，不动磁盘文件** |
+| 删单条 | `DELETE /api/history/<id>` | 只删记录；不存在返回 404 |
+
+`limit` 钳在 1–500（默认 200），`offset` ≥0，非整数返回 400。数据库错误返回 500 并记异常日志。
+
+## 数据目录的备份边界
+
+备份要覆盖两侧，少一侧就会丢东西：
+
+| 侧 | 目录 | 必备份内容 | 丢了会怎样 |
+| --- | --- | --- | --- |
+| 服务端 | `%ProgramData%\qsm\` | `config.json`（配置）、`history.db`（历史）、`custom_sources/`（自定义源）、`cache/`（可重建，非必需） | 配置与历史丢失；自定义源要重装 |
+| 壳侧 | `%LOCALAPPDATA%\qsm\` | `backend-url.txt`（API 地址）、`player-cache\`（播放器转码产物，可重建） | API 地址回默认；播放器缓存重建 |
+| 前端 | localStorage | 主题、连播、歌词样式 | 本机偏好回默认 |
+
+服务端数据与下载产物是分开的：**下载目录的文件不在数据目录里**，备份时若只拷 `%ProgramData%\qsm\`，下载的文件不会包含在内（除非下载目录恰好设在其中）。
+
+::: warning SYSTEM 账户下的路径陷阱
+Windows 服务以 SYSTEM 运行时 `Path.home()` 解析到 System32，所以数据目录固定 `%ProgramData%\qsm`，不要改成 home 路径。`QSM_DATA_DIR` 是并行调试用的逃生口，生产不要设。
+:::
+
 ## 注意事项
 
 - **SYSTEM 服务下 `Path.home()` 不可用**：数据目录固定 `%ProgramData%\qsm`，不要改成 home 路径。

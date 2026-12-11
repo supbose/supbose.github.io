@@ -73,6 +73,54 @@ QSM_DATA_DIR=D:\tmp\qsm-debug py -3.14 src-modular/app.py
 
 优先级的共同约定：环境变量优先级高于代码常量（如 `BACKEND_PORT` > `conn.SERVER_PORT`）；关闭类变量普遍接受 `0`/`false`/`off`/`no`。设置页「保存后立即生效」的项无需重启；涉及环境变量或启动期行为的改动需要重启。
 
+## 环境变量的读取方与生效时机
+
+同为"环境变量"，读取方不同、生效时机也不同，混用会导致"设了没反应"：
+
+| 变量 | 读取方 | 生效时机 | 不生效的典型原因 |
+| --- | --- | --- | --- |
+| `QSM_BACKEND_URL` | 壳（Rust） | 壳启动时 | 运行中改设置页 API 地址走的是 `backend-url.txt`，不是这个变量 |
+| `BACKEND_PORT` | 后端 `conn.py` + 壳 + 前端 dev | 进程启动时 | 改完没重启后端；或只改了一处常量 |
+| `QSM_DATA_DIR` | 后端 `bootstrap` | 进程启动时 | 已有进程仍用旧目录，需重启 |
+| `QSM_PROXY` | 后端启动期 | 进程启动时 | 运行期无法热切换，需重启 |
+| `QSM_LX_REPO_*` | 后端 customsources | 相关操作触发时 | auto_sync 改动要在下次启动/手动同步才生效 |
+| `VITE_BACKEND_PORT` | 前端 Vite | **仅 dev 构建** | 生产构建不注入，改它对发布包无效 |
+
+关闭类变量（`QSM_SERVER_AUTOSTART`、`QSM_USE_SERVICE`、`QSM_LX_REPO_AUTO_SYNC` 等）统一接受 `0`/`false`/`off`/`no`，大小写不敏感。
+
+## config.json 的写入语义
+
+`config.json` 是**单对象全量读写**，但用户不该手工并发写——部分更新由服务端 `/api/settings` 合并：
+
+```
+前端 POST /api/settings {"speedtest_region":"domestic"}
+   │
+   ▼
+服务端只取请求里带了的那几个键，拼进 patch
+   │
+   ├─ download_target：如有，先 _check_target_dir(create=True) 写探测文件
+   │     失败 → 400 带 error + download_target（是用户输入问题，不是服务端故障）
+   ├─ speedtest_region：校验在 domestic/overseas/all 之内
+   └─ cache_limit_mb：校验 ≥0 整数
+   │
+   ▼
+合并进 config.json 的现有对象（未提交的键原样保留）
+```
+
+这就是为什么「改测速范围不会清空下载目录」——不带 `download_target` 的提交不会碰它；要关闭搬运必须显式传 `null`（服务端按清空处理）。
+
+## 端口一致性的三处真源
+
+端口默认值 52341 出现在三个文件，改一处漏两处会造成"客户端连 A、后端听 B"：
+
+| 文件 | 用途 | 覆盖方式 |
+| --- | --- | --- |
+| `src-tauri/src/config.rs` | 壳拉起后端时拼 URL | `BACKEND_PORT` / `QSM_BACKEND_PORT` |
+| `frontend/src/config.js` | 前端 dev 态兜底 | `VITE_BACKEND_PORT`（仅 dev） |
+| `src-modular/conn.py` | 后端监听 | `BACKEND_PORT` |
+
+生产环境的唯一真源是**壳经 `get_backend_info` 下发的 `base_url`**——前端运行期用它，不是编译期常量。所以临时换端口统一设 `BACKEND_PORT`，别改任何源码常量。
+
 ## 注意事项
 
 - **`VITE_BACKEND_PORT` 只在 dev 生效**：生产端口唯一真源是壳经 `get_backend_info` 下发的 `base_url`，避免本机调试端口混进发布包。
