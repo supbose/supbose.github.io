@@ -1,0 +1,90 @@
+---
+layout: DocLayout
+sidebar: false
+title: '安装与首次启动'
+tagline: '三种运行形态、首次启动生成的文件、三步上手与冒烟验证'
+parent: '/projects/qsm/'
+icon: /icons/qsm.svg
+---
+
+[← 返回 聚合音乐](/projects/qsm/)
+
+## 介绍
+
+本篇讲怎么把 QSM 跑起来。QSM 有两个构建单元，因此可以只装桌面客户端（后端随包），也可以只部署后端，或两者都用源码跑。三种形态如下：
+
+- **桌面安装包**（推荐给使用者）：`qsm.exe` 与 `qsm-server.exe` 同目录，安装即用，壳自动拉起并监管后端。
+- **后端独立部署**（给二次开发者/服务化场景）：只跑 `qsm-server.exe` 或注册为 Windows 服务，本机程序直接调 HTTP API。
+- **源码开发**（改代码时）：前端 `npm run dev:tauri`，后端 `py -3.14 src-modular/app.py`。
+
+后端的完整部署参数见[后端独立部署](/projects/qsm/deploy/02-backend-deploy.html)，构建命令见[构建与测试](/projects/qsm/dev/02-build-and-test.html)。
+
+## 核心特性
+
+- **壳自动监管后端** — 启动期按「已注册服务 → nssm 注册服务 → 直接拉起进程」的顺序确保后端就绪，`/api/health` 通过才放行主窗口；连不上则停在「无法连接后端」窗口，可重试与诊断端口占用。
+- **单实例** — 重复启动不新开窗口，而是还原/聚焦已有窗口并提示；`npm run dev:tauri` 前需先退出生产版 qsm，否则 dev 启动秒退。
+- **三个窗口** — `splash`（启动过渡）、`main`（1600×900 最小值）、`videoPlayer`（独立播放器）。
+- **状态点** — 主界面左下角绿点=后端已连接、红点=未连接；运行期每 5 秒探活，连续 3 次失败置「已断开」，但壳不会 kill 或重启后端。
+
+## 使用场景
+
+- **日常听歌下载**：装完即用，壳自动管后端，无需任何配置。
+- **纯界面复用远端后端**：设置页改 API 地址连远端部署的 musicdl-server，此时壳跳过本机探活与自启动，连通性由前端判断。
+- **本机程序调用**：只起后端，用 curl 或自己的程序调用 REST/SSE 接口。
+
+## 快速上手
+
+### 环境要求
+
+桌面端：Windows 10/11 x64 + WebView2 Runtime（安装包可带检测/打包，开关 `EnableWebView2Check`）。源码构建另需 Node.js（含 npm）、Rust 工具链 ≥ 1.77.2、Tauri 2 CLI（`cargo install tauri-cli`）。后端源码运行需 Python 3.14。
+
+### 安装（桌面端仓库）
+
+```bash
+# 方式一：直接运行 Inno Setup 打出的安装包（inno-build/Main.iss）
+# 装完得到 qsm.exe + qsm-server.exe + ffmpeg + launcherclient.exe 同目录
+
+# 方式二：源码起桌面开发环境（桌面端仓库根目录）
+npm install
+npm run dev:tauri      # 清 5173 端口占用 → cargo tauri dev
+```
+
+### 首次生成的文件
+
+首次启动/下载后会在本机看到：
+
+| 路径 | 内容 |
+| --- | --- |
+| `%LOCALAPPDATA%\qsm\backend-url.txt` | 设置页「API 地址」落盘（壳侧真源） |
+| `%LOCALAPPDATA%\qsm\logs\qsm-YYYYMMDD.log` | 壳日志（按日轮转，panic 也写这里） |
+| `%LOCALAPPDATA%\qsm\player-cache\` | 播放器本地转码产物缓存 |
+| `%ProgramData%\qsm\` | 后端数据目录（config.json、history.db、cache、logs 等） |
+| `%USERPROFILE%\Downloads\qsm-download` | 默认下载目录（由壳计算下发） |
+
+### 冒烟验证
+
+```bash
+# 后端健康检查（默认端口 52341）
+curl http://127.0.0.1:52341/api/health
+# 期望返回 ok=true、api_version=2、version、sources_count 等
+```
+
+桌面端验证：状态点变绿 → 搜索页输入歌名能出结果 → 点行内播放能试听。
+
+## 配置
+
+首次启动通常无需配置。需要调整时：
+
+- 后端端口：三处默认都是 `52341`（`src-tauri/src/config.rs`、`frontend/src/config.js`、服务端 `conn.py`），临时改请统一用 `BACKEND_PORT` 环境变量，不要改常量。
+- API 地址：设置页「关于 → API 地址」可填远端地址热切换，「恢复默认」回本机。
+- 完整变量清单见[配置项](/projects/qsm/reference/02-configuration.html)。
+
+## 注意事项
+
+::: tip 三步上手
+打开应用 → 搜索 → 播放或下载。建议先跑一轮「设置 → 数据源测速」，搜索页会自动收敛到达标源。
+:::
+
+- **release 为 GUI 子系统**：无控制台，panic 与后端启动失败只进 `%LOCALAPPDATA%\qsm\logs\`，反馈问题请附当日日志。
+- **壳不拥有后端**：退出应用不 kill 后端；后端中途崩溃壳只监控不自动重启，需用户在设置页手动重启。
+- 遇到启动/连接问题时按[故障排查](/projects/qsm/dev/03-troubleshooting.html)的症状表逐项检查。

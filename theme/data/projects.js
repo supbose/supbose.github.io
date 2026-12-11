@@ -18,10 +18,7 @@ export const projects = [
     version: 'v1.1.5',
     detailTitle: '聚合音乐 (QSM)',
     tagline: '聚合多个音乐源，一站式搜索、播放与下载的桌面音乐客户端',
-    subprojects: [
-      { name: '桌面客户端', path: '/projects/qsm/client.html', desc: 'Tauri 2 壳 + Vue3 前端，多音源搜索 / 播放 / 下载 / 转码' },
-      { name: 'musicdl-server', path: '/projects/qsm/server.html', desc: 'Flask 后端，聚合音源解析与下载服务，可独立部署' },
-    ],
+    subprojects: [],
     iconBg: 'linear-gradient(135deg, var(--tag-blue-g1), var(--tag-blue-g2))',
     platform: 'Windows x64',
     type: '桌面应用',
