@@ -55,6 +55,21 @@
 
 
 
+
+## [1.0.22] - 2026-12-11
+### 🩹 修复 Bug
+
+- [a56ece6](/-/commit/a56ece63b006ff96b2a53fb0f6078f9d02082aeb) 修复(uikit): 表格中 Vec<Toast> 加反引号避免 Vue 解析失败 (docs/projects/uikit/dev/02-known-limits.md)
+
+### 📝 文档更新
+
+- [78baec3](/-/commit/78baec38b22d94e4e2f8393834b996d12802a795) 文档(innokit): 5 篇专题按深度标准补专章并完成全量铺开 (.workbuddy/memory/2026-12-11.md, docs/projects/innokit/deploy/01-build-and-release.md, docs/projects/innokit/dev/01-architecture.md, docs/projects/innokit/dev/02-troubleshooting.md, docs/projects/innokit/guide/01-build-installer.md, docs/projects/innokit/reference/01-configuration.md)
+- [5a2c0ad](/-/commit/5a2c0ad563d889ee071d77c98834c8a920904021) 文档(uikit,rbump): 核心专题按深度标准补专章 (docs/projects/rbump/dev/01-architecture.md, docs/projects/rbump/dev/02-troubleshooting.md, docs/projects/uikit/deploy/01-build-and-release.md, docs/projects/uikit/dev/01-architecture.md, docs/projects/uikit/dev/02-known-limits.md, docs/projects/uikit/reference/01-components-and-config.md)
+- [12362cc](/-/commit/12362cca5c6435e5ab49c14c5a4288b25b409598) 文档(qsc): 9 篇专题按深度标准补专章 (docs/projects/qsc/deploy/01-build-and-release.md, docs/projects/qsc/dev/01-architecture.md, docs/projects/qsc/dev/02-troubleshooting.md, docs/projects/qsc/guide/01-daily-use.md, docs/projects/qsc/guide/02-scan-login.md, docs/projects/qsc/reference/01-build-config.md, docs/projects/qsc/reference/02-udb.md, docs/projects/qsc/reference/03-qup.md, docs/projects/qsc/reference/04-scan.md)
+- [44a441e](/-/commit/44a441e33e32492d20d361ffa4b26441e716d8cb) 文档(qsplayer): 7 篇专题按深度标准补专章 (docs/projects/qsplayer/deploy/01-build-and-package.md, docs/projects/qsplayer/dev/01-architecture.md, docs/projects/qsplayer/dev/02-security.md, docs/projects/qsplayer/dev/03-troubleshooting.md, docs/projects/qsplayer/guide/01-playback.md, docs/projects/qsplayer/guide/02-transcode-cut-vault.md, docs/projects/qsplayer/reference/01-cli-and-config.md)
+- [11197dd](/-/commit/11197dd59611dffd2d150069ef1e2fb9d3e07935) 文档(launcher): 7 篇专题按深度标准补专章 (docs/projects/launcher/deploy/01-build-and-release.md, docs/projects/launcher/dev/01-architecture.md, docs/projects/launcher/dev/02-troubleshooting.md, docs/projects/launcher/guide/01-end-user.md, docs/projects/launcher/guide/02-pkgtool.md, docs/projects/launcher/reference/01-configuration.md, docs/projects/launcher/reference/02-cli-and-manifest.md)
+- [b357960](/-/commit/b35796087d867f53bbddc91634f0f4bb843113c0) 文档(qsm): 13 篇专题按 navpanel 深度补专章 (docs/projects/qsm/deploy/01-desktop-install.md, docs/projects/qsm/deploy/02-backend-deploy.md, docs/projects/qsm/deploy/03-upgrade-rollback.md, docs/projects/qsm/dev/01-architecture.md, docs/projects/qsm/dev/02-build-and-test.md, docs/projects/qsm/dev/03-troubleshooting.md, docs/projects/qsm/guide/01-getting-started.md, docs/projects/qsm/guide/02-search-and-download.md, docs/projects/qsm/guide/03-playback-and-transcode.md, docs/projects/qsm/guide/04-settings-and-sources.md, docs/projects/qsm/reference/02-configuration.md, docs/projects/qsm/reference/03-data-model.md, docs/projects/qsm/reference/04-security-and-limits.md)
+
 ## [1.0.21-beta.0] - 2026-12-11
 ### 🩹 修复 Bug
 
