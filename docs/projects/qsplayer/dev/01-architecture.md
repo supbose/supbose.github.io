@@ -51,6 +51,28 @@ qsPlayer 是一组 Windows 桌面工具：解码 / 音画同步 / seek / 硬件�
 - 数据库：SQLite（`%APPDATA%\qsPlayer\qsplayer.db`）。
 - 完整版本与协议见[依赖页](/projects/qsplayer/deps.html)。
 
+## 跨进程协作的三种机制
+
+六个 exe 不共享进程内存，靠三种机制协作，各有适用边界：
+
+| 机制 | 用法 | 为什么不用别的 |
+| --- | --- | --- |
+| sibling exe 拉起 | 播放器从同目录起 `qsTranscode.exe` / `qsCut.exe` / `qsVault.exe`，窗口单实例 | 功能隔离，崩一个不影响播放器 |
+| 收件箱轮询 | 窗口已开时不新起进程，写 `%TEMP%\qs<名>-inbox` 的 `.txt`，目标窗口 500ms 轮询 | eframe 不给业务层原始窗口消息，`WM_COPYDATA`/命名管道走不通；两端都不提权 |
+| 一次性令牌通道 | qsVaultList 双击数据行播放时递凭据 | 免输直进，且**绝不触发加解密** |
+
+窗口定位细节：转码窗口启动用 Win32 `EnumWindows` 找播放器主窗口，右侧放不下放左侧、都放不下 +48px 错位叠放，保证两窗边界可见。`QS_DEBUG_WIN=1` 输出枚举诊断。存在性判定（`window_exists`）与置顶（`focus_window`）分开——置顶失败不重复开进程。
+
+## 共享模块与 feature 隔离
+
+各 bin 用 `#[path]` 共享 `fonts` / `kit` / `shell` / `store` / `theme` / `ui` / `win` / `player`，公共窗口符号（默认尺寸、媒体扩展名、主题、缩放热区）收敛在 `src/shell.rs`。
+
+`src/kit/` 是四层 UI 模板：**设计令牌 → 基础组件 → 页面模板 → 示例数据**，业务侧只做数据映射。转码窗口已整体套用，而转码参数/Profile/编码流程一行未动——这是"改 UI 不碰业务"的验证样本。验证入口是 `--uitpl` / `--uitpl-empty`。
+
+## 搁置模块的边界
+
+`qsEdit`（`src/edit.rs`）与 `qsEditNew`（`src/edit_new.rs`）自 2026-11-12 起搁置：仅留历史备份、**源码零改动**，剪辑/裁剪统一由 qsCut 接管，发版白名单不含这两个 exe。维护时不要"顺手修"它们——任何改动都会打破"历史备份零改动"的约定。
+
 ## 注意事项
 
 ::: tip 关键设计

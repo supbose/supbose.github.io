@@ -118,6 +118,43 @@ CI 链路（`.cnb/pack-windows.sh`）保持平级布局（包的 `mpv.exe` 要�
 | 包完整 | 解压 zip | 6 exe + 3 DLL + fonts + README + MANIFEST 齐全 |
 | 运行 | 双击 qsPlayer.exe | 有窗口、能播放，`fonts/` 删掉也能回退系统字体 |
 
+## 链接期 vs 运行期：mpv 的两件事
+
+`libmpv2-sys` 是**链接期**链接（`rustc-link-lib=mpv`），不是 `dlopen`。所以 Windows/MSVC 下要同时备齐两样，缺一不可：
+
+| 文件 | 作用 | 缺失后果 |
+| --- | --- | --- |
+| `libmpv-2.dll`（121 MB） | 运行期加载，静态打包了完整 ffmpeg | 程序无窗口退出 |
+| `lib/mpv.lib`（MSVC 导入库） | **链接期**必需，由 dll 经 `make_mpv_lib.py` 生成 | 编译报 unresolved external |
+
+`/DELAYLOAD:libmpv-2.dll` 常被误解：它只是把 mpv 调用改成运行期才 `LoadLibrary`，**链接期依然需要 `mpv.lib`** 让硬编码的链接指令通过。开发机与 CI 两边都要有 `lib/mpv.lib`。
+
+## 分发布局的 DLL 搜索链
+
+```
+app/
+  qsPlayer.exe  qsTranscode.exe  ...（6 个静态 CRT exe）
+  bin/
+    libmpv-2.dll     121 MB，静态 ffmpeg，仍依赖系统 UCRT
+    vulkan-1.dll     libmpv-2.dll 的静态导入，Win10 不自带
+    d3dcompiler_47.dll / ICU 运行时
+  fonts/            HarmonyOS Sans SC（缺字形符号靠自绘图标）
+  runtime/          全套兜底文件
+  README.txt        自动生成中文说明
+```
+
+- `bin/` 这个相对位置**不能改**：Windows 默认 DLL 搜索路径不含 exe 子目录，而 `libmpv-2.dll` 是 `/DELAYLOAD`，所以各 exe 在 `main()` 开头把 `bin/` 加入 DLL 搜索路径（`add_dll_directory`）。旧平级布局仍兼容（`bin/` 不存在就不改顺序）。
+- **`vulkan-1.dll` 是最隐蔽的坑**：Win10 不自带（靠显卡驱动），缺失时 `libmpv-2.dll` 抛 `0xC06D007E`，**程序无窗口、无弹窗直接退出，stderr 为空**——表现像"双击没反应"，实际是 DLL 缺失。
+- 官方 `mpv.exe` 要求 `libmpv-2.dll` 与自己同级，不能迁进 `bin/`；自研 exe 两种布局都能加载。
+
+## 静态 CRT 与白名单校验
+
+`.cargo/config.toml` 开 `-C target-feature=+crt-static`，发版白名单里的 exe 全部静态链接 MSVC CRT，不导入 `VCRUNTIME140.dll` / `api-ms-win-crt-*.dll`——干净 Win10 上直接可跑。
+
+打包脚本会校验 6 个 exe 的静态 CRT、`vulkan-1.dll` 与 `libmpv-2.dll` 的 SHA256，任何一项不符即中止、不产出 zip。**不要直接压缩整个 `dist/`**：里面还有 4 个仍是动态 CRT 的 `qsVault - *.exe`（调试产物），混进去会在干净机器上启动失败。
+
+体积主因：`libmpv-2.dll` 静态打包完整 ffmpeg 达 121 MB。
+
 ## 注意事项
 
 ::: warning woff2 要先转 ttf

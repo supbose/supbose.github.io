@@ -49,6 +49,34 @@ npm run package                             # 按白名单出分发包
 
 </div>
 
+## 各 exe 的 feature 门槛
+
+同一个 workspace 里多个 bin，各自需要不同 feature 才能编译——直接从源码 `[[bin]]` 的 `required-features` 来的：
+
+| exe | 必需的 feature | 缺 feature 时 |
+| --- | --- | --- |
+| `qsPlayer.exe` | `audio-meta`、`store-db` | 该 bin 不参与构建 |
+| `qsTranscode.exe` | `store-db` | 同上 |
+| `qsCut.exe` | `store-db` | 同上 |
+| `qsVault.exe` / `qsVaultList.exe` | `vault-crypto` | 同上 |
+| `qsTray.exe` | 无（基础构建即有） | — |
+
+`--uitpl` / `--uitpl-empty` 是 UI 模板预览参数（验证 `src/kit/` 四层模板用），`--preview --stage` 系列在 launcher 项目里；不要混用。
+
+## 收件箱的路径编码（双轨）
+
+跨进程递文件路径不用 `WM_COPYDATA`/命名管道（eframe 不给业务层原始窗口消息），改用 `%TEMP%\qs<名字>-inbox` 目录轮询。请求文件先写 `.tmp` 再 `rename` 成 `.txt`，取件端每 500ms 只认 `.txt`——避免读到写一半的内容。
+
+文件内容（单行路径）采用**双轨编码**，这是处理 Windows 非 UTF-8 路径的关键：
+
+| 路径类型 | 写入 | 取件端 |
+| --- | --- | --- |
+| 合法 UTF-8 | 原样写 | 原样读，字节与旧版完全一致（新旧 exe 互读） |
+| 含孤立代理项等非 UTF-8 | `qsW8:` + 十六进制字节 | 按 hex 无损还原 |
+| 无标记且非 UTF-8 / 脏 hex | — | **丢弃**，绝不喂给 `unsafe` 转换 |
+
+冷启动 `--add` 用 `OsString`、`.part` 用 `OsString::push`，全过程不经过 `to_string_lossy`——非 UTF-8 路径不会被 U+FFFD 改写。这是"文件名乱码还能正常播"的底层保障。
+
 ## 注意事项
 
 ::: tip 口令不进 argv

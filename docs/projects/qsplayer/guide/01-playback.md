@@ -88,6 +88,36 @@ qsPlayer.exe --uitpl-empty           # UI 模版演示页（空状态 / 拖拽�
 
 跨应用共享设置、SQLite 库位置与诊断环境变量见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
 
+## 播放引擎的分工
+
+qsPlayer 自己不做解码/音画同步/seek/硬解——这些全交给 libmpv2，egui 只画窗口与控件：
+
+```
+libmpv2 v7.0（不是停更的 libmpv）
+  ├─ VO: gpu-next → mpv render API → GPU 纹理直出（cuda[nv12] 等硬解零拷贝）
+  ├─ 解码 / 音画同步 / seek / 硬解全在这里
+  └─ 画面不经过 CPU 拷贝到 egui
+egui (eframe 0.37, 仅 glow)
+  ├─ 窗口、控件、字幕叠加的 UI 层
+  └─ 只把 mpv 的 GPU 纹理合成进帧
+```
+
+关键约束：`eframe` 必须 `default-features = false` + `features = ["glow"]`——mpv render API 只支持 OpenGL，开 wgpu 会破坏硬解零拷贝路径。这是 UI 层最不能动的一条。
+
+## 快捷键的设计边界
+
+快捷键不是全局热键，只在播放器窗口内生效，且遵循一条硬规则：**焦点在输入框、下拉框、按钮或链接上时不触发**。否则在搜索/改名时按空格会误触播放/暂停。
+
+| 场景 | 可触发 | 不可触发（焦点在） |
+| --- | --- | --- |
+| 空格播放/暂停 | 媒体区、空白区 | 输入框、按钮、链接 |
+| Alt+←/→ 切歌 | 任意非输入焦点 | 输入框内（避免打断输入） |
+| 上下键选联想词 | 搜索联想下拉打开时 | 普通列表（交给列表自己处理） |
+
+::: tip 字体符号说明
+内置 HarmonyOS Sans SC 缺 ✕ ✓ ▾ ▴ ▶ 等符号字形，UI 图标是**自绘**的，不是字体字符——看到方框说明字体文件缺失或被替换，见[构建与打包](/projects/qsplayer/deploy/01-build-and-package.html)的 `fonts/` 布局。
+:::
+
 ## 注意事项
 
 ::: tip 画质保真

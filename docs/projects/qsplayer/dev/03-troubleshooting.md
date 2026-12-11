@@ -20,6 +20,54 @@ stack: 'Rust + egui + libmpv'
 - `QS_DEBUG_WIN=1` 输出转码窗口 `EnumWindows` 枚举日志。
 - 发布包 `MANIFEST.txt` 逐文件 SHA256，可用于核对包完整性。
 
+## 按症状的因果链
+
+"双击没反应""无窗口退出且 stderr 为空"这类症状，根因常在 DLL 链上而非代码——按因果顺序查：
+
+```
+程序无窗口退出 / 双击没反应
+   │
+   ├─ 查 bin/vulkan-1.dll 在不在
+   │    └─ 缺 → libmpv-2.dll 静态导入它，抛 0xC06D007E
+   │          无窗口、无弹窗、stderr 空（最隐蔽的坑）
+   │
+   ├─ 查 bin/libmpv-2.dll 在不在（121 MB）
+   │    └─ 缺 → DELAYLOAD 运行期 LoadLibrary 失败
+   │
+   ├─ 查 DLL 搜索路径：exe 是否把 bin/ 加入 add_dll_directory
+   │    └─ 新版把 DLL 移进 bin/，旧 exe 不改搜索路径就找不到
+   │
+   ├─ 查 UCRT：libmpv-2.dll 依赖系统 UCRT（Win10 自带）
+   │    └─ 精简版 Windows 删了 UCRT → 加载失败
+   │
+   └─ 查 exe 的 CRT：打包白名单须全静态 CRT
+        └─ 混入动态 CRT 的 qsVault - *.exe → 干净机器上启动失败
+```
+
+## 编译期问题定位
+
+| 现象 | 根因 | 处理 |
+| --- | --- | --- |
+| unresolved external: mpv | 缺 `lib/mpv.lib`（链接期导入库） | 用 `scripts/make_mpv_lib.py` 从 dll 生成；`/DELAYLOAD` 不能替代它 |
+| 链接找不到 mpv | `cargo:rustc-link-search=native=lib` 未生效 | 确认 `lib/` 相对工作目录位置 |
+| MSYS2 pacman 装 libmpv 后卡死 | 包管理器装的库与本项目链接方式冲突 | 用官方 shinchiro/mpv-winbuild-cmake dev 包，不用 pacman 版 |
+| eframe 编译错 wgpu 相关 | 开了默认 features | `default-features = false` + `features = ["glow"]` |
+| 字体符号显示方框 | `fonts/` 缺 HarmonyOS Sans SC | 该字体缺 ✕✓▾▴▶ 字形，图标本应自绘；核对 fonts 布局 |
+
+## 播放与转码问题
+
+| 现象 | 先检查 | 处理 |
+| --- | --- | --- |
+| 画面黑/无硬解 | VO 是否 gpu-next、GPU 驱动 | 换驱动；确认 render API 走 GPU 纹理 |
+| 转码暂停后续接不上 | `.part` 是否被另一个 ffmpeg 持有 | 启动清扫有"仍被持有则跳过"护栏；杀残留进程再试 |
+| 看门狗误判超时 | 是否处于挂起态 | 挂起期间看门狗一并冻结，属预期；继续后恢复计时 |
+| 收件箱文件路径乱码 | 是否非 UTF-8 路径 | 双轨编码应以 `qsW8:` + hex 传递；脏 hex 被丢弃是设计 |
+| 加密文件解不开 | 是否新 keyed_mac 头 / 老 SHA-256 flags | 老文件按 flags 兼容读；序列号是 .qsvlic 的 KDF 口令，不是文件密钥 |
+
+::: tip 无弹窗退出的通用排查
+release 是 GUI 子系统，启动失败不会弹错误框。先看 `bin/` 下三个 DLL 是否齐全与版本匹配，再看是否有残留 ffmpeg 进程占用 `.part`，最后才怀疑代码。
+:::
+
 ## 注意事项
 
 ### 构建与链接
