@@ -94,6 +94,43 @@ python scripts/build.py --target launcher --name "聚合音乐" --app-name qsm `
 - 旧版本目录即回滚资产：新版本出问题时可直接切回旧目录（把 `app.json` 指回旧版本或重装旧包）。
 - 启动时顺带清理上次删除失败的残留。
 
+## 发版的产物配对清单
+
+发版前逐项核对，任何一项缺失都会让客户端走不同失败分支：
+
+| 产物 | 构建方 | 配对要求 |
+| --- | --- | --- |
+| `launcherclient.exe` | workspace 内 `cargo build --release` | 与清单的 `url` 版本对应 |
+| `version.json` | pkgtool | `version` 与程序实际版本一致；`sha256` 与包一致 |
+| 分卷 zip `.001`... | pkgtool | 文件名与清单 `parts[]` 完全一致 |
+| `update.json`（随程序分发） | 人工维护 | `manifest_url` 指向正确 CDN 前缀 |
+| 多镜像 `version_N.json` | pkgtool | 与 `manifest_url` 数组顺序一一对应 |
+
+## 版本隔离与回滚的目录机制
+
+磁盘布局（`%APPDATA%\<app_name>\`）：
+
+```
+<app_name>/
+  app.json                 当前版本号（客户端消费）
+  app/
+    app_2.1.2/             当前安装（从清单版本解压）
+    app_2.1.1/             旧版本（保留供回滚）
+    app_2.1.0/             更旧（超过 max_versions 会被清理）
+  downloads/               分卷缓存（断点续传用）
+  logs/updater.log         诊断日志
+```
+
+- 每次安装写新目录 `app_<version>`，不动旧目录——所以回滚只需改 `app.json` 指回旧版本目录
+- `max_versions` 控制保留几代；清理在启动成功**之后**执行，避免回滚时无旧版可用
+- `app.json` 是版本探测的真源（`--current-version` 可覆盖它做强制场景测试）
+
+回滚步骤：停目标程序 → 改 `app.json` 的 version 为旧版 → 从 `app\app_<旧版本>\` 启动 → 确认无误后再清理新版本目录。若旧目录已被 `max_versions` 清掉，只能重新分发旧包。
+
+## 更新器自身的更新
+
+launcherclient 作为"更新别人的工具"，自身更新是个特殊场景：通常由宿主程序（如 qsm 壳）在启动时调同目录 `launcherclient.exe --check-only`，有更新则走更新流程替换自身二进制，并用 `QSLTD_FROM_UPDATER` 标记防止重启后循环检测。见证 qsm 的两阶段更新时序。
+
 ## 注意事项
 
 <div class="faq">

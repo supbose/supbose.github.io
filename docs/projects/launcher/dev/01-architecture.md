@@ -61,6 +61,61 @@ launcher 仓库有两个独立构建单元，通过 `version.json` 清单契约�
 - 打包工具：windui、zip、sha2、rusqlite（bundled SQLite）、regex、rfd、walkdir
 - 完整版本与协议见[依赖页](/projects/launcher/deps.html)。
 
+## 一次更新的完整调用链
+
+从分发方到客户端落地，数据经过的每个模块：
+
+```
+【分发方】pkgtool.exe
+   walkdir 登记文件 → 分卷 zip → sha256 → version.json
+   └─ 上传 CDN（每镜像一份清单+分卷）
+
+【客户端】launcherclient.exe
+   cli.rs       解析参数，记录 has_user_arguments
+      ↓
+   config.rs    读 update.json，优先级合并（CLI > 文件 > defaults）
+      ↓
+   manifest.rs  短超时并发探测多镜像 → 取最先成功的清单
+      ↓
+   semver       比较 version / min_version → 决定 Stage
+      ↓
+   flow.rs      编排：Downloading → Installing → Done/ForceUpdate/Error
+      │  └─ 每阶段经 PhaseHandle 写快照，推给 windui 状态屏
+      ↓
+   parts.rs     并发下载分卷，断点续传，逐卷比对 part_sha256
+      ↓
+   install.rs   整包 sha256 → 解压到 app_<version>（受 extract_limits 钳制）
+      ↓
+   prereq.rs    探测必要库 → 缺则从 _prereq/ 或下载静默安装
+      ↓
+   services.rs  处理服务占用（停旧服务/重启）
+      ↓
+   elevation.rs 按需 UAC 提权；instance.rs 保证单实例
+      ↓
+   cleanup.rs   启动成功后清理旧版本至 max_versions
+```
+
+## 状态快照的线程模型
+
+`PhaseHandle` 是共享快照（`Arc<Mutex<Option<PhasePayload>>>` + 原子标志），后台线程写、UI 线程读：
+
+- 阶段进度、字节数、速度、暂停态都通过 `handle` 发布，不直接操作 UI
+- `PhasePayload.stage` 是字符串（由 `Stage.as_str()` 生成），UI 的 `stage_key` 据此分流渲染
+- 错误分两型：``generic error` 与 `update check failed`，分别由 `PhasePayload::error` / `check_error` 构造——排障时看哪型能定位失败阶段
+- `failed_stage` 字段记录失败发生在哪个阶段，配合 `logs/updater.log` 定位
+
+## 为什么 pkgtool 排除在 workspace 外
+
+根 `Cargo.toml` 的 `exclude` 刻意不包含 `src-pkgtool`，原因是 **workspace 的 release profile 全局唯一、成员无法覆盖**：
+
+| 设置 | pkgtool 需要 | workspace 默认 | 冲突 |
+| --- | --- | --- | --- |
+| `opt-level` | 2 | 3 | 高优化触发 windows-sys 编译崩溃 |
+| `lto` | false | true | 同上 |
+| `codegen-units` | 16 | 1 | 同上 |
+
+所以 pkgtool 自带独立的 `Cargo.lock` 与构建配置。**改动时别把它纳进 workspace**，否则会重现 windows-sys 编译崩溃。
+
 ## 注意事项
 
 ::: tip 关键设计

@@ -60,6 +60,37 @@ python scripts/build.py --target pkgtool   # 或经统一脚本同步版本号�
 - **packtool.db（SQLite）**：首次运行在 exe 同目录创建，建 `projects` 与 `meta` 两张表并自动生成「默认项目」；检测到旧版单配置文件 `packtool.json` 时自动导入。数据库不可用时降级为内存配置
 - **校验规则**：版本号 `x.y` ~ `x.y.z.w`；`min_version` 三段 semver；SHA256 64 位十六进制；自定义库 id 小写字母数字下划线、≤64 字符且不与内置重名
 
+## 五阶段打包的内部流程
+
+pkgtool「打包一次更新」在内部走五个阶段，理解它们才能解释产物齐全性：
+
+```
+1. 登记文件      选择要分发的文件/目录（walkdir 遍历），形成待打包清单
+2. 填版本信息    版本号、更新日志、是否强制、min_version、CDN 前缀
+3. 分卷压缩      zip 输出，按设定大小切分 .001/.002...
+4. 计算校验      整包 sha256 + 每个分卷 part_sha256
+5. 生成清单      version.json（+ 多镜像 version_2.json...）
+```
+
+产物配对关系（缺一不可）：
+
+| 产物 | 生成阶段 | 消费方 |
+| --- | --- | --- |
+| `xxx.zip.001` `.002` | 3 | 客户端 `parts.rs` 并发下载 |
+| `part_sha256[]` | 4 | 每个分卷单独校验，失败只重下该卷 |
+| `sha256` | 4 | 整包校验（解压前） |
+| `version.json` | 5 | 客户端 `manifest.rs` 拉取 |
+
+`force_update` 恒写入清单；`min_version` / `store_url` 仅非空时写入。选本地安装包作为内置库时会带 `package` 对象（独立分发包地址按当前镜像前缀生成，含 `zip_sha256` 与分卷信息）。
+
+## 多镜像的清单发布
+
+每个下载前缀生成一份清单：首个 `version.json`，其余 `version_2.json`、`version_3.json`……与客户端 `manifest_url` 数组**顺序一一对应**。发布时务必保证：
+
+1. 所有镜像的清单内容一致（同一版本、同一校验值），否则客户端取到最先成功的那份，行为随网络波动
+2. 分卷包在**每个**镜像下都存在，路径与清单里的 `parts` 文件名一致
+3. 新增镜像时同步补清单与包，并更新客户端 update.json 的 `manifest_url` 数组顺序
+
 ## 注意事项
 
 <div class="faq">

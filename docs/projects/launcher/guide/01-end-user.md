@@ -92,6 +92,27 @@ UI 按阶段快照（`stage_key`）渲染对应状态屏：检测中 / 发现新
 | `parts_concurrency` | `3` | 分卷并发数，CDN 限速时调大 |
 | `required_libs_enabled` | `true` | 关闭后不检测、不补齐运行库 |
 
+## 界面状态机
+
+更新器的每个界面屏由 `src-core/phase.rs` 的 `Stage` 枚举驱动，UI 按 `stage_key` 快照渲染。八个状态与转移：
+
+| Stage | stage_key | 触发 | 用户可操作 |
+| --- | --- | --- | --- |
+| `Checking` | `checking` | 启动后探测镜像/拉清单 | 等待；可跳过（若非强制） |
+| `Downloading` | `downloading` | 清单就绪，开始并发下载分卷 | 可暂停/取消；显示进度、速度 |
+| `Installing` | `installing` | 校验通过，解压安装到版本目录 | 等待，勿关电源 |
+| `UpToDate` | `up-to-date` | 本地版本 ≥ 清单版本且无强制 | 关闭，直接进程序 |
+| `Available` | `available` | 检测到新版本且可跳过 | 立即更新 / 稍后 |
+| `Done` | `done` | 安装 + 必要库 + 拉起完成 | 完成 |
+| `Error` | `error` | 任阶段失败且重试耗尽 | 重试 / 手动处理 |
+| `ForceUpdate` | `force-update` | 首次安装、命中 `min_version` 门槛或 `force_update` | **不可跳过**，必须更新 |
+
+`--preview --stage <0-16>` 可离线渲染各屏做 UI 验证，不必真的跑一次更新。开发期还有 `--screenshot <路径>` 直接截图。
+
+::: tip 暂停态
+暂停时徽标文案会切到「已暂停」屏，`stage_key` 据此分流——这是 `phase.rs` 里明确处理的分支，不是 bug。
+:::
+
 ## 注意事项
 
 ### 排障决策树

@@ -20,6 +20,40 @@ stack: 'Rust + Wind UI + Tokio'
 - 预览参数：`--preview --stage <F|H>` 离线渲染任意状态屏，无需真实更新。
 - `--check-only`：无窗口更新探测，按退出码判断结果。
 
+## 失败阶段定位表
+
+`PhasePayload.failed_stage` 与你看到的界面状态直接对应，先定位阶段再查具体原因：
+
+| 失败阶段 | 界面状态 | 先检查 | 处理 |
+| --- | --- | --- | --- |
+| 检测（checking） | Error「更新检查失败」 | update.json 的 `manifest_url`；多镜像是否都不可达 | 改地址；硬断网时验证缓存是否能秒开 |
+| 下载（downloading） | Error/重试屏 | CDN 可达性；`parts_concurrency`；磁盘空间 | 换镜像；调并发；清 downloads 缓存 |
+| 分卷校验 | Error，提示校验失败 | 该卷 `part_sha256` 与下载文件 | 只重下失败卷（设计如此）；CDN 文件损坏则重新上传 |
+| 整包校验 | Error | `sha256` 与合并后文件 | 重新打包上传；慎用 `--allow-missing-sha256`（只放行缺值，不放行错误值） |
+| 安装（installing） | Error「安装失败」 | `extract_total_mb` / `extract_entry_mb` 上限 | 调高上限（清单可下发，但受内置钳制） |
+| 必要库（prereq） | 手动安装屏 | `required_libs` 版本阈值；`_prereq/` 下有无安装包 | 补包；核对内置探测口径（webview2/vcredist/python/nodejs/go/git/dotnet） |
+| 提权（elevation） | 卡住/失败 | 是否需 UAC；是否服务占用文件 | 以管理员运行；先停相关服务 |
+| 清理（cleanup） | 更新完成但旧版没清 | `max_versions`；旧目录是否被占用 | 下次启动重试；手动删旧 `app_<version>` |
+
+## 诊断证据清单
+
+| 证据 | 位置 / 命令 |
+| --- | --- |
+| 更新器日志 | `%APPDATA%\<app_name>\logs\updater.log` |
+| 当前版本 | `app.json` 的 version；或 `--current-version` 覆盖值 |
+| 清单内容 | `curl <manifest_url>` 看 version / sha256 / parts / required_libs |
+| 本地安装 | `app\` 下有哪些 `app_<version>` 目录 |
+| 下载缓存 | `downloads\` 下的分卷文件是否齐全 |
+| 退出码 | `--check-only` 后 `echo %errorlevel%`（0/1/2/3 见 CLI 参考页） |
+
+## 状态屏离线验证
+
+不必真跑一次更新就能复现 UI 状态：`--preview --stage <0-16>` 离线渲染各屏，`--screenshot <路径>` 直接截图。**改了 `phase.rs` 阶段定义或 windui 状态屏渲染后，必须用这两个参数逐个 stage 过一遍**——否则某个 stage_key 没有对应渲染分支，线上表现为白屏/空屏，很难在真更新流程里复现。
+
+::: tip 编译期问题优先看宽松 profile
+pkgtool 的 windows-sys 编译崩溃通常是因为误把它纳入 workspace（release profile 被全局覆盖）。先确认 `src-pkgtool` 仍在根 Cargo.toml 的 `exclude` 里，再查代码。
+:::
+
 ## 注意事项
 
 ### 诊断入口

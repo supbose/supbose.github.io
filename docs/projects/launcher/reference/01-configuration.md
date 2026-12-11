@@ -101,6 +101,34 @@ python scripts/build.py --target launcher --app-name qsm `
   <div class="info-item"><div class="label">logs\updater.log</div><div class="value">诊断日志，release GUI 进程唯一的事后追溯通道，轮转保留</div></div>
 </div>
 
+## 配置优先级的完整链条
+
+源码 `config.rs` 明确的优先级：**命令行 > update.json > 内置默认值**。但不同字段的"回落链"不同，容易踩坑：
+
+| 字段 | 优先级链 | 特殊规则 |
+| --- | --- | --- |
+| `manifest_url` | CLI `--manifest` > update.json > 内置默认 | 支持单字符串或多地址数组（`OneOrMany`），多地址按序故障转移 |
+| `app_name` | CLI `--app-name` > update.json > 内置 `qsm` | 决定配置/下载/安装目录**和拉取的清单路径** |
+| `name`（标题） | CLI `--name` > update.json > 编译期烘焙 | 有归一规则；最长 64 字符 |
+| `template` | CLI `--template` > update.json > 自动判定 | F / H 模板，大小写不敏感 |
+| `current_version` | CLI `--current-version` > 本地 app.json 探测 | 强制指定时跳过探测 |
+| `require_sha256` | 默认 true；update.json 可设 false；CLI `--allow-missing-sha256` 只能再放宽 | **只能关校验不能开** |
+| `parts_concurrency` | update.json > 默认 3 | CDN 单连接限速时调大明显提速 |
+| `max_versions` | update.json > `defaults::BUILD_MAX_VERSIONS`（编译期烘焙） | 旧版本目录清理上限 |
+| `retry_times` | update.json > 默认值 | 0 或 1 都视为只试一次 |
+
+`update.json` 全部字段可选，未配置回退 `defaults.rs`。多地址 `manifest_url` 的故障转移：客户端并发短超时探测，取最先成功返回的清单；"切换镜像源"把选中地址提到首位、其余保留兜底。
+
+## 资源上限的钳制逻辑
+
+`resolve_extract_limits(total, entry)` 对解压总量与单文件大小做钳制，防止恶意清单打爆磁盘：
+
+- 缺省用 `DEFAULT_EXTRACT_TOTAL_MB` / `DEFAULT_EXTRACT_ENTRY_MB`
+- 传入值超过内置上限时**向下钳到上限**，不是报错
+- 单文件上限不能超过总量上限（会被钳到总量值）
+
+这是清单不可信前提下的最后一道防护——`--allow-missing-sha256` 放行缺校验值的包时，资源上限仍生效。
+
 ## 注意事项
 
 ::: warning 放行开关
