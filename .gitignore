@@ -30,4 +30,5 @@ design-previews/
 .dumate/
 # *.bak
 package-lock.json.bak
-.workbuddy/
+# .workbuddy/ 已纳入 git 跟踪：项目级 skill（skills/homepage-doc-writer）需随仓库分发给团队与 AI；
+# 内部文件不外发到公开站点——由 .cnb.yml 同步流水线的 exclude 负责排除。
