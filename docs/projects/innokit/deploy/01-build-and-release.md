@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '构建与发布'
-tagline: '重新构建配置台、发布目录布局与安装包排障'
+tagline: '重新构建配置台、发布目录布局、产物命名与安装包排障'
 parent: '/projects/innokit/'
 icon: /icons/innokit.svg
 stack: 'Rust + Wind UI + Inno Setup 6.7.3'
@@ -12,51 +12,64 @@ stack: 'Rust + Wind UI + Inno Setup 6.7.3'
 
 ## 介绍
 
-inno-kit 的 `release/` 目录自包含：配置台 exe + 配置模板 + 随包 Inno Setup 编译器 + 产物目录，拷走即用。改了 `gui-rust/` 源码后需要重新构建配置台。
+inno-kit 的「发布」有两层：一是用配置台打出的**安装包**（面向最终用户），二是**重新构建配置台 exe 与发布目录**（面向维护者）。本篇讲清两者、发布目录布局与打包排障。
 
 ## 核心特性
 
-- release 目录自包含，目标机器无需 Python / Node / 另装 Inno Setup
-- 随包携带 ISCC.exe（最小集约 12 MB）
-- 构建脚本会校验 `release/inno/` 资源齐全
+- `release/` 是自包含发布目录：exe + 配置 + 产物 + 随包编译器都在里面，复制到别处即可用。
+- `Main.iss` 模板永不改写；打包生成临时脚本后清理。
+- 旧版 Python 打包脚本在当前目录结构下已失效，日常打包用 Rust 配置台。
 
 ## 快速上手
 
-### 重新构建配置台
-
-需要 Rust 工具链（cargo 在 PATH 中）：
+### 重新构建配置台（改了 gui-rust/ 源码后）
 
 ```bash
-# 推荐：release 构建并复制到 release/，同时校验资源齐全
-py -3 scripts/build_gui_rust.py
+# 在仓库根目录，需要 Rust 工具链（cargo 在 PATH）
+py -3 scripts/build_gui_rust.py           # release 构建（默认），复制到 release/
 py -3 scripts/build_gui_rust.py --debug   # debug 构建（带控制台，便于调试）
-
-# 或直接 cargo（在 gui-rust/ 目录内）
-cd gui-rust
-cargo run
-cargo build --release    # 产物 gui-rust/target/release/inno-build-gui.exe
 ```
 
-::: warning 旧版 Python 脚本不可用
-`scripts/build.py` 与 `scripts/build_gui.py` 的配置路径仍写死为项目根 `ROOT/build.json`，而当前配置已迁移到 `release/inno/`，这两个脚本及 `package.json` 里对应的 `npm run build*` 命令**无法直接使用**；日常打包请用 Rust 配置台。
-:::
+脚本会执行 `cargo build`、复制 exe 到 `release/`，并校验 `release/inno/` 资源是否齐全。
 
-### 发布布局
+### 发布目录结构
 
-```text
-release/
-├── inno-build-gui.exe       # 配置台（release 无控制台窗口）
-├── inno/                    # build.json + profiles/ + Main.iss 模板
-├── Inno Setup/ISCC.exe      # 随包编译器
-└── dist/                    # 产物 <name>_<version>.exe
 ```
+release/                        # 自包含发布目录
+├── inno-build-gui.exe          # 打包配置台（Rust/windui，直接运行）
+├── Inno Setup/                 # 随包 Inno Setup 编译器（最小集，含 license.txt）
+├── dist/                       # 安装包产物
+└── inno/                       # 配置与模板
+    ├── Main.iss                # 主脚本模板（永不改写）
+    ├── build.json              # 当前生效配置（唯一数据源）
+    ├── profiles/               # 多项目配置：<项目名>.json + active.txt
+    ├── include/                # Code.iss / botva2.iss
+    ├── lang/                   # 简体中文语言文件
+    ├── libs/                   # 附加库
+    └── resource/               # 皮肤图片、DLL、图标
+```
+
+源码侧：`gui-rust/`（配置台源码：main.rs / config.rs / compile.rs、assets、version.rc、build.rs）、`scripts/`（构建脚本 + 旧版 Python 工具）、`CHANGELOG.md`、`package.json`。
+
+### 产物命名
+
+- 常规：`launcherclient_<version>.exe`（如 `launcherclient_1.1.6.exe`）
+- 便携版：`launcherclient_<version>_Portable.exe`
 
 ## 排障
 
-运行安装包时加 `/LOG=install-debug.log` 生成详细安装日志；安装器运行时行为（进程检测、旧版清理、卸载界面）需在测试机实测，静态编译无法验证。
+编译前确认 `sourceMain` 指向的文件存在；安装问题用 `/LOG` 抓日志：
+
+```bat
+launcherclient_1.1.6.exe /LOG=install-debug.log
+```
+
+安装器运行时行为（进程检测、旧版清理、卸载界面）需在测试机实测，静态编译无法验证。更多见[故障排查](/projects/innokit/dev/02-troubleshooting.html)。
 
 ## 注意事项
 
-::: tip 便携版
-开启 `switches.PortableBuild` 后不写卸载注册表、最低权限、解压即用，产物名带 `_Portable` 后缀。
+::: warning 旧版 Python 工具不可用
+`scripts/build.py` 与 `scripts/build_gui.py` 的配置路径写死为项目根（`ROOT/build.json`、`ROOT/Main.iss`），而当前配置已迁移到 `release/inno/`，因此这两个脚本（及 `package.json` 对应的 `npm run build*`）在当前目录结构下无法直接使用。源码保留供参考，若需恢复须先把路径改为 `release/inno/`。
 :::
+
+`ui-kit.zip` 之类归档与本工具无关；inno-kit 发版以 `release/` 目录整体复制为准。

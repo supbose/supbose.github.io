@@ -7,7 +7,9 @@ parent: '/projects/{{id}}/'
 icon: /icons/{{id}}.svg
 ---
 
-本页汇总{{项目名}}各构建单元（{{如 FastAPI 后端 app/、TypeScript 前端 frontend/}}）的第三方依赖清单。版本口径：Python 依赖逐字取自 `requirements.txt` / `requirements-dev.txt` / `constraints.txt`，Node 依赖取自根 `package.json` 与锁文件；协议列为 SPDX 标识。
+<!-- 本模板只给骨架。`{{}}` 占位符中的数量提示都是起点，不是上限；每个单元的全部依赖逐条列全。 -->
+
+本页汇总{{项目名}}各构建单元（{{如 FastAPI 后端 app/、TypeScript 前端 frontend/}}）的第三方依赖清单。版本口径：Python 依赖逐字取自 `requirements.txt` / `requirements-dev.txt` / `constraints.txt`，Node 依赖取自根 `package.json` 与锁文件；协议列为 SPDX 标识。表格列出每个单元的**全部**直接依赖，用途写具体职责（不写「工具库」），许可风险在表后单独说明。
 
 ## {{构建单元一（如 FastAPI 后端 app/）}}
 

@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '架构与构建单元'
-tagline: '客户端与打包工具的分层、协作链路与 workspace 排除原因'
+tagline: '客户端与打包工具的分层、协作链路、workspace 排除原因与关键模块'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 stack: 'Rust + Wind UI + Tokio'
@@ -17,12 +17,28 @@ launcher 仓库有两个独立构建单元，通过 `version.json` 清单契约�
 - **客户端**（workspace 内）：`qsltd-updater-core`（src-core，无 UI 共享核心）+ `launcherclient-windui`（src-windui，wind-ui-rust 原生界面壳）→ `launcherclient.exe`
 - **打包工具**（workspace 外）：`qsltd-pkgtool`（src-pkgtool）→ `pkgtool.exe`
 
+本篇面向维护者讲清分层、模块职责、一次更新的调用链路，以及为什么 pkgtool 被排除在 workspace 之外。版本与依赖见[依赖页](/projects/launcher/deps.html)。
+
 ## 核心特性
 
 ### 客户端分层
 
-- **`src-core`（qsltd-updater-core）**：与界面无关的共享核心，承载配置读取、清单拉取、下载、校验、解压安装、版本清理、必要库检测、服务处理、单实例与提权等全部后端逻辑；UI 编排统一收敛在 `flow` 模块，阶段进度经 `PhaseHandle` 快照推给界面
-- **`src-windui`（launcherclient-windui）**：wind-ui-rust 原生 UI 壳（tiny-skia 自绘 + Win32/DirectWrite），产出 `launcherclient.exe`。已完全弃用 egui/eframe 与 Tauri 方案
+- **`src-core`（qsltd-updater-core）**：与界面无关的共享核心，承载配置读取（`config.rs`）、清单拉取（`manifest.rs`）、下载（`download.rs` / `parts.rs`）、校验、解压安装（`install.rs`）、版本清理（`cleanup.rs`）、必要库检测（`prereq.rs`）、服务处理（`services.rs`）、单实例（`instance.rs`）与提权（`elevation.rs`）等后端逻辑；UI 编排统一收敛在 `flow.rs`，阶段进度经 `PhaseHandle` 快照推给界面。
+- **`src-windui`（launcherclient-windui）**：wind-ui-rust 原生 UI 壳（tiny-skia 自绘 + Win32/DirectWrite），`app.rs` / `views.rs` / `state.rs` / `theme.rs`，产出 `launcherclient.exe`。已完全弃用 egui/eframe 与 Tauri 方案。
+
+### 关键模块职责（src-core）
+
+| 模块 | 职责 |
+| --- | --- |
+| `cli.rs` | 命令行参数解析，未知参数仅警告不中断；记录 `has_user_arguments` 供模板判定 |
+| `config.rs` | update.json 读取与优先级合并；多地址 `OneOrMany`，生成路径记录 |
+| `manifest.rs` / `local_manifest.rs` | 服务端清单拉取与本地版本记录 |
+| `download.rs` / `parts.rs` | 断点续传、并发分卷下载 |
+| `flow.rs` / `phase.rs` | 更新流程编排与阶段快照 |
+| `install.rs` / `disk.rs` | 解压安装到版本目录、磁盘布局 |
+| `prereq.rs` | 必要库探测与静默安装 |
+| `elevation.rs` / `instance.rs` | 按需 UAC 提权、单实例互斥 |
+| `defaults.rs` | 内置默认值与 `QSLTD_*` 烘焙 |
 
 ### 打包工具独立的原因
 
@@ -30,19 +46,29 @@ launcher 仓库有两个独立构建单元，通过 `version.json` 清单契约�
 
 ## 协作链路
 
-1. **分发方**用 pkgtool 登记要分发的文件与目录，填版本号、更新日志与 CDN 前缀，五阶段打包产出分卷 zip + SHA256 + version.json
-2. **上传**分卷包与清单到对应 CDN
-3. **客户端**读取 update.json 定位更新源，并发探测镜像 → 拉取清单 → 下载分卷（断点续传）→ SHA256 校验 → 解压安装到版本目录 → 必要库补齐 → 拉起目标程序
+一次完整更新从分发到落地：
+
+1. **分发方**用 pkgtool 登记要分发的文件与目录，填版本号、更新日志与 CDN 前缀，五阶段打包产出分卷 zip + SHA256 + version.json。
+2. **上传**分卷包与清单到对应 CDN（多镜像各一份）。
+3. **客户端**读 update.json 定位更新源 → 短超时并发探测镜像（硬断网用缓存秒开）→ 拉清单 → 并发下载分卷（断点续传）→ SHA256 校验 → 解压安装到 `app_<version>` → 必要库补齐 → 拉起目标程序 → 清理旧版本目录至 `max_versions`。
+
+数据落点：`%APPDATA%\<app_name>\` 下的 `app.json`（版本）、`app\app_<版本>\`（安装）、`downloads\`（缓存）、`logs\updater.log`（诊断）；无服务端状态写回。
 
 ## 技术栈
 
 - 后端核心：serde / serde_json / reqwest / semver / tokio / sha2 / zip / flate2 / chrono
 - UI：windui 0.39.1（本地 crate）、png、windows-sys、embed-resource
 - 打包工具：windui、zip、sha2、rusqlite（bundled SQLite）、regex、rfd、walkdir
-- 完整版本与协议见[依赖页](/projects/launcher/deps.html)
+- 完整版本与协议见[依赖页](/projects/launcher/deps.html)。
 
 ## 注意事项
 
-::: tip 关键模块
-客户端的核心编排在 `src-core` 的 `flow` 模块；状态屏由 `stage_key` 快照驱动；必要库探测与静默安装参数固定在代码中，不从清单下发命令。
+::: tip 关键设计
+客户端核心编排在 `src-core/flow.rs`；状态屏由 `stage_key` 快照驱动；必要库探测与静默安装参数固定在代码中，不从清单下发命令——被改写的清单不构成任意命令执行入口。
 :::
+
+| 维护动作 | 注意点 |
+| --- | --- |
+| 改配置字段 | 同步 `config.rs` 结构、`defaults.rs` 默认值、站点 reference 配置页 |
+| 加状态屏 | 改 `phase.rs` 阶段定义 + windui 状态屏渲染，并用 `--preview --stage` 验证 |
+| 改 pkgtool release 设置 | 保留宽松 profile，勿纳入 workspace |

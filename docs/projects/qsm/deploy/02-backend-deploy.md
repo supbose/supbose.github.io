@@ -30,6 +30,15 @@ icon: /icons/qsm.svg
 
 ## 快速上手
 
+### 前置条件
+
+| 形态 | 要求 | 说明 |
+| --- | --- | --- |
+| 源码运行 | Python 3.14 + `requirements.txt` 依赖 | 用 `py -3.14` 锁版本 |
+| 单文件 exe | PyInstaller（经 `build.py`） | 产物 `qsm-server.exe` + `.sha256` |
+| Windows 服务 | NSSM + 管理员权限 | `nssm.exe`、`qsm-server.exe`、`install.bat` 放同目录 |
+| 通用 | 端口 `127.0.0.1:52341` 空闲、目标为 git 仓库非必需 | 无认证，仅回环是安全边界 |
+
 ### 源码运行（后端仓库根目录）
 
 ```bash

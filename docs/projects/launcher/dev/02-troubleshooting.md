@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '故障排查'
-tagline: '编译、校验、必要库、打包常见问题与日志位置'
+tagline: '编译、校验、必要库、打包常见问题、诊断入口与日志位置'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 stack: 'Rust + Wind UI + Tokio'
@@ -12,15 +12,23 @@ stack: 'Rust + Wind UI + Tokio'
 
 ## 介绍
 
-本文汇总 launcher 开发与使用中常见问题的定位思路。诊断日志位于 `%APPDATA%\<app_name>\logs\updater.log`，是 release GUI 进程唯一的事后追溯通道。
+本文汇总 launcher 开发与使用中常见问题的定位思路。诊断日志位于 `%APPDATA%\<app_name>\logs\updater.log`，是 release GUI 进程唯一的事后追溯通道。排障时先按「编译 → 更新 → 必要库 → 打包」四段定位，再看日志的失败阶段与镜像地址。
 
 ## 核心特性
 
-- 日志：轮转保留的 `logs/updater.log`
-- 预览参数：`--preview --stage <0-16>` 离线渲染任意状态屏，无需真实更新
-- `--check-only`：无窗口更新探测，按退出码判断结果
+- 日志：轮转保留的 `logs\updater.log`，记录失败阶段与镜像地址。
+- 预览参数：`--preview --stage <F|H>` 离线渲染任意状态屏，无需真实更新。
+- `--check-only`：无窗口更新探测，按退出码判断结果。
 
-## 常见问题
+## 注意事项
+
+### 诊断入口
+
+| 入口 | 用途 |
+| --- | --- |
+| `logs\updater.log` | 事后追溯：失败阶段、镜像地址、错误原文 |
+| `--preview --stage <F|H>` | 离线渲染状态屏，验证 UI 不需真实更新 |
+| `--check-only` | 无窗口探测，退出码 0=无更新 / 1=失败 / 2=可选 / 3=必须更新 |
 
 ### 编译与依赖
 
@@ -50,6 +58,10 @@ stack: 'Rust + Wind UI + Tokio'
     <h4>断网双击没反应？</h4>
     <p>离线放行需要 <code>fail_open: true</code>、本地版本有效（非 0.0.0）、安装目录真实存在三个条件同时满足。缺任一条都会落到「更新检查失败」错误屏。</p>
   </div>
+  <div class="faq-item">
+    <h4>配置改了没生效？</h4>
+    <p>检查配置是否在 exe 同目录、是否被命令行参数覆盖（命令行 &gt; update.json &gt; 烘焙默认），并用日志确认读取到的配置路径。</p>
+  </div>
 </div>
 
 ### 必要库与打包
@@ -65,8 +77,8 @@ stack: 'Rust + Wind UI + Tokio'
   </div>
 </div>
 
-## 注意事项
-
 ::: warning 安装阶段
-安装进行中关窗会被拦截并弹确认，防止装到一半中断；排障时先看 `updater.log` 的失败阶段与镜像地址。
+安装进行中关窗会被拦截并弹确认，防止装到一半中断；排障时先看 <code>updater.log</code> 的失败阶段与镜像地址。
 :::
+
+配置细节见[配置项](/projects/launcher/reference/01-configuration.html)，构建见[构建与发版](/projects/launcher/deploy/01-build-and-release.html)。

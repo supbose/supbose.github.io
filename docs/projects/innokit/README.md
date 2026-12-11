@@ -11,41 +11,70 @@ icon: /icons/innokit.svg
 
 ## 介绍
 
-inno-kit 是基于 Inno Setup 6.7.3 的 Windows 安装包制作模板 + Rust 图形配置台，配置集中在 `release/inno/build.json`、模板脚本不改动。本页按四类组织全部 6 篇文档。
+inno-kit 是一套基于 Inno Setup 6.7.3（Unicode）的 Windows 安装打包模板，配图形化配置台：`build.json` 是唯一数据源，`Main.iss` 模板永不改写。本页按四类组织全部 8 篇文档，每篇可单独阅读。打包使用者通常只看使用指南与参考手册，维护者再看部署运维与开发维护。
 
-- 产品版本：`1.1.6`（以 `release/inno/build.json` 为准）
-- 平台：Windows x64；GUI 为 windui（tiny-skia 软渲染 + Win32/DirectWrite）
-- 构建单元：唯一 `gui-rust/` 配置台；编译器随包携带 `release/Inno Setup/ISCC.exe`
+- 当前版本：模板 `0.0.11`（package.json），产品版本 `1.1.6`（build.json）
+- 目标系统：Windows x64，安装到 `{localappdata}`
+- 依赖：随包 Inno Setup 编译器，无需另装；使用配置台无需 Python / Node
+- 发布目录：`release/`（exe + 配置 + 产物自包含）
 
 ## 文档分类
 
 ### 使用指南
 
+面向打包使用者，从打开配置台到出包、多项目与附加来源。
+
 | 文档 | 内容 |
 | --- | --- |
-| [01 制作安装包](/projects/innokit/guide/01-build-installer.html) | 直接出包、版本与 GUID 操作、多项目、附加来源、便携版 |
+| [01 制作安装包](/projects/innokit/guide/01-build-installer.html) | 配置台界面、版本/GUID、多项目、附加来源、打包按钮、后台进度与产物验证 |
 
 ### 参考手册
 
+面向需要精确查字段的用户，给 build.json 全字段、编译器探测顺序与产物命名。
+
 | 文档 | 内容 |
 | --- | --- |
-| [01 配置项](/projects/innokit/reference/01-configuration.html) | build.json 全字段、编译器探测、产物目录、环境变量 |
+| [01 配置项](/projects/innokit/reference/01-configuration.html) | build.json 顶层/app/switches/extraSources/compilerPath 全字段、产物目录、环境变量 |
 
 ### 部署运维
 
+覆盖重新构建配置台、发布目录布局与安装包排障。
+
 | 文档 | 内容 |
 | --- | --- |
-| [01 构建与发布](/projects/innokit/deploy/01-build-and-release.html) | 重新构建配置台、发布布局、安装包排障 |
+| [01 构建与发布](/projects/innokit/deploy/01-build-and-release.html) | 构建配置台命令、release 目录结构、产物命名、/LOG 排障 |
 
 ### 开发维护
 
+面向维护者，讲配置台分层、打包流程、临时脚本机制与故障排查。
+
 | 文档 | 内容 |
 | --- | --- |
-| [01 架构与组件](/projects/innokit/dev/01-architecture.html) | 配置台分层、打包流程、产物生成 |
-| [02 故障排查](/projects/innokit/dev/02-troubleshooting.html) | 版本同步、附加来源限制、打包失败 |
+| [01 架构与组件](/projects/innokit/dev/01-architecture.html) | 配置台分层、五阶段打包流程、临时脚本、目录职责 |
+| [02 故障排查](/projects/innokit/dev/02-troubleshooting.html) | 版本同步、附加来源、打包失败与安装排障 |
 
 ## 推荐阅读路径
 
-- **出包用户**：直接读 [01 制作安装包](/projects/innokit/guide/01-build-installer.html)。
-- **改配置**：读 [配置项](/projects/innokit/reference/01-configuration.html)。
-- **改源码**：读 [架构与组件](/projects/innokit/dev/01-architecture.html) → [构建与发布](/projects/innokit/deploy/01-build-and-release.html)。
+- **第一次打包**：[制作安装包](/projects/innokit/guide/01-build-installer.html) → [配置项](/projects/innokit/reference/01-configuration.html)。
+- **配置多项目 / 附加文件**：[制作安装包·多项目与附加来源](/projects/innokit/guide/01-build-installer.html) → [配置项·extraSources](/projects/innokit/reference/01-configuration.html)。
+- **改了配置台源码**：[构建与发布](/projects/innokit/deploy/01-build-and-release.html) → [架构与组件](/projects/innokit/dev/01-architecture.html)。
+- **打包失败 / 装包异常**：[故障排查](/projects/innokit/dev/02-troubleshooting.html)。
+
+## 文档约定
+
+- 示例路径默认相对仓库根目录；涉及 `build.json` 时用 `release/inno/build.json` 全路径。
+- 事实口径：版本取 `package.json` 与 `build.json`，配置字段取 README 第 3 节，目录结构取 README 第 6 节。
+- 站内链接写真实 `.html` 路径（本站 `cleanUrls: false`）。
+
+## 注意事项
+
+<div class="faq">
+  <div class="faq-item">
+    <h4>文档与源码不一致时以哪个为准？</h4>
+    <p>以仓库 README 与实际 <code>release/inno/build.json</code> 为准；配置字段、默认值与流程以 README 第 3–5 节为真源。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么强调 .html 链接？</h4>
+    <p>本站 VitePress 关闭了 cleanUrls，站内链接必须写成 <code>/projects/innokit/…</code> 形式。</p>
+  </div>
+</div>

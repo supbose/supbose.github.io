@@ -43,6 +43,30 @@ icon: /icons/qsm.svg
 - 单源失败不影响其他源。
 - 前端在 Tauri 下的 SSE 解析注意见[架构与请求链路](/projects/qsm/dev/01-architecture.html)。
 
+### 典型响应样例
+
+`/api/health`（健康检查，壳启动闸门与状态点都靠它）：
+
+```json
+{"ok": true, "api_version": 2, "version": "1.1.6", "musicdl_version": "...", "sources_count": 12}
+```
+
+`/api/search`（SSE，逐批推送，`-N` 关缓冲）：
+
+```
+data: {"type":"result","source":"MiguMusicClient","songs":[...]}
+data: {"type":"result","source":"NeteaseMusicClient","songs":[...]}
+data: [DONE]
+```
+
+`/api/sources`（源列表，含国内 / 海外分区与自定义源）：
+
+```json
+{"domestic": [...], "overseas": [...], "recommended": [...], "custom": [...]}
+```
+
+参数校验失败走普通 JSON `400`（`{"ok": false, "error": "..."}`）；流内错误走 `{"type":"error"}` 事件。各接口字段的权威定义以 `routes/` 蓝图为准。
+
 ### 通用约定
 
 - 请求体为 JSON（`Content-Type: application/json`）。

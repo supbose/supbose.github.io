@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '播放与日常使用'
-tagline: '主播放器操作、播放列表、快捷键、历史收藏与续播'
+tagline: '主播放器操作、播放列表、快捷键、历史收藏与续播，含验证与排障'
 parent: '/projects/qsplayer/'
 icon: /icons/qsplayer.svg
 stack: 'Rust + egui + libmpv'
@@ -12,25 +12,51 @@ stack: 'Rust + egui + libmpv'
 
 ## 介绍
 
-qsPlayer 主播放器（`src/main.rs`）负责本地音视频播放：无边框自绘窗口，打开文件 / 命令行传参 / 窗口拖放三种入口。解码、音画同步、seek 与硬件解码全部交给 libmpv，画面经 mpv render API 直出 GPU 纹理。
+qsPlayer 主播放器（`src/main.rs`）负责本地音视频播放：无边框自绘窗口，支持打开文件对话框、命令行传参、窗口拖放三种入口。解码、音画同步、seek 与硬件解码全部交给 libmpv，画面经 mpv render API 直出 GPU 纹理，无 CPU 拷贝。本篇讲日常怎么用它、有哪些快捷键、历史收藏与工具箱入口。工具集协作与全参数见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
 
 ## 核心特性
 
-- 无边框自绘窗口，标题栏、空状态、控制条全部自绘
-- 播放列表四种循环模式：顺序 → 列表循环 → 单曲循环 → 随机；进度拖动、音量、倍速、全屏
-- 底部状态栏显示时长、分辨率、编码器、丢帧；音频文件用 symphonia 探测元数据并绘制频谱
-- 播放历史与收藏落 SQLite（`%APPDATA%\qsPlayer\qsplayer.db`），历史支持「续播」
-- 工具箱菜单三项：剪裁 → qsCut、转码 → qsTranscode、加密 → qsVaultList
-- 文件关联注册：双击关联文件时若窗口已开，经播放器专用收件箱投递
+- **无边框自绘窗口**：标题栏、空状态、控制条全部自绘（`src/kit/` 模板 + `src/ui.rs`）。
+- **播放列表四模式**：顺序 → 列表循环 → 单曲循环 → 随机；进度拖动、音量、倍速、全屏。
+- **底部状态栏**：时长 / 分辨率 / 编码器 / 丢帧；音频文件用 symphonia 探测元数据并绘制频谱。
+- **历史与收藏**：落 SQLite（`%APPDATA%\qsPlayer\qsplayer.db`），历史支持「续播」。
+- **工具箱三入口**：剪裁 → qsCut、转码 → qsTranscode、加密 → qsVaultList。
+- **文件关联**：双击关联文件时若窗口已开，经播放器专用收件箱投递。
+- **画质保真**：mpv render API 只支持 OpenGL，禁用 wgpu、只用 glow，硬解零拷贝直送 UI。
+
+## 使用场景
+
+- **直接播放本地文件**：双击打开对话框、命令行传路径、或把文件拖进窗口。
+- **连续追剧**：播放列表导入整个目录，开列表循环，关闭窗口后续播从历史恢复。
+- **边看边转码 / 裁剪**：控制条「转码」按钮把当前播放文件带进 qsTranscode；工具箱「剪裁」拉起 qsCut。
+- **播放加密视频**：工具箱「加密」入口打开 qsVaultList，`.qsv` 容器明文不落盘。
 
 ## 快速上手
 
+### 前置条件
+
+| 项 | 说明 |
+| --- | --- |
+| 系统 | Windows 10+ x64 |
+| 运行时 | 分发包内 `bin/` 需有 `libmpv-2.dll`、`vulkan-1.dll`、`d3dcompiler_47.dll`；`fonts/` 缺失会自动回退系统字体 |
+| 字体 | 内置 HarmonyOS Sans SC 三字重（Regular / Medium / Bold），缺失逐字重回退客户端系统字体 |
+
+### 打开媒体
+
 ```bash
-qsPlayer.exe "D:\Media\影片.mkv"            # 命令行直接打开；也可拖放文件到窗口
-qsPlayer.exe --uitpl                        # UI 模版演示页（列表态）；--uitpl-empty 为空状态
+qsPlayer.exe "D:\Media\影片.mkv"     # 命令行直接打开；也可拖放文件到窗口
+qsPlayer.exe --uitpl                 # UI 模版演示页（列表态）
+qsPlayer.exe --uitpl-empty           # UI 模版演示页（空状态 / 拖拽区）
 ```
 
-## 快捷键
+### 日常操作
+
+1. 打开媒体后底部状态栏显示时长 / 分辨率 / 编码器；空格播放 / 暂停。
+2. 拖动进度条跳转；方向键快退快进 5 秒；上下键调音量、M 静音。
+3. 需要转码时点控制条「转码」，当前播放文件自动进 qsTranscode 列表（见[转码、裁剪与加密](/projects/qsplayer/guide/02-transcode-cut-vault.html)）。
+4. 关闭窗口后历史落 SQLite；再次打开同一文件可从历史「续播」。
+
+### 快捷键
 
 <div class="kbd-table-wrap">
 
@@ -47,10 +73,31 @@ qsPlayer.exe --uitpl                        # UI 模版演示页（列表态）�
 
 </div>
 
-更多参数见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
+快捷键由 `src/main.rs` 的 `handle_keys()` 自绘处理，窗口获得焦点时生效；模态弹窗开启时媒体快捷键不穿透（仅 `Esc` 关闭最上层弹窗）。
+
+### 验证
+
+| 检查点 | 方法 | 期望 |
+| --- | --- | --- |
+| 画面正常 | 播放一段 H.264 视频 | 有画面，状态栏显示 `cuda[nv12]` 等硬解信息、无丢帧 |
+| 声音正常 | 播放 AAC 音频 | AO 显示 wasapi、48kHz stereo |
+| 续播生效 | 播放中途关窗后重开同文件 | 从上次位置继续 |
+| 工具箱联动 | 播放中点「转码」 | qsTranscode 启动且列表含当前文件 |
+
+## 配置
+
+跨应用共享设置、SQLite 库位置与诊断环境变量见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
 
 ## 注意事项
 
 ::: tip 画质保真
-mpv 的 render API 只支持 OpenGL，本项目禁用 wgpu、只用 glow，硬件解码零拷贝直接送进 UI。
+mpv 的 render API 只支持 OpenGL，本项目禁用 wgpu、只用 glow，硬件解码零拷贝直接送进 UI。若同时启用 wgpu，画面要绕系统内存一圈，硬解零拷贝优势全部作废。
 :::
+
+| 现象 | 先检查 | 说明 |
+| --- | --- | --- |
+| 程序双击无窗口直接退出 | `bin/vulkan-1.dll` 是否存在 | 缺它时延迟加载 libmpv 抛 `0xC06D007E`，无窗口无弹窗、stderr 为空 |
+| 中文显示豆腐块 | `fonts/` 目录字体、是否为 woff2 | egui 0.37 只认 ttf/otf/ttc，woff2 被静默忽略；用 `woff2_to_ttf.py` 转换 |
+| 播放失败但能启动 | 系统 UCRT | libmpv 依赖系统 UCRT，精简系统需先补 Windows Update |
+
+更多参数见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)，故障排查见[故障排查](/projects/qsplayer/dev/03-troubleshooting.html)。

@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '配置项'
-tagline: 'update.json 全表、构建期默认值覆盖与数据目录布局'
+tagline: 'update.json 全表、构建期默认值覆盖、优先级与数据目录布局'
 parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 stack: 'Rust + Wind UI + Tokio'
@@ -12,34 +12,37 @@ stack: 'Rust + Wind UI + Tokio'
 
 ## 介绍
 
-launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工作目录），为 flat JSON，所有字段可省略、缺省回落内置默认。优先级：**命令行参数 > update.json > 内置默认值**。首次运行若不存在会自动生成带 `_说明` 字段的默认模板。完整命令行参数见[命令行与清单契约](/projects/launcher/reference/02-cli-and-manifest.html)。
+launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工作目录），为 flat JSON，所有字段可省略、缺省回落内置默认。优先级：**命令行参数 > update.json > 内置默认值**。首次运行若不存在会自动生成带 `_说明` 字段的默认模板；exe 目录不可写时模板落到当前工作目录（「设置」按钮会打开真实存在的那份，而不是不可写的首选位置）。完整命令行参数见[命令行与清单契约](/projects/launcher/reference/02-cli-and-manifest.html)。
 
 ## 核心特性
 
-- 配置文件位置：exe 同目录优先，其次当前工作目录
-- 所有字段可省略，逐项回落内置默认
-- 数组型 `manifest_url` 支持多镜像并发容灾
+- 配置文件位置：exe 同目录优先，其次当前工作目录；生成路径由 `GENERATED_CONFIG_PATH` 记录供界面打开。
+- 所有字段可省略，逐项回落内置默认（见 `src-core/src/defaults.rs`）。
+- 数组型 `manifest_url` 支持单地址字符串或多地址数组（按序 + 并发故障转移）。
+- 取值有归一化规则：`retry_times` 0 按 1、上限 10；并发 1~8；解压上限有范围与相互约束。
 
 ## 配置项一览
 
-| 配置项 | 默认值 | 说明 |
-| --- | --- | --- |
-| `app_name` | `qsm` | 应用名，决定下载 / 安装 / 日志目录（`%APPDATA%\<app_name>`） |
-| `manifest_url` | 内置两个地址 | 更新清单地址，单个字符串或数组；并发请求取最先成功者 |
-| `name` | 「启动器」 | 窗口标题栏显示名，留空用编译期烘焙标题 |
-| `launch` | 自动定位 | 更新完成后拉起的目标程序 |
-| `current_version` | 自动探测 | 强制指定当前版本（备用，一般从本地 app.json 读） |
-| `fail_open` | `false` | 检查失败时是否静默拉起本地已装程序（仅本地安装有效时生效） |
-| `homepage` | 内置默认 | 全部地址失败后「前往官网」按钮的链接 |
-| `retry_times` | `3` | 同一环节自动重试次数（含首次），0 按 1 处理，上限 10 |
-| `parts_concurrency` | `3` | 分卷并发下载数，允许 1~8 |
-| `require_sha256` | `true` | 是否强制要求清单提供校验值 |
-| `required_libs_enabled` | `true` | 必要库补齐总开关，关闭后清单下发也不检测不安装 |
-| `launcher_template` | 自动判定 | 界面模板 F / H，非法值回落 F |
-| `max_extract_total_mb` | `8192` | 解压产物总量上限（防 zip bomb），允许 64~1048576 |
-| `max_extract_entry_mb` | `512` | 单文件解压上限，允许 1~65536，不超总量 |
-| `max_versions` | `2` | 保留的版本目录数（含当前版本，旧目录即回滚资产） |
-| `services` | 不处理 | 更新前需停止并卸载的 Windows 服务名列表 |
+| 配置项 | 默认值 | 允许范围 / 归一化 | 说明 |
+| --- | --- | --- | --- |
+| `app_name` | `qsm` | 字符串 | 应用名，决定下载 / 安装 / 日志目录（`%APPDATA%\<app_name>`） |
+| `manifest_url` | 内置两个地址 | 字符串或数组 | 更新清单地址；并发请求取最先成功者 |
+| `name` | 「启动器」 | 去空白；空串视为未配置 | 窗口标题栏显示名，留空用编译期烘焙标题 |
+| `launch` | 自动定位 | 字符串 | 更新完成后拉起的目标程序，相对路径按安装目录解析 |
+| `current_version` | 自动探测 | 字符串 | 强制指定当前版本（备用，一般从本地 app.json 读） |
+| `fail_open` | `false` | bool | 检查失败时是否静默拉起本地已装程序（仅本地安装有效时生效） |
+| `homepage` | 内置默认 | URL | 全部地址失败后「前往官网」按钮的链接 |
+| `retry_times` | `3` | 0→1，上限 10 | 同一环节自动重试次数（含首次） |
+| `parts_concurrency` | `3` | 1~8 | 分卷并发下载数；CDN 单连接限速时调大，服务端限连接时调小 |
+| `require_sha256` | `true` | bool | 是否强制要求清单提供校验值；显式 false 才放行缺校验包 |
+| `required_libs_enabled` | `true` | bool | 必要库补齐总开关，关闭后清单下发也不检测不安装、不弹界面 |
+| `launcher_template` | 自动判定 | F / H（大小写不敏感） | 界面模板；非法值回落 F。缺省时无参直启 F、带参调用 H |
+| `max_extract_total_mb` | `8192` | 64~1048576 | 解压产物总量上限（防 zip bomb），超范围回落默认 |
+| `max_extract_entry_mb` | `512` | 1~65536 | 单文件解压上限，不得超过总量上限 |
+| `max_versions` | `2` | usize，0 用默认 | 保留的版本目录数（含当前版本，旧目录即回滚资产） |
+| `services` | 不处理 | 字符串数组 | 更新前需停止并卸载的 Windows 服务名列表；卸载后不恢复不重启 |
+
+完整示例：
 
 ```json
 {
@@ -60,11 +63,34 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 }
 ```
 
-## 构建期默认值覆盖
+## 配置
 
-`src-core/build.rs` 读取 `QSLTD_*` 环境变量（`QSLTD_APP_NAME` / `QSLTD_NAME` / `QSLTD_MANIFEST_URLS` / `QSLTD_HOMEPAGE` / `QSLTD_LAUNCHER_TEMPLATE` / `QSLTD_RETRY_TIMES` / `QSLTD_MAX_VERSIONS` / `QSLTD_SERVICES`）把产品线参数烘焙进 exe；未传的项回落代码内置默认。推荐经 `python scripts/build.py --target launcher --app-name <名称> …` 传入。
+### 构建期默认值覆盖
 
-## 数据目录
+`src-core/build.rs` 在编译期读取 `QSLTD_*` 环境变量把产品线参数**烘焙进 exe**，未传的项回落代码内置默认：
+
+| 环境变量 | 对应配置 |
+| --- | --- |
+| `QSLTD_APP_NAME` | `app_name` |
+| `QSLTD_NAME` | `name`（标题） |
+| `QSLTD_MANIFEST_URLS` | `manifest_url` |
+| `QSLTD_HOMEPAGE` | `homepage` |
+| `QSLTD_LAUNCHER_TEMPLATE` | `launcher_template` |
+| `QSLTD_RETRY_TIMES` | `retry_times` |
+| `QSLTD_MAX_VERSIONS` | `max_versions` |
+| `QSLTD_SERVICES` | `services` |
+
+推荐经统一脚本传入，避免手工拼环境变量：
+
+```powershell
+python scripts/build.py --target launcher --app-name qsm `
+  --manifest-url https://qsw.us.ci/update/qsm/version.json `
+  --template F --retry-times 5 --max-versions 3 --service QsmServer
+```
+
+优先级链完整形态：**命令行参数 > update.json > 编译期烘焙默认 > 代码内置默认**。
+
+### 数据目录
 
 运行数据集中在平台配置目录（Windows 为 `%APPDATA%\<app_name>`，不可用时依次退到 `%LOCALAPPDATA%`、`%PROGRAMDATA%\QsLtdService`、当前目录）：
 
@@ -80,3 +106,9 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 ::: warning 放行开关
 `fail_open` 与 `require_sha256` 决定断网行为与校验强度；二者只在可信内网环境放行，公网环境保持默认。
 :::
+
+| 现象 | 先检查 | 说明 |
+| --- | --- | --- |
+| 改了 update.json 没生效 | 是否在 exe 同目录、优先级是否被命令行覆盖 | 命令行 > update.json > 烘焙默认；用日志确认读取的配置路径 |
+| 配置文件找不到 /「设置」打开空文件 | exe 目录是否可写 | 不可写时模板落到 cwd，界面打开的是 `GENERATED_CONFIG_PATH` 记录的那份 |
+| 解压报超限 | 两个上限的取值范围与相互约束 | 单文件上限不得超过总量；超范围值回落默认，检查 `max_extract_*` |

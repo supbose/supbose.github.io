@@ -34,9 +34,18 @@ icon: /icons/qsm.svg
 
 ## 快速上手
 
+### 前置条件
+
+| 形态 | 要求 | 说明 |
+| --- | --- | --- |
+| 桌面安装包（推荐） | Windows 10/11 x64 + WebView2 Runtime | 安装包可带 WebView2 检测 / 打包（`EnableWebView2Check`） |
+| 源码起桌面端 | Node.js（含 npm）、Rust ≥ 1.77.2、Tauri 2 CLI | `cargo install tauri-cli`；`npm run dev:tauri` 前先退出生产版 |
+| 源码起后端 | Python 3.14 | 用 Windows py launcher 锁版本（`py -3.14`） |
+| 端口 | `127.0.0.1:52341` 空闲 | 被占用时统一用 `BACKEND_PORT` 覆盖，别单独改三处常量 |
+
 ### 环境要求
 
-桌面端：Windows 10/11 x64 + WebView2 Runtime（安装包可带检测/打包，开关 `EnableWebView2Check`）。源码构建另需 Node.js（含 npm）、Rust 工具链 ≥ 1.77.2、Tauri 2 CLI（`cargo install tauri-cli`）。后端源码运行需 Python 3.14。
+桌面端：Windows 10/11 x64 + WebView2 Runtime。源码构建另需 Node.js（含 npm）、Rust 工具链 ≥ 1.77.2、Tauri 2 CLI。后端源码运行需 Python 3.14。
 
 ### 安装（桌面端仓库）
 
@@ -70,6 +79,13 @@ curl http://127.0.0.1:52341/api/health
 ```
 
 桌面端验证：状态点变绿 → 搜索页输入歌名能出结果 → 点行内播放能试听。
+
+| 检查点 | 方法 | 期望 |
+| --- | --- | --- |
+| 后端就绪 | `curl http://127.0.0.1:52341/api/health` | `ok=true`、`api_version=2`、`sources_count` > 0 |
+| 端口绑定 | `netstat -ano \| findstr :52341` | 监听在 `127.0.0.1` 回环，非对外 |
+| 壳连接 | 看主界面左下角状态点 | 绿点=已连接；红点查[故障排查](/projects/qsm/dev/03-troubleshooting.html) |
+| 数据落点 | 查看 `%ProgramData%\qsm\` | 生成 `config.json`、`history.db`、`cache\`、`logs\` |
 
 ## 配置
 

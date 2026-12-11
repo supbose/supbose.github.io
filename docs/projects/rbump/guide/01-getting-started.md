@@ -2,56 +2,189 @@
 layout: DocLayout
 sidebar: false
 title: '快速上手'
-tagline: '单包零配置、Rust 模式、Monorepo、交互式与 CI 用法'
+tagline: '从环境准备到单包/Rust/Monorepo 三种发版，含 dry-run 与九种升级类型'
 parent: '/projects/rbump/'
 icon: /icons/rbump.svg
-stack: 'Rust'
+stack: 'Rust 1.75+ / 系统 git'
 ---
 
 [← 返回 rbump](/projects/rbump/)
 
 ## 介绍
 
-rbump 用于在发布新版本时快速提升版本号、自动提交 Git、打 Tag、推送并生成 CHANGELOG。零 Node.js 依赖，配置只支持 TOML / YAML，可同时处理 Node 与 Rust 项目。
+本篇按真实发版顺序走一遍 rbump：先确认环境，再针对单包 Node、单包 Rust、Monorepo、路径模式分别给出可复制命令，最后讲 dry-run 预览与九种升级类型。所有命令默认在**目标项目根目录**执行，且该项目已是 git 仓库。全参数与配置字段见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)，新环境从零装工具链见[安装与验证](/projects/rbump/deploy/01-install-and-verify.html)。
 
 ## 核心特性
 
-- 九种升级类型（major / minor / patch / next / pre-* / as-is / conventional）
-- 三种运行模式：配置模式、Rust 模式（`-r`）、路径模式
-- Git 集成：经系统 git CLI 自动 commit、打 tag、推送
-- Dry-run 预览完整渲染将执行的操作，只读不落盘
+- **零配置单包**：根目录只有 `package.json` 时直接 `rbump patch`，自动 commit + tag + CHANGELOG。
+- **双生态**：Node 用 `package.json`（serde_json 2 空格写回），Rust 加 `-r` 用 `Cargo.toml`（toml_edit 保注释与格式）。
+- **Monorepo**：配置 `packagePaths` 后按包名更新、`all` 批量或逐包交互。
+- **dry-run**：完整预览旧版本、新版本、tag、CHANGELOG 与 commit/push/publish 开关，不落盘。
+- **安全**：路径越界校验、发布命令白名单、脏工作区确认。
+
+## 使用场景
+
+- **本地单包发版**：`rbump patch` / `minor` / `major`，默认自动提交与打 tag。
+- **Rust crate 发版**：`rbump -r patch`，tag 走 `<包名>@<版本>` 而非 `v` 前缀。
+- **Monorepo 批量**：`rbump all minor` 按声明顺序升所有包，或 `rbump all` 逐包交互选类型。
+- **临时指定目录**：`rbump ./packages/x patch`，不写配置也能发子包。
+- **CI 预览**：`rbump all minor --dry-run` 先看会做什么，再决定是否落地。
 
 ## 快速上手
 
+### 前置条件
+
+| 项 | 要求 | 说明 |
+| --- | --- | --- |
+| 操作系统 | Linux / macOS / Windows 10+ | 产物是单一原生二进制，跨平台一致 |
+| 系统 git | ≥ 2.x 且在 PATH | commit / tag / 取 commit 历史都调系统 git CLI |
+| 目标项目 | 已初始化的 git 仓库 | 先 `git init` 或 clone，否则 Git 集成步骤无法工作 |
+| Rust 工具链 | 仅编译时需 ≥ 1.75 | 运行 rbump 不需要 Rust；Windows 编译需 MSVC 链接器 |
+| Node.js | 不需要 | 这是相对原 TS 版的核心优势 |
+
+### 1. 安装 rbump
+
 ```bash
-# 安装（需要 Rust 工具链与系统 git）
-cargo install --path .          # 装入 PATH
-cargo build --release           # 或取产物 target/release/rbump(.exe)
+# 从源码构建并安装到 PATH（在 rbump 仓库根目录）
+cargo build --release
+cargo install --path .
+rbump --version      # 应输出 rbump 0.1.2
+```
 
-# 单包零配置（默认操作当前目录 package.json）
-rbump patch                     # 1.2.3 → 1.2.4
-rbump minor / major             # 升小版本 / 大版本
-rbump                           # 交互式选择版本类型
-rbump --custom 1.5.0            # 指定自定义版本号
+详细的分平台工具链安装见[安装与验证](/projects/rbump/deploy/01-install-and-verify.html)。
 
-# Rust 项目 / 路径模式
-rbump -r patch                  # 当前目录 Cargo.toml 升补丁版
-rbump ./backend -r -d           # 对指定目录的 Rust 项目 dry-run
-rbump ./packages/my-pkg patch   # 路径模式：升级指定目录的 package.json
+### 2. 单包 Node 项目（零配置）
 
-# Monorepo（根目录放 .rbump.config.toml）
-rbump cli patch                 # 更新指定包
-rbump all minor                 # 批量更新所有包
-rbump all                       # 逐包交互式选择
-rbump --show-config             # 查看合并后的最终配置
+项目根目录只有 `package.json`、无需任何配置文件时：
+
+```bash
+rbump patch          # 1.2.3 -> 1.2.4，自动 commit + tag v1.2.4 + 更新 CHANGELOG
+rbump minor          # 1.2.3 -> 1.3.0
+rbump major          # 1.2.3 -> 2.0.0
+rbump patch --no-push # 只本地提交打 tag，不推远端（避免误推）
+```
+
+零配置默认操作当前目录的 `package.json`，tag 前缀默认 `v`。
+
+### 3. 单包 Rust 项目
+
+含 `Cargo.toml` 的目录要加 `-r`（或 `--rust`）显式声明 Rust 模式；rbump 用 `toml_edit` 保格式写回，注释、空行、排版都保留：
+
+```bash
+rbump -r patch       # Cargo.toml 0.4.1 -> 0.4.2，tag 为 <包名>@0.4.2
+rbump --rust minor
+```
+
+Rust 模式的 tag 不使用 `tagPrefix`，而是 `<package-name>@<version>`（如 `my-crate@0.4.2`），契合 crates.io 惯例。
+
+### 4. Monorepo（配置驱动）
+
+根目录先写 `.rbump.config.toml`：
+
+```toml
+[packagePaths]
+default = "package.json"
+cli = "packages/cli/package.json"
+core = "packages/core/package.json"
+
+[git]
+tagPrefix = "v"
+push = true
+changelog = true
+
+[publish]
+command = "pnpm publish --access public --no-git-checks"
+```
+
+然后：
+
+```bash
+rbump cli patch      # 只更新 cli 这个包
+rbump all minor      # 批量把所有包升 minor，按声明顺序
+rbump all            # 逐包交互式选择各自的升级类型
+rbump --show-config  # 查看当前合并后的配置，确认加载正确
+```
+
+### 5. 路径模式
+
+不想写配置、临时更新某个子项目时：
+
+```bash
+rbump ./packages/my-pkg patch     # 更新该目录的 package.json
+rbump ./backend -r minor          # 更新该目录的 Cargo.toml
+```
+
+### 6. 交互模式
+
+不传类型参数时，rbump 以交互菜单选择升级类型（仅 TTY 环境；CI / 脚本等非交互环境须显式传类型）：
+
+```bash
+rbump       # 交互选 default 包的类型
+rbump all   # 逐包交互
+```
+
+### 7. dry-run 预览（首次 / CI 强烈建议）
+
+```bash
+rbump all minor --dry-run     # 只打印将做什么，不落盘、不提交、不推送
+rbump -r patch -d             # Rust 模式预览
+```
+
+预览会列出每个包的旧版本、新版本、tag 名、是否生成 CHANGELOG，以及 commit / push / publish 开关。注意：dry-run 遇脏工作区仅警告、不阻断（因为是只读操作）。
+
+### 8. 指定精确版本 / 顺带发布
+
+```bash
+rbump --custom 1.5.0            # 写死指定版本（等同 as-is）
+rbump cli patch --publish       # 更新后执行 [publish].command
+rbump -r patch -P               # Rust 模式：更新后 cargo publish
+```
+
+### 九种升级类型
+
+预发布标识符统一为 `beta`（如 `1.3.0-beta.0`）。下表以当前 `1.2.3` 为例：
+
+| 类型 | 规则 | 结果 |
+| --- | --- | --- |
+| `major` | 主版本 +1，低位清零，去预发布 | `2.0.0` |
+| `minor` | 次版本 +1，patch 清零，去预发布 | `1.3.0` |
+| `patch` | patch +1，去预发布 | `1.2.4` |
+| `next` | 等同 patch 递增 | `1.2.4` |
+| `pre-patch` | 已是预发布则预发布号 +1；否则 patch +1 加 `-beta.0` | `1.2.4-beta.0`；`1.2.3-beta.0` → `1.2.3-beta.1` |
+| `pre-minor` | 预发布且 minor 未变则 +1；否则 minor +1 加 `-beta.0` | `1.3.0-beta.0`；`1.3.0-beta.0` → `1.3.0-beta.1` |
+| `pre-major` | 预发布且 major 未变则 +1；否则 major +1 加 `-beta.0` | `2.0.0-beta.0` |
+| `as-is` | 保持当前版本（配合 `--custom` 写死） | 不变 / `--custom 2.0.0` |
+| `conventional` | 按 patch 递增，并解析 conventional commits 生成分组 CHANGELOG | `1.2.4`（顺带产出 CHANGELOG） |
+
+版本号解析较宽松：允许前导 `v`（`v1.2.3`）、允许缺省 patch 位（`1.2` 视为 `1.2.0`）。
+
+### 验证
+
+```bash
+rbump patch --dry-run   # 确认预览：旧/新版本、tag、CHANGELOG、开关都符合预期
+git log -1              # 正式发版后核对 commit 信息模板是否正确
+git tag --list          # 核对 tag 名（v1.2.4 或 my-crate@0.4.2）
+head -30 CHANGELOG.md   # 核对 CHANGELOG 分组与 commit 链接
 ```
 
 ## 配置
 
-配置文件按优先级查找：环境变量 `RBUMP_CONFIG` → 项目根目录 `.rbump.config.toml` / `.yaml` / `.yml` → 内置默认。详见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)。
+rbump 只读取 `.rbump.config.toml` / `.rbump.config.yaml` / `.rbump.config.yml`（按顺序取第一个），也可用环境变量 `RBUMP_CONFIG` 显式指定；都找不到时用默认配置（仅操作 `package.json` 的 default 包）。完整字段与默认值见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)。
+
+| 项 | 默认 | 说明 |
+| --- | --- | --- |
+| 配置文件 | 无 → 内置默认 | 仅 TOML / YAML，字段 camelCase |
+| 升级类型 | `patch`（可通过 `[defaults].releaseType` 改） | 不传类型时的默认值 |
+| tag 前缀 | `v`（Rust 模式改为 `<包名>@`） | 可用 `--tag-prefix` 覆盖 |
+| git 行为 | autoCommit / push / tag / changelog 均 true | 用 `--no-push` 等逐项关闭 |
 
 ## 注意事项
 
-::: warning 非交互环境
-stdin 非 TTY 时：未显式传版本类型会直接报错（不会挂起等输入）；存在未提交更改时默认中止，需显式加 `-u`。
-:::
+| 现象 | 先检查 | 说明 |
+| --- | --- | --- |
+| 提示未提交更改并中止 | 工作区是否脏、是否需 `-u` | 默认要求干净；先提交，或加 `-u/--allow-uncommitted`（确认安全时） |
+| 配置没生效 | 文件名、当前目录、`--show-config` | 名字须严格 `.rbump.config.*`，且在项目根目录运行；用 `--show-config` 核对 |
+| 找不到 package.json / Cargo.toml | Rust 项目是否加了 `-r`、路径是否正确 | Rust 模式忘加 `-r` 或路径模式指错目录 |
+| 交互菜单没出现 | 是否非 TTY 环境 | CI / 脚本须显式传类型，交互仅 TTY 可用 |
+
+更多症状见[故障排查](/projects/rbump/dev/02-troubleshooting.html)。

@@ -74,3 +74,18 @@ powershell -command "Get-Content '%LOCALAPPDATA%\qsm\logs\qsm-YYYYMMDD.log' -Tai
 - **远端 API 时壳不探活**：`https://` 远端直接放行主界面，连不通要看前端 fetch 报错而非壳日志。
 - **安全相关异常**（端口被外部访问、疑似滥用）见[安全与限制](/projects/qsm/reference/04-security-and-limits.html)。
 - 后端接口等价守护失败时跑 `pnpm verify:modular`，见[构建与测试](/projects/qsm/dev/02-build-and-test.html)。
+
+<div class="faq">
+  <div class="faq-item">
+    <h4>后端崩溃后壳为什么不自愈重启？</h4>
+    <p>设计如此：壳只监控状态点、不 kill 也不重启后端。后端中途崩溃需用户在设置页手动重启，避免自动重启掩盖反复崩溃的根因。</p>
+  </div>
+  <div class="faq-item">
+    <h4>远端 API 模式下为什么壳日志没有连接信息？</h4>
+    <p>设置页填了 <code>https://</code> 远端地址后壳跳过本机探活与自启动、直接放行主界面；此时连不通要看前端 fetch 报错（浏览器 / WebView 控制台），而非壳日志。</p>
+  </div>
+  <div class="faq-item">
+    <h4>改了端口常量为什么没生效？</h4>
+    <p>端口三处默认值（<code>config.rs</code> / <code>config.js</code> / <code>conn.py</code>）都是 52341，临时改请统一用 <code>BACKEND_PORT</code> 环境变量覆盖，不要单独改某个常量——漏改一处就会出现「代理转到 52341 但客户端连 52342」的难查问题。</p>
+  </div>
+</div>
