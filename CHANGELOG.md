@@ -51,6 +51,13 @@
 
 
 
+
+## [1.0.19-beta.1] - 2026-12-11
+### 📝 文档更新
+
+- [968d43a](/-/commit/968d43ad6052411422ca13733281d9e401bc5255) 文档(.workbuddy): 重构项目文档生成机制，支持多目录分组与自动导航 (.cnb.yml, .workbuddy/memory/2026-12-11.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/deps.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/assets/overview.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/readme.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/topic.md.tpl, .workbuddy/skills/homepage-doc-writer/references/category-map.md, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, docs/.vitepress/config.mjs, docs/projects/navpanel/deploy/01-docker.md, docs/projects/navpanel/deps.md, theme/components/DocToc.vue, theme/components/DocTree.vue, theme/data/projects.js, 文档写作约定.md)
+- [9111ea6](/-/commit/9111ea60b6e012c60c64a375ad918ba62492bbcf) 文档(_archive): 添加 NavPanel 项目的相关文档文件 (_archive/navpanel-1/backend.md, _archive/navpanel-1/deps.md, _archive/navpanel-1/frontend.md, _archive/navpanel-1/index.md)
+
 ## [1.0.19-beta.0] - 2026-12-11
 ### 📝 文档更新
 
