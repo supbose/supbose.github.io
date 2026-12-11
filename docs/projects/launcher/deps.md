@@ -7,7 +7,7 @@ parent: '/projects/launcher/'
 icon: /icons/launcher.svg
 ---
 
-本页汇总 [launcherclient 客户端](/projects/launcher/client.html) 与 [pkgtool 打包工具](/projects/launcher/pkgtool.html) 两个构建单元的第三方依赖清单。口径说明：版本逐字取自各自 Cargo.lock（客户端为 workspace 根 Cargo.lock，pkgtool 为 src-pkgtool/Cargo.lock）；协议为 SPDX 标识，双许可写 `MIT OR Apache-2.0`；windui / qsltd-updater-core 等本地路径依赖单独标注。
+本页汇总 [启动器客户端](/projects/launcher/dev/01-architecture.html) 与 [pkgtool 打包工具](/projects/launcher/guide/02-pkgtool.html) 两个构建单元的第三方依赖清单。口径说明：版本逐字取自各自 Cargo.lock（客户端为 workspace 根 Cargo.lock，pkgtool 为 src-pkgtool/Cargo.lock）；协议为 SPDX 标识，双许可写 `MIT OR Apache-2.0`；windui / qsltd-updater-core 等本地路径依赖单独标注。
 
 ## 启动器客户端（src-core + src-windui）
 
