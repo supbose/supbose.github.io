@@ -52,6 +52,17 @@
 
 
 
+
+## [1.0.19-beta.2] - 2026-12-11
+### 📝 文档更新
+
+- [4a97474](/-/commit/4a974747de074433d998ddecf134b2d3cb242de8) 文档(qsm): 重构 qsm 文档为四类结构并生成完整文档集 (.workbuddy/memory/2026-12-11.md, docs/projects/qsm/README.md, docs/projects/qsm/deploy/01-desktop-install.md, docs/projects/qsm/deploy/02-backend-deploy.md, docs/projects/qsm/deploy/03-upgrade-rollback.md, docs/projects/qsm/deps.md, docs/projects/qsm/dev/01-architecture.md, docs/projects/qsm/dev/02-build-and-test.md, docs/projects/qsm/dev/03-troubleshooting.md, docs/projects/qsm/guide/01-getting-started.md, docs/projects/qsm/guide/02-search-and-download.md, docs/projects/qsm/guide/03-playback-and-transcode.md, docs/projects/qsm/guide/04-settings-and-sources.md, docs/projects/qsm/index.md, docs/projects/qsm/reference/01-api.md, docs/projects/qsm/reference/02-configuration.md, docs/projects/qsm/reference/03-data-model.md, docs/projects/qsm/reference/04-security-and-limits.md, theme/data/projects.js)
+- [23163eb](/-/commit/23163ebd1fbd9657bfe373b8cb80386f6a154ff0) 文档(_archive): 添加 QSM 项目归档文档 (_archive/qsm-docs-legacy/client.md, _archive/qsm-docs-legacy/deps.md, _archive/qsm-docs-legacy/index.md, _archive/qsm-docs-legacy/server.md)
+
+### 🔧 工具变更
+
+- [52ab9ae](/-/commit/52ab9ae05159e28b63c35e0af6e8afffee8aa17e) 工具(skill): 为 homepage-doc-writer 增加文档升级分支 (.workbuddy/memory/2026-12-11.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md)
+
 ## [1.0.19-beta.1] - 2026-12-11
 ### 📝 文档更新
 
