@@ -19,6 +19,50 @@ stack: 'Rust 1.75+ / 系统 git'
 - 排障顺序遵循「环境 → 项目状态 → 配置」：先确认命令能跑，再确认项目干净，最后确认配置加载。
 - `--show-config` 与 `--dry-run` 是最有用的两个诊断入口：前者看配置终值，后者看发版计划。
 
+## 三类问题的收窄顺序
+
+排障遵循「环境 → 项目状态 → 配置」，每类有各自的快速判定：
+
+```
+【环境类】命令跑不起来
+   ├─ rbump: command not found → cargo install --path . 或 ~/.cargo/bin 不在 PATH
+   ├─ linker link.exe not found → 装 VS Build Tools「C++ 桌面开发」或换 stable-gnu
+   └─ 交互菜单没出现 → stdin 非 TTY（CI/脚本）→ 显式传版本类型参数
+
+【项目状态类】命令跑了但中止
+   ├─ "检测到未提交的 Git 更改" → 工作区脏
+   │    ├─ 确认可发布 → -u/--allow-uncommitted
+   │    └─ CI 非 TTY 没 -u → 直接退出码 1（dry-run 只警告）
+   ├─ "Cargo.toml 不存在" → Rust 项目漏了 -r
+   └─ 路径越界安全错误 → packagePaths 含 ../ 越出根目录
+
+【配置类】跑了但结果不对
+   ├─ 配置没生效 → 文件名严格 .rbump.config.toml/.yaml/.yml + 项目根目录运行
+   ├─ YAML/TOML 字段没生效 → 必须 camelCase（autoCommit/tagPrefix/commitMessage/skipChecks）
+   ├─ CHANGELOG 没进提交 → 二进制 < 0.1.1（旧版 git add -u 漏未跟踪文件）
+   └─ tag 名不对 → Rust 模式 <包名>@<版本> / Node 默认 v，--tag-prefix 覆盖
+```
+
+## 两个诊断入口的分工
+
+| 入口 | 看什么 | 是否落盘 |
+| --- | --- | --- |
+| `rbump --show-config` | 合并后的配置**终值**（含环境/默认值覆盖结果） | 否 |
+| `rbump patch --dry-run` | 发版**计划**：旧/新版本、tag、changelog 计划、commit/push/publish 开关 | 否 |
+
+先 `--show-config` 确认配置对不对，再 `--dry-run` 确认计划对不对——两步都只读，是 CI 前的安全预检。dry-run 遇脏工作区只警告不阻断（因为不写入），正式运行则中止。
+
+## 版本类型与 tag 的对应关系
+
+| 场景 | 命令 | 产出 tag |
+| --- | --- | --- |
+| Node patch | `rbump patch` | `v1.2.3` |
+| Rust 单包 | `rbump -r patch` | `<包名>@1.2.3` |
+| 自定义前缀 | `rbump patch --tag-prefix rel-` | `rel-1.2.3` |
+| 预发布 | `rbump pre-patch` | `v1.2.3-beta.1`（按现有预发布递增） |
+
+tag 格式由 VersionProvider 的 `default_tag_format` 决定，`--tag-prefix` 只覆盖前缀部分。
+
 ## 注意事项
 
 ### 排障表

@@ -72,6 +72,60 @@ App::ui(ui, frame)
 
 完整版本与协议见[依赖页](/projects/uikit/deps.html)。
 
+## Tokens 的运行时存储与生效机制
+
+ui-kit 的主题不是编译期常量切换，而是**存在 egui Context 数据里的运行时令牌**——理解这点才明白为什么"改了常量没反应"：
+
+```
+编译期常量（theme.rs 顶部 DEFAULT_*）
+   │  仅作 Tokens::default() 的初始值
+   ▼
+Tokens::get(ctx)  ──从 ctx.data 取（OnceLock<Id> 作 key）
+   │
+   ├─ Tokens::fs(base)   统一取缩放后字号
+   ├─ Tokens::effective_border()  算实际边框色
+   │
+   ▼
+Tokens::store(&self, ctx)  ──写回 ctx.data，即时生效
+   │
+   ▼
+Tokens::apply(&self, ctx)  ──应用视觉参数（style / visuals）
+   │
+   ▼
+kit::install(ctx) = Tokens::get(ctx).apply(ctx)
+```
+
+**结论**：运行时改主题必须 `Tokens::store(ctx)` 写入再 `apply`，只改源码常量只影响初始值。主题模式（`ThemeMode`：Light/Dark/Sepia）与主色预设（Obsidian/DeepOcean/DawnLight/CyberViolet 等）各自 `tokens()` 返回一整套令牌值。
+
+24 节气主题与主色预设是**两套正交的维度**：节气提供季节性配色，主色预设提供品牌色；`from_u8` / `next()` 用于 UI 循环切换，`label()` / `icon()` 给展示层。
+
+## 四层组件模板的依赖方向
+
+`src/kit/` 分四层，依赖只向下，业务侧只做数据映射：
+
+```
+第 4 层：示例数据（demo / 页面模板填充用）
+   │
+第 3 层：页面模板（组合组件成页）
+   │
+第 2 层：基础组件（button / input / toggle / ... 52 个）
+   │
+第 1 层：设计令牌（Tokens / ThemeMode / AccentPreset）
+```
+
+转码窗口（qsPlayer 项目）是"整体套用这套模板、业务一行未动"的验证样本。维护时改第 1 层令牌会影响全部组件，改第 2 层组件只影响引用它的页面——改之前先确认影响面。
+
+## feature 门控与测试豁免
+
+| 规则 | 值 |
+| --- | --- |
+| 默认 feature | `full`（全组件） |
+| 始终编译 | `theme` 与 `kit::install`，任何组合下可用 |
+| 内部依赖 | 声明某组件 feature 时自动补齐其依赖 feature |
+| 集成测试 | `required-features = ["full"]`，非 full 组合下 Cargo 自动跳过 |
+
+所以"关了默认 feature 却找不到模块"不是 bug——该模块被 cfg 门控了，需在 Cargo.toml 声明对应 feature。测试在非 full 组合下"没跑"也是正常的豁免，不是漏测。
+
 ## 注意事项
 
 ::: tip 零 eframe

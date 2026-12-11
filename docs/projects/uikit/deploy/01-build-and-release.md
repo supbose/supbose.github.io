@@ -71,6 +71,27 @@ cargo package --allow-dirty --no-verify    # 查看发布包内容与体积
 | exclude | `fontgen/` | 字体生成工具不进包 |
 | 集成测试 | `required-features=["full"]` | 非 full 组合下自动跳过 |
 
+## feature 组合的构建矩阵
+
+发布前要验证的不只是 `full`，还有按需组合能否编译——因为使用者会关默认 feature：
+
+| 组合 | 命令 | 验证点 |
+| --- | --- | --- |
+| 默认 full | `cargo check` / `cargo test` | 全组件、集成测试全跑 |
+| 仅 theme | `cargo check --no-default-features --features theme` | 主题模块独立可用 |
+| 单组件 | `cargo check --no-default-features --features <component>` | 内部依赖自动补齐 |
+| 空 feature | `cargo check --no-default-features` | 至少 theme + install 可用 |
+
+常见失败：集成测试在非 full 组合下"没跑"是正常的（`required-features=["full"]` 豁免），别误判为构建失败；真正要盯的是"找不到组件模块"——那是 feature 没声明。
+
+## MSRV 与工具链锁定
+
+`Cargo.toml` 声明 `rust-version = "1.99.1"`、edition 2024。CI 与本地都要满足，否则 egui 0.37 的 skrifa/harfrust 字体栈编译失败。发版前先 `rustc --version` 核对；CI 镜像旧于这个版本要先升。
+
+## 许可文件的发布完整性
+
+`assets/font/LICENSE.txt`（HarmonyOS Sans SC 华为自定义协议）必须随包保留——协议要求保留版权声明与协议全文。打包脚本的产物清单里要包含这个文件，且 README 里要有"显著声明"（本项目由 dev/02-known-limits 的 FAQ 承担）。漏带许可文件是合规风险，不是单纯的文件缺失。
+
 ## 注意事项
 
 ::: warning 字体许可

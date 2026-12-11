@@ -91,6 +91,59 @@ src/
 | dry-run 脏工作区 | 阻断 | 仅警告（只读不落盘） |
 | 发布依赖 | 需 Node 生态 | 仅系统 git + 显式发布命令 |
 
+## 版本类型的完整集合
+
+rbump 支持 9 种版本类型（`ReleaseType`），不止"大中小"三种：
+
+| 类型 | 语义 | 典型场景 |
+| --- | --- | --- |
+| `major` / `minor` / `patch` | 语义化版本三段递增 | 常规发版 |
+| `pre-patch` / `pre-minor` / `pre-major` | 预发布递增（如 1.2.3-beta.0 → beta.1） | 灰度/preview |
+| `next` | 自动判断下一个版本 | 不想手动选类型 |
+| `as-is` | 版本不变，只重新生成 changelog/提交 | 补发说明 |
+| `conventional` | 按 conventional commits 推断类型 | 提交信息规范的项目 |
+
+单个位置参数若是版本类型（如 `rbump patch`）会被**智能识别为类型而非包名**——所以 `rbump patch` 与 `rbump <包名>` 不会混淆。非交互环境必须显式传类型，否则报"未指定版本类型"。
+
+## 一次发版的流水线
+
+从命令到提交，rbump 的顺序是固定的（理解它才知道 dry-run 停在哪、失败留在哪一步）：
+
+```
+1. 解析参数 + 定位项目
+   └─ 智能区分包名 / 版本类型 / 路径
+2. 加载配置（默认 <-> RBUMP_CONFIG 环境变量指定）
+   └─ --show-config 打印合并后的终值
+3. 前置检查
+   ├─ Git 工作区脏检查（dry-run 只警告不阻断；非 TTY 无 -u 直接退出码 1）
+   └─ 版本 provider 识别（Node package.json / Rust Cargo.toml）
+4. 计算新版本 + 生成 CHANGELOG
+   └─ 从 commit 历史生成，不手工编辑
+5. dry-run 分支？
+   ├─ 是 → 打印旧/新版本、tag、changelog 计划、commit/push/publish 开关，结束（零落盘）
+   └─ 否 → 继续
+6. 落盘更新版本文件 + CHANGELOG.md
+7. git add -A（≥0.1.1 修复了旧版 -u 漏掉未跟踪 CHANGELOG 的问题）
+8. commit（用 commitMessage 模板）
+9. tag（Node 默认 v<x>；Rust 为 <包名>@<版本>；--tag-prefix 可覆盖）
+10. push / publish（按开关）
+```
+
+## VersionProvider 的扩展点
+
+当前只有 Node 与 Rust 两个实现，新增生态（如 go.mod）只需实现四个方法，不改核心编排：
+
+| 方法 | 职责 |
+| --- | --- |
+| `type` | 生态标识 |
+| `get_package_info` | 读当前版本与包名 |
+| `update_version` | 写回新版本 |
+| `default_tag_format` | 该生态的 tag 默认格式 |
+
+::: tip 配置格式 ≠ 被操作对象
+rbump 自身配置只能是 TOML/YAML（`.rbump.config.toml/.yaml/.yml`）；`package.json`/`Cargo.toml` 出现在 `packagePaths` 里是**被改的版本文件**，不是 rbump 的配置格式。混淆这两者会导致"写了 package.json 却说没配置"。
+:::
+
 ## 注意事项
 
 ::: tip 明确跳过项（Non-Goals）

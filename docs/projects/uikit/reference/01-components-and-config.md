@@ -121,6 +121,47 @@ if font_icon::button(ui, FontIconName::Download, 18.0, color).clicked() { /* ...
 
 分组 feature 是若干原子的快捷集合：`foundation` / `basic` / `forms` / `data` / `overlay` / `feedback`，`full` 覆盖全部。单 feature 可独立验证：`cargo check --lib --no-default-features --features button`。
 
+## 令牌到视觉参数的映射
+
+组件不直接写死颜色/字号，统一通过 `Tokens` 取值——这是"改一处主题、全组件生效"的基础：
+
+| 令牌类别 | 访问方式 | 影响 |
+| --- | --- | --- |
+| 主色 / 强调色 | `Tokens` 字段 + AccentPreset | 按钮、选中态、焦点环 |
+| 字号 | `Tokens::fs(base)` | 所有文本按基准缩放，支持全局字号偏好 |
+| 边框 | `Tokens::effective_border()` | 卡片、输入框、分隔线 |
+| 圆角 / 间距 | Tokens 字段 | 组件统一形状 |
+| 主题模式 | `ThemeMode::{Light,Dark,Sepia}` + `tokens()` | 整套明暗/护眼配色 |
+| 主色预设 | `AccentPreset::{Obsidian,DeepOcean,DawnLight,CyberViolet}` + `tokens()` | 整套品牌色 |
+
+`palette_light(color, index)` / `palette_dark(color, index)` 生成同色系明暗色阶（按 index 取深浅），组件里的"悬停/按下/禁用"态由此派生，不另写颜色。
+
+## 组件 API 的通用约定
+
+52 个组件共享一套调用约定（以 button / input 为代表）：
+
+```
+ui.add(KitButton::new("文本")           # 构造
+    .kind(ButtonKind::Primary)          # 变体（builder 链式）
+    .icon(Icon::Plus))                  # 可选装饰
+
+ui.add(KitInput::singleline(&mut text)  # 可变引用接收输入
+    .hint("占位"))                      # 可选配置
+```
+
+- 状态通过 `&mut` 引用回写（input/toggle/select），不是返回值
+- 变体用 `Kind` 枚举（button 有 Primary/Secondary/Ghost 等）
+- 图标分 `font_icon`（需单独 `install`）与 `svg_icon`（需 `egui_extras` 的 svg feature）两路，不能混用
+
+## icon 的两条路径
+
+| 路径 | 前提 | 特点 |
+| --- | --- | --- |
+| `font_icon` | 单独 `install` 字体图标方案 | 随文本渲染，缩放方便；缺字形显示方块 |
+| `svg_icon` | `egui_extras` 的 `svg` feature | 矢量清晰；需额外依赖 |
+
+调色板相关的图标（ThemeMode / AccentPreset 的 `icon()`）是**自绘**的（`paint_icon` 用 OnceLock 缓存的 SUN_DIRS/PETAL_DIRS 方向），不依赖字体——所以即使字体图标没装，主题切换控件仍能正确显示。
+
 ## 注意事项
 
 ::: warning 关闭默认 feature
