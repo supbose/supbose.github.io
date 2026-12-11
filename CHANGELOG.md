@@ -53,6 +53,16 @@
 
 
 
+
+## [1.0.20] - 2026-12-11
+### 🩹 修复 Bug
+
+- [0cbe99f](/-/commit/0cbe99fbf9536f40b7f994a6d0d5a6b01725fce6) 修复(skill): 校验器忽略配置字面量中的双花括号 (.workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py)
+
+### 📝 文档更新
+
+- [93768ec](/-/commit/93768eca3dfcbd3127b67c73cfa00f16b03922c4) 文档(docs): 将 6 个项目文档升级为四类结构 (.workbuddy/memory/2026-12-11.md, _archive/innokit-docs-legacy/deps.md, _archive/innokit-docs-legacy/index.md, _archive/launcher-docs-legacy/client.md, _archive/launcher-docs-legacy/deps.md, _archive/launcher-docs-legacy/index.md, _archive/launcher-docs-legacy/pkgtool.md, _archive/qsc-docs-legacy/deps.md, _archive/qsc-docs-legacy/index.md, _archive/qsc-docs-legacy/qup.md, _archive/qsc-docs-legacy/scan.md, _archive/qsc-docs-legacy/udb.md, _archive/qsplayer-docs-legacy/deps.md, _archive/qsplayer-docs-legacy/index.md, _archive/rbump-docs-legacy/deps.md, _archive/rbump-docs-legacy/index.md, _archive/uikit-docs-legacy/deps.md, _archive/uikit-docs-legacy/index.md, docs/projects/innokit/README.md, docs/projects/innokit/deploy/01-build-and-release.md, docs/projects/innokit/dev/01-architecture.md, docs/projects/innokit/dev/02-troubleshooting.md, docs/projects/innokit/guide/01-build-installer.md, docs/projects/innokit/index.md, docs/projects/innokit/reference/01-configuration.md, docs/projects/launcher/README.md, docs/projects/launcher/deploy/01-build-and-release.md, docs/projects/launcher/deps.md, docs/projects/launcher/dev/01-architecture.md, docs/projects/launcher/dev/02-troubleshooting.md, docs/projects/launcher/guide/01-end-user.md, docs/projects/launcher/guide/02-pkgtool.md, docs/projects/launcher/index.md, docs/projects/launcher/reference/01-configuration.md, docs/projects/launcher/reference/02-cli-and-manifest.md, docs/projects/qsc/README.md, docs/projects/qsc/deploy/01-build-and-release.md, docs/projects/qsc/dev/01-architecture.md, docs/projects/qsc/dev/02-troubleshooting.md, docs/projects/qsc/guide/01-daily-use.md, docs/projects/qsc/guide/02-scan-login.md, docs/projects/qsc/index.md, docs/projects/qsc/reference/01-build-config.md, docs/projects/qsc/reference/02-udb.md, docs/projects/qsc/reference/03-qup.md, docs/projects/qsc/reference/04-scan.md, docs/projects/qsplayer/README.md, docs/projects/qsplayer/deploy/01-build-and-package.md, docs/projects/qsplayer/dev/01-architecture.md, docs/projects/qsplayer/dev/02-security.md, docs/projects/qsplayer/dev/03-troubleshooting.md, docs/projects/qsplayer/guide/01-playback.md, docs/projects/qsplayer/guide/02-transcode-cut-vault.md, docs/projects/qsplayer/index.md, docs/projects/qsplayer/reference/01-cli-and-config.md, docs/projects/rbump/README.md, docs/projects/rbump/deploy/01-install-and-verify.md, docs/projects/rbump/dev/01-architecture.md, docs/projects/rbump/dev/02-troubleshooting.md, docs/projects/rbump/guide/01-getting-started.md, docs/projects/rbump/index.md, docs/projects/rbump/reference/01-cli-and-config.md, docs/projects/uikit/README.md, docs/projects/uikit/deploy/01-build-and-release.md, docs/projects/uikit/dev/01-architecture.md, docs/projects/uikit/dev/02-known-limits.md, docs/projects/uikit/guide/01-getting-started.md, docs/projects/uikit/index.md, docs/projects/uikit/reference/01-components-and-config.md, theme/data/projects.js)
+
 ## [1.0.19-beta.2] - 2026-12-11
 ### 📝 文档更新
 
