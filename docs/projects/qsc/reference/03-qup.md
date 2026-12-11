@@ -29,6 +29,80 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 qsc 升级初始化由 `ValidatorApp.initQupUpdater` 注入 `UpdateConfig`（字段全部来自 BuildConfig）；发现新版按 `resolveUpdateAction` 裁决——仅 `FORCE_DOWNLOAD` 在 Application 层自动下载，其余交前台页面展示。下载完成后宿主经 FileProvider 唤起系统安装器。
 
+## 升级检查的故障转移链
+
+`serverUrls` 有序列表的检查流程，理解它才能判断"为什么升级检查慢/失败"：
+
+```
+checkUpdate()
+   │
+   ├─ 读本地 versionCode（读不到 → fail-closed 中止，不冒险）
+   │
+   ├─ 对 serverUrls[0] 请求版本信息
+   │     ├─ 瞬时错误（超时/网络抖动）→ 重试 1 次
+   │     └─ 非瞬时错误（4xx/结构错）→ 立即切下一地址
+   │
+   ├─ serverUrls[1]、[2]... 同样处理
+   │
+   └─ 全部不可用 → 抛 AllEndpointsUnavailable
+         └─ 宿主引导走 QSC_OFFICIAL_SITE_URL 官方下载页
+```
+
+"读不到本地版本号就 fail-closed"是安全决策：与其猜版本导致漏升级或错误降级，不如直接中止检查。`versionCode` 编码 `major×10000 + minor×100 + patch`，全程用 Long 对齐 `longVersionCode`，不用字符串比较。
+
+## 下载前的六道预检
+
+`download(versionInfo): Flow<DownloadProgress>` 每 200ms 发射进度，但真正下载前先过六关：
+
+| # | 预检 | 失败处理 |
+| --- | --- | --- |
+| 1 | 摘要规格解析 | 严格模式缺摘要/占位值/格式非法 → 下载前拒绝 |
+| 2 | HTTPS 校验 | 非 https 地址拒绝（`requireHttps`） |
+| 3 | WiFi 限制 | 非 WiFi 且配置仅 WiFi → 不下载 |
+| 4 | 存储空间预检 | 空间不足拒绝 |
+| 5 | 历史 APK 清理 | 清旧包腾空间 |
+| 6 | 单飞标记 | CAS 占锁失败说明已有下载在跑，直接返回 |
+
+摘要优先级：`fileSha256` > `fileMd5`。严格模式下缺摘要一律不下载——"没有校验值"不等于"可以不校验"。
+
+## 完整性校验 vs 身份校验
+
+这是两道不同的关，缺一不可：
+
+```
+下载完成的 APK
+   │
+   ├─ 完整性校验：SHA-256/MD5 与清单比对
+   │     └─ 证明「文件和服务器上的一致」
+   │        但证明不了「这是你的应用」
+   │
+   └─ 身份三重校验 ApkVerifier
+         ├─ 包名比对
+         ├─ versionCode 比对
+         └─ 签名比对 ← 防服务端/CDN 被入侵后下发同包名恶意包的最后防线
+               │
+               └─ 任一失败：先删包，再抛错（不留下可疑 APK）
+```
+
+release 包的包名/签名校验编译期硬锁，配置关不掉。摘要校验能挡传输损坏，只有签名校验能挡"看起来一样但签名不同"的替换攻击。
+
+## 升级策略裁决的四种输出
+
+`resolveUpdateAction` 统一裁决，宿主只按输出执行：
+
+| 输出 | 触发 | 宿主行为 |
+| --- | --- | --- |
+| `SILENT` | 非强制、可静默 | 后台下载，不打扰用户 |
+| `NOTIFY` | 有新版本、非紧急 | 通知栏提示 |
+| `DIALOG` | 需用户决定 | 前台弹窗 |
+| `FORCE_DOWNLOAD` | 命中 `min_version` 门槛 / 强制升级 | Application 层自动下载，用户无法跳过 |
+
+`skipVersion` 后该版本及更低不再提示；主动检查传 `checkUpdate(ignoreSkipped = true)` 清记录重弹。错误对象带双文案：`message`（英文技术细节，给日志）与 `userMessage`（中文提示，给界面）。
+
+::: warning 库不做安装
+qup 职责止于下载+校验，不含安装逻辑。宿主在 `onDownloadComplete` 回调后经 FileProvider 唤起系统安装器——所以升级抽屉的模态化（下载中不能误关）由宿主负责。
+:::
+
 ## 注意事项
 
 ::: warning 身份校验不可关

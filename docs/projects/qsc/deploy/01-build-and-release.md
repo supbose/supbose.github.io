@@ -97,6 +97,48 @@ python scripts/package_release.py       # 升版本 + 同步配置 + 构建 rele
 | AAR 完整 | `python build_aars.py --check` | 现有 AAR 与 MD5SUMS 一致 |
 | 安装 | `adb install` 真机 | 能安装、冷启动进入应用锁 / 令牌页 |
 
+## AAR 的构建与改名链路
+
+qsc 本身是单一 app 构建单元，但依赖三个独立成仓的 AAR（udb / qup / scan）。发版前必须先更新 AAR：
+
+```
+各 AAR 仓库独立构建
+   ├─ udb → udb-release.aar
+   ├─ qup → qup-release.aar
+   └─ scan → qingshu-scan-release.aar
+      │
+      ▼
+build_aars.py
+   ├─ 复制到 app/libs/ 并改名
+   │    qingshu-scan-release.aar → scan-release.aar
+   │    （udb/qup 通常原名或按需改名）
+   └─ 生成 / 更新 MD5 清单
+      │
+      ▼
+app/build.gradle 以本地 AAR 依赖引入
+```
+
+**改名是坑点**：scan 库的产物名与 app 里的文件名不一致，靠 `build_aars.py` 的中间改名衔接。手工拷贝时若忘了改名，Gradle 找不到 `scan-release.aar` 会直接构建失败（好排查）；若拷了旧 AAR 却没更新 MD5 清单则更隐蔽——跑 `build_aars.py` 而不是手工复制。
+
+## 版本号的单一事实源
+
+- app 版本名：`QSC_VERSION_NAME`（gradle.properties），`versionCode` 由它派生（`major×10000 + minor×100 + patch`）
+- 三个 AAR 各有独立版本（udb 1.1.17 / qup 1.1.22 / scan 1.0.13），各自仓库维护
+- qup 的 `UpdateConfig` 版本检查用 `longVersionCode` 全程 Long 对齐——所以 versionCode 的计算规则不能改，改了会导致升级判断错乱
+
+## 发版前的安全校验清单
+
+| 检查 | 为什么 |
+| --- | --- |
+| 三项升级校验 release 硬锁 true | 防止调试期关掉的校验混进发布包 |
+| URL 类属性全部 `^https?://` | 坏地址构建期就失败，不进包 |
+| 签名四项完整 | 部分提供会导致缺签名包 |
+| 三个 AAR 版本与 MD5 清单一致 | 防止旧库混进 |
+| `QSC_REQUIRE_HTTPS=true`（生产建议） | release 强制 https + 禁明文流量 |
+| 纯本地模式开关符合目标用户 | 默认联网 vs 纯本地是产品决策 |
+
+构建产物是 release 变体；minifiedDebug 的安全校验与 release 同样硬锁 true，只有纯 debug 变体能通过 `QSC_DEBUG_UPDATE_*` 放宽。
+
 ## 注意事项
 
 <div class="faq">

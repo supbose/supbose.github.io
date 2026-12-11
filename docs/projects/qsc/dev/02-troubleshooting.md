@@ -20,6 +20,55 @@ stack: 'Kotlin + Jetpack Compose'
 - 构建期强校验（许可清单、URL 形状、签名配置），问题在打包前暴露。
 - 纯本地模式在设置页常驻横幅提示，避免「以为联网其实没联」的误判。
 
+## 升级失败的定位路径
+
+升级是跨库（qup）+ 宿主 + 系统的链路，失败点分散——按这个顺序收窄：
+
+```
+升级没触发 / 失败
+   │
+   ├─ 检查是否纯本地模式 → NetworkGate 拦了 UPDATE_CHECK / APK_DOWNLOAD
+   │     └─ 设置页有常驻横幅提示；关掉本地模式再试
+   │
+   ├─ 检查多地址日志 → 是否全 AllEndpointsUnavailable
+   │     ├─ 是 → 网络/CDN 问题；前台应引导官方下载页
+   │     └─ 否 → 看请求到哪一步失败
+   │
+   ├─ 检查版本比较 → 本地 versionCode 读到了吗
+   │     └─ 读不到 fail-closed 中止（安全设计，不是 bug）
+   │
+   ├─ 检查下载前六道预检 → 摘要规格/HTTPS/WiFi/空间/单飞
+   │     └─ 严格模式缺摘要会在下载前拒绝
+   │
+   └─ 检查身份校验 → 包名/versionCode/签名
+         └─ 任一失败先删包再抛错；签名失败警惕 CDN 被替换
+```
+
+## 云备份同步异常的定位
+
+| 现象 | 先检查 | 处理 |
+| --- | --- | --- |
+| 同步不动 | `UdbGate.isNetworkAllowed` | 纯本地模式会拦下每次请求 |
+| 本地写没上云 | 写队列是否 flush | WorkManager 两阶段先 flush 再 pull；看 FlushResult.failed |
+| 远端有本地没有 | 冲突策略 | `MERGE_MISSING`/`PULL_MISSING` 才会补齐；`LOCAL_WINS` 不会 |
+| 删了没同步 | 设计如此 | udb 不做删除传播，需在各设备分别删 |
+| 令牌失效 | token 存储/Device Flow | GitHub Device Flow 重授权；Gitee PAT 是否过期 |
+| 恢复后条目少 | 密钥不同或去重 | 换机须用同一备份密码；恢复按密钥去重合并 |
+
+## 应用锁与防截屏异常
+
+| 现象 | 先检查 | 处理 |
+| --- | --- | --- |
+| 锁屏没触发 | `ProcessLifecycleOwner` 前后台事件 | 冷启动与回前台都应锁；检查是否被系统优化杀掉 |
+| 锁屏下仍能见页面 | `AppLockOverlay` 层级 | 顶层不透明覆盖，验证前不可交互；检查是否被其它 Window 盖过 |
+| 生物识别用不了 | 设备是否录入 + androidx.biometric | 无生物识别时走应用锁密码通道 |
+| 令牌页能截屏 | `FLAG_SECURE` 是否加上 | 仅 `CODES` 路由加；离开恢复是正常的，其它页面本就可截 |
+| 扫码确认页可截 | 设计范围 | 只有令牌页受 FLAG_SECURE 保护；扫码内容不显示明文码值 |
+
+::: tip 证据清单
+报升级/同步问题时附：app 版本名与 versionCode、三个 AAR 版本、是否纯本地模式、`NetworkGate` 拦截日志、`FlushResult` / `UpdateError.message`（英文技术细节在 message 里，界面只显示 userMessage）。
+:::
+
 ## 注意事项
 
 ### 备份与恢复

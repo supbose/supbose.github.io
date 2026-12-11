@@ -33,6 +33,49 @@ qsc 的构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...`
 | `QSC_DEBUG_UPDATE_*` 3 项 | true | 升级安全校验开关，**仅 debug 变体生效** |
 | `QSC_KEYSTORE_*` 4 项 | 未配置 | 提供完整四项则 release 自动签名 |
 
+## 配置到 BuildConfig 的生成链
+
+`gradle.properties` 的属性不是运行时读的——构建期生成 `BuildConfig` 常量，代码里引用的是编译期固化值：
+
+```
+gradle.properties（或 -PKEY=value 临时覆盖）
+   │
+   ▼
+构建期校验：所有 URL 类属性匹配 ^https?://
+   │  坏地址 → 构建直接失败，绝不进包
+   ▼
+BuildConfig 常量生成
+   │
+   ▼
+代码引用（QSC_BASE_URL / QSC_UPDATE_SERVER_URLS / ...）
+   │
+   ├─ UpdateConfig 注入 qup
+   ├─ Udb 配置注入 github/gitee 基地址
+   └─ NetworkGate / AppLock 等行为开关
+```
+
+推论：**改 URL 必须重新构建**，没法像服务端配置那样热更新。发版前改 `gradle.properties` 后跑一次 clean build，确认 BuildConfig 里是新值。
+
+## 升级安全开关的编译期硬锁
+
+这是防"内网联调试验关进 release 包"的关键机制：
+
+| 校验项 | release / minifiedDebug | debug 变体 |
+| --- | --- | --- |
+| `requireChecksum` | 编译期硬锁 `true`，属性关不掉 | `QSC_DEBUG_UPDATE_REQUIRE_CHECKSUM` 可调 |
+| `verifyApkIdentity` | 硬锁 `true` | `QSC_DEBUG_UPDATE_VERIFY_APK_IDENTITY` 可调 |
+| `verifyApkSignature` | 硬锁 `true` | `QSC_DEBUG_UPDATE_VERIFY_APK_SIGNATURE` 可调 |
+
+三项作用：摘要比对（文件与服务器一致）、包名校验、签名校验（防同包名恶意包）。release 关不掉任何一项——`gradle.properties` 里写 `false` 也无效。需要放宽校验联调时，改用 debug 变体的 `QSC_DEBUG_UPDATE_*` 属性，不要在 release 配置上打主意。
+
+## 多地址升级源的顺序与兜底
+
+`QSC_UPDATE_SERVER_URLS` 是有序列表（qsc.us.ci / GitHub Pages / CDN），qup 按序故障转移：瞬时错误重试 1 次仍失败就切下一地址，全部不可用抛 `AllEndpointsUnavailable` —— 此时前台引导用户走 `QSC_OFFICIAL_SITE_URL` 官方下载页。三地址 + 官方页构成四级兜底，任一层失败都有下一层。
+
+## 签名配置的完整提供规则
+
+`QSC_KEYSTORE_*` 四项（file / password / alias / keyPassword）**要么全给、要么全不给**：完整四项时 release 自动签名；部分提供会导致构建失败或缺签名包。发版机应通过环境变量或 local.properties 提供，不要把密码写进仓库的 gradle.properties。
+
 ## 注意事项
 
 ::: danger release 安全校验不可关

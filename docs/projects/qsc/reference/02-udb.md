@@ -27,6 +27,54 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 qsc 云备份构造驱动链 `CachedDriver(WriteQueueDriver(LoggedDriver(remote)), cache = DataStoreDriver)`——写走队列防抖合并、读优先本地缓存；授权走 `GithubAuth` Device Flow；纯本地模式把 `UdbGate.isNetworkAllowed` 指向宿主网络闸门。
 
+## 驱动链的组合与数据流
+
+qsc 实际用的不是单一驱动，而是四层组合，每层的职责不可互换：
+
+```
+写入：CachedDriver(WriteQueueDriver(LoggedDriver(remote)), cache=DataStoreDriver)
+   │
+   ├─ WriteQueueDriver：2s 防抖窗口内合并同一 key 的多次写
+   │     └─ 失败写保留队列，等重试；FlushResult(submitted/failed/error) 如实上报
+   ├─ LoggedDriver：记录操作日志（脱敏）
+   └─ remote：github / gitee 私有仓库 contents API
+   │
+读取：先查 DataStore 本地缓存 → 命中直接返回 → 未命中走远端并回填缓存
+
+后台同步 UdbSyncWorker.schedule(context)（WorkManager，指数退避）：
+   阶段 1：flush 写队列（把待写全部提交）
+   阶段 2：PULL_MISSING（只拉远端有、本地无的，不推本地覆盖远端）
+```
+
+组合顺序的意义：写队列必须在 remote 外层才能合并；缓存必须在最外层才能挡住读请求——顺序反了会出现"写进缓存但没落远端"或"每次读都打网络"。
+
+## 冲突策略的决策表
+
+四种 `ConflictPolicy` 决定同步时谁赢：
+
+| 策略 | 行为 | 适用 |
+| --- | --- | --- |
+| `MERGE_MISSING`（默认） | 只补缺失项，双方都有冲突时保留本地 | 多设备使用，安全性优先 |
+| `PULL_MISSING` | 只拉远端有、本地无的，**不推**本地 | 后台同步阶段 2 |
+| `REMOTE_WINS` | 远端覆盖本地 | 明确以云端为准 |
+| `LOCAL_WINS` | 本地覆盖远端 | 明确以本机为准 |
+
+**不做删除传播**是刻意设计：把"本地没有"误判为"用户删了"是同步里最不可逆的错误。所以在 A 设备删除的条目不会在 B 设备消失——要真删得在每台设备上分别操作。
+
+## 令牌安全的三层
+
+| 层 | 机制 | 防什么 |
+| --- | --- | --- |
+| 存储 | EncryptedSharedPreferences，主密钥由 Android Keystore 派生 AES256-GCM | 明文 token 落盘被读 |
+| 传输 | GitHub Device Flow（不需 client_secret、不需服务端）；Gitee 手动 PAT | 凭证不经过自建服务 |
+| 显示 | 配置类 `toString()` 刻意脱敏 | 日志/崩溃报告泄露 token |
+
+备份密码是**唯一解密钥匙**，忘记无法找回——Gitee 因 OAuth 换 token 必须带 client_secret 所以只走手动 PAT，GitHub 则可用 Device Flow 免密授权。
+
+## 宿主网络闸门的接入
+
+`UdbGate.isNetworkAllowed` 是宿主注入的策略钩子。qsc 纯本地模式下把它指向 `NetworkGate`，闸门关闭时库内**每次请求前**被拦下——不是只在同步入口判断。这样切到纯本地模式后，即使 WorkManager 里残留同步任务也不会漏网。
+
 ## 注意事项
 
 ::: tip 不做删除传播

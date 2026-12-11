@@ -56,6 +56,80 @@ qsc 是单一 app 构建单元，源码按功能分包，三个自建库以本�
 
 Kotlin + Jetpack Compose，Room + SQLCipher（本地加密），Retrofit（远端），WorkManager（后台任务），MaterialKolor（动态配色），androidx.biometric（应用锁）。完整版本见[依赖页](/projects/qsc/deps.html)。
 
+## 令牌刷新的四层防护链
+
+401 与 4001 同时存在时最容易改错，四层各挡一层，缺一层就会出现"刷新 token 后仍反复 401"：
+
+```
+1. AuthInterceptor
+   挂 Bearer token，但跳过 /auth/refresh（否则刷新请求自己带旧 token）
+      │
+2. ErrorEnvelopeInterceptor
+   把非 2xx 且含业务错误体的 JSON 改写为 200
+      │  否则 Retrofit 抛 HttpException，业务层拿不到真实 code/message
+      ▼
+3. RefreshTokenAuthenticator（401 触发）
+   串行刷新 + 重试：refresh token 一次性轮换，并发刷新必然重放失败
+      │
+4. 业务层 withRefresh{}
+   捕获业务码 4001 主动刷新重试（覆盖"HTTP 200 但业务态过期"的情况）
+```
+
+改动任一层都要跑登录→过期→刷新→重试的完整链路真机回归——这四层是互相兜底关系，不是冗余。
+
+## 本地加密的四层链
+
+```
+AndroidKeyStore（硬件-backed 主密钥）
+   │  派生 / 加密
+   ▼
+DB 口令（由 Keystore 保护）
+   │
+   ▼
+SQLCipher 页级加密
+   │
+   ▼
+Room（结构化访问）
+```
+
+- 访问令牌 / 备份密码分别经 Keystore / EncryptedSharedPreferences 加密，**明文永不落盘**
+- 备份文件 `.qsc` 另走一套：PBKDF2-SHA256 派生 + AES-GCM，密钥来自用户密码（非设备绑定），所以换机凭密码可恢复
+- 应用锁是另一道：`ProcessLifecycleOwner` 监听前后台，冷启动即锁；顶层不透明 `AppLockOverlay` 覆盖，验证前任何页面不可见不可交互；系统生物识别 + 应用锁密码双通道任一通过即解锁
+- 令牌页防截屏：`AppNav` 按路由动态开关 `FLAG_SECURE`——进 `CODES` 路由加上，离开恢复
+
+## 扫码登录的防钓鱼三道防线
+
+扫码登录确认页绝不能"扫到就确认"，三道防线逐层收窄：
+
+```
+1. 登录态前置校验
+     未登录 → 不进确认流程
+      │
+2. origin 域名白名单
+     解析扫码内容里的 origin，不在白名单直接拒绝
+     （兼容 SPA hash 路由，不能简单按 "/" 切）
+      │
+3. 二次确认页 ConfirmCard
+     展示来源/权限/操作，用户手动确认
+     绝不自动 confirm
+```
+
+这是针对"伪造二维码诱导登录"的攻击面——前两道挡恶意域名，第三道挡"用户没看清就授权"。
+
+## 三个 AAR 的边界与网络闸门
+
+| 库 | 职责边界 | 宿主钩子 |
+| --- | --- | --- |
+| udb（云备份） | 存储层：私有仓库 contents API、写队列、后台同步 | `UdbGate.isNetworkAllowed` |
+| qup（在线升级） | 检查 + 下载 + 校验，**不含安装** | `UpdateGate.isNetworkAllowed` |
+| scan（扫码） | 相机 + 识别 + 单/多码策略，**不含业务逻辑** | 无（纯本地能力） |
+
+前两库的钩子接入宿主 `NetworkGate`：按 `NetFeature`（UPDATE_CHECK / APK_DOWNLOAD / AUTH / CLOUD_BACKUP / GITHUB_AUTH / BACKUP_CHECK）逐项拦截，闸门关闭时库内**每次请求前**即被拦下，不留后台任务漏网。
+
+::: tip 手动 DI 的取舍
+`AppContainer` 一次性构造单例图，不引入 Hilt——代价是全局有 2 处反向依赖（`ApiClient.tokenStore` 静态注入、`TokenStore.onCleared` 回调）。这是已知且受控的例外，新增依赖时优先走 AppContainer，别再增加反向依赖数量。
+:::
+
 ## 注意事项
 
 ::: tip 数据不上传
