@@ -111,7 +111,7 @@ theme/data/site.js                # 可选：首页/顶栏归类
 | 侧边栏 / 文档树 | 侧栏来自 `projects.js` 的 `subprojects` + 固定 `deps.html`；左树/右目录由 `config.mjs` 构建期扫描 `docs/projects/<id>/` 自动生成，新文章无需登记，分组默认折叠 |
 | `layout: DocLayout` | 总览、依赖、文档中心、**四类文章**都用；Hero 已渲染 h1，正文首标题只能是 `##`，右目录只收 `h2` |
 | `parent:` frontmatter | 没有组件读取，但样板统一写在四类文章与 README 上，作为归属标记；返回链接靠正文首行 `[← 返回]` |
-| 提示块 | 项目色变体仅 `.tip-<id>`（qsm/launcher/qsplayer/qsc/rbump/uikit）；其他项目用 `::: tip`；`<Tip>` 组件未注册，不要模仿 navpanel 总览页那处历史遗留 |
+| 提示块 | 项目色变体仅 `.tip-<id>`（qsm/launcher/qsplayer/qsc/rbump/uikit）；其他项目用 `::: tip`；`<Tip>` 组件未注册，**一律禁用**（校验器对全部 md 含 deps.md / index.md 扫描） |
 | 文档目录 | `docs/` 下的任何备份目录/草稿都会被发布成页面，不要留在里面 |
 
 ---
@@ -129,7 +129,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 npm run docs:build
 ```
 
-改动校验脚本后必须跑回归测试——它在临时仓库里注入 8 类缺陷（版本不一致、README 漏链、编号跳号、dist 残留、裸尖括号、大写占位符、骨架文等），断言每项都被抓到，不碰正式文档：
+改动校验脚本后必须跑回归测试——它在临时仓库里注入 12 类用例（版本不一致、README 漏链、编号跳号、dist 残留、裸尖括号、大写占位符、骨架文、deps 内 Tip、注释/v-pre/冒号表格放行等），断言缺陷被抓到、合法写法不误报，不碰正式文档：
 
 ```bash
 python .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py
@@ -172,7 +172,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 - 改执行顺序、产出清单、接入步骤 → 改 `SKILL.md`（「详尽度硬要求」在开头）。
 - 改四类主题菜单 → 改 `references/category-map.md`。
 - 改源码取证点 → 改 `assets/facts-sheet.md`（采集量直接决定文档详细度）。
-- 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，8/8 通过）并用现有项目复验。
+- 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，12/12 通过）并用现有项目复验。
 - 本目录已纳入 git 跟踪；`.cnb.yml` 的 GitHub 同步 `exclude` 含 `.workbuddy/`，因此这些内部文件不会外发到公开站点仓库。
 
 献策或修正时保持 SKILL.md 的描述字段中位、无尖括号（skill 校验器要求），改完可用 skill-creator 的 `quick_validate.py` 复验结构。
