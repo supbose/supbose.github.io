@@ -2,7 +2,8 @@
 // 通栏 Hero 卡片（模版 .detail-header）：图标 / 编号 / 标题 / 描述 / 标签 / 操作按钮 / 四列 meta
 // 只读当前页 frontmatter，容器与返回链接由 DocLayout 负责，便于总览页与子页复用同一套视觉。
 import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
+import { site } from '../data/site.js'
 
 const props = defineProps({
   // 左上编号行，如 `QSM · OVERVIEW`；缺省回落到标题
@@ -12,6 +13,7 @@ const props = defineProps({
 })
 
 const { frontmatter } = useData()
+const route = useRoute()
 
 const fm = computed(() => frontmatter.value || {})
 const title = computed(() => fm.value.title || fm.value.name || 'project')
@@ -33,6 +35,18 @@ const stack = computed(() => fm.value.stack || fm.value.lang || '')
 const github = computed(() => fm.value.github || '')
 const download = computed(() => fm.value.download || '')
 const website = computed(() => fm.value.website || '')
+
+// 开源标识：按路由 /projects/<id>/ 在 site.openSourceProjects 中找配置，命中才显示
+// 配置项形如 { id, license, notice, licenseUrl }：芯片显示 notice · license，协议名可跳协议原文
+const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
+const openSource = computed(() => site.openSourceProjects.find((p) => p.id === projectId.value) || null)
+const hasSeal = computed(() => !!openSource.value)
+const licenseUrl = computed(() => openSource.value?.licenseUrl || '')
+const sealLabel = computed(() => {
+  const o = openSource.value
+  if (!o) return ''
+  return [o.notice, o.license].filter(Boolean).join(' · ')
+})
 
 const hasLinks = computed(() => !!(download.value || github.value || website.value))
 const metaCells = computed(() =>
@@ -62,6 +76,17 @@ const metaCells = computed(() =>
         <div v-if="tags.length" class="tags">
           <span v-for="tag in tags" :key="tag" class="tag">{{ tag }}</span>
         </div>
+      </div>
+
+      <!-- 开源标识：状态灯芯片，位于按钮左侧；协议名可跳协议原文 -->
+      <div v-if="hasSeal" class="h-seal">
+        <span class="seal-chip" role="img" :aria-label="`${title} ${sealLabel}`">
+          <span class="seal-dot"></span>
+          <span class="seal-label">{{ openSource.notice }}</span>
+          <span class="seal-sep">·</span>
+          <a v-if="licenseUrl" class="seal-license" :href="licenseUrl" target="_blank" rel="noopener">{{ openSource.license }}</a>
+          <span v-else class="seal-label">{{ openSource.license }}</span>
+        </span>
       </div>
 
       <div v-if="hasLinks" class="h-links">
@@ -229,6 +254,71 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   color: var(--text-dim);
 }
 
+/* 开源标识：状态灯芯片，电青描边 + 脉冲圆点，与控制台语言一致 */
+.h-seal {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--sp-6) 11px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-family: $mono;
+  font-size: var(--fs-3xs);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s, box-shadow 0.18s;
+
+  &:hover {
+    background: rgba(53, 168, 189, 0.2);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+}
+
+.seal-sep {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.seal-license {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent);
+  line-height: 1;
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.seal-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  animation: seal-pulse 2s ease-in-out infinite;
+}
+
+@keyframes seal-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-dot { animation: none; }
+}
+
 .h-links {
   flex: none;
   display: flex;
@@ -341,6 +431,10 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   }
   .h-main {
     flex-wrap: wrap;
+  }
+  .h-seal {
+    align-self: flex-start;
+    margin-left: auto;
   }
   .h-links {
     flex-direction: row;
