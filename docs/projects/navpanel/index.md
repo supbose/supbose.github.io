@@ -75,7 +75,9 @@ NavPanel 是一款自托管的导航面板（FastAPI + SQLite）：部署在自�
 4. 旧书签走后台「书签导入」：先预览格式与条目数，再确认导入；同名分组复用、同链接跳过
 5. 换库、备份与回滚在后台「数据库管理」页完成；具体限制见[数据库管理页](/projects/navpanel/guide/09-database-console.html)
 
-<Tip>只想先跑起来：读[安装与首次启动](/projects/navpanel/guide/01-getting-started.html)；要把面板用顺手：读[面板使用](/projects/navpanel/guide/03-panel-usage.html)与[面板设置](/projects/navpanel/guide/04-panel-settings.html)。</Tip>
+::: tip 先跑起来，还是直接用顺手？
+只想先跑起来：读[安装与首次启动](/projects/navpanel/guide/01-getting-started.html)；要把面板用顺手：读[面板使用](/projects/navpanel/guide/03-panel-usage.html)与[面板设置](/projects/navpanel/guide/04-panel-settings.html)。
+:::
 
 ## 注意事项
 
