@@ -103,7 +103,7 @@ icon: /icons/qsm.svg
 
 导入的源不是"放个文件就生效"，而是经过 loader 的计划计算与缓存失效链：
 
-```
+```text
 导入 .py/.js → custom_sources/ 目录
    │
    ├─ .py：继承 musicdl BaseMusicClient，服务端直接加载

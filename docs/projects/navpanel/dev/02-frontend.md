@@ -69,7 +69,7 @@ npm run build:html:check  # 校验产物齐备且不比源码旧
 
 产物固定 13 个文件（`dist/html/`）：
 
-```
+```text
 index.html   app.js       style.css
 admin.html   admin.js     admin.css
 database.html database.js database.css
@@ -96,7 +96,7 @@ favicon.ico
 
 ## 源码结构
 
-```
+```text
 frontend/src/
 ├── app.ts                面板入口：登录/首屏/分组/卡片/搜索/拖拽/快捷键
 ├── app/

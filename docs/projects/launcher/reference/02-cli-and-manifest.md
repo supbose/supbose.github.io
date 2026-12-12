@@ -14,9 +14,17 @@ stack: 'Rust + Wind UI + Tokio'
 
 launcherclient 支持多个命令行参数用于集成场景；pkgtool 产出的 `version.json` 是客户端消费的清单契约。两者配合实现无人值守升级与外部程序集成。
 
+## 核心特性
+
+- **覆盖优先级明确**：`--manifest` / `--current-version` 等显式参数高于 `update.json`，`update.json` 高于内置默认值；`--app-name` 决定配置 / 下载 / 安装目录与拉取的清单。
+- **`--check-only` 无副作用检测**：不建窗、不下载、不拉起，只用退出码表达结果（`0` 无更新 / `1` 检测失败 / `2` 有更新可跳过 / `3` 必须更新）。
+- **校验只能关不能开**：`--allow-missing-sha256` 仅放行「清单没给摘要」的包，不能反过来跳过已有摘要的校验。
+- **清单契约单一来源**：`version.json` 由 pkgtool 生成，字段与客户端消费端一一对应，详见下文契约表。
+- **界面可离线预览**：`--preview --stage 0..16` 渲染各状态屏，`--screenshot` 截图，不依赖服务端。
+
 ## 命令行参数
 
-```
+```bash
 launcherclient.exe [--app-name <名称>] [--name <标题>] [--launch <目标程序>]
                    [--manifest <清单地址>] [--current-version <版本>]
                    [--template <F|H>] [--check-only] [--allow-missing-sha256]
@@ -86,7 +94,7 @@ version.json 每个字段都有明确的消费位置，改清单时知道谁在�
 
 ## 校验链的失败语义
 
-```
+```text
 下载分卷 .001/.002
    │
    ├─ 每卷下载后立即比对 part_sha256[i]

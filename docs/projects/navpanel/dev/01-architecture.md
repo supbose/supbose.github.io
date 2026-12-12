@@ -32,7 +32,7 @@ NavPanel 是「单体 FastAPI + 三个静态前端」的结构：后端负责数
 
 ## 目录与职责
 
-```
+```text
 app/
 ├── main.py            应用入口：中间件、静态资源、页面路由、/api/health
 ├── config.py          环境变量与路径（含极简 .env 解析）
@@ -81,7 +81,7 @@ data/                  运行时数据（不入 git）
 
 ## 请求链路
 
-```
+```text
 浏览器
   → Nginx（TLS / 限流 / 真实 IP）
   → uvicorn（单 worker，127.0.0.1:8000）
@@ -133,7 +133,7 @@ data/                  运行时数据（不入 git）
 
 ### 鉴权链路
 
-```
+```text
 security.get_current_user
   ├─ 解析 Bearer token
   ├─ 校验签名、exp、ver == user.token_version

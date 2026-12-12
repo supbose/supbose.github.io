@@ -14,6 +14,14 @@ stack: 'Rust + egui + libmpv'
 
 qsPlayer 工具集通过命令行参数与收件箱目录协作。本文汇总各 exe 的参数、共享配置与诊断环境变量。
 
+## 核心特性
+
+- **冷启动投递**：`--add=<路径>` 可重复传入多个媒体文件；播放器支持命令行打开与拖放两种入口，`qsVault.exe` 的加密口令只在窗口输入、不进 argv。
+- **参数即入口**：`--uitpl` / `--uitpl-empty` 打开 UI 模板演示页，`--demo --params` 以示例数据启动并展开参数面板，便于验证 UI 改动。
+- **配置三处落点**：各 bin 共享 `qsCommon.prefs`；参数档案与历史固定在 `%APPDATA%\qsPlayer\qsplayer.db`；跨进程请求落在 `%TEMP%\qs*-inbox`。
+- **收件箱双轨编码**：请求文件先写 `.tmp` 再 rename 成 `.txt`；非 UTF-8 路径用 `qsW8:` + 十六进制无损传递，接收端还原。
+- **诊断与运行库**：`QS_DEBUG_WIN=1` 输出窗口枚举日志；`.cargo/config.toml` 开启静态 CRT（`-C target-feature=+crt-static`），不依赖目标机 VC++ 运行库。
+
 ## 各 exe 使用示例
 
 ```bash

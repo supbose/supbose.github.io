@@ -10,9 +10,13 @@ stack: 'Kotlin + Android Library + CameraX + ML Kit'
 
 [← 返回 qsc](/projects/qsc/)
 
+## 介绍
+
 独立 Android Library 模块（namespace `com.qingshu.scan`，工程名 `qingshu-scan`，版本 1.0.13——单一事实源是 `package.json`，构建期生成 `BuildConfig.SCAN_VERSION`）。把 CameraX（预览 + 取流）与 ML Kit（barcode 识别）封装成开箱即用的扫码组件。文字 / OCR 识别模式已随 qsc 包体积优化移除，当前聚焦 QR / 条码。
 
 产物名映射：库构建产出 `qingshu-scan-release.aar`，qsc 的 `build_aars.py` 复制时**改名**为 `app/libs/scan-release.aar`。
+
+本篇是 qsc 参考手册中的库集成篇，只讲 scan 的选择规则、生命周期与 API；宿主侧的扫码登录确认流程见[扫码登录确认](/projects/qsc/guide/02-scan-login.html)，整体协作见[架构与模块](/projects/qsc/dev/01-architecture.html)。
 
 ## 核心特性
 
@@ -33,7 +37,7 @@ qsc 扫码登录确认页（`ui/scan/ScanScreen.kt`）用 `ScanView(context).set
 
 扫码库的核心决策收敛在纯函数 `shouldDrawOverlay(policy, count)`，理解它才不会误改扫码交互：
 
-```
+```text
 ML Kit 识别到 N 个码
    │
    ├─ 稳定性判定：连续 stabilityMillis（默认 250ms）内结果不变
@@ -57,7 +61,7 @@ shouldDrawOverlay(policy, count)
 
 `ScanView.importImages(uris)` 不走相机，结果聚合保序一次性回调。单张图的处理链：
 
-```
+```text
 解码 → 识别 → 回收（Bitmap.recycle）
    ↑
 单线程 executor 串行执行

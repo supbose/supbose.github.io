@@ -93,7 +93,7 @@ qsPlayer.exe --uitpl-empty           # UI 模版演示页（空状态 / 拖拽�
 
 qsPlayer 自己不做解码 / 音画同步 / seek / 硬解——这些全交给 libmpv2，egui 只画窗口与控件：
 
-```
+```text
 libmpv2 v7.0（不是停更的 libmpv）
   ├─ VO: gpu-next → mpv render API → GPU 纹理直出（cuda[nv12] 等硬解零拷贝）
   ├─ 解码 / 音画同步 / seek / 硬解全在这里

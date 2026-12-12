@@ -53,7 +53,7 @@ ui-kit（crate `egui-ui-kit`，lib 名 `egui_ui_kit`）是基于 egui 0.37 的�
 
 ### 调用链路
 
-```
+```text
 App::ui(ui, frame)
   → kit::button::button(ui, Kind, label)        // 纯函数组件
       → Tokens::get(ui.ctx())                    // 从 Context 取运行时令牌
@@ -76,7 +76,7 @@ App::ui(ui, frame)
 
 ui-kit 的主题不是编译期常量切换，而是**存在 egui Context 数据里的运行时令牌**——理解这点才明白为什么"改了常量没反应"：
 
-```
+```text
 编译期常量（theme.rs 顶部 DEFAULT_*）
    │  仅作 Tokens::default() 的初始值
    ▼
@@ -103,7 +103,7 @@ kit::install(ctx) = Tokens::get(ctx).apply(ctx)
 
 `src/kit/` 分四层，依赖只向下，业务侧只做数据映射：
 
-```
+```text
 第 4 层：示例数据（demo / 页面模板填充用）
    │
 第 3 层：页面模板（组合组件成页）

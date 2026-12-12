@@ -65,7 +65,7 @@ launcher 仓库有两个独立构建单元，通过 `version.json` 清单契约�
 
 从分发方到客户端落地，数据经过的每个模块：
 
-```
+```text
 【分发方】pkgtool.exe
    walkdir 登记文件 → 分卷 zip → sha256 → version.json
    └─ 上传 CDN（每镜像一份清单+分卷）

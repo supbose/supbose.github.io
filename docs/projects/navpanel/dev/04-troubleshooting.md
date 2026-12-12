@@ -49,7 +49,7 @@ python scripts/redis_check.py          # 退出码 0 通过 / 1 失败 / 2 未�
 
 `scripts/serve_html.py` 会在启动前校验 `dist/html`：
 
-```
+```text
 前端产物缺失或与源码不同步，请先执行 npm run build:html
 ```
 

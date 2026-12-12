@@ -38,7 +38,7 @@ QSM（聚合音乐）是一款 Windows 桌面聚合音乐产品，由**两个可
 
 ## 整体架构
 
-```
+```text
 qsm.exe（Tauri 壳）
  ├─ splash / main / videoPlayer 三个窗口（Vue 3 前端）
  ├─ 启动监管：更新检测 → 拉起后端（服务/进程）→ /api/health 闸门

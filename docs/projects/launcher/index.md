@@ -15,9 +15,16 @@ type: 桌面应用
 stack: 'Rust + Wind UI'
 ---
 
+## 项目定位
+
 通用启动器是一款面向 Windows 的程序分发与安装工具（QsLtd 独立更新程序），把「检测 → 下载 → 校验 → 解压安装 → 必要库补齐 → 启动」的完整链路做成统一界面。产品定位是「启动器 + 联网升级」：联网时自动检查并应用更新，多镜像并发容灾、断点续传、SHA256 校验、失败回滚；VC++ 运行时、WebView2 等依赖在后台自动补齐。断网时按配置退化为纯启动器，直接静默拉起本机已安装的程序。
 
 同一仓库内还配套一个图形化打包工具 `pkgtool`，供分发方制作启动器消费的更新包（分卷 zip + 校验值 + 版本清单）。
+
+| 构建单元 | 仓库位置 | 职责 | 独立部署 | 数据落点 |
+| --- | --- | --- | --- | --- |
+| 客户端 `launcherclient.exe` | `src-core`（qsltd-updater-core）+ `src-windui`（launcherclient-windui），同属 workspace | 读 `update.json`、探测镜像、拉清单、并发下载、SHA256 校验、解压安装、补库、拉起目标程序 | 随目标程序一起分发，无服务端 | `%APPDATA%\<app_name>\`：`app.json`、`app\app_<版本>\`、`downloads\`、`logs\updater.log` |
+| 打包工具 `pkgtool.exe` | `src-pkgtool`（qsltd-pkgtool），被根 `Cargo.toml` 的 `exclude` 排除在 workspace 外 | 登记文件、分卷压缩、计算 SHA256、生成 `version.json` 清单 | 仅分发侧本地运行，自带独立 Cargo.lock 与构建配置 | 输出目录的分卷 zip + 每镜像一份 `version.json` |
 
 整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
@@ -30,6 +37,27 @@ stack: 'Rust + Wind UI'
 | 参考手册 | 配置项、命令行参数与清单契约 | [01 配置项](/projects/launcher/reference/01-configuration.html) |
 | 部署运维 | 构建发版、版本隔离与回滚 | [01 构建与发版](/projects/launcher/deploy/01-build-and-release.html) |
 | 开发维护 | 架构链路、打包工具、故障排查 | [01 架构与构建单元](/projects/launcher/dev/01-architecture.html) |
+
+## 整体架构
+
+```text
+【分发侧】pkgtool.exe
+   walkdir 登记文件 → 分卷 zip → SHA256 → version.json
+      └─ 上传 CDN（每个镜像一份清单 + 分卷）
+
+【客户端】launcherclient.exe
+   update.json（更新源 / 目标程序）
+      → 短超时并发探测多镜像，取最先成功者
+      → manifest.rs 拉 version.json，semver 比较版本
+      → parts.rs 并发下载分卷、断点续传、逐卷比对 part_sha256
+      → install.rs 解压到 app_<版本>，prereq.rs 补齐运行库
+      → 拉起目标程序 → cleanup.rs 清理旧版本目录至 max_versions
+
+【本地数据】%APPDATA%/<app_name>/
+   app.json（当前版本） | app/app_<版本>/（安装） | downloads/（缓存） | logs/updater.log
+```
+
+两个构建单元不直接通信，只靠 `version.json` 清单契约协作：分发侧产出清单，客户端消费清单。客户端内部由 `flow.rs` 编排阶段（`cli.rs` → `config.rs` → `manifest.rs` → `parts.rs` → `install.rs`），每阶段经 `PhaseHandle` 推快照给 wind-ui 状态屏。断网时按 `fail_open` 退化为纯启动器，直接静默拉起本机已装版本；完整调用链见[架构与构建单元](/projects/launcher/dev/01-architecture.html)。
 
 ## 整体使用流程
 
@@ -47,6 +75,25 @@ stack: 'Rust + Wind UI'
     <p>分发侧把 <code>launcherclient.exe</code> 与 <code>update.json</code>（配置更新源、目标程序等）一起随程序包发出。用户双击启动器即自动完成检查、下载、校验、安装、补库与启动；断网时按 <code>fail_open</code> 静默拉起本机已装版本。</p>
   </div>
 </div>
+
+## 部署方式速览
+
+<div class="info-grid">
+  <div class="info-item">
+    <div class="label">方式一 · 分发侧出包</div>
+    <div class="value">在 <code>src-pkgtool</code> 目录构建 <code>pkgtool.exe</code>，登记文件与 CDN 前缀后产出分卷 zip + <code>version.json</code>，上传即完成发布。见 <a href="/projects/launcher/guide/02-pkgtool.html">pkgtool 打包出包</a>。</div>
+  </div>
+  <div class="info-item">
+    <div class="label">方式二 · 客户端构建</div>
+    <div class="value">仓库根 <code>cargo build --release</code> 产出 <code>launcherclient.exe</code>，随目标程序附上 <code>update.json</code> 即可分发。见 <a href="/projects/launcher/deploy/01-build-and-release.html">构建与发版</a>。</div>
+  </div>
+</div>
+
+### 首次使用
+
+1. **分发方**：按 [pkgtool 打包出包](/projects/launcher/guide/02-pkgtool.html) 生成分卷包与 `version.json`，上传到 `update.json` 指向的 CDN。
+2. **集成方**：把 `launcherclient.exe` 与 `update.json` 随程序包发出；配置字段见[配置项](/projects/launcher/reference/01-configuration.html)，重点核对更新源、目标程序、`fail_open`、`require_sha256`。
+3. **终端用户**：双击启动器，观察阶段状态屏走到 Done；验证方式是 `%APPDATA%\<app_name>\app.json` 记录新版本，且目标程序被拉起。断网时应静默拉起本机已装版本。
 
 ::: tip 版本口径
 版本号以 `newLauncherclient/package.json` 为准（当前 `1.1.5-beta.0`）；`src-core` 与 `src-windui` 共享根 `Cargo.lock`，`src-pkgtool` 被 workspace 排除、自带独立的 Cargo.lock 与构建配置。

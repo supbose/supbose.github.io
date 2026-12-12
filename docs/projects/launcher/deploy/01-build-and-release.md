@@ -110,7 +110,7 @@ python scripts/build.py --target launcher --name "聚合音乐" --app-name qsm `
 
 磁盘布局（`%APPDATA%\<app_name>\`）：
 
-```
+```text
 <app_name>/
   app.json                 当前版本号（客户端消费）
   app/

@@ -17,7 +17,7 @@ icon: /icons/qsm.svg
 
 ### 三层结构
 
-```
+```text
 qsm.exe（Tauri 壳，src-tauri/）
  ├─ splash / main / videoPlayer 三个窗口（frontend/ Vue 3）
  ├─ 启动监管：更新检测 → 拉起后端（服务/进程）→ /api/health 闸门

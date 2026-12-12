@@ -55,3 +55,33 @@ qsPlayer 是 Rust 单 crate 多 bin 的桌面音视频工具集：6 个维护中
 - **使用者**：按需要用哪个应用读哪篇——[qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html) / [qsTranscode 转码](/projects/qsplayer/guide/02-qstranscode.html) / [qsCut 裁剪](/projects/qsplayer/guide/03-qscut.html) / [qsVault 加密](/projects/qsplayer/guide/04-qsvault.html) / [qsVaultList 批量](/projects/qsplayer/guide/05-qsvaultlist.html) / [qsTray 托盘](/projects/qsplayer/guide/06-qstray.html)。
 - **查参数与协作协议**：[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)（全 exe 参数、共享配置、收件箱双轨编码）。
 - **开发者**：[架构与工具集](/projects/qsplayer/dev/01-architecture.html) → [加密与安全设计](/projects/qsplayer/dev/02-security.html) → [故障排查](/projects/qsplayer/dev/03-troubleshooting.html)。
+
+## 文档约定
+
+- **命令执行目录**：构建命令在含 `Cargo.toml` 的仓库根执行；各 exe 的启动参数见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)，每篇「快速上手」会再标注执行目录与前置条件。
+- **源码路径写法**：`src/main.rs`（播放器）、`src/transcode.rs`、`src/cut.rs`、`src/vault.rs`、`src/vault_list.rs`、`src/tray.rs`；共享模块以 `src/kit/`、`src/shell.rs` 等仓库根相对路径书写。
+- **环境变量**：调试用 `QS_DEBUG_WIN=1` 输出窗口枚举诊断；其余共享配置与收件箱路径见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
+- **数据路径**：统一写 `%APPDATA%/qsPlayer/` 与 `%TEMP%/qs*-inbox`，不写本机实际用户目录。
+- **链接规则**：跨页一律写真实 `.html` 路径（`cleanUrls: false`）；同类目录内部可用相对 `.md`，一篇内不混用两种风格。
+- **版本真源**：项目根 `package.json` 顶层 `version`（当前 `1.2.16`）。`Cargo.toml` 中的 `0.1.3` 只是包标识，不参与发版命名；`projects.js` 与总览页 `version` 必须与 `package.json` 一致。
+
+## 注意事项
+
+<div class="faq">
+  <div class="faq-item">
+    <h4>文档与源码冲突时以谁为准？</h4>
+    <p>以源码为准。播放器、转码、裁剪、加密各自的行为边界都从代码与配置取证；如果文档与当前 exe 表现不同，请先按源码核对，再把差异反馈给维护者。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么每个应用单独一篇，而不是按功能拆到四类？</h4>
+    <p>六个维护中的应用都能独立启动、独立使用，按应用拆篇才能让只读一篇的读者独立用起来；共性配置、全 exe 参数表与跨进程协作协议集中在参考手册与架构篇，避免六篇重复复制。这是约定 4.6 的多应用规则，不是历史遗留。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么 <code>qsEdit</code> / <code>qsEditNew</code> 没有单独篇目？</h4>
+    <p>两者自 2026-11-12 起已搁置，仅留历史备份、源码零改动，剪辑 / 裁剪统一由 <code>qsCut.exe</code> 接管，发版白名单不含这两个 exe。状态说明只在[架构与工具集](/projects/qsplayer/dev/01-architecture.html)保留一段，不要为它们新建文档。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么站内链接要写 .html？</h4>
+    <p>站点 <code>cleanUrls: false</code>，Markdown 发布为同名 HTML；写 <code>.md</code> 会 404。构建器又开启了 <code>ignoreDeadLinks</code>，死链不会让构建失败，索引表里的链接需人工核对。</p>
+  </div>
+</div>

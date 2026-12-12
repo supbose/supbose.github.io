@@ -80,7 +80,7 @@ icon: /icons/qsm.svg
 
 ## 两阶段更新的完整时序
 
-```
+```text
 旧版 qsm.exe 启动
    │
    ├─ 壳调同目录 launcherclient.exe 检测更新（QSLTD_UPDATER 可覆盖路径）
@@ -97,7 +97,7 @@ icon: /icons/qsm.svg
 
 ## 回滚的完整决策树
 
-```
+```text
 升级后出问题
    │
    ├─ 只是 UI/操作不习惯 → 设里改回偏好（本机偏好可能已变，需重设）

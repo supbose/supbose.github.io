@@ -103,7 +103,7 @@ curl -N -X POST http://127.0.0.1:52341/api/download \
 
 ## 下载数据流
 
-```
+```text
 搜索结果 songs[]（每首含 source + 源内标识）
    │  原样回传，不能删改字段
    ▼

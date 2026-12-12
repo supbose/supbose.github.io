@@ -102,7 +102,7 @@ launcherclient_1.1.6.exe /LOG=install-debug.log
 
 ## 从零打一个安装包的操作链
 
-```
+```text
 1. 准备：客户端 exe 已构建好，路径确定
 2. 启动 release/inno-build-gui.exe（居中窗口，release 无控制台）
 3. 确认/切换项目（顶部项目栏；多项目时看 active.txt）

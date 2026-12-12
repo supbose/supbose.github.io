@@ -23,7 +23,7 @@ stack: 'Rust 1.75+ / 系统 git'
 
 排障遵循「环境 → 项目状态 → 配置」，每类有各自的快速判定：
 
-```
+```text
 【环境类】命令跑不起来
    ├─ rbump: command not found → cargo install --path . 或 ~/.cargo/bin 不在 PATH
    ├─ linker link.exe not found → 装 VS Build Tools「C++ 桌面开发」或换 stable-gnu

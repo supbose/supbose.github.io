@@ -24,7 +24,7 @@ stack: 'Kotlin + Jetpack Compose'
 
 升级是跨库（qup）+ 宿主 + 系统的链路，失败点分散——按这个顺序收窄：
 
-```
+```text
 升级没触发 / 失败
    │
    ├─ 检查是否纯本地模式 → NetworkGate 拦了 UPDATE_CHECK / APK_DOWNLOAD

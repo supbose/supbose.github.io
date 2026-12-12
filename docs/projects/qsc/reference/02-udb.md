@@ -10,7 +10,11 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 [← 返回 qsc](/projects/qsc/)
 
+## 介绍
+
 独立 Android Library 模块（namespace `com.qingshu.udb`，版本 1.1.17，minSdk 24 / compileSdk 36 / JVM 17），纯客户端模块、无需服务端。在 qsc 中以本地 AAR（`app/libs/udb-release.aar`）引入，承担令牌备份到 GitHub / Gitee 私有仓库的存储层。
+
+本篇是 qsc 参考手册中的库集成篇，只讲 udb 对外 API、配置与同步边界；宿主侧的网络闸门与整体协作见[架构与模块](/projects/qsc/dev/01-architecture.html)。
 
 ## 核心特性
 
@@ -31,7 +35,7 @@ qsc 云备份构造驱动链 `CachedDriver(WriteQueueDriver(LoggedDriver(remote)
 
 qsc 实际用的不是单一驱动，而是四层组合，每层的职责不可互换：
 
-```
+```text
 写入：CachedDriver(WriteQueueDriver(LoggedDriver(remote)), cache=DataStoreDriver)
    │
    ├─ WriteQueueDriver：2s 防抖窗口内合并同一 key 的多次写

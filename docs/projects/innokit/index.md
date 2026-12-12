@@ -42,7 +42,7 @@ inno-kit（仓库名 `inno-setup-rust`，产品自称 **inno-build-lite**）是�
 
 ## 整体架构
 
-```
+```text
 用户（双击 release/inno-build-gui.exe）
         │ 图形化配置台（Rust/windui，release 版无控制台）
         ▼

@@ -18,7 +18,7 @@ stack: 'Rust 1.75+ / 系统 git'
 
 ### 命令形态
 
-```
+```text
 rbump [PACKAGE|PATH] [TYPE] [选项]
 ```
 

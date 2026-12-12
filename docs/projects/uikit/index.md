@@ -43,7 +43,7 @@ ui-kit（crate 名 `egui-ui-kit`，lib 名 `egui_ui_kit`）是一套基于 **egu
 
 ## 整体架构
 
-```
+```text
 下游 egui 应用（宿主决定 eframe 后端：glow / wgpu）
         │
         │ Cargo 依赖 egui-ui-kit（默认 full / 按需 feature）

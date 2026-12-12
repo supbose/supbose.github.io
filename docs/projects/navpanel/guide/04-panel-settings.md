@@ -94,7 +94,7 @@ curl -X PATCH http://127.0.0.1:8000/api/settings \
 
 两层开关的判定关系：
 
-```
+```text
 访客能看到某个账号的面板 = 站点 public_mode 为真 AND 该账号 allow_guest 为真
 ```
 

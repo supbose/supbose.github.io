@@ -186,7 +186,7 @@ Docker：宿主 cron 调 `docker compose exec` 或直接打包数据卷，见 [D
 
 ### 发布目录
 
-```
+```text
 dist/publish/
 ├── install.sh
 ├── navpanel.tar.gz          # 固定名，顶层覆盖即升级

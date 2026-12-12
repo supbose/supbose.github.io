@@ -64,7 +64,7 @@ qsVault.exe --add="D:\Media\a.qsv"    # 打开加密文件（口令只在窗口�
 
 ## 加密播放的数据链
 
-```
+```text
 .qsv 文件（密文容器）
    │
    ├─ 解锁：Argon2id 派生密钥 → ChaCha20 流解密

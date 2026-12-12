@@ -24,7 +24,7 @@ stack: 'Rust + egui + libmpv'
 
 "双击没反应""无窗口退出且 stderr 为空"这类症状，根因常在 DLL 链上而非代码——按因果顺序查：
 
-```
+```text
 程序无窗口退出 / 双击没反应
    │
    ├─ 查 bin/vulkan-1.dll 在不在

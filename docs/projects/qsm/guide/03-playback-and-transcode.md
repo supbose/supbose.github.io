@@ -90,7 +90,7 @@ icon: /icons/qsm.svg
 
 ## 视频转码决策路径
 
-```
+```text
 打开 player.html 播放视频
    │
    ├─ probe_video_codec 探测编码

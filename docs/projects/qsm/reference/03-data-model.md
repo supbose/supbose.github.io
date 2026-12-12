@@ -69,7 +69,7 @@ powershell -command "Get-Content '%ProgramData%\qsm\logs\server.log' -Tail 30"
 
 QSM 不维护缓存索引表——文件名本身就是索引：
 
-```
+```text
 qsmcache_<key 哈希>[.part]     播放成品 / 半成品
 qsmcache_<key 哈希>.lrc        歌词
 ```

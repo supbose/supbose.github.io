@@ -77,7 +77,7 @@ curl -i -X POST http://127.0.0.1:52341/api/search \
 
 `/api/local-file`（读）、`DELETE /api/local-file`（删）、`/api/open-folder`（定位）共用一套白名单：
 
-```
+```text
 请求 path
    │
    ├─ Path(raw).expanduser().resolve()   ← 解析 ~ 与符号链接

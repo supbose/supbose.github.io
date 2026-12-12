@@ -64,7 +64,7 @@ python scripts/build.py --target pkgtool   # 或经统一脚本同步版本号�
 
 pkgtool「打包一次更新」在内部走五个阶段，理解它们才能解释产物齐全性：
 
-```
+```text
 1. 登记文件      选择要分发的文件/目录（walkdir 遍历），形成待打包清单
 2. 填版本信息    版本号、更新日志、是否强制、min_version、CDN 前缀
 3. 分卷压缩      zip 输出，按设定大小切分 .001/.002...

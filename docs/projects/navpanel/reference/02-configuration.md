@@ -151,7 +151,7 @@ python scripts/dev.py serve
 
 ## 数据目录
 
-```
+```text
 <NAVPANEL_DATA_DIR>/
 ├── navpanel.db                   # SQLite 主库（WAL 模式，另有 .db-wal/.db-shm）
 ├── secret.key                    # JWT 签名密钥（未显式配置时）

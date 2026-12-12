@@ -101,7 +101,7 @@ python scripts/package_release.py       # 升版本 + 同步配置 + 构建 rele
 
 qsc 本身是单一 app 构建单元，但依赖三个独立成仓的 AAR（udb / qup / scan）。发版前必须先更新 AAR：
 
-```
+```text
 各 AAR 仓库独立构建
    ├─ udb → udb-release.aar
    ├─ qup → qup-release.aar

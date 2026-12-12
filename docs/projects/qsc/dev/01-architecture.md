@@ -60,7 +60,7 @@ Kotlin + Jetpack Compose，Room + SQLCipher（本地加密），Retrofit（远�
 
 401 与 4001 同时存在时最容易改错，四层各挡一层，缺一层就会出现"刷新 token 后仍反复 401"：
 
-```
+```text
 1. AuthInterceptor
    挂 Bearer token，但跳过 /auth/refresh（否则刷新请求自己带旧 token）
       │
@@ -79,7 +79,7 @@ Kotlin + Jetpack Compose，Room + SQLCipher（本地加密），Retrofit（远�
 
 ## 本地加密的四层链
 
-```
+```text
 AndroidKeyStore（硬件-backed 主密钥）
    │  派生 / 加密
    ▼
@@ -101,7 +101,7 @@ Room（结构化访问）
 
 扫码登录确认页绝不能"扫到就确认"，三道防线逐层收窄：
 
-```
+```text
 1. 登录态前置校验
      未登录 → 不进确认流程
       │

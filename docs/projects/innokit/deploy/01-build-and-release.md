@@ -34,7 +34,7 @@ py -3 scripts/build_gui_rust.py --debug   # debug 构建（带控制台，便于
 
 ### 发布目录结构
 
-```
+```text
 release/                        # 自包含发布目录
 ├── inno-build-gui.exe          # 打包配置台（Rust/windui，直接运行）
 ├── Inno Setup/                 # 随包 Inno Setup 编译器（最小集，含 license.txt）
@@ -70,7 +70,7 @@ launcherclient_1.1.6.exe /LOG=install-debug.log
 
 Python 脚本只在**构建期**用，运行时不需要 Python：
 
-```
+```text
 py -3 scripts/build_gui_rust.py
    ├─ cargo build（Rust 工具链需在 PATH）
    ├─ 复制 exe 到 release/inno-build-gui.exe

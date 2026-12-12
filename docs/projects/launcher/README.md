@@ -56,4 +56,26 @@ icon: /icons/launcher.svg
 
 ## 文档约定
 
-正文首行是返回总览的链接；主标题一律 `##`；站内链接写真实 `.html` 路径；提示块用 `::: tip` / `::: warning`。依赖版本以 Cargo.lock 为准。
+- **命令执行目录**：客户端在仓库根执行 `cargo build --release`；打包工具须进入 `src-pkgtool` 目录单独构建（被根 `Cargo.toml` 的 `exclude` 排除，自带独立 Cargo.lock 与宽松 release profile）。每篇「快速上手」会再次标注执行目录。
+- **源码路径写法**：`src-core/`（qsltd-updater-core，与 UI 无关的共享核心）、`src-windui/`（launcherclient-windui，wind-ui-rust 界面壳）、`src-pkgtool/`（qsltd-pkgtool，图形化打包工具）。跨篇引用按仓库根相对路径书写。
+- **环境变量前缀**：`QSLTD_*`（构建期烘焙与运行时覆盖项，完整清单见[配置项](/projects/launcher/reference/01-configuration.html)）。
+- **链接规则**：跨页一律写真实 `.html` 路径（`cleanUrls: false`），同一专题目录内部可用相对 `.md`；一篇内不混用两种风格。
+- **版本真源**：`newLauncherclient/package.json` 顶层 `version`（当前 `1.1.5-beta.0`）。`projects.js` 与总览页 `version` 必须与它一致；根 `Cargo.lock` 与 `src-pkgtool/Cargo.lock` 只管依赖版本，不是产品版本。
+- **数据路径**：统一写 `%APPDATA%/` 模式，不写具体用户目录；客户端的 `app.json`、版本目录、下载缓存与日志都在该模式下。
+
+## 注意事项
+
+<div class="faq">
+  <div class="faq-item">
+    <h4>文档与源码冲突时以谁为准？</h4>
+    <p>以源码和配置清单为准。本文所有路径、默认值、退出码与字段名都从仓库取证；若源码已改而文档未同步，请按源码执行并把差异反馈给维护者，不要按旧文档改代码。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么站内链接要写 .html？</h4>
+    <p>站点配置 <code>cleanUrls: false</code>，Markdown 会被发布成同名 HTML；写 <code>.md</code> 会得到 404。又因为 <code>ignoreDeadLinks: true</code>，构建不会替你检查死链，所以索引表里的每条链接都要人工核对目标文件存在。</p>
+  </div>
+  <div class="faq-item">
+    <h4>为什么 pkgtool 没有并进 workspace？</h4>
+    <p>workspace 的 release profile 全局唯一、成员无法覆盖；pkgtool 需要宽松设置规避 windows-sys 编译崩溃，因此被 <code>exclude</code>，自带 Cargo.lock。这是历史决策，改动前先读[架构与构建单元](/projects/launcher/dev/01-architecture.html)。</p>
+  </div>
+</div>

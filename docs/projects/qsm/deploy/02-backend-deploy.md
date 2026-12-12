@@ -99,7 +99,7 @@ py -3.14 src-modular/build.py --smoke        # 打包后拉起 exe 冒烟打 /ap
 
 `install.bat` 一键完成的事，展开看是这几步（明白顺序才能手工修复）：
 
-```
+```text
 1. 清理旧服务   nssm stop/remove QsmMusicDlServer（忽略不存在）
 2. nssm install QsmMusicDlServer <路径>\qsm-server.exe
 3. 设置工作目录 ApplicationDirectory（相对路径依赖它）

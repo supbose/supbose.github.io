@@ -35,7 +35,7 @@ NavPanel 是一款自托管的导航面板（FastAPI + SQLite）：部署在自�
 
 ## 整体架构
 
-```
+```text
 浏览器
   └─▶ Nginx / Caddy（可选反代 + TLS + 限流）
         └─▶ uvicorn 单进程（app/main.py，默认 127.0.0.1:8000）

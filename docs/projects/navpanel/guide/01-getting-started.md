@@ -111,7 +111,7 @@ docker compose logs -f navpanel
 
 同时在数据目录生成：
 
-```
+```text
 data/
 ├── navpanel.db                 # SQLite 数据库（WAL 模式，另有 .db-wal / .db-shm）
 ├── secret.key                  # JWT 签名密钥（未设置 NAVPANEL_SECRET_KEY 时自动生成）

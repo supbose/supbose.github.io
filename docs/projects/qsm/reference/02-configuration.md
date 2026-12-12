@@ -92,7 +92,7 @@ QSM_DATA_DIR=D:\tmp\qsm-debug py -3.14 src-modular/app.py
 
 `config.json` 是**单对象全量读写**，但用户不该手工并发写——部分更新由服务端 `/api/settings` 合并：
 
-```
+```text
 前端 POST /api/settings {"speedtest_region":"domestic"}
    │
    ▼

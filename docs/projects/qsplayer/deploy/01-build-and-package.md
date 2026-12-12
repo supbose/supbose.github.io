@@ -131,7 +131,7 @@ CI 链路（`.cnb/pack-windows.sh`）保持平级布局（包的 `mpv.exe` 要�
 
 ## 分发布局的 DLL 搜索链
 
-```
+```text
 app/
   qsPlayer.exe  qsTranscode.exe  ...（6 个静态 CRT exe）
   bin/

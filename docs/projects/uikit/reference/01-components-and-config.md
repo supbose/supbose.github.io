@@ -140,7 +140,7 @@ if font_icon::button(ui, FontIconName::Download, 18.0, color).clicked() { /* ...
 
 52 个组件共享一套调用约定（以 button / input 为代表）：
 
-```
+```text
 ui.add(KitButton::new("文本")           # 构造
     .kind(ButtonKind::Primary)          # 变体（builder 链式）
     .icon(Icon::Plus))                  # 可选装饰

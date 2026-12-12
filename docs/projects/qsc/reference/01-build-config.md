@@ -37,7 +37,7 @@ qsc 的构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...`
 
 `gradle.properties` 的属性不是运行时读的——构建期生成 `BuildConfig` 常量，代码里引用的是编译期固化值：
 
-```
+```text
 gradle.properties（或 -PKEY=value 临时覆盖）
    │
    ▼

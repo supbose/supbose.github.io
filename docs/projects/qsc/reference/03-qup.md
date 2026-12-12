@@ -10,7 +10,11 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 [← 返回 qsc](/projects/qsc/)
 
+## 介绍
+
 独立 Android Library 模块（namespace `com.qingshu.qup`，版本 1.1.22，minSdk 24 / compileSdk 36 / JVM 17）。为宿主 App 提供完整的 APK 在线升级链路：版本检查 → APK 下载 → 完整性与身份校验；职责边界克制——**不包含安装逻辑**，宿主在 `onDownloadComplete` 回调后自行唤起系统安装器。
+
+本篇是 qsc 参考手册中的库集成篇，只讲 qup 的检查 / 下载 / 校验 API 与升级策略裁决；宿主侧的多地址配置、模态升级抽屉和网络闸门见[架构与模块](/projects/qsc/dev/01-architecture.html)与[构建配置](/projects/qsc/reference/01-build-config.html)。
 
 ## 核心特性
 
@@ -33,7 +37,7 @@ qsc 升级初始化由 `ValidatorApp.initQupUpdater` 注入 `UpdateConfig`（字
 
 `serverUrls` 有序列表的检查流程，理解它才能判断"为什么升级检查慢/失败"：
 
-```
+```text
 checkUpdate()
    │
    ├─ 读本地 versionCode（读不到 → fail-closed 中止，不冒险）
@@ -69,7 +73,7 @@ checkUpdate()
 
 这是两道不同的关，缺一不可：
 
-```
+```text
 下载完成的 APK
    │
    ├─ 完整性校验：SHA-256/MD5 与清单比对

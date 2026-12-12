@@ -29,7 +29,7 @@ stack: 'Python 3.11+ / FastAPI / SQLAlchemy'
 
 ## 实体关系
 
-```
+```text
 users 1 ── n groups 1 ── n items
   │                  └─ items.group_id 可为 NULL（未分组卡片）
   ├─ 1 ── n user_slug_history       # 旧公开地址（永久占用，302 用）

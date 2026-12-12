@@ -18,7 +18,7 @@ rbump 是纯 Rust 实现的版本管理 CLI，目标行为对齐原 TypeScript �
 
 ### 模块划分
 
-```
+```text
 src/
 ├── main.rs                 入口：模式分发（config / path / rust）
 ├── cli/
@@ -109,7 +109,7 @@ rbump 支持 9 种版本类型（`ReleaseType`），不止"大中小"三种：
 
 从命令到提交，rbump 的顺序是固定的（理解它才知道 dry-run 停在哪、失败留在哪一步）：
 
-```
+```text
 1. 解析参数 + 定位项目
    └─ 智能区分包名 / 版本类型 / 路径
 2. 加载配置（默认 <-> RBUMP_CONFIG 环境变量指定）

@@ -56,6 +56,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '桌面应用',
     lang: 'Rust + egui + libmpv',
+    subprojects: [],
   },
   {
     id: 'navpanel', name: 'NavPanel', fullName: '导航网站',

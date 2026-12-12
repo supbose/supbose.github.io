@@ -174,7 +174,7 @@ Redis 三项默认**注释掉**，取消注释才会透传；启用前需在镜�
 
 默认宿主端口 10000。改成 8000 后若报：
 
-```
+```text
 failed to bind host port 0.0.0.0:8000/tcp: address already in use
 ```
 

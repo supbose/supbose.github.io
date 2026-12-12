@@ -46,7 +46,7 @@ rbump 是一款企业级版本管理工具（独立 Rust 实现，行为对齐�
 
 ## 整体架构
 
-```
+```text
 用户 / CI 脚本
       │ rbump [PACKAGE|PATH] [TYPE] [选项]
       ▼

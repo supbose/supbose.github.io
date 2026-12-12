@@ -68,7 +68,7 @@ powershell -command "Get-Content '%LOCALAPPDATA%\qsm\logs\qsm-YYYYMMDD.log' -Tai
 
 按启动→连接→功能三个阶段走，不同阶段看不同证据，别一上来就重装：
 
-```
+```text
 【阶段 1：启动不起来】
   ├─ 双击没反应 → release 是 GUI 子系统无控制台 → 看 %LOCALAPPDATA%\qsm\logs\ 当日日志
   ├─ dev 启动秒退 → 已有 qsm 实例（单实例机制）→ 退出生产版再 npm run dev:tauri
