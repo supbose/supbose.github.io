@@ -2,14 +2,14 @@
 layout: DocLayout
 sidebar: false
 title: 'Qsw UI (qswui)'
-tagline: 'Vue 3 轻量组件库，42 组件、三形态源码、74 个 Design Token，配套 MCP 服务器让 AI 直接查组件'
+tagline: 'Vue 3 轻量组件库，42 组件、Vue SFC 源码、74 个 Design Token，配套 MCP 服务器让 AI 直接查组件'
 tags: [组件库, Vue 3, TypeScript]
 icon: /icons/qswui.svg
 iconBg: 'linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.06))'
 github: https://cnb.cool/supbose/qsw/ui
 download: ''
 website: https://ui.qsw.us.ci/
-version: v0.0.20
+version: v0.0.24-beta.0
 platform: '跨平台（Vue 3 / Node.js 18+）'
 type: Web 应用
 stack: 'Vue 3 + TypeScript + Vite 6 + Sass + Design Token'
@@ -34,7 +34,7 @@ stack: 'Vue 3 + TypeScript + Vite 6 + Sass + Design Token'
 
 Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Component）是一套 **Vue 3 轻量组件库**：以 Design Token 驱动主题、以「纯 DOM + 原子 CSS」为设计取向，提供 42 个常用组件，并把每个组件同时维护成 **Vue SFC / Tailwind 行内类 / CSS 类** 三种形态源码，供使用者按项目技术栈任选。
 
-它解决的问题是「组件库既要开箱即用、又要能零成本换肤」：组件样式全部引用 `--qsw-*` CSS 变量（当前 74 个 token），不出现硬编码色值或尺寸，覆盖变量即可换肤；视觉层不依赖 JS（95% 以上组件为纯 DOM + CSS），build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。项目同时提供一个 **MCP 服务器**（`@qsw/mcp-server`），让 AI 助手通过 stdio 协议直接查询组件 API、文档、示例与三形态源码，无需预先构建索引库。
+它解决的问题是「组件库既要开箱即用、又要能零成本换肤」：组件样式全部引用 `--qsw-*` CSS 变量（当前 74 个 token），不出现硬编码色值或尺寸，覆盖变量即可换肤；视觉层不依赖 JS（95% 以上组件为纯 DOM + CSS），build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。项目同时提供一个 **MCP 服务器**（`@qsw/ui-mcp-server`），让 AI 助手通过 stdio 协议直接查询组件 API、文档、示例与 Vue SFC 源码，发布模式无需索引库、开发模式读源码。
 
 整套工程是 pnpm workspace 单仓多包，从源码到可发布包、组件文档站、H5 预览应用、MCP 服务器在同一仓库内构建与校验。主要面向三类人：**业务开发者**（引入组件库、按需换肤）、**组件库二次开发者**（新增/改造组件、维护 token）、**AI 工具集成者**（接入 MCP 服务器让助手理解这套组件）。
 
@@ -47,10 +47,10 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
 | Tailwind 形态包 | `@tailuno/ui-components` · `packages/ui-components` | 组件的 Tailwind 行内类形态（38 个目录的 `Inline.vue`） | 演示/源码快照，非发布主产物 | 源码目录 |
 | CSS 形态包 | `@tailuno/ui-components-css` · `packages/ui-components-css` | 组件的 CSS 类形态（24 个目录的 `CssClass.vue` + `index.css`） | 源码快照 | 源码目录 |
 | H5 预览应用 | `@qsw/demo-h5` · `packages/demo-h5` | 移动端组件预览应用，构建后随文档站部署供真机扫码 | `dist-h5/` + 同步到 `docs-new/public/demo/` | 静态文件 |
-| MCP 服务器 | `@qsw/mcp-server` · `packages/mcp-server` | 7 个 MCP 工具，动态读源码回答组件查询 | `packages/mcp-server/dist`（`qsw-ui-mcp` 可执行） | stdio 通信，无持久化 |
+| MCP 服务器 | `@qsw/ui-mcp-server` · `packages/ui-mcp-server` | 7 个 MCP 工具，动态读源码回答组件查询 | `packages/ui-mcp-server/dist`（`qsw-ui-mcp` 可执行） | stdio 通信，无持久化 |
 | 辅助插件/脚本 | `@tailuno/markdown-it-demo-plugin`、`@tailuno/scripts` | 文档站演示块渲染插件、构建辅助脚本 | 内部包 | 源码目录 |
 
-各单元通过 pnpm workspace 协作：`@qsw/demo-h5` 以 `workspace:*` 依赖 `@qsw/ui`，`@qsw/mcp-server` 在运行时直接读取仓库源码文件；根脚本 `build:site` 串起组件库构建 → H5 构建 → 新文档站构建。
+各单元通过 pnpm workspace 协作：`@qsw/demo-h5` 以 `workspace:*` 依赖 `@qsw/ui`，`@qsw/ui-mcp-server` 在运行时直接读取仓库源码文件；根脚本 `build:site` 串起组件库构建 → H5 构建 → 新文档站构建。
 
 ## 文档导航
 
@@ -72,7 +72,7 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
   ├─ npm 安装 @qsw/ui ──────▶ 业务项目（import 组件 + style.css；覆盖 --qsw-* token 换肤）
   ├─ 浏览器访问 ────────────▶ 组件文档站 docs-new（VitePress，含 H5 预览 / Token 设置面板）
   ├─ 真机扫码 ──────────────▶ H5 预览应用 dist-h5（随文档站部署于 /demo/）
-  └─ MCP stdio ─────────────▶ qsw-ui-mcp ──读源码──▶ packages/ui + docs-new + 三形态目录
+  └─ MCP stdio ─────────────▶ qsw-ui-mcp ──发布读内嵌 metadata / 开发读源码──▶ packages/ui + docs-new
 
 构建期（pnpm workspace）
   src/index.ts ──vite lib build──▶ dist/{index.js,index.cjs,style.css}
@@ -100,7 +100,7 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
   </div>
   <div class="info-item">
     <div class="label">AI 集成（ MCP ）</div>
-    <div class="value"><code>pnpm --filter @qsw/mcp-server build</code> 后配置客户端指向 <code>packages/mcp-server/dist/index.js</code>，设 <code>QSW_UI_ROOT</code> 为仓库根路径</div>
+    <div class="value"><code>pnpm --filter @qsw/ui-mcp-server build</code> 后配置客户端指向 <code>packages/ui-mcp-server/dist/index.js</code>，设 <code>QSW_UI_ROOT</code> 为仓库根路径</div>
   </div>
 </div>
 
@@ -121,8 +121,8 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
 
 <div class="faq">
   <div class="faq-item">
-    <h4>根 package.json 的 0.0.20 与 @qsw/ui 的 0.1.0 是哪个版本？</h4>
-    <p>两者含义不同：根 <code>package.json</code> 的 <code>version: 0.0.20</code> 是仓库/文档站的整体版本（CHANGELOG 记到此版本），也是本站在 <code>projects.js</code> 登记的版本；<code>packages/ui/package.json</code> 的 <code>0.1.0</code> 是可 npm 发布组件库 <code>@qsw/ui</code> 的独立版本。写文档按各自构建单元分别写，不互相覆盖。</p>
+    <h4>根 package.json 的 0.0.24-beta.0 与 @qsw/ui 的 0.1.0 是哪个版本？</h4>
+    <p>两者含义不同：根 <code>package.json</code> 的 <code>version: 0.0.24-beta.0</code> 是仓库/文档站的整体版本（CHANGELOG 记到此版本），也是本站在 <code>projects.js</code> 登记的版本；<code>packages/ui/package.json</code> 的 <code>0.1.0</code> 是可 npm 发布组件库 <code>@qsw/ui</code> 的独立版本。写文档按各自构建单元分别写，不互相覆盖。</p>
   </div>
   <div class="faq-item">
     <h4>42 个组件与 readme 里「30+」不一致，以哪个为准？</h4>

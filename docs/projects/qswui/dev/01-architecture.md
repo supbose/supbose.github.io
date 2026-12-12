@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '01 架构与数据流'
-tagline: 'workspace 构建单元、组件三形态关系与文档/H5/MCP 派生链路'
+tagline: 'workspace 构建单元、Vue SFC 组件与文档/H5/MCP 派生链路'
 parent: '/projects/qswui/'
 icon: /icons/qswui.svg
 stack: 'pnpm workspace + Vue 3 + Vite'
@@ -12,14 +12,14 @@ stack: 'pnpm workspace + Vue 3 + Vite'
 
 ## 介绍
 
-Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为权威源码，派生出组件文档站、H5 预览应用与 MCP 查询服务三消费端。本篇讲清各构建单元的职责、组件三形态的关系、源码到产物到消费端的数据流，以及把各单元粘合起来的校验脚本。这是理解整个仓库的入口，改动前先读本篇可避免破坏下游。
+Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为权威源码，派生出组件文档站、H5 预览应用与 MCP 查询服务三消费端。本篇讲清各构建单元的职责、Vue SFC 组件的形态、源码到产物到消费端的数据流，以及把各单元粘合起来的校验脚本。这是理解整个仓库的入口，改动前先读本篇可避免破坏下游。
 
 ## 核心特性
 
-- **单一权威源码** — `packages/ui/src/` 是组件的唯一权威实现，三形态与三消费端都从它派生。
+- **单一权威源码** — `packages/ui/src/` 是组件的唯一权威实现，三消费端都从它派生。
 - **workspace 协作** — pnpm workspace 管理 7 个包，H5 以 `workspace:*` 依赖组件库。
-- **三形态派生** — Vue SFC（权威）→ Tailwind 行内类快照 + CSS 类快照，供免安装用户复制。
-- **三消费端** — 文档站（docs-new）、H5 预览、MCP 服务器都读同一套源码。
+- **单一形态** — 42 个组件均为 Vue SFC，可直接复制源码；旧版 Tailwind / CSS 快照目录已删除。
+- **三消费端** — 文档站（docs-new）、H5 预览、MCP 服务器（发布模式读内嵌数据、开发模式读源码）都围绕同一套源码。
 - **两条校验粘合** — `check-tokens`（样式合规）+ `check-component-sync`（三处一致）。
 - **聚合构建** — `build:site` 按依赖顺序串起校验 → 组件库 → H5 → 文档站。
 
@@ -43,7 +43,7 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
 | `@tailuno/ui-components` | packages/ui-components | Tailwind 形态快照 | 否（0.0.2） |
 | `@tailuno/ui-components-css` | packages/ui-components-css | CSS 形态快照 | 否（0.0.2） |
 | `@qsw/demo-h5` | packages/demo-h5 | H5 预览应用 | 否（private） |
-| `@qsw/mcp-server` | packages/mcp-server | MCP 查询服务 | 是（`0.1.0`） |
+| `@qsw/ui-mcp-server` | packages/ui-mcp-server | MCP 查询服务 | 是（`0.1.0`） |
 | `@tailuno/markdown-it-demo-plugin` / `@tailuno/scripts` | packages/* | 文档演示插件 / 辅助脚本 | 否（0.0.2） |
 
 ### 组件目录结构
@@ -71,7 +71,7 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
         ├─▶ check-component-sync ─▶ 校验 docs-new 组件页 + H5 演示/路由
         ├─▶ docs-new/（VitePress）──▶ dist-docs-new/
         ├─▶ demo-h5 ─▶ dist-h5 ─▶ sync-to-docs ─▶ docs-new/public/demo/
-        └─▶ mcp-server（运行时读源码）──▶ 7 个查询工具
+        └─▶ ui-mcp-server（发布模式内嵌 metadata / 开发模式读源码）──▶ 7 个查询工具
 ```
 
 关键链路：
@@ -79,7 +79,7 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
 1. **构建链**：`check-tokens` → `vite build`（JS/CSS）→ `vue-tsc`（类型）→ `clean-dts`。
 2. **一致性链**：`src/index.ts` 的 components 数组 → `check-component-sync.cjs` → 比对 docs-new 组件页、H5 路由 key + 白名单、`demos/*Demo.vue`。
 3. **预览链**：H5 构建 → `sync-to-docs.cjs` → `docs-new/public/demo/` → 文档站 MobilePreview 内嵌。
-4. **MCP 链**：`findProjectRoot()` 定位根目录 → `scanComponents()` 扫描三形态路径 → `registerTools()` 注册 7 工具 → stdio 返回。
+4. **MCP 链**：`tryFindProjectRoot()` 定位根目录 → 命中则 `buildComponentsData()` 实时读源码，否则 `loadEmbeddedData()` 读内嵌 metadata → `registerTools()` 注册 7 工具 → stdio 返回。
 
 ### 主题子系统
 
@@ -122,16 +122,16 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
 | 新增组件被 check:sync 拦 | 是否漏文档/演示/路由 | 三处缺一不可 |
 | 组件样式被 lint 拦 | 是否硬编码视觉值 | 用 var(--qsw-*) 或 mixin |
 | H5 预览是旧版 | workspace 产物是否重建 | 改组件后先 build @qsw/ui |
-| MCP 查不到新组件 | 服务器是否重启 | scanComponents 在启动时执行，需重启加载 |
+| MCP 查不到新组件 | 运行模式与包版本 | 发布模式数据定格于发包时，需新版本；开发模式启动时读取，需重启 |
 
 <div class="faq">
   <div class="faq-item">
-    <h4>三形态为什么要手动维护，不能自动生成？</h4>
-    <p>取证时三形态是各自维护的源码目录（Tailwind 与 CSS 形态多为展示快照），由 <code>check-component-sync</code> 保证组件清单一致，但形态内容本身并未由脚本从 Vue SFC 自动生成。改组件时要注意同步形态。</p>
+    <h4>还提供 Tailwind / CSS 形态吗？</h4>
+    <p>不提供。旧版两个快照目录（<code>ui-components</code>、<code>ui-components-css</code>）已从源码删除，现在只有 Vue SFC 一种形态，由 <code>check-component-sync</code> 保证组件清单一致。需要 Tailwind 写法时复制 Vue SFC 模板自行改造。</p>
   </div>
   <div class="faq-item">
-    <h4>MCP 服务器为什么不预建索引？</h4>
-    <p>设计选择是动态读源码——组件文档更新后重启服务器即生效，免去索引与源码漂移问题；代价是每次启动要扫描目录。详见[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)。</p>
+    <h4>MCP 服务器怎么取组件数据？</h4>
+    <p>现在是双模式：发布模式把构建时提取的数据内嵌进 npm 包，npx 零配置、无需仓库；开发模式仍动态读源码，改完重启即生效。详见[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)。</p>
   </div>
   <div class="faq-item">
     <h4>老站 docs 在这个架构里是什么位置？</h4>

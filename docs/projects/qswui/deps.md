@@ -13,7 +13,7 @@ icon: /icons/qswui.svg
 
 ## 根工程 tailuno-components
 
-根 `package.json` 聚合文档站与构建工具链，`version: 0.0.20`。
+根 `package.json` 聚合文档站与构建工具链，`version: 0.0.24-beta.0`。
 
 ### 直接依赖
 
@@ -61,7 +61,7 @@ icon: /icons/qswui.svg
 | `typescript` | `^5.7.3` / 5.7.3 | Apache-2.0 | TS 编译基础 |
 | `vue`（devDependency） | `^3.5.13` / 3.5.13 | MIT | 本地开发与类型产出时的 Vue 版本 |
 
-## @qsw/mcp-server（MCP 服务器）
+## @qsw/ui-mcp-server（MCP 服务器）
 
 | 库 | 版本 | 协议 | 用途 |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ icon: /icons/qswui.svg
 | --- | --- | --- | --- |
 | `@qsw/demo-h5` | `@qsw/ui` | `workspace:*` | 预览应用直接引用本地组件库源码产物 |
 | 根工程 → `@qsw/ui` | 本包 | pnpm `--filter` | `build:site` 先构建组件库再构建预览与文档 |
-| `@qsw/mcp-server` | 源码目录（非 npm 依赖） | 运行期读文件 | 按 `QSW_UI_ROOT` 或自动查找根目录，动态扫描 `packages/ui`、`docs-new` 与三形态目录 |
+| `@qsw/ui-mcp-server` | 独立 npm 包 `0.1.0` | 发布模式内嵌数据 / 开发模式读文件 | 发布模式读包内 `dist/metadata.json`；开发模式按 `QSW_UI_ROOT` 或自动查找根目录读 `packages/ui`、`docs-new` |
 
 ## 关键传递依赖与许可风险
 

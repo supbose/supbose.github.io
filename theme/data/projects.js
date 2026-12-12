@@ -148,7 +148,7 @@ export const projects = [
     github: 'https://cnb.cool/supbose/qsw/ui',
     download: '',
     website: 'https://ui.qsw.us.ci/',
-    version: 'v0.0.20',
+    version: 'v0.0.24-beta.0',
     detailTitle: 'Qsw UI (qswui)',
     tagline: 'Vue 3 轻量组件库，42 组件、三形态源码、Design Token 驱动换肤，配套 MCP 让 AI 直接查组件',
     iconBg: 'linear-gradient(135deg, var(--tag-cyan-g1), var(--tag-cyan-g2))',

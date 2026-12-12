@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '03 测试与 CI'
-tagline: 'MCP test.mjs、两条 GitHub Actions 工作流与本地复现命令'
+tagline: 'MCP test.mjs、npm 发布流水线与本地复现命令'
 parent: '/projects/qswui/'
 icon: /icons/qswui.svg
 stack: 'GitHub Actions + Node.js test + vue-tsc'
@@ -12,11 +12,11 @@ stack: 'GitHub Actions + Node.js test + vue-tsc'
 
 ## 介绍
 
-Qsw UI 的验证体系分本地与 CI 两层：本地有 MCP 服务器的功能测试（`test.mjs`）与类型/token/一致性检查；CI 有两条工作流——`ui-token-check.yml`（质量门禁）与 `gh-pages.yml`（构建部署）。本篇汇总测试文件、CI 阶段、门禁项与本地复现命令，让改动在提交前就能按 CI 标准自检。校验脚本原理见[Token 合规与三处一致性校验](/projects/qswui/dev/02-token-and-sync-checks.html)。
+Qsw UI 的验证体系分本地与 CI 两层：本地有 MCP 服务器的功能测试（`test.mjs`）与类型/token/一致性检查；CI 有质量门禁与构建部署工作流，另有 `.cnb.yml` 的 web 手动 npm 发布流水线（`@qsw/ui` 与 `@qsw/ui-mcp-server`）。本篇汇总测试文件、CI 阶段、门禁项与本地复现命令，让改动在提交前就能按 CI 标准自检。校验脚本原理见[Token 合规与三处一致性校验](/projects/qswui/dev/02-token-and-sync-checks.html)。
 
 ## 核心特性
 
-- **MCP 功能测试** — `packages/mcp-server/test.mjs` 验证工具注册与查询行为。
+- **MCP 功能测试** — `packages/ui-mcp-server/test.mjs` 验证工具注册与查询行为。
 - **两条工作流** — ui-token-check（门禁：token + 一致性 + 类型）、gh-pages（构建 + 部署）。
 - **三道门禁** — token 合规、三处一致性、类型检查，本地命令与 CI 一一对应。
 - **Node 20 环境** — CI 里 ui-token-check 指定 node-version 20；gh-pages 全局装 pnpm。
@@ -69,10 +69,10 @@ dev server 对不存在的路由也会返回 200（SPA 回退），所以判断�
 
 ```bash
 # 仓库根执行
-node packages/mcp-server/test.mjs
+node packages/ui-mcp-server/test.mjs
 ```
 
-`test.mjs` 随 MCP 包在 0.0.20 版本重构过（CHANGELOG 记「重构测试脚本并完善 README 文档」），验证工具注册与查询。验证：测试脚本退出码 0、无断言失败。
+`test.mjs` 覆盖 7 个工具注册与查询（含 `list_components` / `get_component_api` / `get_component_docs` / `get_component_examples` 等），以 `QSW_UI_ROOT=../..` 在仓库内跑开发模式。验证：测试脚本退出码 0、无断言失败。
 
 ### 类型检查范围
 
@@ -107,7 +107,7 @@ node packages/mcp-server/test.mjs
 | 类型 | 覆盖 | 位置 |
 | --- | --- | --- |
 | 组件单元测试 | 取证时未见专门框架/用例 | — |
-| MCP 功能测试 | 工具注册与查询 | `packages/mcp-server/test.mjs` |
+| MCP 功能测试 | 工具注册与查询 | `packages/ui-mcp-server/test.mjs` |
 | 类型检查 | 全量 Vue/TS | `vue-tsc`（types + build） |
 | token 合规 | 组件样式 | `check-tokens.cjs` |
 | 三处一致性 | 组件/文档/演示 | `check-component-sync.cjs` |
@@ -119,7 +119,7 @@ node packages/mcp-server/test.mjs
 | CI 工作流目录 | `.github/workflows/` | 两个 yml |
 | 门禁节点版本 | Node 20（token 工作流） | gh-pages 未显式固定版本 |
 | 包管理器 | pnpm | CI 全局安装 |
-| 测试脚本 | `packages/mcp-server/test.mjs` | 随 MCP 包 |
+| 测试脚本 | `packages/ui-mcp-server/test.mjs` | 随 MCP 包 |
 | 构建脚本 | 根 `build:site` | 聚合命令 |
 
 ## 注意事项

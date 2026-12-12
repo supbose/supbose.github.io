@@ -12,7 +12,7 @@ stack: 'Vue 3 + Vite + pnpm/npm'
 
 ## 介绍
 
-Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 ESM/CJS 双格式产物与类型声明）和**免安装复制组件源码**（把 vue / tailwind / css 三形态之一复制进业务项目）。本篇讲清两条路线的步骤、前置条件与首个组件的冒烟验证；组件能力清单见[组件使用](/projects/qswui/guide/02-using-components.html)，发布与产物细节见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
+Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 ESM/CJS 双格式产物与类型声明）和**免安装复制组件源码**（把 Vue SFC 复制进业务项目；旧版 Tailwind / CSS 快照目录已删除）。本篇讲清两条路线的步骤、前置条件与首个组件的冒烟验证；组件能力清单见[组件使用](/projects/qswui/guide/02-using-components.html)，发布与产物细节见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
 
 `@qsw/ui` 的可发布产物在 `packages/ui/dist/`，随包发布的文件由 `package.json` 的 `files: ["dist"]` 限定；组件库把 Vue 列为 peerDependency（`^3.3.0`）并在 Vite 构建时 external，因此业务项目的 Vue 版本决定运行时版本，不会被重复打包。
 
@@ -22,7 +22,7 @@ Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 
 - **类型完备** — `vue-tsc --emitDeclarationOnly` 产出 `.d.ts`，组件 Props 等类型从包根导出（如 `import type { ButtonProps } from '@qsw/ui'`）。
 - **一次全局样式** — `style.css` 是唯一样式入口，`cssCodeSplit: false` 把所有组件样式合并，引入一次即可，无需按组件引 CSS。
 - **Vue 不重复打包** — Vue 为 peer 且被 external，消费者需自行安装 Vue ≥ 3.3。
-- **三形态源码可复制** — 除安装包外，组件的 Vue SFC / Tailwind 行内类 / CSS 类源码均可直接复制使用，适合已有 Tailwind/UnoCSS 的项目。
+- **源码可复制** — 除安装包外，组件的 Vue SFC 源码可直接复制使用；需自备 token，旧版 Tailwind / CSS 快照目录已删除。
 - **副作用声明** — `sideEffects: ["**/*.css", "**/*.scss"]`，便于打包器对 JS 做 tree-shaking 同时保留样式。
 
 ## 使用场景

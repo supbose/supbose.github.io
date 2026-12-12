@@ -107,7 +107,7 @@ pnpm run h5:preview
 <div class="faq">
   <div class="faq-item">
     <h4>预览应用为什么不发布到 npm？</h4>
-    <p>它是内部验证工具（<code>private: true</code>），随文档站部署即可，没有作为库被消费的价值。真正发布的是 <code>@qsw/ui</code> 与 <code>@qsw/mcp-server</code>。</p>
+    <p>它是内部验证工具（<code>private: true</code>），随文档站部署即可，没有作为库被消费的价值。真正发布的是 <code>@qsw/ui</code> 与 <code>@qsw/ui-mcp-server</code>。</p>
   </div>
   <div class="faq-item">
     <h4>h5:build 与 build:site 里都构建 H5，会重复吗？</h4>

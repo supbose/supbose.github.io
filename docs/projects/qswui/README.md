@@ -11,11 +11,11 @@ icon: /icons/qswui.svg
 
 ## 介绍
 
-Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `--qsw-*` CSS 变量为实现主题，95% 以上组件为纯 DOM + CSS，build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。仓库是 pnpm workspace 单仓多包，从 `@qsw/ui` 组件库、`@qsw/demo-h5` 预览应用、`@qsw/mcp-server` MCP 服务器到两套 VitePress 文档站，在同一仓库内构建与校验。
+Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `--qsw-*` CSS 变量为实现主题，95% 以上组件为纯 DOM + CSS，build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。仓库是 pnpm workspace 单仓多包，从 `@qsw/ui` 组件库、`@qsw/demo-h5` 预览应用、`@qsw/ui-mcp-server` MCP 服务器到两套 VitePress 文档站，在同一仓库内构建与校验。
 
 本页是全部文档的索引，按「使用指南 / 参考手册 / 组件 / 部署运维 / 开发维护」五类组织，共 58 篇。每篇都可以单独阅读，跨篇引用使用站内链接。
 
-- 当前版本：仓库整体 `0.0.20`（根 `package.json` 顶层 `version`，与 CHANGELOG 一致）；可发布组件库 `@qsw/ui` 为 `0.1.0`——两者是不同构建单元，分别记录
+- 当前版本：仓库整体 `0.0.24-beta.0`（根 `package.json` 顶层 `version`，与 CHANGELOG 一致）；可发布组件库 `@qsw/ui` 为 `0.1.0`——两者是不同构建单元，分别记录
 - 运行时要求：业务项目 Vue ≥ 3.3；源码构建需 Node.js ≥ 18 与 pnpm
 - 组件权威计数：42 个（以 `packages/ui/src/index.ts` 的 `components` 数组为准，由 CI 强制）
 
@@ -28,7 +28,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | 文档 | 内容 |
 | --- | --- |
 | [01 安装与引入](/projects/qswui/guide/01-getting-started.html) | npm 安装与免安装复制源码两条路线、全局样式引入、按需/全局注册、首个组件冒烟验证 |
-| [02 组件使用](/projects/qswui/guide/02-using-components.html) | 42 组件清单与能力、三种源码形态（vue/tailwind/css）、常用组件用法与共同约定 |
+| [02 组件使用](/projects/qswui/guide/02-using-components.html) | 42 组件清单与能力、Vue SFC 源码位置、常用组件用法与共同约定 |
 | [03 换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html) | 覆盖 `--qsw-*` token 换肤、`useDark()` 三种模式、亮/暗/护眼三套主题、演示面板下限约束 |
 | [04 H5 预览应用](/projects/qswui/guide/04-h5-preview.html) | `@qsw/demo-h5` 启动与构建、演示文件约定、真机扫码预览与同步到文档站机制 |
 | [05 在线预览与真机查看](/projects/qswui/guide/05-online-preview.html) | 本站为静态参考；权威文档站与 H5 预览应用的入口、真机扫码步骤、外链约定 |
@@ -46,7 +46,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 
 ### 组件
 
-42 个组件逐篇参考：Props / Events / Slots、类型定义、可复制示例与三种源码形态覆盖。每篇为静态快照并标注权威源外链；可交互示例与真机扫码请到 qsw/ui 文档站。
+42 个组件逐篇参考：Props / Events / Slots、类型定义、可复制示例与 Vue SFC 源码位置。每篇为静态快照并标注权威源外链；可交互示例与真机扫码请到 qsw/ui 文档站。
 
 | 文档 | 内容 |
 | --- | --- |
@@ -109,7 +109,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 
 | 文档 | 内容 |
 | --- | --- |
-| [01 架构与数据流](/projects/qswui/dev/01-architecture.html) | workspace 构建单元与数据流、组件三形态关系、文档站/H5/MCP 派生链路 |
+| [01 架构与数据流](/projects/qswui/dev/01-architecture.html) | workspace 构建单元与数据流、Vue SFC 组件与文档站/H5/MCP 派生链路 |
 | [02 Token 合规与三处一致性校验](/projects/qswui/dev/02-token-and-sync-checks.html) | `check-tokens.cjs` 与 `check-component-sync.cjs` 的基准、扫描范围、失败条件与修复 |
 | [03 测试与 CI](/projects/qswui/dev/03-testing-and-ci.html) | MCP `test.mjs`、两条 GitHub Actions 工作流、门禁步骤与本地复现命令 |
 | [04 故障排查](/projects/qswui/dev/04-troubleshooting.html) | 按症状给检查顺序：构建失败、token 违规、三处不一致、MCP 启动失败、文档站异常 |

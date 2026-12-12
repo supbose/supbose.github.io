@@ -16,7 +16,7 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 Pagination（`qsw-pagination`）是 Qsw UI 组件库中的第 23 个组件，权威实现位于 `packages/ui/src/components/Pagination/`。分页导航组件，通过 `v-model:current` 绑定当前页，支持数字页码、圆形按钮与简洁模式。
 
-本页是它的独立参考专题：给出能力概览、可复制示例、完整 API 表、类型定义与三形态覆盖情况。组件总数与三处一致性由 CI 脚本 `check-component-sync.cjs` 以 `src/index.ts` 的 `components` 数组为基准强制校验，本页属于该基准派生的文档站组件页之一。
+本页是它的独立参考专题：给出能力概览、可复制示例、完整 API 表、类型定义与 Vue SFC 源码位置。组件总数与三处一致性由 CI 脚本 `check-component-sync.cjs` 以 `src/index.ts` 的 `components` 数组为基准强制校验，本页属于该基准派生的文档站组件页之一。
 
 组件的视觉值全部来自 `--qsw-*` Design Token，不硬编码色值或尺寸；换肤与暗色模式见[换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html)。查询某组件的精确 Props/Events/Slots 也可用[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具动态读取 `types.ts`。
 
@@ -27,14 +27,14 @@ Pagination（`qsw-pagination`）是 Qsw UI 组件库中的第 23 个组件，权
 - **支持数字页码** — 详见下方示例与 API 表。
 - **圆形按钮与简洁模式** — 详见下方示例与 API 表。
 - **演示主题** — 圆形按钮 / 简洁模式，覆盖该组件的主要配置项组合。
-- **三种源码形态** — Vue SFC 为权威实现；Tailwind 行内类与 CSS 类形态按覆盖情况提供，能力对齐但实现深度不同。
+- **Vue SFC 权威实现** — 42 个组件均为 Vue SFC；旧版 Tailwind / CSS 形态快照目录已从仓库删除。
 - **Token 驱动** — 样式只消费 `var(--qsw-*)`，由 `check-tokens.cjs` 在构建与 CI 中强制，覆盖变量即可换肤。
 - **类型从包根导出** — `import type { PaginationProps, PaginationEmits } from '@qsw/ui'`，无需深入组件目录。
 
 ## 使用场景
 
 - 在业务页面中使用 `qsw-pagination` 实现对应 UI 需求，入口见下方快速上手。
-- 复制 Tailwind / CSS 形态源码到不使用 `@qsw/ui` 的项目，需自备对应 token 与原子类框架。
+- 复制 Vue SFC 源码到不使用 `@qsw/ui` 的项目，需自备 token 与原子类框架；旧版 Tailwind / CSS 快照已删除。
 - 通过 MCP `get_component_api(component="Pagination")` 让 AI 助手读取该组件的最新 API。
 - 在 H5 预览应用 `@qsw/demo-h5` 中扫码查看该组件的真机效果，见[H5 预览应用](/projects/qswui/guide/04-h5-preview.html)。
 
@@ -118,22 +118,24 @@ export interface PaginationEmits {
 import type { PaginationProps, PaginationEmits } from '@qsw/ui'
 ```
 
-## 三形态源码
+## 组件源码
 
-| 形态 | 源码位置 | 覆盖情况 |
+当前仓库只维护一种组件形态：**Vue SFC**，位于 `packages/ui/src/components/<组件>/`。旧版 Tailwind 行内类与 CSS 类快照目录（`packages/ui-components/`、`packages/ui-components-css/`）已从源码删除。
+
+| 项目 | 位置 | 说明 |
 | --- | --- | --- |
-| Vue SFC（权威） | `packages/ui/src/components/Pagination/` | 有（`packages/ui/src/components/Pagination/`） |
-| Tailwind 行内类 | `packages/ui-components/Pagination/Inline.vue` | 有 |
-| CSS 类 | `packages/ui-components-css/Pagination/CssClass.vue` + `index.css` | 有 |
+| Vue SFC（权威） | `packages/ui/src/components/Pagination/` | 唯一形态，组件逻辑与类型定义同源 |
+| 类型定义 | 同目录 `types.ts` | 构建产出 `.d.ts`，由包根统一导出 |
+| MCP 源码查询 | `get_component_source` | 只接受 `component` 参数，返回 Vue SFC |
 
-形态覆盖并非 100%：MCP loader 遇到不存在的形态文件返回 `null`，`get_component_source` 会提示形态不可用。Vue SFC 是唯一全量覆盖的形态。
+复制 Vue SFC 到不使用 `@qsw/ui` 的工程时，需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。
 
 ## 注意事项
 
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
 | `qsw-pagination` 未渲染或样式缺失 | 是否引入 `@qsw/ui/style.css` | 入口引入一次全局样式，token 才会生效 |
-| 某形态查询报错「形态不可用」 | 上表该形态的覆盖情况 | 改用 Vue SFC 形态，或从源码目录自行复制 |
+| 需要 Tailwind / CSS 形态 | 源码目录 | 快照目录已删除，复制 Vue SFC 模板到自己的工程 |
 | Props 类型导入失败 | `src/index.ts` 是否导出了该类型 | 从包根导入对应类型；未导出的需从组件目录深层 import |
 | 文档示例与源码行为不一致 | `types.ts` 与 `docs-new/components/pagination.md` | 源码是权威，文档是快照；冲突时以 `types.ts` 为准 |
 | 组件数与本页编号不符 | 跑 `pnpm run check:sync` | 基准是 `src/index.ts` 的 `components` 数组，不是 readme |
@@ -141,7 +143,7 @@ import type { PaginationProps, PaginationEmits } from '@qsw/ui'
 <div class="faq">
   <div class="faq-item">
     <h4>Pagination 分页有几种形态？能只复制一种吗？</h4>
-    <p>可以。Vue SFC 是权威实现且全量覆盖；Tailwind 与 CSS 形态按上表覆盖情况提供，多为展示快照。只复制一种时需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。</p>
+    <p>可以。当前只有 Vue SFC 一种形态，是权威实现且 42 个组件全量覆盖；旧版 Tailwind / CSS 快照已删除。复制时需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。</p>
   </div>
   <div class="faq-item">
     <h4>怎么拿到 Pagination 分页最新的 Props 定义？</h4>

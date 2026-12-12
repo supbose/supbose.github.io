@@ -61,11 +61,11 @@ stack: '全链路'
 
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
-| 客户端无工具图标 | dist 是否存在、config 路径 | `pnpm --filter @qsw/mcp-server build`，核对 dist/index.js 绝对路径 |
-| 启动即退出 | stderr 日志 | 设 `QSW_UI_ROOT` 为仓库根，确认含 packages/ui |
+| 客户端无工具图标 | 配置 JSON 是否正确、是否重启 | npx 模式填 `npx -y @qsw/ui-mcp-server`；开发模式跑 `pnpm --filter @qsw/ui-mcp-server build` 并核对 dist/index.js 路径 |
+| 启动即退出 | stderr 日志 | 初始化失败写 stderr 且退出码 1；开发模式设 `QSW_UI_ROOT` 为含 packages/ui 的仓库根，发布模式确认内嵌 metadata 完整 |
 | 查组件返回空 | 组件名写法 | 用 `list_components` 拿准确名 |
-| 形态报不可用 | 该形态是否维护 | 改用 vue 形态 |
-| 文档改了没生效 | 服务器是否重启 | 重启 MCP（启动时扫描源码） |
+| 需要 Tailwind / CSS 形态 | 源码目录 | 快照目录已删除，复制 Vue SFC 模板自行改造 |
+| 文档改了没生效 | 运行模式 | 发布模式数据定格于发包时，需新版本；开发模式重启 MCP 即读最新源码 |
 
 ### H5 预览问题
 
@@ -96,7 +96,7 @@ stack: '全链路'
 | `pnpm --filter @qsw/ui types` | 类型检查 |
 | `pnpm --filter @qsw/ui build` | 组件库完整构建 |
 | `pnpm run build:site` | 聚合构建 |
-| `node packages/mcp-server/test.mjs` | MCP 功能测试 |
+| `node packages/ui-mcp-server/test.mjs` | MCP 功能测试 |
 | `pnpm run h5:dev` / `h5:build` | H5 预览 |
 
 ## 注意事项

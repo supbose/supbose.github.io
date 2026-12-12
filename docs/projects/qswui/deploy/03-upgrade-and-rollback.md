@@ -16,7 +16,7 @@ Qsw UI 的「升级」涉及两条线：作为消费者升级 `@qsw/ui` 依赖�
 
 ## 核心特性
 
-- **版本双轨** — 组件库版本（`packages/ui` 0.1.0）与仓库整体版本（根 0.0.20）独立升级，CHANGELOG 记整体版本。
+- **版本双轨** — 组件库版本（`packages/ui` 0.1.0）与仓库整体版本（根 0.0.24-beta.0）独立升级，CHANGELOG 记整体版本。
 - **锁文件唯一复现** — `pnpm-lock.yaml` 固定所有依赖（含 shiki 双版本、vitepress alpha 传递依赖），升级后必须提交。
 - **构建产物重生成** — 升级组件库后 `dist/` 需重建；整站升级后 `dist-docs-new/`、`dist-h5/` 需重建。
 - **git 可回滚** — 版本与源码改动走 git，回滚用 revert/历史 tag；产物不入库（构建生成）。
@@ -52,7 +52,7 @@ pnpm update @qsw/ui
 2. **提版本**：`pnpm --filter @qsw/ui version patch`（更新 `packages/ui/package.json` 的 `version`）。
 3. **本地全门禁**：`pnpm run check:sync`、`pnpm --filter @qsw/ui lint:tokens`、`pnpm --filter @qsw/ui types`、`pnpm --filter @qsw/ui build`。
 4. **发布**：`pnpm --filter @qsw/ui publish`。
-5. **更新整体版本与 CHANGELOG**：若属整体发版，更新根 `package.json` 的 `version` 与 `CHANGELOG.md`（当前整体 `0.0.20`）。
+5. **更新整体版本与 CHANGELOG**：若属整体发版，更新根 `package.json` 的 `version` 与 `CHANGELOG.md`（当前整体 `0.0.24-beta.0`）。
 6. **重建整站**：`pnpm run build:site`，确认文档站与预览站同步。
 7. **提交锁文件**：`pnpm-lock.yaml` 有变化则一并提交。
 

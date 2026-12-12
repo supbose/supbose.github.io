@@ -14,7 +14,7 @@ stack: 'Vite library mode + vue-tsc + npm'
 
 `@qsw/ui` 是可 npm 发布的 Vue 3 组件库，构建在 `packages/ui/` 下完成：Vite library 模式产出 ESM/CJS 双格式 JS 与合并的 `style.css`，`vue-tsc` 产出 `.d.ts` 类型声明，`clean-dts.cjs` 清理产物。本篇讲清构建命令链、产物清单、`package.json` 的发布字段（`files`/`exports`/`sideEffects`/`peerDependencies`）与发布要点。文档站与预览站的部署另见[文档站与预览站部署](/projects/qswui/deploy/02-docs-and-preview-deploy.html)。
 
-构建链前置 `check-tokens.cjs`——token 合规是构建的第一道门禁，失败则不继续。组件库版本 `0.1.0`（`packages/ui/package.json`），与仓库整体版本 `0.0.20` 独立。
+构建链前置 `check-tokens.cjs`——token 合规是构建的第一道门禁，失败则不继续。组件库版本 `0.1.0`（`packages/ui/package.json`），与仓库整体版本 `0.0.24-beta.0` 独立。
 
 ## 核心特性
 
@@ -131,8 +131,8 @@ build: {
     <p>避免组件库打包一份 Vue 导致消费者出现两份 Vue 实例（响应式失效等）。Vite 构建时 external 掉 Vue，消费者 <code>pnpm add vue @qsw/ui</code> 各装一份共享。</p>
   </div>
   <div class="faq-item">
-    <h4>0.1.0（库）和 0.0.20（仓库）发布时写哪个？</h4>
-    <p>npm 发布的是 <code>@qsw/ui</code>，版本取 <code>packages/ui/package.json</code> 的 <code>0.1.0</code>；仓库根的 <code>0.0.20</code> 是文档站/CHANGELOG 整体版本，不随组件库发布。</p>
+    <h4>0.1.0（库）和 0.0.24-beta.0（仓库）发布时写哪个？</h4>
+    <p>npm 发布的是 <code>@qsw/ui</code>，版本取 <code>packages/ui/package.json</code> 的 <code>0.1.0</code>；仓库根的 <code>0.0.24-beta.0</code> 是文档站/CHANGELOG 整体版本，不随组件库发布。</p>
   </div>
   <div class="faq-item">
     <h4>每次发布都要跑整站 build:site 吗？</h4>

@@ -22,7 +22,7 @@ Qsw UI 的组件 API 以 TypeScript 类型为权威：每个组件目录有 `typ
 - **包根统一导出** — `src/index.ts` 逐个 `export type { AlertProps, AlertType, ... }`，无需深入组件目录 import。
 - **插件全量注册** — `QswUI` Plugin 的 `install(app)` 遍历 `components` 数组注册全部组件。
 - **模糊名称匹配** — MCP `get_component_api` 接受 `Button` / `button` / `QswButton` / `chat-bubble` 写法（loader 的 `findComponent` 统一转 PascalCase/kebab 匹配）。
-- **源码直读** — `get_component_api` 从 `types.ts` 提取类型定义、`get_component_source` 读 `.vue` 源码，二者都动态读取，文档更新后重启 MCP 即生效。
+- **源码直读** — `get_component_api` 从 `types.ts` 提取类型定义、`get_component_source` 读 `.vue` 源码；开发模式动态读取、改完重启生效，发布模式读发包时内嵌的数据。
 
 ## 使用场景
 
@@ -69,7 +69,7 @@ createApp(App).use(QswUI).mount('#app')
 - `get_component_api(component="Button")` — 返回 Props/Events/Slots 表格 + TS 类型定义。
 - `get_component_docs(component="modal")` — 返回组件文档正文。
 - `get_component_examples(component="chat-bubble")` — 返回文档中所有 vue 代码块示例。
-- `get_component_source(component="Button", format="vue|tailwind|css")` — 返回指定形态源码。
+- `get_component_source(component="Button")` — 返回该组件的 Vue SFC 源码；无 `format` 参数，旧版形态选择已移除。
 
 API 工具内部：`readComponentApi()` 读 `types.ts` 提取 `defineProps`/`defineEmits` 定义与类型别名，`findComponent()` 做名称归一。验证：`list_components` 返回 42 个组件名称与可用形态，`get_component_api` 对任意组件名返回非空结果。
 
@@ -89,9 +89,9 @@ API 工具内部：`readComponentApi()` 读 `types.ts` 提取 `defineProps`/`def
 | 项 | 值 | 说明 |
 | --- | --- | --- |
 | `component` 参数 | 组件名字符串 | 支持 PascalCase / kebab / 带 Qsw 前缀多种写法 |
-| `format` 参数（source） | `vue` / `tailwind` / `css` | 指定源码形态，不存在时返回「形态不可用」 |
+| `format` 参数（source） | 已移除 | 当前只返回 Vue SFC；旧版形态选择随快照目录删除而下线 |
 | 名称归一 | PascalCase ↔ kebab-case | `findComponent` 统一转换后匹配 |
-| 类型来源 | `types.ts` | 动态读取，无预构建索引库 |
+| 类型来源 | `types.ts` | 开发模式动态读取；发布模式读发包时内嵌数据 |
 | 组件基准 | `src/index.ts` 的 `components` 数组 | 42 个，CI 强制一致 |
 
 ## 注意事项
@@ -99,14 +99,14 @@ API 工具内部：`readComponentApi()` 读 `types.ts` 提取 `defineProps`/`def
 | 现象 | 先检查 | 说明 |
 | --- | --- | --- |
 | 导出的类型名找不到 | 查 `src/index.ts` 的 `export type` 行 | 只导出声明的类型，未导出的需从组件目录深层 import |
-| MCP 查 API 返回空 | 组件名拼写 / 形态是否存在 | 用 `list_components` 拿准确名称；形态缺失时换 `vue` |
+| MCP 查 API 返回空 | 组件名拼写 / 运行模式 | 用 `list_components` 拿准确名称；发布模式数据定格于发包时，开发模式重启后重查 |
 | 类型与文档不一致 | 以 `types.ts` 为准 | 文档是快照，类型是构建产出，冲突时信类型 |
 | Slots 查不到类型 | Slots 无 TS 类型定义 | 看 docs-new 组件页 API 表的 Slots 栏 |
 
 <div class="faq">
   <div class="faq-item">
     <h4>为什么不在文档里列出每个组件的完整 Props 表？</h4>
-    <p>Props 随组件迭代变化，硬编码会失真。类型定义（<code>types.ts</code> → <code>.d.ts</code>）是构建产出，天然与代码同步；MCP 又能动态读取。二者结合比静态表格更可靠。能力概览见[组件使用](/projects/qswui/guide/02-using-components.html)。</p>
+    <p>Props 随组件迭代变化，硬编码会失真。类型定义（<code>types.ts</code> → <code>.d.ts</code>）是构建产出，天然与代码同步；MCP 开发模式又能动态读取。二者结合比静态表格更可靠。能力概览见[组件使用](/projects/qswui/guide/02-using-components.html)。</p>
   </div>
   <div class="faq-item">
     <h4>按需引入和 QswUI 插件能混用吗？</h4>
@@ -114,7 +114,7 @@ API 工具内部：`readComponentApi()` 读 `types.ts` 提取 `defineProps`/`def
   </div>
   <div class="faq-item">
     <h4>组件的版本跟包版本一致吗？</h4>
-    <p>组件随 <code>@qsw/ui</code> 包一起发版（当前 <code>0.1.0</code>），没有单独组件版本。仓库整体版本 <code>0.0.20</code> 是文档站/CHANGELOG 口径，二者区分见[总览](/projects/qswui/index.html)。</p>
+    <p>组件随 <code>@qsw/ui</code> 包一起发版（当前 <code>0.1.0</code>），没有单独组件版本。仓库整体版本 <code>0.0.24-beta.0</code> 是文档站/CHANGELOG 口径，二者区分见[总览](/projects/qswui/index.html)。</p>
   </div>
 </div>
 

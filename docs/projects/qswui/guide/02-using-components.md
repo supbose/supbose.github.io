@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '02 组件使用'
-tagline: '42 个组件的能力清单、三种源码形态与命名/样式共同约定'
+tagline: '42 个组件的能力清单、Vue SFC 源码与命名/样式共同约定'
 parent: '/projects/qswui/'
 icon: /icons/qswui.svg
 stack: 'Vue 3 SFC + Tailwind + CSS'
@@ -12,14 +12,14 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 ## 介绍
 
-本篇是 Qsw UI 组件的「地图」：列出全部 42 个组件的标签名、中文说明与主要能力，说明 vue / tailwind / css 三种源码形态的差异与选择方式，并给出贯穿所有组件的命名与样式约定。组件以 `packages/ui/src/index.ts` 的 `components` 数组为唯一注册基准，该数组由 CI 的 `check-component-sync.cjs` 强制与文档站、H5 演示保持一致。
+本篇是 Qsw UI 组件的「地图」：列出全部 42 个组件的标签名、中文说明与主要能力，说明组件源码形态（仅 Vue SFC）与获取方式，并给出贯穿所有组件的命名与样式约定。组件以 `packages/ui/src/index.ts` 的 `components` 数组为唯一注册基准，该数组由 CI 的 `check-component-sync.cjs` 强制与文档站、H5 演示保持一致。
 
 组件的精确 Props/Events/Slots 定义不在本文逐一展开——类型从包根导出，可用 `import type { AlertProps } from '@qsw/ui'` 获取，或通过[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具向 AI 查询。本文聚焦「有哪些组件、怎么选形态、共同规则是什么」。
 
 ## 核心特性
 
 - **42 个组件，统一前缀** — 组件名统一 `Qsw` 前缀（PascalCase，如 `QswButton`）/ `qsw-` 前缀（标签，如 `<qsw-button>`），CSS 类名 `qsw-` 前缀 + BEM。
-- **三种源码形态** — 每个组件同时维护 Vue SFC（`@qsw/ui`）、Tailwind 行内类（`ui-components`）、CSS 类（`ui-components-css`）三种写法；能力相同、写法不同。
+- **单一源码形态** — 每个组件以 Vue SFC 为权威实现，共 42 个；旧版 Tailwind 行内类与 CSS 类快照目录已删除。
 - **Token 驱动样式** — 全部视觉值来自 `--qsw-*` 变量（当前 74 个），无硬编码色值/尺寸，覆盖变量即可换肤。
 - **类型从包根导出** — `AlertProps`、`ButtonProps`、`ModalProps` 等可直接导入，无需深入组件目录。
 - **Dark composable** — `useDark()` 提供 light/dark/auto 三态主题切换，支持局部换肤，默认持久化到 `localStorage` 键 `qsw-theme`。
@@ -83,17 +83,17 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 | `<qsw-upload>` | 文件选择 | 按钮/卡片变体、类型限制、多选、禁用 |
 | `<qsw-vote>` | 多选投票 | 标题描述、选项多选、提交事件 |
 
-### 三种形态对照
+### 组件源码形态
 
-形态由 MCP `loader.ts` 的路径约定定义：
+当前仓库只有一种组件形态：**Vue SFC**，共 42 个，全部位于 `packages/ui/src/components/<组件>/`，每个组件目录含 `<kebab>.vue` 与 `types.ts`。旧版的 Tailwind 行内类（`packages/ui-components/`）与 CSS 类（`packages/ui-components-css/`）快照目录已从仓库删除，源码中不再维护。
 
-| 形态 | format 值 | 源码路径 | 组件形态文件 |
-| --- | --- | --- | --- |
-| Vue SFC | `vue` | `packages/ui/src/components/<组件>/` | `<kebab>.vue` + `types.ts` |
-| Tailwind 行内类 | `tailwind` | `packages/ui-components/<组件>/` | `Inline.vue` |
-| CSS 类 | `css` | `packages/ui-components-css/<组件>/` | `CssClass.vue` + `index.css` |
+| 项目 | 位置 | 说明 |
+| --- | --- | --- |
+| Vue SFC | `packages/ui/src/components/<组件>/<kebab>.vue` | 唯一权威形态，42 个组件全覆盖 |
+| 类型定义 | 同目录 `types.ts` | 构建产出 `.d.ts`，包根统一导出 |
+| MCP 源码查询 | `get_component_source` | 只接受 `component` 参数，返回 Vue SFC；无 `format` 参数 |
 
-注意形态覆盖并非 100%：MCP loader 对不存在的形态文件返回 `null`，`get_component_source` 会提示形态不可用。当前约 38 个组件有 Tailwind 形态、24 个有 CSS 形态目录（以实际扫描为准），Vue SFC 形态覆盖全部 42 个。
+若业务项目使用 Tailwind / UnoCSS，直接把 Vue SFC 的模板与 class 复制到自己的工程即可；组件本体不依赖预置的 Tailwind 快照目录。
 
 ### 按需引入与类型
 
@@ -127,15 +127,15 @@ import type { ButtonProps, ButtonVariant } from '@qsw/ui'
 
 | 现象 | 先检查 | 说明 |
 | --- | --- | --- |
-| 某组件没有 Tailwind/CSS 形态 | 查对应形态目录是否存在 | 形态覆盖不全，Vue SFC 是唯一全量形态 |
-| MCP 查询某形态报错「形态不可用」 | loader 返回 `null` | 该组件未维护此形态，改用 vue 或直接 import 组件 |
+| MCP 查不到某组件源码 | 组件名写法 | Vue SFC 覆盖全部 42 个组件；用 `list_components` 拿准确名称 |
+| 需要 Tailwind / CSS 形态 | 源码目录 | 快照目录已删除，复制 Vue SFC 模板到自己的工程 |
 | 组件名大小写不确定 | 用 MCP 的模糊匹配 | `get_component_api` 接受 `QswButton`/`button`/`chat-bubble` 写法 |
 | 文档组件数与源码不符 | 跑 `pnpm run check:sync` | 基准是 `src/index.ts` 的 components 数组，不是 readme |
 
 <div class="faq">
   <div class="faq-item">
-    <h4>三形态能力完全一样吗？</h4>
-    <p>视觉与基础 API 对齐，但实现深度不同：Vue SFC 是权威实现（含完整 Props/类型/交互），Tailwind 与 CSS 形态多为展示快照。复杂交互组件（Modal/Drawer/Toast）优先用 Vue SFC 形态。</p>
+    <h4>还提供多种源码形态吗？</h4>
+    <p>不提供。旧版 Tailwind / CSS 快照目录已删除，现在只有 Vue SFC 一种形态，含完整 Props/类型/交互，42 个组件全覆盖。需要其他写法时复制 Vue SFC 模板自行改造，并自备 token 与原子类框架。</p>
   </div>
   <div class="faq-item">
     <h4>readme 说 30+ 组件，这里为什么是 42？</h4>
