@@ -416,8 +416,10 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
     flex-wrap: wrap;
   }
   .h-seal {
-    align-self: flex-start;
-    margin-left: auto;
+    /* 强制独占一行：否则 420~504px 区间内 h-icon(72)+seal(236) 恰好占满 flex 首行，
+       h-info 因 min-width:0 被压到近 0 → 标题逐字竖排 */
+    flex-basis: 100%;
+    margin-left: 0;
   }
   .h-links {
     flex-direction: row;
