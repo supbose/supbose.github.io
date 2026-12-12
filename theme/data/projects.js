@@ -23,7 +23,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '桌面应用',
     lang: '前端 Vue3 / 后端 Rust + Python',
-    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
+    openSource: { license: 'PolyForm-Noncommercial-1.0.0', notice: '仅供开发学习使用' },
   },
   {
     id: 'launcher', name: 'Launcher', fullName: '通用启动器',
