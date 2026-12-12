@@ -50,8 +50,7 @@ const crumb = computed(() => {
   if (!m) return { project: '', page: '' }
   const id = m[1]
   const seg = path.replace(/^\/projects\/[^/]+\/?/, '').replace(/\.html$/, '').replace(/\/$/, '')
-  const full = projects.find((p) => p.id === id)?.fullName || id
-  return { project: id, projectFull: full, page: !seg || seg === 'index' ? 'overview' : seg }
+  return { project: id, page: !seg || seg === 'index' ? 'overview' : seg }
 })
 // 点击顶栏分类后滚回项目屏（Hero 独占首屏，否则筛选结果看不到）
 // 带重试：详情页跳回首页时首页组件异步挂载，nextTick 单次未必拿到元素
@@ -195,13 +194,12 @@ onMounted(() => {
         >{{ f.label }}</button>
       </nav>
       <div v-else class="gp-crumb" aria-label="面包屑">
-        <b class="crumb-deco">//</b>
-        <span class="crumb-seg">projects</span>
-        <span class="sep crumb-sep">/</span>
-        <span class="crumb-project">{{ crumb.project }}</span>
-        <span class="crumb-project-full">{{ crumb.projectFull }}</span>
-        <span v-if="crumb.page" class="sep crumb-sep">/</span>
-        <span v-if="crumb.page" class="crumb-seg">{{ crumb.page }}</span>
+        <b>//</b>
+        <span>projects</span>
+        <span class="sep">/</span>
+        <span>{{ crumb.project }}</span>
+        <span v-if="crumb.page" class="sep">/</span>
+        <span v-if="crumb.page">{{ crumb.page }}</span>
       </div>
     </template>
 
@@ -343,28 +341,11 @@ onMounted(() => {
   .sep {
     color: var(--border-strong);
   }
-  /* 桌面端显示英文 id，中文名默认隐藏 */
-  .crumb-project-full {
-    display: none;
-  }
 }
 @media (max-width: 720px) {
+  /* 项目详情页头部已有大标题，移动端顶栏不再重复显示面包屑 */
   .gp-crumb {
-    font-size: var(--fs-xs);
-    gap: var(--sp-6);
-    margin-left: 8px;
-    /* 移动端只显示项目中文名，省出顶栏空间：隐藏 //、projects、/ 分隔符与页码 */
-    .crumb-deco,
-    .crumb-seg,
-    .crumb-sep,
-    .crumb-project {
-      display: none;
-    }
-    .crumb-project-full {
-      display: inline;
-      color: var(--accent);
-      font-weight: 600;
-    }
+    display: none;
   }
 }
 
