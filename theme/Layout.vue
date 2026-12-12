@@ -99,6 +99,15 @@ watch(isHome, (home) => {
   }
 })
 
+// —— 移动端抽屉分类导航 ——
+// 插槽内容属于本组件作用域，inject 不到 VPNav.vue 内层 provide 的 close-screen；
+// 改为派发汉堡按钮 click 走 VitePress 自己的 toggle 来关闭抽屉
+function pickMobileFilter(key) {
+  setFilter(key)
+  const hamburger = document.querySelector('.VPNavBarHamburger')
+  if (hamburger && hamburger.getAttribute('aria-expanded') === 'true') hamburger.click()
+}
+
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
 const THEME_KEY = 'supbose-homepage-theme'
 const theme = ref('dark')
@@ -213,6 +222,21 @@ onMounted(() => {
         <span v-else-if="theme === 'light'" class="icon warm">◐</span>
         <span v-else class="icon moon">☾</span>
       </button>
+    </template>
+
+    <!-- 移动端抽屉：VitePress nav/socialLinks 均为空，原生菜单是空白的；
+         这里把首页分类导航装进抽屉，让窄屏也有分类入口 -->
+    <template #nav-screen-content-before>
+      <nav class="gp-mobile-nav" aria-label="移动端项目分类">
+        <div class="gp-mobile-nav-label">// 项目分类</div>
+        <button
+          v-for="f in filters"
+          :key="f.key"
+          class="gp-mobile-cat"
+          :class="{ active: uiState.filter === f.key }"
+          @click="pickMobileFilter(f.key)"
+        >{{ f.label }}</button>
+      </nav>
     </template>
 
     <!-- 页脚：C 方案居中两行布局 + 原项目的徽章/备案图标显示规则 -->
@@ -405,6 +429,45 @@ onMounted(() => {
 
   &:active {
     transform: scale(0.92);
+  }
+}
+
+/* —— 移动端抽屉分类导航：装进 VitePress 空白的 nav-screen —— */
+.gp-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+}
+.gp-mobile-nav-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  padding: 0 12px 10px;
+}
+.gp-mobile-cat {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-base);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+
+  &:hover {
+    background: var(--bg-elev);
+  }
+  &.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
   }
 }
 
