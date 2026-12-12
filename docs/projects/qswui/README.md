@@ -114,6 +114,14 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | [03 测试与 CI](/projects/qswui/dev/03-testing-and-ci.html) | MCP `test.mjs`、两条 GitHub Actions 工作流、门禁步骤与本地复现命令 |
 | [04 故障排查](/projects/qswui/dev/04-troubleshooting.html) | 按症状给检查顺序：构建失败、token 违规、三处不一致、MCP 启动失败、文档站异常 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/qswui/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **只想用组件**：[安装与引入](/projects/qswui/guide/01-getting-started.html) → [组件使用](/projects/qswui/guide/02-using-components.html) → [组件 API](/projects/qswui/reference/01-component-api.html)

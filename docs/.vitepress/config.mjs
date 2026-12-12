@@ -11,7 +11,7 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
 // 注入 themeConfig.projectDocs 供 DocTree 渲染；同时带出每篇的 h2 供 DocToc 在 SSR 阶段生成目录。
 // 这样新增文章（含 guide/reference/deploy/dev 多目录）无需登记 projects.js，目录自动出现。
 const SUBDIR_LABELS = {
-  guide: '使用指南', reference: '参考手册', components: '组件', deploy: '部署运维', dev: '开发维护',
+  guide: '使用指南', reference: '参考手册', components: '组件', deploy: '部署运维', dev: '开发维护', license: '开源协议',
 }
 const TOP_EXCLUDE = new Set(['index.md', 'deps.md', 'readme.md'])
 
@@ -74,6 +74,11 @@ function scanProjectDocs() {
       const ib = order.indexOf(b.key)
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
     })
+    // 开源协议分组仅对配置了 openSource 的项目显示；未配置的项目不进左树，
+    // 与 Hero 芯片的显示条件保持一致（ProjectHeader 同样按 openSource 判断）。
+    if (!p.openSource) {
+      entry.groups = entry.groups.filter((g) => g.key !== 'license')
+    }
     result[p.id] = entry
   }
   return result

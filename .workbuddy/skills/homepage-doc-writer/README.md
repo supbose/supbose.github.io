@@ -82,19 +82,23 @@ skill 会完成：分析源码 → 生成文档 → 登记站点数据 → 生�
 docs/projects/demo/
 ├── index.md                      # 总览页（DocLayout，必须有）
 ├── deps.md                       # 第三方依赖页（必须有）
-├── README.md                     # 文档中心：四类总索引 + 阅读路径
+├── README.md                     # 文档中心：五类总索引 + 阅读路径
 ├── guide/NN-slug.md              # 使用指南（至少一篇）
 ├── reference/NN-slug.md          # 参考手册（至少一篇）
 ├── deploy/NN-slug.md             # 部署运维（至少一篇）
-└── dev/NN-slug.md                # 开发维护（至少一篇）
+├── dev/NN-slug.md                # 开发维护（至少一篇）
+└── license/                      # 开源协议（有 openSource 时必需，固定两文件，不参与 NN 编号）
+    ├── LICENSE                   #   许可全文，默认 MIT（源码有则逐字复制）
+    └── PROJECT_NOTICE.md         #   开源协议与声明页（DocLayout，用 <<< @/projects/<id>/license/LICENSE 渲染协议全文）
 docs/public/icons/demo.svg        # 项目图标，缺失时按站点风格生成
-theme/data/projects.js            # 追加 demo 条目；无顶层子页时 subprojects: []
+theme/data/projects.js            # 追加 demo 条目；加 openSource: { license, notice } 才显示开源芯片与左树协议分组
 theme/data/site.js                # 可选：首页/顶栏归类
+docs/.vitepress/config.mjs        # SUBDIR_LABELS 需含 license: '开源协议'
 ```
 
-四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`（表中主题是最低集合，事实表覆盖更多就加文章）。**四类结构的项目一律 `subprojects: []`**（样板 navpanel 与 launcher/qsm/qsc 等均已清空）：文章已被构建期扫描收进四类分组，若再登记到 `subprojects`，左树会把同一篇显示两次。模式 B 升级时清空它是硬性步骤，不是可选项。**篇数和篇幅都不设上限，详细度由源码取证结果决定（口径见 `文档写作约定.md` 第 4.0 节）。**
+四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`（表中主题是最低集合，事实表覆盖更多就加文章）。`license/` 是必需的第五类，但固定为 `LICENSE` + `PROJECT_NOTICE.md` 两个文件、不走编号；协议信息来源优先级：目标仓库 `LICENSE` > README License 段 > `package.json`/`Cargo.toml` 的 license 字段 > MIT 默认（标注待确认）。**四类结构的项目一律 `subprojects: []`**（样板 navpanel 与 launcher/qsm/qsc 等均已清空）：文章已被构建期扫描收进四类分组，若再登记到 `subprojects`，左树会把同一篇显示两次。模式 B 升级时清空它是硬性步骤，不是可选项。**篇数和篇幅都不设上限，详细度由源码取证结果决定（口径见 `文档写作约定.md` 第 4.0 节）。**
 
-**关键提醒**：四类文章和文档中心也用 `layout: DocLayout` + `sidebar: false`+ `parent`，正文首行 `[← 返回 …]`，首标题 `##`——不是默认布局、不是 `#` 开头。
+**关键提醒**：四类文章、协议声明页和文档中心也用 `layout: DocLayout` + `sidebar: false`+ `parent`，正文首行 `[← 返回 …]`，首标题 `##`——不是默认布局、不是 `#` 开头。`LICENSE` 是纯文本例外，不套 DocLayout。
 
 > 注意：只写文章、不登记 `projects.js` 视为**未完成**——页面存在但导航不到。
 
@@ -121,8 +125,8 @@ theme/data/site.js                # 可选：首页/顶栏归类
 生成后必须跑这两条，任何 `[FAIL]` 都要修完再交付：
 
 ```bash
-# 校验新项目（登记、必需文件、总览/依赖/四类文章 frontmatter、图标、
-# 四类目录、README 文档中心、站内链接、占位符、构建产物）
+# 校验新项目（登记、必需文件、总览/依赖/四类文章与协议页 frontmatter、图标、
+# 四类目录 + license/、README 文档中心、站内链接、占位符、构建产物）
 python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 
 # 生产构建
@@ -150,13 +154,15 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 ├── SKILL.md                     # AI 执行流程（入口，含 frontmatter）
 ├── README.md                    # 本文件：使用说明
 ├── assets/
-│   ├── overview.md.tpl          # 总览页模板（五行导航 + 部署速览 + FAQ）
+│   ├── overview.md.tpl          # 总览页模板（六行导航 + 部署速览 + FAQ）
 │   ├── deps.md.tpl              # 依赖页模板（库/版本/协议/用途 四列）
-│   ├── readme.md.tpl            # 文档中心模板（四类分类表 + 阅读路径）
+│   ├── readme.md.tpl            # 文档中心模板（五类分类表 + 阅读路径）
 │   ├── topic.md.tpl             # 四类文章模板（DocLayout + 主链骨架）
+│   ├── LICENSE.tpl              # MIT 许可全文模板（默认协议兜底）
+│   ├── PROJECT_NOTICE.md.tpl    # 开源协议与声明页模板（DocLayout）
 │   └── facts-sheet.md           # 源码事实采集表
 ├── references/
-│   └── category-map.md          # 四类文档的主题菜单与写作重点
+│   └── category-map.md          # 四类专题 + 开源协议的主题菜单与写作重点
 ├── scripts/
 │   ├── validate_docs.py         # 文档包校验脚本
 │   └── test_validate_docs.py    # 校验器回归测试（故障注入，临时仓库）
@@ -170,7 +176,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 
 - 改写作规范（frontmatter、排版、链接规则、详尽度、版本号真源）→ 改根目录 `文档写作约定.md`（第 4.0 节详尽度总纲、第 6.1 节版本号真源）。详尽度细则只在第 4.0 节维护；本目录各处只留一句底线 + 指向，不要复制细则。**版本号必须逐字取自源码清单的顶层 version**：Android 读 gradle.properties 的 `QSC_VERSION_NAME`（构建真源优先），其余有 package.json 读其顶层 `version`，Rust 读 Cargo.toml；嵌套的 `devEngines.packageManager.version` 等工具约束不算产品版本。
 - 改执行顺序、产出清单、接入步骤 → 改 `SKILL.md`（「详尽度硬要求」在开头）。
-- 改四类主题菜单 → 改 `references/category-map.md`。
+- 改四类主题菜单与 license/ 协议目录规则 → 改 `references/category-map.md`。
 - 改源码取证点 → 改 `assets/facts-sheet.md`（采集量直接决定文档详细度）。
 - 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，14/14 通过）并用现有项目复验。
 - 本目录已纳入 git 跟踪；`.cnb.yml` 的 GitHub 同步 `exclude` 含 `.workbuddy/`，因此这些内部文件不会外发到公开站点仓库。

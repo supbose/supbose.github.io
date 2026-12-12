@@ -53,6 +53,14 @@ ui-kit 是纯库，这类覆盖库自身的验证命令、下游集成检查与�
 | [01 架构与模块](/projects/uikit/dev/01-architecture.html) | crate 结构、模块组织、主题系统、图标三方案、字体三级回退、调用链路 |
 | [02 已知边界与FAQ](/projects/uikit/dev/02-known-limits.html) | 工具链、无障碍、Toast、字体许可、feature 编译等边界与排障 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/uikit/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **第一次集成**：[快速上手](/projects/uikit/guide/01-getting-started.html) → [组件与配置参考](/projects/uikit/reference/01-components-and-config.html)，先跑通一个按钮再逐项查组件。

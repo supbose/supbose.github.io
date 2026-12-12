@@ -63,6 +63,14 @@ QSM（聚合音乐）是一款 Windows 桌面聚合音乐产品，由 Tauri 2 + 
 | [02 构建与测试](/projects/qsm/dev/02-build-and-test.html) | npm / Cargo / PyInstaller 构建命令、验证清单、后端单测 |
 | [03 故障排查](/projects/qsm/dev/03-troubleshooting.html) | 端口占用、连不上后端、白屏、乱码、冷启动等按症状处理 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/qsm/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **第一次使用**：[安装与首次启动](/projects/qsm/guide/01-getting-started.html) → [搜索与下载](/projects/qsm/guide/02-search-and-download.html) → [播放与转码](/projects/qsm/guide/03-playback-and-transcode.html)

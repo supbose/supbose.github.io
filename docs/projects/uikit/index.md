@@ -31,7 +31,7 @@ ui-kit（crate 名 `egui-ui-kit`，lib 名 `egui_ui_kit`）是一套基于 **egu
 
 ## 文档导航
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 | 分类 | 覆盖内容 | 入口 |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ ui-kit（crate 名 `egui-ui-kit`，lib 名 `egui_ui_kit`）是一套基于 **egu
 | 参考手册 | 57 个组件分组、API 签名、feature 对照、令牌配置 | [01 组件与配置参考](/projects/uikit/reference/01-components-and-config.html) |
 | 部署运维 | 库自身验证、下游集成检查、发布包内容 | [01 构建与发布](/projects/uikit/deploy/01-build-and-release.html) |
 | 开发维护 | 架构与模块组织、令牌主题、图标字体方案、已知边界 | [01 架构与模块](/projects/uikit/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/uikit/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

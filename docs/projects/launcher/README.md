@@ -48,6 +48,14 @@ icon: /icons/launcher.svg
 | [01 架构与构建单元](/projects/launcher/dev/01-architecture.html) | 两个 crate 的分层、协作链路、workspace 排除原因 |
 | [02 故障排查](/projects/launcher/dev/02-troubleshooting.html) | 编译、校验、必要库、打包常见问题 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/launcher/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **终端用户**：从 [01 终端用户使用](/projects/launcher/guide/01-end-user.html) 开始。

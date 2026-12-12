@@ -53,6 +53,14 @@ rbump 是一款纯 Rust 实现的版本管理工具，支持单包 / Monorepo、
 | [01 架构与安全](/projects/rbump/dev/01-architecture.html) | 模块划分、VersionProvider、git 外调、安全约束、与原 TS 版差异 |
 | [02 故障排查](/projects/rbump/dev/02-troubleshooting.html) | 链接器、命令找不到、清单文件、脏工作区、配置未生效等按症状处理 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/rbump/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **第一次使用**：[安装与验证](/projects/rbump/deploy/01-install-and-verify.html) → [快速上手](/projects/rbump/guide/01-getting-started.html)，先跑 dry-run 再正式发版。

@@ -3,7 +3,7 @@
 // 只读当前页 frontmatter，容器与返回链接由 DocLayout 负责，便于总览页与子页复用同一套视觉。
 import { computed } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
-import { site } from '../data/site.js'
+import { projects } from '../data/site.js'
 
 const props = defineProps({
   // 左上编号行，如 `QSM · OVERVIEW`；缺省回落到标题
@@ -36,12 +36,12 @@ const github = computed(() => fm.value.github || '')
 const download = computed(() => fm.value.download || '')
 const website = computed(() => fm.value.website || '')
 
-// 开源标识：按路由 /projects/<id>/ 在 site.openSourceProjects 中找配置，命中才显示
-// 配置项形如 { id, license, notice, licenseUrl }：芯片显示 notice · license，协议名可跳协议原文
+// 开源标识：按路由 /projects/<id>/ 在 projects.js 找项目，带 openSource 字段才显示
+// 字段形如 openSource: { license, notice }：芯片显示 notice · license，协议名跳站内协议页
 const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
-const openSource = computed(() => site.openSourceProjects.find((p) => p.id === projectId.value) || null)
+const openSource = computed(() => projects.find((p) => p.id === projectId.value)?.openSource || null)
 const hasSeal = computed(() => !!openSource.value)
-const licenseUrl = computed(() => openSource.value?.licenseUrl || '')
+const licenseHref = computed(() => withBase(`/projects/${projectId.value}/license/PROJECT_NOTICE.html`))
 const sealLabel = computed(() => {
   const o = openSource.value
   if (!o) return ''
@@ -78,14 +78,13 @@ const metaCells = computed(() =>
         </div>
       </div>
 
-      <!-- 开源标识：状态灯芯片，位于按钮左侧；协议名可跳协议原文 -->
+      <!-- 开源标识：状态灯芯片，位于按钮左侧；协议名跳站内「开源协议与声明」页 -->
       <div v-if="hasSeal" class="h-seal">
         <span class="seal-chip" role="img" :aria-label="`${title} ${sealLabel}`">
           <span class="seal-dot"></span>
           <span class="seal-label">{{ openSource.notice }}</span>
           <span class="seal-sep">·</span>
-          <a v-if="licenseUrl" class="seal-license" :href="licenseUrl" target="_blank" rel="noopener">{{ openSource.license }}</a>
-          <span v-else class="seal-label">{{ openSource.license }}</span>
+          <a class="seal-license" :href="licenseHref">{{ openSource.license }}</a>
         </span>
       </div>
 

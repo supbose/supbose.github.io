@@ -23,7 +23,7 @@ NavPanel 是一款自托管的导航面板（FastAPI + SQLite）：部署在自�
 
 ## 文档导航
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 | 分类 | 覆盖内容 | 入口 |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ NavPanel 是一款自托管的导航面板（FastAPI + SQLite）：部署在自�
 | 参考手册 | HTTP 接口、环境变量、数据模型、脚本命令、安全设计、限制与错误 | [01 接口参考](/projects/navpanel/reference/01-api.html) |
 | 部署运维 | Docker、systemd 一键安装、Nginx 与 HTTPS、升级备份回滚 | [01 Docker 部署](/projects/navpanel/deploy/01-docker.html) |
 | 开发维护 | 架构与请求链路、前端开发、测试与 CI、故障排查 | [01 架构与请求链路](/projects/navpanel/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/navpanel/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

@@ -5,7 +5,8 @@ Usage:
     python validate_docs.py <project-id> [--legacy]
 
 Checks: registration in theme/data/projects.js, required files, frontmatter,
-icon, subproject paths, four-category doc structure (guide/reference/deploy/dev),
+icon, subproject paths, four-category doc structure (guide/reference/deploy/dev)
+plus the required license/ directory (LICENSE + PROJECT_NOTICE.md),
 doc-center README, internal .html links, leftover template placeholders,
 version consistency, README article coverage, article numbering, dist parity,
 Vue parse risks (bare angle brackets / interpolation), a structural detail
@@ -60,9 +61,13 @@ ALLOWED_LITERAL_TEMPLATES = {"newVersion"}
 ALLOWED_ANGLE_TAGS = {"Warning"}
 
 CATEGORIES = ("guide", "reference", "deploy", "dev")
-# 可选第五类：组件库项目（如 qswui）把每个组件单独成篇，目录名固定为 components/。
+# 可选类：组件库项目（如 qswui）把每个组件单独成篇，目录名固定为 components/。
 # 其他项目没有该目录，因此只在目录存在时把它纳入覆盖/编号/详尽度检查，不能当必需类。
 OPTIONAL_CATEGORIES = ("components",)
+# 必需的开源协议目录：固定两个文件名，是法律文本 + DocLayout 声明页，
+# 不走 NN-slug 编号、不参与详尽度下限，故不进 CATEGORIES，单独检查。
+LICENSE_DIR = "license"
+LICENSE_FILES = ("LICENSE", "PROJECT_NOTICE.md")
 
 
 def categories_for(doc_dir):
@@ -291,6 +296,87 @@ def check_detail_floor(pid, doc_dir):
     ok("四类专题文章达到详尽度结构下限")
 
 
+# 标准协议名 → LICENSE 全文首行应包含的标识。用于「更改协议」后的一致性检查：
+# 换了 openSource.license 却没换 LICENSE 全文 / 声明页协议名，应被捕获。
+# 自定义协议名（如 MIT-2）不在表中，只查声明页是否提到该名字，不臆断全文首行。
+STANDARD_LICENSE_HEADS = {
+    "MIT": "MIT License",
+    "Apache-2.0": "Apache License",
+    "Apache-2": "Apache License",
+    "GPL-3.0": "GNU GENERAL PUBLIC LICENSE",
+    "GPL-2.0": "GNU GENERAL PUBLIC LICENSE",
+    "BSD-3-Clause": "BSD 3-Clause",
+    "MPL-2.0": "Mozilla Public License",
+}
+
+
+def check_license_dir(pid, doc_dir, has_open_source, license_name=""):
+    """开源协议目录：项目配置了 openSource 时，LICENSE + PROJECT_NOTICE.md 必需。
+
+    license/ 是固定文件名的法律文本目录，不走 NN-slug 编号、不参与详尽度下限，
+    故独立于 CATEGORIES 检查；但 README 需有分类入口、index 需有导航链接。
+    has_open_source 来自 projects.js 该项目条目的 openSource 字段——与 Hero 芯片、
+    config.mjs 左树分组的显示条件一致：有配置才要求，无配置则跳过。
+    license_name 同取自 openSource.license，用于协议一致性检查（防更改协议漏改）。
+    """
+    if not has_open_source:
+        return
+    ldir = doc_dir / LICENSE_DIR
+    if not ldir.is_dir():
+        bad(f"projects.js 已配置 openSource，但缺少必需目录 {LICENSE_DIR}/（开源协议）")
+        return
+    for name in LICENSE_FILES:
+        if not (ldir / name).is_file():
+            bad(f"{LICENSE_DIR}/ 缺少文件: {name}")
+
+    notice = ldir / "PROJECT_NOTICE.md"
+    if notice.is_file():
+        fm = frontmatter(notice)
+        for key, expected in (("layout", "DocLayout"), ("sidebar", "false"),
+                              ("title", None), ("tagline", None),
+                              ("parent", None), ("icon", None)):
+            if key not in fm:
+                bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md frontmatter 缺少 {key}")
+            elif expected and fm[key].strip("'\"") != expected:
+                bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md frontmatter {key} 应为 {expected}，实际 {fm[key]}")
+        body = notice.read_text(encoding="utf-8")
+        if not re.search(r"\[←\s*返回[^\]]*\]\(/projects/" + re.escape(pid) + r"/\)", body):
+            bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 正文首行缺少 [← 返回] 链接")
+        prose = strip_code_blocks(body)
+        if re.search(r"^# ", prose, re.M):
+            bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 正文含一级标题 #（应一律用 ##）")
+        first_heading = next((ln for ln in prose.splitlines() if ln.startswith("#")), "")
+        if first_heading and not first_heading.startswith("##"):
+            bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 首个标题不是 ##: {first_heading}")
+        # LICENSE 是非 md 文件、不会被 VitePress 单独发布，必须用代码片段导入把它渲染进协议页，
+        # 否则用户看不到协议全文。路径 @ 指向 docs 根目录，不带 docs 前缀。
+        snippet = f"<<< @/projects/{pid}/{LICENSE_DIR}/LICENSE"
+        if snippet not in body:
+            bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 缺少协议全文导入 `{snippet}`（LICENSE 不会被单独发布，必须内嵌展示）")
+        elif f"@/docs/projects/{pid}" in body:
+            bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 片段导入路径多了 docs 前缀（@ 已指向 docs 根目录）")
+        # 协议一致性：openSource.license 改了，声明页正文与 LICENSE 全文也要跟着改
+        if license_name:
+            if license_name not in body:
+                bad(f"{LICENSE_DIR}/PROJECT_NOTICE.md 正文未提到 openSource.license 指定的协议「{license_name}」（更改协议须同步声明页）")
+            head_needle = STANDARD_LICENSE_HEADS.get(license_name)
+            if head_needle:
+                lic_file = ldir / "LICENSE"
+                if lic_file.is_file():
+                    lic_head = lic_file.read_text(encoding="utf-8", errors="replace")[:200]
+                    if head_needle.lower() not in lic_head.lower():
+                        bad(LICENSE_DIR + "/LICENSE 全文首部与协议「" + license_name
+                            + "」不符（应含「" + head_needle + "」，更改协议须同步全文）")
+        ok(f"{LICENSE_DIR}/PROJECT_NOTICE.md 为合规 DocLayout 声明页（含协议全文导入）")
+
+    readme = doc_dir / "README.md"
+    if readme.is_file() and "### 开源协议" not in readme.read_text(encoding="utf-8"):
+        bad(f"README.md 文档中心缺少 {LICENSE_DIR}/ 分类入口（### 开源协议 小节）")
+    index = doc_dir / "index.md"
+    if index.is_file() and f"/projects/{pid}/{LICENSE_DIR}/" not in index.read_text(encoding="utf-8"):
+        bad(f"index.md「文档导航」缺少 {LICENSE_DIR}/ 链接")
+
+
 def check_vue_parse_risks(rel, body):
     """检测会被 Vue 编译器当成未闭合标签/插值的裸写法。
 
@@ -446,6 +532,12 @@ def main():
                 ok(f"{category}/ 有 {len(articles)} 篇文章")
 
         check_detail_floor(pid, doc_dir)
+        # openSource 配置在 projects.js 项目条目上，与芯片/左树分组显示条件一致
+        has_open_source = bool(block and re.search(r"\bopenSource\s*:", block))
+        # 解析 openSource.license，用于协议一致性检查（防止「更改协议」漏改声明页/全文）
+        lic_match = re.search(r"\bopenSource\s*:\s*\{[^}]*?\blicense\s*:\s*['\"]([^'\"]+)['\"]", block or "")
+        license_name = lic_match.group(1) if lic_match else ""
+        check_license_dir(pid, doc_dir, has_open_source, license_name)
 
         article_pages = [doc_dir / "README.md"]
         for category in categories_for(doc_dir):

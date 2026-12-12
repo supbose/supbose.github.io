@@ -28,7 +28,7 @@ stack: 'Kotlin + Jetpack Compose'
 | `qup` AAR | 独立仓库，本地 AAR 引入 | 在线升级：多地址故障转移、APK 下载与摘要 / 身份校验 | 否，随 app 打包；可独立构建 | 升级 APK 与版本元数据 |
 | `scan` AAR | 独立仓库，本地 AAR 引入 | 扫码：CameraX + ML Kit，单码自动 / 多码点选、图片批量识别 | 否，随 app 打包；可独立构建 | 无持久数据 |
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 ## 文档导航
 
@@ -39,6 +39,7 @@ stack: 'Kotlin + Jetpack Compose'
 | 参考手册 | 构建配置与三个 AAR 库集成 | [01 构建配置](/projects/qsc/reference/01-build-config.html) |
 | 部署运维 | 构建、AAR 维护与发布 | [01 构建与发布](/projects/qsc/deploy/01-build-and-release.html) |
 | 开发维护 | 架构、库设计、排障 | [01 架构与模块](/projects/qsc/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/qsc/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

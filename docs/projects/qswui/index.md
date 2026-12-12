@@ -54,7 +54,7 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
 
 ## 文档导航
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 | 分类 | 覆盖内容 | 入口 |
 | --- | --- | --- |
@@ -64,6 +64,7 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
 | 组件 | 42 个组件逐篇 API 与示例（静态参考，标注权威源外链） | [01 Alert 提示](/projects/qswui/components/01-alert.html) |
 | 部署运维 | 组件包发布、文档站与预览站构建部署、CI、升级回滚 | [01 构建与发布](/projects/qswui/deploy/01-build-and-publish.html) |
 | 开发维护 | 架构与数据流、token 合规与一致性校验、测试 CI、故障排查 | [01 架构与数据流](/projects/qswui/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/qswui/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

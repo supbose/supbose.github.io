@@ -26,7 +26,7 @@ stack: 'Rust + Wind UI'
 | 客户端 `launcherclient.exe` | `src-core`（qsltd-updater-core）+ `src-windui`（launcherclient-windui），同属 workspace | 读 `update.json`、探测镜像、拉清单、并发下载、SHA256 校验、解压安装、补库、拉起目标程序 | 随目标程序一起分发，无服务端 | `%APPDATA%\<app_name>\`：`app.json`、`app\app_<版本>\`、`downloads\`、`logs\updater.log` |
 | 打包工具 `pkgtool.exe` | `src-pkgtool`（qsltd-pkgtool），被根 `Cargo.toml` 的 `exclude` 排除在 workspace 外 | 登记文件、分卷压缩、计算 SHA256、生成 `version.json` 清单 | 仅分发侧本地运行，自带独立 Cargo.lock 与构建配置 | 输出目录的分卷 zip + 每镜像一份 `version.json` |
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 ## 文档导航
 
@@ -37,6 +37,7 @@ stack: 'Rust + Wind UI'
 | 参考手册 | 配置项、命令行参数与清单契约 | [01 配置项](/projects/launcher/reference/01-configuration.html) |
 | 部署运维 | 构建发版、版本隔离与回滚 | [01 构建与发版](/projects/launcher/deploy/01-build-and-release.html) |
 | 开发维护 | 架构链路、打包工具、故障排查 | [01 架构与构建单元](/projects/launcher/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/launcher/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

@@ -21,14 +21,6 @@ export const site = {
   },
   // GitHub Pages 站点页脚徽章跳转地址
   githubUrl: 'https://github.com/supbose',
-  // 开源标识配置：仅列出的项目在详情页 Hero 显示状态灯芯片。
-  // 每项格式 { id, license, notice, licenseUrl }：
-  //   id         —— 项目 id，对应 docs/projects/<id>/，按路由匹配
-  //   license    —— 开源协议名，如 MIT / Apache-2.0 / GPL-3.0
-  //   notice     —— 声明文字，如「仅供开发学习使用」，与协议一起显示在芯片上
-  //   licenseUrl —— 协议原文地址，芯片上的协议名可点击跳转；留空则纯文字不跳
-  // 留空数组则全站不显示。
-  openSourceProjects: [{ id: 'qsm', license: 'MIT', notice: '仅供开发学习使用', licenseUrl: 'https://opensource.org/license/mit' }],
 }
 
 // 项目列表（首页各布局、详情页与侧边栏共用同一份数据）

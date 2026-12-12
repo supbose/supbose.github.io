@@ -30,7 +30,7 @@ inno-kit（仓库名 `inno-setup-rust`，产品自称 **inno-build-lite**）是�
 
 ## 文档导航
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 | 分类 | 覆盖内容 | 入口 |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ inno-kit（仓库名 `inno-setup-rust`，产品自称 **inno-build-lite**）是�
 | 参考手册 | build.json 全字段、编译器探测顺序、产物目录与环境变量 | [01 配置项](/projects/innokit/reference/01-configuration.html) |
 | 部署运维 | 重新构建配置台、发布目录布局、安装包排障 | [01 构建与发布](/projects/innokit/deploy/01-build-and-release.html) |
 | 开发维护 | 配置台分层、五阶段打包流程、临时脚本机制与故障排查 | [01 架构与组件](/projects/innokit/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/innokit/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 

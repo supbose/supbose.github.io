@@ -72,6 +72,14 @@ NavPanel 是一套 FastAPI + SQLite 的自托管导航面板：用分组和卡�
 | [03 测试与 CI](/projects/navpanel/dev/03-testing-and-ci.html) | pytest、冒烟测试、前端测试、CI 阶段与发布门禁 |
 | [04 故障排查](/projects/navpanel/dev/04-troubleshooting.html) | 端口、白屏、429、迁移失败、Redis 降级等问题的处理顺序 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/navpanel/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **第一次部署**：[安装与首次启动](/projects/navpanel/guide/01-getting-started.html) → [systemd 与一键安装](/projects/navpanel/deploy/02-systemd-and-one-click.html)（或 [Docker 部署](/projects/navpanel/deploy/01-docker.html)）→ [Nginx 与 HTTPS](/projects/navpanel/deploy/03-nginx-and-https.html)

@@ -48,6 +48,14 @@ icon: /icons/qsc.svg
 | [01 架构与模块](/projects/qsc/dev/01-architecture.html) | 功能分包、本地存储、网络闸门与三库协作 |
 | [02 故障排查](/projects/qsc/dev/02-troubleshooting.html) | 备份、升级校验、许可清单、纯本地模式 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/qsc/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **使用者**：[01 日常使用](/projects/qsc/guide/01-daily-use.html) → [扫码登录确认](/projects/qsc/guide/02-scan-login.html)。

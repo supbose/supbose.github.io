@@ -170,6 +170,77 @@ def inject_scatter_modulo(tmp):
     )
 
 
+def inject_license_missing(tmp):
+    """删掉整个 license/ 目录：必需的开源协议目录缺失必须被捕获。"""
+    ldir = tmp / "docs" / "projects" / SAMPLE_PID / "license"
+    if ldir.is_dir():
+        shutil.rmtree(ldir)
+
+
+def inject_license_notice_plain(tmp):
+    """把 PROJECT_NOTICE.md 改成非 DocLayout 纯文本：frontmatter 缺失必须被捕获。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "license" / "PROJECT_NOTICE.md"
+    p.write_text("# 开源协议\n\n随便写写。\n", encoding="utf-8")
+
+
+def inject_license_readme_link(tmp):
+    """删掉 README 文档中心的 license/ 分类入口：必须被捕获。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
+    text = p.read_text(encoding="utf-8")
+    p.write_text(text.replace("### 开源协议", "### 被删除的开源协议"), encoding="utf-8")
+
+
+def inject_license_snippet_missing(tmp):
+    """删掉 PROJECT_NOTICE.md 的 LICENSE 全文导入行：必须被捕获。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "license" / "PROJECT_NOTICE.md"
+    text = p.read_text(encoding="utf-8")
+    lines = [ln for ln in text.splitlines() if not ln.startswith("<<< @/projects/")]
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def inject_license_name_mismatch(tmp):
+    """openSource.license 改为 MIT-2 但声明页仍写 MIT：模拟更改协议漏改声明页，必须被捕获。"""
+    p = tmp / "theme" / "data" / "projects.js"
+    text = p.read_text(encoding="utf-8")
+    # 只改 SAMPLE_PID 那条的 license（qsm 的 openSource 行）
+    text = re.sub(
+        r"(id:\s*'" + re.escape(SAMPLE_PID) + r"'[\s\S]{0,600}?openSource\s*:\s*\{\s*license\s*:\s*)'MIT'",
+        r"\1'MIT-2'", text, count=1)
+    p.write_text(text, encoding="utf-8")
+
+
+def inject_license_fulltext_mismatch(tmp):
+    """把 LICENSE 全文首行从 MIT License 改成别的：必须被捕获。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "license" / "LICENSE"
+    text = p.read_text(encoding="utf-8")
+    p.write_text(text.replace("MIT License", "Some Other License", 1), encoding="utf-8")
+
+
+def no_open_source_license_absent_ok(tmp):
+    """移除 openSource 配置且删掉 license/：有值才要求，无配置应放行（不误报）。"""
+    # 删除 license 目录及其 dist 产物（否则 dist parity 会报 stale）
+    ldir = tmp / "docs" / "projects" / SAMPLE_PID / "license"
+    if ldir.is_dir():
+        shutil.rmtree(ldir)
+    dist_lic = tmp / "docs" / ".vitepress" / "dist" / "projects" / SAMPLE_PID / "license"
+    if dist_lic.is_dir():
+        shutil.rmtree(dist_lic)
+    # 删除 README 的开源协议分类入口 + index 的 license 导航（无配置时不应强制）
+    for name in ("README.md", "index.md"):
+        p = tmp / "docs" / "projects" / SAMPLE_PID / name
+        text = p.read_text(encoding="utf-8")
+        if name == "README.md":
+            text = re.sub(r"### 开源协议\n\n.*?(?=## 推荐阅读路径)", "", text, flags=re.S)
+        else:
+            text = "\n".join(ln for ln in text.split("\n") if "/license/" not in ln)
+        p.write_text(text, encoding="utf-8")
+    # 删除 projects.js 中 qsm 的 openSource 行
+    p = tmp / "theme" / "data" / "projects.js"
+    text = p.read_text(encoding="utf-8")
+    text = re.sub(r"\s*openSource:\s*\{[^\n]*\},", "", text, count=1)
+    p.write_text(text, encoding="utf-8")
+
+
 def scatter_dynamic_ok(tmp):
     """首页图标用 scatterPoints 动态坐标：合法写法，不得误报。"""
     home = tmp / "theme" / "components" / "HomeContent.vue"
@@ -201,6 +272,13 @@ CASES = [
     ("冒号对齐表格计入详尽度（不误报）", colon_table_format, "__NO_FAIL__"),
     ("首页图标取模复用坐标被捕获", inject_scatter_modulo, "取模复用坐标"),
     ("首页图标动态坐标放行（不误报）", scatter_dynamic_ok, "__NO_FAIL__"),
+    ("license/ 目录缺失被捕获", inject_license_missing, "缺少必需目录 license/"),
+    ("PROJECT_NOTICE 非 DocLayout 被捕获", inject_license_notice_plain, "frontmatter 缺少 layout"),
+    ("README 缺 license 分类入口被捕获", inject_license_readme_link, "缺少 license/ 分类入口"),
+    ("PROJECT_NOTICE 缺 LICENSE 全文导入被捕获", inject_license_snippet_missing, "缺少协议全文导入"),
+    ("更改协议漏改声明页被捕获", inject_license_name_mismatch, "正文未提到"),
+    ("LICENSE 全文与协议不符被捕获", inject_license_fulltext_mismatch, "全文首部与协议"),
+    ("无 openSource 配置时 license 缺失放行（不误报）", no_open_source_license_absent_ok, "__NO_FAIL__"),
 ]
 
 

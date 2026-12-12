@@ -50,6 +50,14 @@ qsPlayer 是 Rust 单 crate 多 bin 的桌面音视频工具集：6 个维护中
 | [02 加密与安全设计](/projects/qsplayer/dev/02-security.html) | .qsv 容器、密钥派生、许可证与保护边界 |
 | [03 故障排查](/projects/qsplayer/dev/03-troubleshooting.html) | DLL、字体、wgpu、打包常见问题 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/qsplayer/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **使用者**：按需要用哪个应用读哪篇——[qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html) / [qsTranscode 转码](/projects/qsplayer/guide/02-qstranscode.html) / [qsCut 裁剪](/projects/qsplayer/guide/03-qscut.html) / [qsVault 加密](/projects/qsplayer/guide/04-qsvault.html) / [qsVaultList 批量](/projects/qsplayer/guide/05-qsvaultlist.html) / [qsTray 托盘](/projects/qsplayer/guide/06-qstray.html)。

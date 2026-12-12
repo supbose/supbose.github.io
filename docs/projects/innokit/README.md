@@ -53,6 +53,14 @@ inno-kit 是一套基于 Inno Setup 6.7.3（Unicode）的 Windows 安装打包�
 | [01 架构与组件](/projects/innokit/dev/01-architecture.html) | 配置台分层、五阶段打包流程、临时脚本、目录职责 |
 | [02 故障排查](/projects/innokit/dev/02-troubleshooting.html) | 版本同步、附加来源、打包失败与安装排障 |
 
+### 开源协议
+
+许可协议、版权归属与使用边界；协议名与原文地址按真实 LICENSE 取证。
+
+| 文档 | 内容 |
+| --- | --- |
+| [开源协议与声明](/projects/innokit/license/PROJECT_NOTICE.html) | 采用的许可协议、版权归属、使用与分发边界、协议原文链接 |
+
 ## 推荐阅读路径
 
 - **第一次打包**：[制作安装包](/projects/innokit/guide/01-build-installer.html) → [配置项](/projects/innokit/reference/01-configuration.html)。

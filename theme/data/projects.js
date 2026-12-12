@@ -23,6 +23,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '桌面应用',
     lang: '前端 Vue3 / 后端 Rust + Python',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'launcher', name: 'Launcher', fullName: '通用启动器',
@@ -40,6 +41,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '桌面应用',
     lang: 'Rust + Wind UI',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'qsplayer', name: 'qsPlayer', fullName: '音视频播放器',
@@ -56,6 +58,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '桌面应用',
     lang: 'Rust + egui + libmpv',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
     subprojects: [],
   },
   {
@@ -74,6 +77,7 @@ export const projects = [
     platform: 'Linux / 自建服务器',
     type: 'Web 应用',
     lang: 'Python FastAPI + TypeScript',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'innokit', name: 'inno-kit', fullName: 'Windows 安装包',
@@ -90,6 +94,7 @@ export const projects = [
     platform: 'Windows x64',
     type: '开发者工具',
     lang: 'Rust + Wind UI',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'qsc', name: 'qsc', fullName: '安全中心',
@@ -107,6 +112,7 @@ export const projects = [
     platform: 'Android 手机',
     type: '移动应用',
     lang: 'Kotlin + Jetpack Compose',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'rbump', name: 'rbump', fullName: '版本管理',
@@ -123,6 +129,7 @@ export const projects = [
     platform: 'Windows / Linux / macOS',
     type: '命令行工具',
     lang: 'Rust',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'uikit', name: 'ui-kit', fullName: '组件库',
@@ -139,6 +146,7 @@ export const projects = [
     platform: '跨平台（egui 支持的系统）',
     type: 'Rust Library',
     lang: 'Rust + egui 0.37',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
   },
   {
     id: 'qswui', name: 'Qsw UI', fullName: 'Vue 组件库',
@@ -155,6 +163,7 @@ export const projects = [
     platform: '跨平台（Vue 3 / Node.js 18+）',
     type: 'Web 应用',
     lang: 'Vue 3 + TypeScript',
+    openSource: { license: 'MIT', notice: '仅供开发学习使用' },
     subprojects: [],
   },
 ]

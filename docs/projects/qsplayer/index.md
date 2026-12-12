@@ -32,7 +32,7 @@ qsPlayer 是一个 **Rust 单一 crate、多 bin** 的桌面音视频工具集�
 
 `qsEdit` / `qsEditNew` 已搁置，只在架构篇说明，不列入发版白名单。
 
-整套文档按使用场景拆成四类，另设文档中心做总索引。每一篇都可以单独阅读，跨篇引用使用站内链接。
+整套文档按使用场景拆成四类专题，另设文档中心做总索引、开源协议说明许可边界。每一篇都可以单独阅读，跨篇引用使用站内链接。
 
 ## 文档导航
 
@@ -43,6 +43,7 @@ qsPlayer 是一个 **Rust 单一 crate、多 bin** 的桌面音视频工具集�
 | 参考手册 | 命令行参数、配置与快捷键 | [01 命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html) |
 | 部署运维 | 构建、分发布局与运行库 | [01 构建与打包](/projects/qsplayer/deploy/01-build-and-package.html) |
 | 开发维护 | 架构、各 bin 职责、排障 | [01 架构与工具集](/projects/qsplayer/dev/01-architecture.html) |
+| 开源协议 | 许可协议、版权归属与使用边界 | [开源协议与声明](/projects/qsplayer/license/PROJECT_NOTICE.html) |
 
 ## 整体架构
 
