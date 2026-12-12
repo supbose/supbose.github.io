@@ -156,6 +156,35 @@ def interp_in_vpre(tmp):
                  "\n<code v-pre>{{.State.Health.Status}}</code>\n", encoding="utf-8")
 
 
+def inject_scatter_modulo(tmp):
+    """首页图标用取模复用坐标：项目数超过坐标数会重叠，必须被捕获。"""
+    home = tmp / "theme" / "components" / "HomeContent.vue"
+    home.parent.mkdir(parents=True, exist_ok=True)
+    home.write_text(
+        '<a v-for="(p, i) in projects"\n'
+        '   :style="{ left: scatter[i % scatter.length].x + \'%\', '
+        'top: scatter[i % scatter.length].y + \'%\', '
+        '\'--d\': scatter[i % scatter.length].d + \'s\' }">\n'
+        '</a>\n',
+        encoding="utf-8",
+    )
+
+
+def scatter_dynamic_ok(tmp):
+    """首页图标用 scatterPoints 动态坐标：合法写法，不得误报。"""
+    home = tmp / "theme" / "components" / "HomeContent.vue"
+    home.parent.mkdir(parents=True, exist_ok=True)
+    home.write_text(
+        'const scatterPoints = (() => { /* 动态挑空位 */ })()\n'
+        '<a v-for="(p, i) in projects"\n'
+        '   :style="{ left: scatterPoints[i].x + \'%\', '
+        'top: scatterPoints[i].y + \'%\', '
+        '\'--d\': scatterPoints[i].d + \'s\' }">\n'
+        '</a>\n',
+        encoding="utf-8",
+    )
+
+
 # (用例名, 注入函数, 期望在校验输出中出现的 FAIL 片段)
 CASES = [
     ("基线：未注入缺陷应为 0 失败", None, None),
@@ -170,6 +199,8 @@ CASES = [
     ("注释内插值放行（不误报）", inject_interp_in_comment, "__NO_FAIL__"),
     ("v-pre 内插值放行（不误报）", interp_in_vpre, "__NO_FAIL__"),
     ("冒号对齐表格计入详尽度（不误报）", colon_table_format, "__NO_FAIL__"),
+    ("首页图标取模复用坐标被捕获", inject_scatter_modulo, "取模复用坐标"),
+    ("首页图标动态坐标放行（不误报）", scatter_dynamic_ok, "__NO_FAIL__"),
 ]
 
 

@@ -302,6 +302,44 @@ def check_vue_parse_risks(rel, body):
         bad(f"{rel} 裸 {{{{...}}}} 会被 Vue 当插值求值（配置字面量用 <code v-pre> 包裹）")
 
 
+def check_home_scatter():
+    """首页项目图标散点坐标必须能容纳全部项目，不能重叠或越界。
+
+    这是跨项目的全局检查：新增项目会让图标数量 +1，若坐标数组长度固定且
+    用取模复用（scatter[i % scatter.length]），项目数超过坐标数时图标会完全
+    重叠；若用裸索引 scatter[i]，越界会让 SSR 报 undefined 读取错误。
+    正确做法是 scatterPoints 动态分配：手绘坐标不足时从网格挑最远空位补齐。
+    """
+    home = ROOT / "theme" / "components" / "HomeContent.vue"
+    if not home.exists():
+        warn("找不到 theme/components/HomeContent.vue，跳过首页图标散点检查")
+        return
+    src = home.read_text(encoding="utf-8")
+
+    # 只取图标 v-for 绑定的坐标表达式（:style 里给 left/top 的那段），
+    # 避免与 scatter 数组定义本身或无关代码混淆。
+    style_exprs = re.findall(r":style=\"\{([^\"]*)\}\"", src)
+    coord_exprs = [e for e in style_exprs if "left:" in e and "scatter" in e]
+    if not coord_exprs:
+        warn("HomeContent.vue 未找到基于 scatter 的图标坐标绑定，跳过散点检查")
+        return
+
+    joined = " ".join(coord_exprs)
+    if re.search(r"scatter\[\s*i\s*%\s*scatter\.length\s*\]", joined):
+        bad("HomeContent.vue 首页图标用 scatter[i % scatter.length] 取模复用坐标："
+            "项目数超过坐标数时图标完全重叠；改用 scatterPoints 动态挑空位")
+        return
+    if re.search(r"scatter\[\s*i\s*\]", joined) and "scatterPoints" not in joined:
+        bad("HomeContent.vue 首页图标用裸 scatter[i]：项目数超过坐标数会越界导致 SSR 报错；"
+            "改用 scatterPoints 动态挑空位")
+        return
+
+    if "scatterPoints" not in src:
+        bad("HomeContent.vue 缺少 scatterPoints 动态坐标分配：新增项目会导致图标重叠或越界")
+        return
+    ok("首页图标坐标为 scatterPoints 动态分配（可容纳任意项目数）")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     legacy = "--legacy" in sys.argv[1:]
@@ -319,6 +357,9 @@ def main():
     print(f"Validating project docs: {pid}  (root: {ROOT})")
     if legacy:
         warn("--legacy: 跳过四类文档结构检查、README 覆盖与编号检查")
+
+    # 全局检查（与 pid 无关）：新增项目会让首页图标数 +1，坐标分配必须能容纳。
+    check_home_scatter()
 
     projects_js = ROOT / "theme" / "data" / "projects.js"
     doc_dir = ROOT / "docs" / "projects" / pid

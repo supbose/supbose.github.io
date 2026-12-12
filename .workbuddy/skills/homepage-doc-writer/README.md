@@ -129,7 +129,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 npm run docs:build
 ```
 
-改动校验脚本后必须跑回归测试——它在临时仓库里注入 12 类用例（版本不一致、README 漏链、编号跳号、dist 残留、裸尖括号、大写占位符、骨架文、deps 内 Tip、注释/v-pre/冒号表格放行等），断言缺陷被抓到、合法写法不误报，不碰正式文档：
+改动校验脚本后必须跑回归测试——它在临时仓库里注入 14 类用例（版本不一致、README 漏链、编号跳号、dist 残留、裸尖括号、大写占位符、骨架文、deps 内 Tip、注释/v-pre/冒号表格放行、首页图标取模复用坐标及其放行等），断言缺陷被抓到、合法写法不误报，不碰正式文档：
 
 ```bash
 python .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py
@@ -172,7 +172,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 - 改执行顺序、产出清单、接入步骤 → 改 `SKILL.md`（「详尽度硬要求」在开头）。
 - 改四类主题菜单 → 改 `references/category-map.md`。
 - 改源码取证点 → 改 `assets/facts-sheet.md`（采集量直接决定文档详细度）。
-- 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，12/12 通过）并用现有项目复验。
+- 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，14/14 通过）并用现有项目复验。
 - 本目录已纳入 git 跟踪；`.cnb.yml` 的 GitHub 同步 `exclude` 含 `.workbuddy/`，因此这些内部文件不会外发到公开站点仓库。
 
 献策或修正时保持 SKILL.md 的描述字段中位、无尖括号（skill 校验器要求），改完可用 skill-creator 的 `quick_validate.py` 复验结构。

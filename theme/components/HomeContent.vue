@@ -37,6 +37,25 @@ const scatter = [
   { x: 46, y: 74, d: 1.25 }
 ]
 
+// 项目数可能超过手绘坐标数：新增项目从网格里挑「离已用点最远」的空位，
+// 避免取模复用同一坐标导致图标完全重叠。
+const scatterPoints = (() => {
+  const pts = scatter.slice(0, Math.min(projects.length, scatter.length)).map(p => ({ ...p }))
+  while (pts.length < projects.length) {
+    let best = null
+    let bestDist = -1
+    for (let x = 8; x <= 88; x += 8) {
+      for (let y = 6; y <= 86; y += 8) {
+        const dist = Math.min(...pts.map(p => Math.hypot(x - p.x, y - p.y)))
+        if (dist > bestDist) { bestDist = dist; best = { x, y } }
+      }
+    }
+    if (!best) break
+    pts.push({ ...best, d: ((pts.length * 7) % 15) / 10 })
+  }
+  return pts
+})()
+
 // —— 磁吸跟随：鼠标靠近时图标被轻微吸引，离开归位 ——
 // 用 rAF 节流，只在坐标变化时写 CSS 变量；触屏与「减少动态」下不启用。
 const waveGrid = ref(null)
@@ -103,7 +122,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
             class="wave-cell"
             :href="href(p.id)"
             :title="p.name"
-            :style="{ left: scatter[i].x + '%', top: scatter[i].y + '%', '--d': scatter[i].d + 's' }"
+            :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's' }"
           >
             <span class="wave-inner">
               <span class="wave-glow" :style="{ background: p.accent + '26' }"></span>

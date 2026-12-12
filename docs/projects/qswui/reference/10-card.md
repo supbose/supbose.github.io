@@ -1,0 +1,164 @@
+---
+layout: DocLayout
+sidebar: false
+title: '10 Card 卡片'
+tagline: '通用内容容器，支持标题/副标题、页眉页脚插槽、四档阴影与悬浮交互'
+parent: '/projects/qswui/'
+icon: /icons/qswui.svg
+stack: 'Vue 3 SFC + Tailwind + CSS'
+---
+
+[← 返回 Qsw UI](/projects/qswui/)
+
+## 介绍
+
+Card（`qsw-card`）是 Qsw UI 组件库中的第 6 个组件，权威实现位于 `packages/ui/src/components/Card/`。通用内容容器，支持标题/副标题、页眉页脚插槽、四档阴影与悬浮交互。
+
+本页是它的独立参考专题：给出能力概览、可复制示例、完整 API 表、类型定义与三形态覆盖情况。组件总数与三处一致性由 CI 脚本 `check-component-sync.cjs` 以 `src/index.ts` 的 `components` 数组为基准强制校验，本页属于该基准派生的文档站组件页之一。
+
+组件的视觉值全部来自 `--qsw-*` Design Token，不硬编码色值或尺寸；换肤与暗色模式见[换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html)。查询某组件的精确 Props/Events/Slots 也可用[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具动态读取 `types.ts`。
+
+## 核心特性
+
+- **通用内容容器** — 详见下方示例与 API 表。
+- **支持标题/副标题** — 详见下方示例与 API 表。
+- **页眉页脚插槽** — 详见下方示例与 API 表。
+- **四档阴影与悬浮交互** — 详见下方示例与 API 表。
+- **演示主题** — 阴影档位 / 页脚与操作区 / 悬浮交互 / 多端预览，覆盖该组件的主要配置项组合。
+- **三种源码形态** — Vue SFC 为权威实现；Tailwind 行内类与 CSS 类形态按覆盖情况提供，能力对齐但实现深度不同。
+- **Token 驱动** — 样式只消费 `var(--qsw-*)`，由 `check-tokens.cjs` 在构建与 CI 中强制，覆盖变量即可换肤。
+- **类型从包根导出** — `import type { CardShadow, CardProps } from '@qsw/ui'`，无需深入组件目录。
+
+## 使用场景
+
+- 在业务页面中使用 `qsw-card` 实现对应 UI 需求，入口见下方快速上手。
+- 复制 Tailwind / CSS 形态源码到不使用 `@qsw/ui` 的项目，需自备对应 token 与原子类框架。
+- 通过 MCP `get_component_api(component="Card")` 让 AI 助手读取该组件的最新 API。
+- 在 H5 预览应用 `@qsw/demo-h5` 中扫码查看该组件的真机效果，见[H5 预览应用](/projects/qswui/guide/04-h5-preview.html)。
+
+## 快速上手
+
+### 安装与引入
+
+```bash
+pnpm add @qsw/ui
+```
+
+```ts
+import { QswCard } from '@qsw/ui'
+import '@qsw/ui/style.css'
+```
+
+或免安装复制源码：从 `packages/ui/src/components/Card/` 取 Vue SFC，或从对应形态目录取 Tailwind / CSS 写法。
+
+### 阴影档位
+
+```vue
+<qsw-card shadow="none" title="无阴影"><p>shadow="none"</p></qsw-card>
+<qsw-card shadow="sm" title="小阴影"><p>shadow="sm"</p></qsw-card>
+<qsw-card shadow="lg" title="大阴影"><p>shadow="lg"</p></qsw-card>
+```
+
+### 页脚与操作区
+
+```vue
+<qsw-card title="带页脚的卡片">
+  <p>正文内容。</p>
+  <template #actions>
+    <qsw-button size="sm">操作</qsw-button>
+  </template>
+  <template #footer>
+    <qsw-button size="sm" variant="text">取消</qsw-button>
+    <qsw-button size="sm">确认</qsw-button>
+  </template>
+</qsw-card>
+```
+
+### 悬浮交互
+
+```vue
+<qsw-card hoverable title="hoverable">
+  <p>悬浮时阴影加深，提示可点击。</p>
+</qsw-card>
+```
+
+
+> 说明：示例中的全角双花括号 `｛｛ 值 ｝｝` 表示 Vue 插值绑定值，用来避免文档构建期被当作模板占位符求值；实际编码时改写为对应的半角双花括号。
+
+## 配置（API）
+
+### Props
+
+| 参数 | 说明 | 类型 | 可选值 | 默认值 |
+|---|---|---|---|---|
+| `title` | 标题 | `string` | — | `''` |
+| `subtitle` | 副标题 | `string` | — | `''` |
+| `padding` | 正文内边距 | `boolean` | — | `true` |
+| `shadow` | 阴影档位 | `CardShadow` | `none` / `sm` / `panel` / `lg` | `panel` |
+| `hoverable` | 悬浮阴影加深 | `boolean` | — | `false` |
+
+### Slots
+
+| 插槽名 | 说明 |
+|---|---|
+| `default` | 卡片正文 |
+| `header` | 自定义页眉（替换默认标题区） |
+| `actions` | 页眉右侧操作区 |
+| `footer` | 卡片底部页脚 |
+
+### 类型定义
+
+```ts
+export type CardShadow = 'none' | 'sm' | 'panel' | 'lg'
+
+export interface CardProps {
+  title?: string
+  subtitle?: string
+  padding?: boolean
+  shadow?: CardShadow
+  hoverable?: boolean
+}
+```
+
+使用类型：
+
+```ts
+import type { CardProps, CardShadow } from '@qsw/ui'
+```
+
+## 三形态源码
+
+| 形态 | 源码位置 | 覆盖情况 |
+| --- | --- | --- |
+| Vue SFC（权威） | `packages/ui/src/components/Card/` | 有（`packages/ui/src/components/Card/`） |
+| Tailwind 行内类 | `packages/ui-components/Card/Inline.vue` | 有 |
+| CSS 类 | `packages/ui-components-css/Card/CssClass.vue` + `index.css` | 有 |
+
+形态覆盖并非 100%：MCP loader 遇到不存在的形态文件返回 `null`，`get_component_source` 会提示形态不可用。Vue SFC 是唯一全量覆盖的形态。
+
+## 注意事项
+
+| 现象 | 先检查 | 怎么处理 |
+| --- | --- | --- |
+| `qsw-card` 未渲染或样式缺失 | 是否引入 `@qsw/ui/style.css` | 入口引入一次全局样式，token 才会生效 |
+| 某形态查询报错「形态不可用」 | 上表该形态的覆盖情况 | 改用 Vue SFC 形态，或从源码目录自行复制 |
+| Props 类型导入失败 | `src/index.ts` 是否导出了该类型 | 从包根导入对应类型；未导出的需从组件目录深层 import |
+| 文档示例与源码行为不一致 | `types.ts` 与 `docs-new/components/card.md` | 源码是权威，文档是快照；冲突时以 `types.ts` 为准 |
+| 组件数与本页编号不符 | 跑 `pnpm run check:sync` | 基准是 `src/index.ts` 的 `components` 数组，不是 readme |
+
+<div class="faq">
+  <div class="faq-item">
+    <h4>Card 卡片有几种形态？能只复制一种吗？</h4>
+    <p>可以。Vue SFC 是权威实现且全量覆盖；Tailwind 与 CSS 形态按上表覆盖情况提供，多为展示快照。只复制一种时需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。</p>
+  </div>
+  <div class="faq-item">
+    <h4>怎么拿到 Card 卡片最新的 Props 定义？</h4>
+    <p>三条通道：从包根导入 <code>CardShadow</code> 类型、读 <code>docs-new/components/card.md</code> 的 API 表、或用 MCP <code>get_component_api(component="Card")</code> 动态读取 <code>types.ts</code>。三者中类型定义随构建产出，最可靠。</p>
+  </div>
+  <div class="faq-item">
+    <h4>示例里的全角双花括号是什么？</h4>
+    <p>那是文档为规避构建期插值求值而使用的书写形式，表示「此处绑定一个响应式值」。实际写 Vue 模板时改成半角双花括号即可，组件行为不变。</p>
+  </div>
+</div>
+
+组件清单见[组件使用](/projects/qswui/guide/02-using-components.html)；API 通用约定见[组件 API 参考](/projects/qswui/reference/01-component-api.html)；Token 默认值见[Design Token 参考](/projects/qswui/reference/02-design-tokens.html)。

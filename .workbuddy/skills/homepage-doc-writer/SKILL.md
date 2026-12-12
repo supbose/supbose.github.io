@@ -138,6 +138,7 @@ theme/data/site.js                       # 可选：homeCategories / navCategori
 5. 首页顶栏筛选靠 `theme/data/ui-state.js` 的 `matchType()` 匹配 `type` 字段：`桌面` / `Web` / `移动` / `工具|命令行|Library`；`type` 写法不匹配时项目只在「全部」出现。
 6. `theme/data/site.js` 的 `homeCategories` / `navCategories` 为可选归类，需要时把 `demo` 加进对应 `ids`。
 7. 不删除仍登记在 `projects.js` 里的旧页面；不改 `config.mjs`（侧边栏与文档树均自动取数据源）。
+8. **新增项目会使首页图标数量 +1，必须确认首页散点坐标能容纳新项目**。`theme/components/HomeContent.vue` 的图标坐标必须由 `scatterPoints` 动态分配（前 N 个手绘坐标 + 超出项从网格挑空位），**不得**用 `scatter[i % scatter.length]` 取模复用（项目数超过坐标数时图标完全重叠）或裸 `scatter[i]`（越界触发 SSR `Cannot read properties of undefined`）。校验器每次校验都会全局检查这条；新增项目后若构建报首页 SSR 错误或图标重叠，按此改成动态分配，属于「接入站点必需的连带修复」，不算迁就文章的主题改动。
 
 ### 第 5 步：校验
 
@@ -153,7 +154,8 @@ npm run docs:build
 - **文章编号连续**：每类目录下 `NN-slug.md` 的编号须为 1..N，无跳号；
 - **dist 一致性**：dist 产物与源码一一对应，检测 `emptyOutDir: false` 导致的旧产物残留；
 - **Vue 解析风险**：裸 `<Tag>`、裸 `{{...}}`、未注册的 `<Tip>`——扫描**全部 md（含 deps.md / index.md）**，`<Tip>` 已无白名单；
-- **详尽度下限**：四类文章每篇 `##`≥4、表格≥1、行数≥60、含「注意事项」章节。
+- **详尽度下限**：四类文章每篇 `##`≥4、表格≥1、行数≥60、含「注意事项」章节；
+- **首页图标散点（全局检查）**：`HomeContent.vue` 图标坐标须为 `scatterPoints` 动态分配，不得 `scatter[i % ...]` 取模复用或裸 `scatter[i]`，否则新增项目会重叠 / SSR 崩溃。
 
 任何 `[FAIL]` 都必须修完再交付；构建产物缺失时先跑构建再复验。校验旧项目（四类结构尚未建立）时加 `--legacy`。
 
@@ -199,7 +201,7 @@ npm run docs:build
 
 ## 边界
 
-- 不修改主题实现（`theme/` 下组件与 SCSS）和 `.cnb.yml` 来迁就文章。
+- 不修改主题实现（`theme/` 下组件与 SCSS）和 `.cnb.yml` 来迁就文章。**唯一例外**：新增项目导致首页图标数超过 `HomeContent.vue` 散点坐标数而重叠/SSR 崩溃时，必须把坐标分配改成 `scatterPoints` 动态挑空位（见第 4 步第 8 条）——这是接入新项目的连带修复，不是迁就文章。
 - 不在 `docs/` 内留下备份目录或草稿文件——会被 VitePress 发布成页面。
 - 不用模板原文充当成品；所有占位符必须替换。
 - 不以「对齐样板 / 保持简洁 / 内容重复」为由压缩或删减已取证内容（详尽度口径见 `文档写作约定.md` 第 4.0 节）。
