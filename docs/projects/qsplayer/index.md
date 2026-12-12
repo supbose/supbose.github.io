@@ -26,7 +26,7 @@ qsPlayer 是一个 **Rust 单一 crate、多 bin** 的桌面音视频工具集�
 | 类别 | 内容 | 入口 |
 | --- | --- | --- |
 | 文档中心 | 全部文档的分类索引 | [qsPlayer 文档中心](/projects/qsplayer/README.html) |
-| 使用指南 | 播放操作、转码裁剪加密 | [01 播放与日常使用](/projects/qsplayer/guide/01-playback.html) |
+| 使用指南 | 六个应用各一篇（播放/转码/裁剪/加密/批量/托盘） | [01 qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html) |
 | 参考手册 | 命令行参数、配置与快捷键 | [01 命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html) |
 | 部署运维 | 构建、分发布局与运行库 | [01 构建与打包](/projects/qsplayer/deploy/01-build-and-package.html) |
 | 开发维护 | 架构、各 bin 职责、排障 | [01 架构与工具集](/projects/qsplayer/dev/01-architecture.html) |

@@ -12,19 +12,22 @@ stack: 'Rust + egui + libmpv + ffmpeg'
 
 ## 介绍
 
-qsPlayer 是一组 Windows 桌面工具：解码 / 音画同步 / seek / 硬件解码交给 libmpv，egui 只负责窗口与控件；各功能拆成独立 exe，靠同目录 sibling exe 与收件箱目录协作，不共享进程内存。本篇面向维护者讲清工具集分工、协作机制、共享模块与设计边界。构建见[构建与打包](/projects/qsplayer/deploy/01-build-and-package.html)。
+qsPlayer 是一组 Windows 桌面工具：解码 / 音画同步 / seek / 硬件解码交给 libmpv，egui 只负责窗口与控件；各功能拆成独立 exe，靠同目录 sibling exe 与收件箱目录协作，不共享进程内存。本篇面向维护者讲清工具集分工、协作机制、共享模块与设计边界；**每个应用的用法与内部机制见「使用指南」下各自的单独篇章**。构建见[构建与打包](/projects/qsplayer/deploy/01-build-and-package.html)。
+
+> 本工具集按「每个应用单独一篇」组织：六个维护中的应用在 `guide/` 各占一篇完整专题，本篇只做跨应用的总览与协作机制，不重复各应用的细节。
 
 ## 核心特性
 
 ### 多可执行结构
 
-| 可执行 | 入口 | 说明 |
-| --- | --- | --- |
-| `qsPlayer.exe` | `src/main.rs` | 播放器主窗口（需 `audio-meta`、`store-db` feature） |
-| `qsTranscode.exe` | `src/transcode.rs` | 转码压缩窗口，由控制条「转码」拉起（需 `store-db`） |
-| `qsCut.exe` | `src/cut.rs` | 视频剪裁窗口，五段布局 + 预览 + 区间导出（需 `store-db`） |
-| `qsVault.exe` / `qsVaultList.exe` | `src/vault.rs` / `src/vault_list.rs` | 加密容器与加密库列表（需 `vault-crypto`） |
-| `qsTray.exe` | `src/tray.rs` | 独立系统托盘进程，播放器关掉后托盘仍在 |
+| 可执行 | 入口 | 说明 | 应用篇 |
+| --- | --- | --- | --- |
+| `qsPlayer.exe` | `src/main.rs` | 播放器主窗口（需 `audio-meta`、`store-db` feature） | [qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html) |
+| `qsTranscode.exe` | `src/transcode.rs` | 转码压缩窗口，由控制条「转码」拉起（需 `store-db`） | [qsTranscode 转码](/projects/qsplayer/guide/02-qstranscode.html) |
+| `qsCut.exe` | `src/cut.rs` | 视频剪裁窗口，五段布局 + 预览 + 区间导出（需 `store-db`） | [qsCut 裁剪](/projects/qsplayer/guide/03-qscut.html) |
+| `qsVault.exe` | `src/vault.rs` | 加密容器（需 `vault-crypto`） | [qsVault 加密播放](/projects/qsplayer/guide/04-qsvault.html) |
+| `qsVaultList.exe` | `src/vault_list.rs` | 批量加解密与密钥管理（需 `vault-crypto`） | [qsVaultList 批量加解密](/projects/qsplayer/guide/05-qsvaultlist.html) |
+| `qsTray.exe` | `src/tray.rs` | 独立系统托盘进程，播放器关掉后托盘仍在（无 feature 门槛） | [qsTray 系统托盘](/projects/qsplayer/guide/06-qstray.html) |
 
 `qsEdit`（`src/edit.rs`）与 `qsEditNew`（`src/edit_new.rs`）自 2026-11-12 起已搁置，仅留历史备份、源码零改动；剪辑 / 裁剪统一由 qsCut 接管，发版白名单不含这两个 exe。
 
@@ -39,9 +42,9 @@ qsPlayer 是一组 Windows 桌面工具：解码 / 音画同步 / seek / 硬件�
 
 各 bin 以 `#[path]` 共享底层模块：`fonts` / `kit` / `shell` / `store` / `theme` / `ui` / `win` / `player`。公共窗口符号（默认尺寸、媒体扩展名、主题、缩放热区）收敛在 `src/shell.rs`。`src/kit/` 是四层 UI 模板（设计令牌 → 基础组件 → 页面模板 → 示例数据），业务侧只做数据映射；转码窗口已整体套用，转码参数 / Profile / 编码流程一行未动。
 
-### 转码四态与进程挂起
+### 转码四态与进程挂起（摘要）
 
-批量转换主按钮四态：空闲「全部转换」→ 运行中「全部暂停」→ 暂停中「继续转码」→ 请求停止后「停止中…」（禁用防重复）。暂停是进程级挂起 ffmpeg 子进程（`src/ffmpeg.rs` 的 `ProcGuard`，Windows 枚举线程 `SuspendThread`/`ResumeThread`），写入冻结、`.part` 保留；看门狗计时在挂起期间一并冻结。进程启动清扫 `.part` 时有「仍被持有则跳过」护栏。
+批量转换主按钮四态、进程级挂起 ffmpeg 子进程（`src/ffmpeg.rs` 的 `ProcGuard`）、`.part` 护栏——这是 qsTranscode 的内部机制，完整状态机与验证见[qsTranscode 转码](/projects/qsplayer/guide/02-qstranscode.html)。同理，qsCut 的区间语义见[qsCut 裁剪](/projects/qsplayer/guide/03-qscut.html)，qsVault 的加密数据链见[qsVault 加密播放](/projects/qsplayer/guide/04-qsvault.html)，qsVaultList 的令牌递送见[qsVaultList 批量加解密](/projects/qsplayer/guide/05-qsvaultlist.html)。本篇不重复这些细节。
 
 ## 技术栈
 
