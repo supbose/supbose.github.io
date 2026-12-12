@@ -57,6 +57,16 @@
 
 
 
+
+## [1.0.23-beta.1] - 2026-12-12
+### 📝 文档更新
+
+- [be1aaf7](/-/commit/be1aaf748fc4dc965efbbec980f1d89f6ae8589f) 文档(skill): 同步 README 回归用例数与 Tip 禁用表述 (.workbuddy/skills/homepage-doc-writer/README.md, 文档写作约定.md)
+
+### 🔧 工具变更
+
+- [92ac246](/-/commit/92ac2469d0e202241feaba3a37a93b5b7b0207d2) 工具(.workbuddy): 更新工作日志 (.workbuddy/memory/2026-12-12.md)
+
 ## [1.0.23-beta.0] - 2026-12-12
 ### 🩹 修复 Bug
 
