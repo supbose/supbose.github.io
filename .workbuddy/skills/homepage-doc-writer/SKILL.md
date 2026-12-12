@@ -146,7 +146,16 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 npm run docs:build
 ```
 
-校验脚本检查：登记与字段、必需文件、frontmatter（总览/依赖/**四类文章**的 `DocLayout`/`parent`/首行返回链接）、图标、子页路径、四类目录与 README 文档中心、站内 `.html` 链接、模板占位符残留、构建产物。任何 `[FAIL]` 都必须修完再交付；构建产物缺失时先跑构建再复验。校验旧项目（四类结构尚未建立）时加 `--legacy`。
+校验脚本检查：登记与字段、必需文件、frontmatter（总览/依赖/**四类文章**的 `DocLayout`/`parent`/首行返回链接）、图标、子页路径、四类目录与 README 文档中心、站内 `.html` 链接、模板占位符残留、构建产物。除上述基础项外，还逐项检查：
+
+- **版本一致性**：`projects.js` 的 `version` 与 `index.md` frontmatter 一致，且须等于源码版本真源；
+- **README 覆盖率**：README「文档分类」章节须链接全部文章（推荐阅读路径不计数）；
+- **文章编号连续**：每类目录下 `NN-slug.md` 的编号须为 1..N，无跳号；
+- **dist 一致性**：dist 产物与源码一一对应，检测 `emptyOutDir: false` 导致的旧产物残留；
+- **Vue 解析风险**：裸 `<Tag>`、裸 `{{...}}`、未注册的 `<Tip>`——扫描**全部 md（含 deps.md / index.md）**，`<Tip>` 已无白名单；
+- **详尽度下限**：四类文章每篇 `##`≥4、表格≥1、行数≥60、含「注意事项」章节。
+
+任何 `[FAIL]` 都必须修完再交付；构建产物缺失时先跑构建再复验。校验旧项目（四类结构尚未建立）时加 `--legacy`。
 
 ### 第 6 步：交付说明
 
