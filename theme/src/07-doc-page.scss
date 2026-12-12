@@ -3,7 +3,7 @@
    详情页布局（DocLayout）· 对齐设计模版 page-template.html
    —— 布局骨架（wrap / Hero / 三栏 / 文档树 / 目录）在
       components/DocLayout.vue、DocTree.vue、DocToc.vue 的 scoped 样式里；
-      本段只放全站共用部分：顶栏、页脚与 markdown 正文样式块。
+      本段只放全站共用部分：顶栏与 markdown 正文样式块（页脚复用基础模板，见 Layout.vue）。
    ============================================================ */
 
 /* 等宽字体栈在正文中重复出现，抽为 SCSS mixin 单一维护 */
@@ -25,27 +25,6 @@ html:has(.doc-page) .VPLocalNav {
 @media (prefers-reduced-motion: no-preference) {
   html:has(.doc-page) {
     scroll-behavior: smooth;
-  }
-}
-
-/* 页脚：详情页按模版单行分列（左版权 / 右托管），首页保持居中两行 */
-html:has(.doc-page) .gp-footer {
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: var(--sp-22) 28px 44px;
-  border-top: 1px solid var(--border);
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-6) 24px;
-  text-align: left;
-  @include mono-font;
-  font-size: var(--fs-2xs);
-  color: var(--text-mute);
-
-  .gp-foot-line {
-    justify-content: flex-start;
   }
 }
 
