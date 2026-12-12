@@ -54,9 +54,10 @@ warnings = []
 # 已知配置字面量：这些 {{...}} 是文档要展示的字面文本，不是未替换的模板占位符。
 ALLOWED_LITERAL_TEMPLATES = {"newVersion"}
 
-# 已知组件名标签：虽未注册，但 VitePress/Vue 能容忍其作为原生元素渲染，构建不失败。
+# 已知可容忍的未注册标签：VitePress/Vue 能作为原生元素渲染，构建不失败。
+# <Tip> 不在白名单：主题未注册、内容可能不渲染，约定明确禁用（独立检查会给更精确的改法）。
 # 其余大写尖括号（如 Vec<Toast>）会被当成未闭合标签，导致 Vue 解析失败。
-ALLOWED_ANGLE_TAGS = {"Tip", "Warning"}
+ALLOWED_ANGLE_TAGS = {"Warning"}
 
 CATEGORIES = ("guide", "reference", "deploy", "dev")
 
@@ -120,14 +121,28 @@ def strip_vpre(text):
     return re.sub(r"<code\s+v-pre[^>]*>.*?</code>", "", text, flags=re.S)
 
 
+def strip_html_comments(text):
+    """Remove HTML comments (not rendered; literal {{...}} there is not interpolation)."""
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def count_tables(text):
+    """Count markdown tables via their separator row.
+
+    Accepts both `| --- |` and colon-aligned `|:---|---:|` / `| :--- | ---: |`.
+    """
+    return len(re.findall(r"^\s*\|(?:\s*:?-{3,}:?\s*\|)+", text, re.M))
+
+
 def has_placeholder(text):
     """Detect unfinished {{...}} placeholders.
 
     Strict whitelist: only Docker Go templates {{.Field}} and known literal
     config variables (ALLOWED_LITERAL_TEMPLATES) are legitimate. Any other
     {{...}} — including CamelCase ones like {{ProjectName}} — is a leftover
-    template placeholder.
+    template placeholder. HTML comments are excluded (not rendered).
     """
+    text = strip_html_comments(text)
     for inner in re.findall(r"\{\{([^{}\n]*)\}\}", text):
         s = inner.strip()
         if s.startswith("."):
@@ -251,7 +266,7 @@ def check_detail_floor(pid, doc_dir):
             text = article.read_text(encoding="utf-8")
             lines = len(text.splitlines())
             h2_count = len(re.findall(r"^## ", text, re.M))
-            tables = text.count("| --- |")
+            tables = count_tables(text)
             reasons = []
             if lines < DETAIL_MIN_LINES:
                 reasons.append(f"仅 {lines} 行 < {DETAIL_MIN_LINES}")
@@ -269,12 +284,19 @@ def check_detail_floor(pid, doc_dir):
 
 
 def check_vue_parse_risks(rel, body):
-    """检测会被 Vue 编译器当成未闭合标签/插值的裸写法。"""
+    """检测会被 Vue 编译器当成未闭合标签/插值的裸写法。
+
+    扫描全部 md（含 deps.md / index.md），代码块、<code v-pre> 与行内代码中
+    的写法是字面文本，先剔除再判断，避免误报。
+    """
     prose = strip_code_blocks(body)
     prose = strip_vpre(prose)
+    prose = strip_html_comments(prose)
     prose = strip_inline_code(prose)
     for tag in re.findall(r"<([A-Z][A-Za-z0-9_]*)>", prose):
-        if tag not in ALLOWED_ANGLE_TAGS:
+        if tag == "Tip":
+            bad(f"{rel} 使用了未注册的 <Tip>（改用 ::: tip 或 <p class=\"tip tip-<id>\">）")
+        elif tag not in ALLOWED_ANGLE_TAGS:
             bad(f"{rel} 裸尖括号 <{tag}> 会被 Vue 当成标签导致构建失败（加反引号或 <code v-pre>）")
     if has_vue_interpolation(prose):
         bad(f"{rel} 裸 {{{{...}}}} 会被 Vue 当插值求值（配置字面量用 <code v-pre> 包裹）")
@@ -403,8 +425,6 @@ def main():
             first_heading = next((ln for ln in prose.splitlines() if ln.startswith("#")), "")
             if first_heading and not first_heading.startswith("##"):
                 bad(f"{rel} 首个标题不是 ##: {first_heading}")
-            if "<Tip>" in body:
-                bad(f"{rel} 使用了未注册的 <Tip>（改用 ::: tip 或 tip-<id>）")
 
         readme = doc_dir / "README.md"
         if not readme.exists():

@@ -125,6 +125,37 @@ def inject_detail_floor(tmp):
     target.write_text("---" + fm + body, encoding="utf-8")
 
 
+def inject_tip_in_deps(tmp):
+    """deps.md 的 <Tip> 必须被捕获（此前只检查 README/四类文章，漏掉 deps）。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "deps.md"
+    p.write_text(p.read_text(encoding="utf-8") + "\n<Tip>注入测试</Tip>\n", encoding="utf-8")
+
+
+def inject_interp_in_comment(tmp):
+    """HTML 注释内的 {{...}} 是字面文本，不得误报为插值。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
+    p.write_text(p.read_text(encoding="utf-8") + "\n<!-- 示例 {{ProjectName}} -->\n", encoding="utf-8")
+
+
+def colon_table_format(tmp):
+    """把骨架文改成冒号对齐表格 + 足够章节，验证详尽度表格计数兼容冒号对齐。"""
+    cat = tmp / "docs" / "projects" / SAMPLE_PID / "guide"
+    target = sorted(cat.glob("[0-9][0-9]-*.md"))[0]
+    fm = target.read_text(encoding="utf-8").split("---", 2)[1]
+    body = ("\n---\n\n[← 返回](/projects/" + SAMPLE_PID + "/)\n\n"
+            "## 介绍\n\n开头。\n\n## 核心特性\n\n- **特性** — 说明\n\n"
+            "## 配置\n\n| 字段 | 默认值 | 说明 |\n|:---|---:|:---|\n| `k` | 1 | v |\n\n"
+            "## 注意事项\n\n无。\n" + "\n占位行\n" * 50)
+    target.write_text("---" + fm + body, encoding="utf-8")
+
+
+def interp_in_vpre(tmp):
+    """<code v-pre> 内的 {{...}} 是刻意展示的字面文本，不得误报。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
+    p.write_text(p.read_text(encoding="utf-8") +
+                 "\n<code v-pre>{{.State.Health.Status}}</code>\n", encoding="utf-8")
+
+
 # (用例名, 注入函数, 期望在校验输出中出现的 FAIL 片段)
 CASES = [
     ("基线：未注入缺陷应为 0 失败", None, None),
@@ -135,6 +166,10 @@ CASES = [
     ("裸尖括号导致 Vue 解析失败", inject_angle_bracket, "裸尖括号"),
     ("大写占位符残留", inject_uppercase_placeholder, "模板占位符未替换"),
     ("详尽度低于下限（骨架文）", inject_detail_floor, "详尽度不足"),
+    ("deps.md 内 <Tip> 被捕获", inject_tip_in_deps, "未注册的 <Tip>"),
+    ("注释内插值放行（不误报）", inject_interp_in_comment, "__NO_FAIL__"),
+    ("v-pre 内插值放行（不误报）", interp_in_vpre, "__NO_FAIL__"),
+    ("冒号对齐表格计入详尽度（不误报）", colon_table_format, "__NO_FAIL__"),
 ]
 
 
@@ -149,7 +184,8 @@ def main():
                 if inject:
                     inject(tmp)
                 output, code = run_validator(tmp)
-                if expected is None:
+                if expected is None or expected == "__NO_FAIL__":
+                    # 基线 / 应放行用例：注入后仍须 0 失败，否则说明规则误报。
                     good = code == 0 and "[FAIL]" not in output
                     detail = f"exit={code}, FAIL={output.count('[FAIL]')}"
                 else:
