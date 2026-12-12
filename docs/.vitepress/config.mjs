@@ -11,7 +11,7 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
 // 注入 themeConfig.projectDocs 供 DocTree 渲染；同时带出每篇的 h2 供 DocToc 在 SSR 阶段生成目录。
 // 这样新增文章（含 guide/reference/deploy/dev 多目录）无需登记 projects.js，目录自动出现。
 const SUBDIR_LABELS = {
-  guide: '使用指南', reference: '参考手册', deploy: '部署运维', dev: '开发维护',
+  guide: '使用指南', reference: '参考手册', components: '组件', deploy: '部署运维', dev: '开发维护',
 }
 const TOP_EXCLUDE = new Set(['index.md', 'deps.md', 'readme.md'])
 

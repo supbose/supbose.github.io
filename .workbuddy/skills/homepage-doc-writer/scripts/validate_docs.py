@@ -60,6 +60,14 @@ ALLOWED_LITERAL_TEMPLATES = {"newVersion"}
 ALLOWED_ANGLE_TAGS = {"Warning"}
 
 CATEGORIES = ("guide", "reference", "deploy", "dev")
+# 可选第五类：组件库项目（如 qswui）把每个组件单独成篇，目录名固定为 components/。
+# 其他项目没有该目录，因此只在目录存在时把它纳入覆盖/编号/详尽度检查，不能当必需类。
+OPTIONAL_CATEGORIES = ("components",)
+
+
+def categories_for(doc_dir):
+    """必需四类 + 已存在的可选类（当前只有 components/）。"""
+    return CATEGORIES + tuple(c for c in OPTIONAL_CATEGORIES if (doc_dir / c).is_dir())
 
 # 详尽度机器下限：只锁结构性骨架（防「骨架文」），不锁字数、不锁代码块。
 # 阈值取自 8 个项目 75 篇专题的实测最薄值（83 行 / 5 章 / 1 表）再留余量。
@@ -211,7 +219,7 @@ def check_readme_coverage(pid, doc_dir):
     linked = set(re.findall(r"\]\((/projects/[^)\s]+)\)", text))
     missing = []
     total = 0
-    for category in CATEGORIES:
+    for category in categories_for(doc_dir):
         for article in sorted((doc_dir / category).glob("[0-9][0-9]-*.md")):
             total += 1
             href = f"/projects/{pid}/{category}/{article.stem}.html"
@@ -226,7 +234,7 @@ def check_readme_coverage(pid, doc_dir):
 
 def check_article_numbering(pid, doc_dir):
     """每类文章编号必须从 01 连续、无跳号。"""
-    for category in CATEGORIES:
+    for category in categories_for(doc_dir):
         articles = sorted((doc_dir / category).glob("[0-9][0-9]-*.md"))
         if not articles:
             continue
@@ -261,7 +269,7 @@ def check_detail_floor(pid, doc_dir):
     只对四类专题文章生效。阈值取实测最薄值再留余量：行数、## 章节数、
     表格数下限，以及必备章节「注意事项」。代码块不设下限（架构类文章可无）。
     """
-    for category in CATEGORIES:
+    for category in categories_for(doc_dir):
         for article in sorted((doc_dir / category).glob("[0-9][0-9]-*.md")):
             text = article.read_text(encoding="utf-8")
             lines = len(text.splitlines())
@@ -440,7 +448,7 @@ def main():
         check_detail_floor(pid, doc_dir)
 
         article_pages = [doc_dir / "README.md"]
-        for category in CATEGORIES:
+        for category in categories_for(doc_dir):
             article_pages.extend(sorted((doc_dir / category).glob("[0-9][0-9]-*.md")))
         for path in article_pages:
             if not path.exists():
@@ -472,13 +480,13 @@ def main():
             bad("缺少 README.md 文档中心（四类总索引）")
         else:
             text = readme.read_text(encoding="utf-8")
-            for category in CATEGORIES:
+            for category in categories_for(doc_dir):
                 if f"{category}/" not in text:
                     bad(f"README.md 文档中心缺少 {category}/ 分类入口")
-            ok("README.md 文档中心包含四类入口")
+            ok("README.md 文档中心包含四类入口" + ("（含组件）" if (doc_dir / "components").is_dir() else ""))
 
         index_text = (doc_dir / "index.md").read_text(encoding="utf-8") if (doc_dir / "index.md").exists() else ""
-        for category in CATEGORIES:
+        for category in categories_for(doc_dir):
             if f"/projects/{pid}/{category}/" not in index_text:
                 bad(f"index.md「文档导航」缺少 {category}/ 首篇链接")
         if "README.html" not in index_text:

@@ -13,7 +13,7 @@ icon: /icons/qswui.svg
 
 Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `--qsw-*` CSS 变量为实现主题，95% 以上组件为纯 DOM + CSS，build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。仓库是 pnpm workspace 单仓多包，从 `@qsw/ui` 组件库、`@qsw/demo-h5` 预览应用、`@qsw/mcp-server` MCP 服务器到两套 VitePress 文档站，在同一仓库内构建与校验。
 
-本页是全部文档的索引，按「使用指南 / 参考手册 / 部署运维 / 开发维护」四类组织，共 15 篇。每篇都可以单独阅读，跨篇引用使用站内链接。
+本页是全部文档的索引，按「使用指南 / 参考手册 / 组件 / 部署运维 / 开发维护」五类组织，共 58 篇。每篇都可以单独阅读，跨篇引用使用站内链接。
 
 - 当前版本：仓库整体 `0.0.20`（根 `package.json` 顶层 `version`，与 CHANGELOG 一致）；可发布组件库 `@qsw/ui` 为 `0.1.0`——两者是不同构建单元，分别记录
 - 运行时要求：业务项目 Vue ≥ 3.3；源码构建需 Node.js ≥ 18 与 pnpm
@@ -31,10 +31,11 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | [02 组件使用](/projects/qswui/guide/02-using-components.html) | 42 组件清单与能力、三种源码形态（vue/tailwind/css）、常用组件用法与共同约定 |
 | [03 换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html) | 覆盖 `--qsw-*` token 换肤、`useDark()` 三种模式、亮/暗/护眼三套主题、演示面板下限约束 |
 | [04 H5 预览应用](/projects/qswui/guide/04-h5-preview.html) | `@qsw/demo-h5` 启动与构建、演示文件约定、真机扫码预览与同步到文档站机制 |
+| [05 在线组件预览](/projects/qswui/guide/05-online-preview.html) | 文档站内手机/平板外壳 iframe 预览 42 组件 demo、主题色板、复制链接与产物来源 |
 
 ### 参考手册
 
-面向精确查询与集成，给 API、token、工具与边界；`05`–`46` 为 42 个组件逐篇参考（Props/Events/Slots、类型定义、示例与三形态覆盖）。
+面向精确查询与集成，给 API、token、工具与边界。
 
 | 文档 | 内容 |
 | --- | --- |
@@ -42,48 +43,55 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | [02 Design Token 参考](/projects/qswui/reference/02-design-tokens.html) | 74 个 token 分组全表、默认值、三套主题覆盖、边框宽度/透明度两个维度、编译期 mixin |
 | [03 MCP 服务器](/projects/qswui/reference/03-mcp-server.html) | 7 个 MCP 工具、stdio 通信、Claude/Cursor/VS Code 配置、`QSW_UI_ROOT`、启动与排错 |
 | [04 限制与错误](/projects/qswui/reference/04-limits-and-errors.html) | VitePress alpha 限制、token 合规约束、三处一致性规则、常见错误与退出码 |
-| [05 Alert 提示](/projects/qswui/reference/05-alert.html) | 用于页面中展示重要的静态反馈信息，支持四种语义类型、内置图标、操作区插槽与可关闭 |
-| [06 Avatar 头像](/projects/qswui/reference/06-avatar.html) | 用于展示用户或事物的头像，支持图片、文字回退、三种尺寸与圆形/方形 |
-| [07 Badge 徽标](/projects/qswui/reference/07-badge.html) | 用于显示计数、状态标签或圆点提示，支持四种语义色、三种尺寸与胶囊圆角 |
-| [08 Breadcrumb 面包屑](/projects/qswui/reference/08-breadcrumb.html) | 显示当前页面在层级结构中的位置，支持自定义分隔符与链接导航 |
-| [09 Button 按钮](/projects/qswui/reference/09-button.html) | 按钮用于触发一个即时操作，支持两种变体、五种语义色与三档尺寸 |
-| [10 Card 卡片](/projects/qswui/reference/10-card.html) | 通用内容容器，支持标题/副标题、页眉页脚插槽、四档阴影与悬浮交互 |
-| [11 ChatBubble 气泡](/projects/qswui/reference/11-chat-bubble.html) | 聊天气泡，支持左右对话方向、头像、署名与时间 |
-| [12 Checkbox 复选框](/projects/qswui/reference/12-checkbox.html) | 用于多选场景，支持布尔绑定与数组多选组、半选状态、禁用态 |
-| [13 Col 栅格列](/projects/qswui/reference/13-col.html) | 24 栅格系统的列容器，必须作为 [Row 栅格行](/components/row) 的子组件使用。支持 `span` |
-| [14 Collapse 折叠面板](/projects/qswui/reference/14-collapse.html) | 可展开/收起的内容区域，通过 `v-model` 控制展开状态，支持默认展开与禁用 |
-| [15 Divider 分割线](/projects/qswui/reference/15-divider.html) | 区隔内容的分割线，支持虚线、文字对齐与弱化样式 |
-| [16 Drawer 抽屉](/projects/qswui/reference/16-drawer.html) | 从屏幕边缘滑出的面板，常用于筛选、导航与快捷操作。支持四个方向、遮罩关闭与 ESC 关闭 |
-| [17 Dropdown 下拉菜单](/projects/qswui/reference/17-dropdown.html) | 点击或悬停触发器展开菜单列表，支持分隔线、禁用项与自定义菜单插槽 |
-| [18 Group 按钮组](/projects/qswui/reference/18-group.html) | 将多个按钮拼接为一组，相邻边框重叠、首尾保留圆角，支持横向与纵向排列 |
-| [19 Icon 图标](/projects/qswui/reference/19-icon.html) | 通用字体图标容器，渲染 `<i>` 标签并传入图标字体类名（如 iconfont / remixicon）。组件本身不依 |
-| [20 Input 输入框](/projects/qswui/reference/20-input.html) | 文本输入控件，支持三档尺寸、多种原生类型、清除按钮、错误状态与前后置图标插槽 |
-| [21 InputOtp 验证码输入](/projects/qswui/reference/21-input-otp.html) | 验证码逐格输入组件，支持 Backspace 回退、方向键导航、粘贴自动分发与填满 done 回调 |
-| [22 List 列表](/projects/qswui/reference/22-list.html) | 单元格列表，以数组渲染标题与描述信息，支持图标、箭头、卡片式与可点击态 |
-| [23 Loading 加载](/projects/qswui/reference/23-loading.html) | 用于页面或区块的加载等待状态，提供旋转圆环与跳动圆点两种变体、三档尺寸 |
-| [24 Login 登录](/projects/qswui/reference/24-login.html) | 开箱即用的登录表单卡片，支持账号密码与手机验证码两种变体，内置表单校验与协议勾选 |
-| [25 Modal 弹窗](/projects/qswui/reference/25-modal.html) | 在遮罩层中展示对话框内容，支持 v-model 显隐、遮罩/ESC 关闭、滚动锁定与 Teleport 挂载 |
-| [26 Navbar 导航栏](/projects/qswui/reference/26-navbar.html) | 页面顶部导航容器，支持基础与居中两种布局，可通过插槽自定义品牌区与操作区 |
-| [27 Pagination 分页](/projects/qswui/reference/27-pagination.html) | 分页导航组件，通过 `v-model:current` 绑定当前页，支持数字页码、圆形按钮与简洁模式 |
-| [28 Progress 进度条](/projects/qswui/reference/28-progress.html) | 用于展示任务或操作的当前进度，支持四种语义色、三种高度与百分比标签 |
-| [29 Radio 单选框](/projects/qswui/reference/29-radio.html) | 用于在多个互斥选项中选择一个，通过 `value` 与 `v-model` 匹配判断选中态 |
-| [30 Range 滑块](/projects/qswui/reference/30-range.html) | 通过拖动滑块在给定区间内选择数值，支持步长、范围限制与禁用态。采用原生 `accent-color` 着色，跨引擎兼容且 |
-| [31 Rating 评分](/projects/qswui/reference/31-rating.html) | 用于星级评分场景，支持自定义最大星级、禁用态与键盘无障碍操作 |
-| [32 Row 栅格行](/projects/qswui/reference/32-row.html) | 24 栅格系统的行容器，配合 [Col 栅格列](/components/col) 使用。`gutter` 控制列间水平 |
-| [33 Select 选择器](/projects/qswui/reference/33-select.html) | 下拉选择器，支持 v-model 绑定、选项禁用与点击外部自动收起 |
-| [34 Skeleton 骨架屏](/projects/qswui/reference/34-skeleton.html) | 在内容加载完成前展示占位图形，减少用户等待焦虑，支持文本、圆形、矩形三种形状与多行模式 |
-| [35 Stat 统计数值](/projects/qswui/reference/35-stat.html) | 用于展示关键指标数值，支持上升/下降/持平三种趋势状态与图标插槽 |
-| [36 Stepper 步进器](/projects/qswui/reference/36-stepper.html) | 数字输入控件，通过加减按钮调整数值，支持范围与步长限制、禁用态与方形/圆形两种外观 |
-| [37 Steps 步骤条](/projects/qswui/reference/37-steps.html) | 引导用户按流程完成任务的导航组件，支持水平/垂直方向与完成状态展示 |
-| [38 Svg 图标](/projects/qswui/reference/38-svg.html) | 通用 SVG 图标容器，支持三种数据源：**svg 标签字符串**（内联渲染，可动态着色）、**base64 数据 UR |
-| [39 Switch 开关](/projects/qswui/reference/39-switch.html) | 用于在两种互斥状态之间切换（开/关），支持三档尺寸、禁用态与标签 |
-| [40 Table 表格](/projects/qswui/reference/40-table.html) | 用于展示行列数据，支持斑马纹、边框与自定义单元格渲染 |
-| [41 Tabs 标签页](/projects/qswui/reference/41-tabs.html) | 内容分组切换组件，通过 `v-model` 绑定激活项，支持下划线、卡片与胶囊三种样式 |
-| [42 Text 文本](/projects/qswui/reference/42-text.html) | 通用文本展示组件，支持语义色、脱敏处理（手机号/姓名/银行卡/邮箱）、金额格式化与文本省略 |
-| [43 Toast 轻提示](/projects/qswui/reference/43-toast.html) | 全局轻提示组件，命令式 API（`showToast` / `clearToast` / `useToast`），支持六 |
-| [44 Tooltip 文字提示](/projects/qswui/reference/44-tooltip.html) | 悬停或聚焦时显示文字气泡，支持四个方向与五种主题色，纯 CSS 驱动无额外 JS 开销 |
-| [45 Upload 上传](/projects/qswui/reference/45-upload.html) | 文件选择控件，提供按钮与卡片两种变体，支持文件类型限制、多选与禁用 |
-| [46 Vote 投票](/projects/qswui/reference/46-vote.html) | 多选投票卡片，支持标题描述、选项多选与提交事件 |
+
+### 组件
+
+42 个组件逐篇参考：Props / Events / Slots、类型定义、可复制示例与三种源码形态覆盖；每篇右侧提供对应组件的移动端预览。
+
+| 文档 | 内容 |
+| --- | --- |
+| [01 Alert 提示](/projects/qswui/components/01-alert.html) | 用于页面中展示重要的静态反馈信息，支持四种语义类型、内置图标、操作区插槽与可关闭 |
+| [02 Avatar 头像](/projects/qswui/components/02-avatar.html) | 用于展示用户或事物的头像，支持图片、文字回退、三种尺寸与圆形/方形 |
+| [03 Badge 徽标](/projects/qswui/components/03-badge.html) | 用于显示计数、状态标签或圆点提示，支持四种语义色、三种尺寸与胶囊圆角 |
+| [04 Breadcrumb 面包屑](/projects/qswui/components/04-breadcrumb.html) | 显示当前页面在层级结构中的位置，支持自定义分隔符与链接导航 |
+| [05 Button 按钮](/projects/qswui/components/05-button.html) | 按钮用于触发一个即时操作，支持两种变体、五种语义色与三档尺寸 |
+| [06 Card 卡片](/projects/qswui/components/06-card.html) | 通用内容容器，支持标题/副标题、页眉页脚插槽、四档阴影与悬浮交互 |
+| [07 ChatBubble 气泡](/projects/qswui/components/07-chat-bubble.html) | 聊天气泡，支持左右对话方向、头像、署名与时间 |
+| [08 Checkbox 复选框](/projects/qswui/components/08-checkbox.html) | 用于多选场景，支持布尔绑定与数组多选组、半选状态、禁用态 |
+| [09 Col 栅格列](/projects/qswui/components/09-col.html) | 24 栅格系统的列容器，必须作为 [Row 栅格行](/projects/qswui/components/28-row.html) 的子组件使用。支持 `span` |
+| [10 Collapse 折叠面板](/projects/qswui/components/10-collapse.html) | 可展开/收起的内容区域，通过 `v-model` 控制展开状态，支持默认展开与禁用 |
+| [11 Divider 分割线](/projects/qswui/components/11-divider.html) | 区隔内容的分割线，支持虚线、文字对齐与弱化样式 |
+| [12 Drawer 抽屉](/projects/qswui/components/12-drawer.html) | 从屏幕边缘滑出的面板，常用于筛选、导航与快捷操作。支持四个方向、遮罩关闭与 ESC 关闭 |
+| [13 Dropdown 下拉菜单](/projects/qswui/components/13-dropdown.html) | 点击或悬停触发器展开菜单列表，支持分隔线、禁用项与自定义菜单插槽 |
+| [14 Group 按钮组](/projects/qswui/components/14-group.html) | 将多个按钮拼接为一组，相邻边框重叠、首尾保留圆角，支持横向与纵向排列 |
+| [15 Icon 图标](/projects/qswui/components/15-icon.html) | 通用字体图标容器，渲染 `<i>` 标签并传入图标字体类名（如 iconfont / remixicon）。组件本身不依 |
+| [16 Input 输入框](/projects/qswui/components/16-input.html) | 文本输入控件，支持三档尺寸、多种原生类型、清除按钮、错误状态与前后置图标插槽 |
+| [17 InputOtp 验证码输入](/projects/qswui/components/17-input-otp.html) | 验证码逐格输入组件，支持 Backspace 回退、方向键导航、粘贴自动分发与填满 done 回调 |
+| [18 List 列表](/projects/qswui/components/18-list.html) | 单元格列表，以数组渲染标题与描述信息，支持图标、箭头、卡片式与可点击态 |
+| [19 Loading 加载](/projects/qswui/components/19-loading.html) | 用于页面或区块的加载等待状态，提供旋转圆环与跳动圆点两种变体、三档尺寸 |
+| [20 Login 登录](/projects/qswui/components/20-login.html) | 开箱即用的登录表单卡片，支持账号密码与手机验证码两种变体，内置表单校验与协议勾选 |
+| [21 Modal 弹窗](/projects/qswui/components/21-modal.html) | 在遮罩层中展示对话框内容，支持 v-model 显隐、遮罩/ESC 关闭、滚动锁定与 Teleport 挂载 |
+| [22 Navbar 导航栏](/projects/qswui/components/22-navbar.html) | 页面顶部导航容器，支持基础与居中两种布局，可通过插槽自定义品牌区与操作区 |
+| [23 Pagination 分页](/projects/qswui/components/23-pagination.html) | 分页导航组件，通过 `v-model:current` 绑定当前页，支持数字页码、圆形按钮与简洁模式 |
+| [24 Progress 进度条](/projects/qswui/components/24-progress.html) | 用于展示任务或操作的当前进度，支持四种语义色、三种高度与百分比标签 |
+| [25 Radio 单选框](/projects/qswui/components/25-radio.html) | 用于在多个互斥选项中选择一个，通过 `value` 与 `v-model` 匹配判断选中态 |
+| [26 Range 滑块](/projects/qswui/components/26-range.html) | 通过拖动滑块在给定区间内选择数值，支持步长、范围限制与禁用态。采用原生 `accent-color` 着色，跨引擎兼容且 |
+| [27 Rating 评分](/projects/qswui/components/27-rating.html) | 用于星级评分场景，支持自定义最大星级、禁用态与键盘无障碍操作 |
+| [28 Row 栅格行](/projects/qswui/components/28-row.html) | 24 栅格系统的行容器，配合 [Col 栅格列](/projects/qswui/components/09-col.html) 使用。`gutter` 控制列间水平 |
+| [29 Select 选择器](/projects/qswui/components/29-select.html) | 下拉选择器，支持 v-model 绑定、选项禁用与点击外部自动收起 |
+| [30 Skeleton 骨架屏](/projects/qswui/components/30-skeleton.html) | 在内容加载完成前展示占位图形，减少用户等待焦虑，支持文本、圆形、矩形三种形状与多行模式 |
+| [31 Stat 统计数值](/projects/qswui/components/31-stat.html) | 用于展示关键指标数值，支持上升/下降/持平三种趋势状态与图标插槽 |
+| [32 Stepper 步进器](/projects/qswui/components/32-stepper.html) | 数字输入控件，通过加减按钮调整数值，支持范围与步长限制、禁用态与方形/圆形两种外观 |
+| [33 Steps 步骤条](/projects/qswui/components/33-steps.html) | 引导用户按流程完成任务的导航组件，支持水平/垂直方向与完成状态展示 |
+| [34 Svg 图标](/projects/qswui/components/34-svg.html) | 通用 SVG 图标容器，支持三种数据源：**svg 标签字符串**（内联渲染，可动态着色）、**base64 数据 UR |
+| [35 Switch 开关](/projects/qswui/components/35-switch.html) | 用于在两种互斥状态之间切换（开/关），支持三档尺寸、禁用态与标签 |
+| [36 Table 表格](/projects/qswui/components/36-table.html) | 用于展示行列数据，支持斑马纹、边框与自定义单元格渲染 |
+| [37 Tabs 标签页](/projects/qswui/components/37-tabs.html) | 内容分组切换组件，通过 `v-model` 绑定激活项，支持下划线、卡片与胶囊三种样式 |
+| [38 Text 文本](/projects/qswui/components/38-text.html) | 通用文本展示组件，支持语义色、脱敏处理（手机号/姓名/银行卡/邮箱）、金额格式化与文本省略 |
+| [39 Toast 轻提示](/projects/qswui/components/39-toast.html) | 全局轻提示组件，命令式 API（`showToast` / `clearToast` / `useToast`），支持六 |
+| [40 Tooltip 文字提示](/projects/qswui/components/40-tooltip.html) | 悬停或聚焦时显示文字气泡，支持四个方向与五种主题色，纯 CSS 驱动无额外 JS 开销 |
+| [41 Upload 上传](/projects/qswui/components/41-upload.html) | 文件选择控件，提供按钮与卡片两种变体，支持文件类型限制、多选与禁用 |
+| [42 Vote 投票](/projects/qswui/components/42-vote.html) | 多选投票卡片，支持标题描述、选项多选与提交事件 |
 
 ### 部署运维
 
