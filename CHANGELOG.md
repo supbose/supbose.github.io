@@ -64,6 +64,12 @@
 
 
 
+
+## [1.0.26-beta.2] - 2026-12-13
+### 📝 文档更新
+
+- [0ac5826](/-/commit/0ac582669e188742b87d48ea271a01bb4cad4bbf) 文档(docs): 为所有项目添加开源协议目录与声明页，完善协议相关文档 (.workbuddy/memory/2026-12-13.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/LICENSE.tpl, .workbuddy/skills/homepage-doc-writer/assets/PROJECT_NOTICE.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/overview.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/readme.md.tpl, .workbuddy/skills/homepage-doc-writer/references/category-map.md, .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, docs/.vitepress/config.mjs, docs/projects/innokit/README.md, docs/projects/innokit/index.md, docs/projects/innokit/license/LICENSE, docs/projects/innokit/license/PROJECT_NOTICE.md, docs/projects/launcher/README.md, docs/projects/launcher/index.md, docs/projects/launcher/license/LICENSE, docs/projects/launcher/license/PROJECT_NOTICE.md, docs/projects/navpanel/README.md, docs/projects/navpanel/index.md, docs/projects/navpanel/license/LICENSE, docs/projects/navpanel/license/PROJECT_NOTICE.md, docs/projects/qsc/README.md, docs/projects/qsc/index.md, docs/projects/qsc/license/LICENSE, docs/projects/qsc/license/PROJECT_NOTICE.md, docs/projects/qsm/README.md, docs/projects/qsm/index.md, docs/projects/qsm/license/LICENSE, docs/projects/qsm/license/PROJECT_NOTICE.md, docs/projects/qsplayer/README.md, docs/projects/qsplayer/index.md, docs/projects/qsplayer/license/LICENSE, docs/projects/qsplayer/license/PROJECT_NOTICE.md, docs/projects/qswui/README.md, docs/projects/qswui/index.md, docs/projects/qswui/license/LICENSE, docs/projects/qswui/license/PROJECT_NOTICE.md, docs/projects/rbump/README.md, docs/projects/rbump/index.md, docs/projects/rbump/license/LICENSE, docs/projects/rbump/license/PROJECT_NOTICE.md, docs/projects/uikit/README.md, docs/projects/uikit/index.md, docs/projects/uikit/license/LICENSE, docs/projects/uikit/license/PROJECT_NOTICE.md, theme/components/ProjectHeader.vue, theme/data/projects.js, theme/data/site.js, 文档写作约定.md)
+
 ## [1.0.26-beta.1] - 2026-12-13
 ### 🚀 新增功能
 
