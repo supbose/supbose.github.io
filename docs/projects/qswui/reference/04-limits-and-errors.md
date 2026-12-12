@@ -39,9 +39,9 @@ stack: 'VitePress 2 alpha + 校验脚本'
 | 脚本 / 命令 | 失败条件 | 退出码 | 处理 |
 | --- | --- | --- | --- |
 | `pnpm run check:sync` | 组件在三处的清单不一致 | 1 | 补齐缺失的文档页 / 演示文件 / 路由 |
-| `pnpm --filter @qsw/ui lint:tokens` | 组件含硬编码视觉值 | 非 0 | 改用 `var(--qsw-*)` 或 mixin |
-| `pnpm --filter @qsw/ui types` | TypeScript 类型错误 | 非 0 | 修正类型 |
-| `pnpm --filter @qsw/ui build` | token 校验 / 构建 / 类型产出任一失败 | 非 0 | 按错误信息定位（脚本串了 check-tokens → vite build → vue-tsc → clean-dts） |
+| `pnpm --filter @qingshu/ui lint:tokens` | 组件含硬编码视觉值 | 非 0 | 改用 `var(--qsw-*)` 或 mixin |
+| `pnpm --filter @qingshu/ui types` | TypeScript 类型错误 | 非 0 | 修正类型 |
+| `pnpm --filter @qingshu/ui build` | token 校验 / 构建 / 类型产出任一失败 | 非 0 | 按错误信息定位（脚本串了 check-tokens → vite build → vue-tsc → clean-dts） |
 | `pnpm run build:site` | 三处一致性校验失败 | 1 | 先 `check:sync` 定位 |
 
 ### token 合规的具体边界
@@ -84,7 +84,7 @@ stack: 'VitePress 2 alpha + 校验脚本'
 | 项 | 值 | 说明 |
 | --- | --- | --- |
 | 一致性脚本 | `scripts/check-component-sync.cjs` | 根脚本 `check:sync` 调用 |
-| token 脚本 | `packages/ui/scripts/check-tokens.cjs` | `@qsw/ui` 的 `lint:tokens` 与 build 调用 |
+| token 脚本 | `packages/ui/scripts/check-tokens.cjs` | `@qingshu/ui` 的 `lint:tokens` 与 build 调用 |
 | CI 工作流 | `.github/workflows/ui-token-check.yml` | push/PR 触发三项门禁 |
 | 发布工作流 | `.github/workflows/gh-pages.yml` | `build:site` + 部署 |
 | VitePress 版本 | `2.0.0-alpha.2` | 预发布，注意变动 |
@@ -110,7 +110,7 @@ stack: 'VitePress 2 alpha + 校验脚本'
   </div>
   <div class="faq-item">
     <h4>本地怎么提前发现这些问题？</h4>
-    <p>提交前依次跑 <code>pnpm run check:sync</code>、<code>pnpm --filter @qsw/ui lint:tokens</code>、<code>pnpm --filter @qsw/ui types</code>，与 CI 的三道门禁一致。详见[测试与 CI](/projects/qswui/dev/03-testing-and-ci.html)。</p>
+    <p>提交前依次跑 <code>pnpm run check:sync</code>、<code>pnpm --filter @qingshu/ui lint:tokens</code>、<code>pnpm --filter @qingshu/ui types</code>，与 CI 的三道门禁一致。详见[测试与 CI](/projects/qswui/dev/03-testing-and-ci.html)。</p>
   </div>
 </div>
 

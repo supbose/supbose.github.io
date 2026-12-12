@@ -15,7 +15,7 @@ stack: 'Node.js 脚本 + pnpm scripts'
 Qsw UI 用两条自研脚本守住「换肤能力」与「源码/文档/演示不漂移」两条底线：`check-tokens.cjs`（token 合规）与 `check-component-sync.cjs`（三处一致性）。二者在组件库 build 与 CI 工作流中强制运行，任一失败即以退出码 1 中断。本篇讲清两条脚本的权威基准、扫描范围、命中规则、豁免方式与修复路径；架构位置见[架构与数据流](/projects/qswui/dev/01-architecture.html)。
 
 - 脚本位置：`packages/ui/scripts/check-tokens.cjs`、根 `scripts/check-component-sync.cjs`。
-- 触发方式：`pnpm --filter @qsw/ui lint:tokens`（token）、`pnpm run check:sync`（一致性）；`@qsw/ui` 的 `build` 脚本串了 `check-tokens`，`build:site` 第一步是 `check:sync`。
+- 触发方式：`pnpm --filter @qingshu/ui lint:tokens`（token）、`pnpm run check:sync`（一致性）；`@qingshu/ui` 的 `build` 脚本串了 `check-tokens`，`build:site` 第一步是 `check:sync`。
 
 ## 核心特性
 
@@ -41,8 +41,8 @@ Qsw UI 用两条自研脚本守住「换肤能力」与「源码/文档/演示�
 ```bash
 # 仓库根执行
 pnpm run check:sync                       # 三处一致性
-pnpm --filter @qsw/ui lint:tokens         # token 合规
-pnpm --filter @qsw/ui types               # 类型检查（CI 第三道门禁）
+pnpm --filter @qingshu/ui lint:tokens         # token 合规
+pnpm --filter @qingshu/ui types               # 类型检查（CI 第三道门禁）
 ```
 
 验证：三项均退出码 0；token 脚本成功时输出「通过：扫描 N 个组件文件」。

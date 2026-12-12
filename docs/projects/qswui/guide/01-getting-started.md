@@ -12,14 +12,14 @@ stack: 'Vue 3 + Vite + pnpm/npm'
 
 ## 介绍
 
-Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 ESM/CJS 双格式产物与类型声明）和**免安装复制组件源码**（把 Vue SFC 复制进业务项目；旧版 Tailwind / CSS 快照目录已删除）。本篇讲清两条路线的步骤、前置条件与首个组件的冒烟验证；组件能力清单见[组件使用](/projects/qswui/guide/02-using-components.html)，发布与产物细节见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
+Qsw UI 提供两条使用路线：**安装 `@qingshu/ui` 组件库**（推荐，拿 ESM/CJS 双格式产物与类型声明）和**免安装复制组件源码**（把 Vue SFC 复制进业务项目；旧版 Tailwind / CSS 快照目录已删除）。本篇讲清两条路线的步骤、前置条件与首个组件的冒烟验证；组件能力清单见[组件使用](/projects/qswui/guide/02-using-components.html)，发布与产物细节见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
 
-`@qsw/ui` 的可发布产物在 `packages/ui/dist/`，随包发布的文件由 `package.json` 的 `files: ["dist"]` 限定；组件库把 Vue 列为 peerDependency（`^3.3.0`）并在 Vite 构建时 external，因此业务项目的 Vue 版本决定运行时版本，不会被重复打包。
+`@qingshu/ui` 的可发布产物在 `packages/ui/dist/`，随包发布的文件由 `package.json` 的 `files: ["dist"]` 限定；组件库把 Vue 列为 peerDependency（`^3.3.0`）并在 Vite 构建时 external，因此业务项目的 Vue 版本决定运行时版本，不会被重复打包。
 
 ## 核心特性
 
 - **双格式产物** — 构建产出 `index.js`（ESM）与 `index.cjs`（CJS），`exports` 按 `import`/`require` 分流，适配不同模块体系。
-- **类型完备** — `vue-tsc --emitDeclarationOnly` 产出 `.d.ts`，组件 Props 等类型从包根导出（如 `import type { ButtonProps } from '@qsw/ui'`）。
+- **类型完备** — `vue-tsc --emitDeclarationOnly` 产出 `.d.ts`，组件 Props 等类型从包根导出（如 `import type { ButtonProps } from '@qingshu/ui'`）。
 - **一次全局样式** — `style.css` 是唯一样式入口，`cssCodeSplit: false` 把所有组件样式合并，引入一次即可，无需按组件引 CSS。
 - **Vue 不重复打包** — Vue 为 peer 且被 external，消费者需自行安装 Vue ≥ 3.3。
 - **源码可复制** — 除安装包外，组件的 Vue SFC 源码可直接复制使用；需自备 token，旧版 Tailwind / CSS 快照目录已删除。
@@ -27,7 +27,7 @@ Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 
 
 ## 使用场景
 
-- **标准 Vue 3 项目**：用包管理器安装 `@qsw/ui`，按需引入组件 + 全局引一次样式，适合绝大多数业务项目。
+- **标准 Vue 3 项目**：用包管理器安装 `@qingshu/ui`，按需引入组件 + 全局引一次样式，适合绝大多数业务项目。
 - **已有 Tailwind/UnoCSS 的项目**：复制 `packages/ui-components`（tailwind 形态 `Inline.vue`）或 `packages/ui-components-css`（css 形态）的组件源码，接入现有原子类体系。
 - **无构建工具的静态页**：从 CSS 形态复制 HTML 片段与 `index.css`，纯 DOM 即可渲染，无需 JS。
 - **需要定制主题**：安装组件库后覆盖 `--qsw-*` token，见[换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html)。
@@ -37,17 +37,17 @@ Qsw UI 提供两条使用路线：**安装 `@qsw/ui` 组件库**（推荐，拿 
 ### 前置条件
 
 - 业务项目为 Vue 3，版本 ≥ 3.3（组件库 peerDependency `^3.3.0`；仓库自身用 3.5.13 开发）。
-- Node.js ≥ 18、包管理器 pnpm（仓库用 pnpm workspace，npm/yarn 亦可消费发布后的 `@qsw/ui`）。
+- Node.js ≥ 18、包管理器 pnpm（仓库用 pnpm workspace，npm/yarn 亦可消费发布后的 `@qingshu/ui`）。
 
 ### 路线 A：安装组件库
 
 ```bash
 # 在业务项目根目录执行
-pnpm add @qsw/ui
-# 或：npm install @qsw/ui / yarn add @qsw/ui
+pnpm add @qingshu/ui
+# 或：npm install @qingshu/ui / yarn add @qingshu/ui
 ```
 
-验证：`node_modules/@qsw/ui/dist/` 下存在 `index.js`、`index.cjs`、`style.css`、`index.d.ts` 四个文件。
+验证：`node_modules/@qingshu/ui/dist/` 下存在 `index.js`、`index.cjs`、`style.css`、`index.d.ts` 四个文件。
 
 在应用入口引入一次全局样式：
 
@@ -55,7 +55,7 @@ pnpm add @qsw/ui
 // main.ts（或 main.js）
 import { createApp } from 'vue'
 import App from './App.vue'
-import '@qsw/ui/style.css' // 唯一样式入口，引入一次即可
+import '@qingshu/ui/style.css' // 唯一样式入口，引入一次即可
 
 createApp(App).mount('#app')
 ```
@@ -67,7 +67,7 @@ createApp(App).mount('#app')
 ```vue
 <!-- 任意 .vue 组件 -->
 <script setup lang="ts">
-import { QswButton, QswAlert } from '@qsw/ui'
+import { QswButton, QswAlert } from '@qingshu/ui'
 </script>
 
 <template>
@@ -79,15 +79,15 @@ import { QswButton, QswAlert } from '@qsw/ui'
 验证：页面渲染出按钮与绿色提示条，元素 class 带 `qsw-` 前缀（如 `qsw-btn`）。Props 类型可直接从包根导入：
 
 ```ts
-import type { ButtonProps, ButtonVariant } from '@qsw/ui'
+import type { ButtonProps, ButtonVariant } from '@qingshu/ui'
 ```
 
 ### 全局注册（可选）
 
 ```ts
 // main.ts
-import { QswUI } from '@qsw/ui'
-import '@qsw/ui/style.css'
+import { QswUI } from '@qingshu/ui'
+import '@qingshu/ui/style.css'
 
 createApp(App).use(QswUI).mount('#app')
 ```
@@ -122,17 +122,17 @@ module.exports = {
 | 项 | 默认值 | 说明 |
 | --- | --- | --- |
 | Vue peer 版本 | `^3.3.0` | 消费者必须提供，低于 3.3 会收到 peer 警告 |
-| 样式入口 | `@qsw/ui/style.css` | 全局引入一次；`sideEffects` 声明保留 CSS |
-| ESM 入口 | `@qsw/ui`（`exports.import`） | 指向 `dist/index.js` |
-| CJS 入口 | `@qsw/ui`（`exports.require`） | 指向 `dist/index.cjs` |
-| 类型入口 | `@qsw/ui`（`exports.types`） | 指向 `dist/index.d.ts` |
+| 样式入口 | `@qingshu/ui/style.css` | 全局引入一次；`sideEffects` 声明保留 CSS |
+| ESM 入口 | `@qingshu/ui`（`exports.import`） | 指向 `dist/index.js` |
+| CJS 入口 | `@qingshu/ui`（`exports.require`） | 指向 `dist/index.cjs` |
+| 类型入口 | `@qingshu/ui`（`exports.types`） | 指向 `dist/index.d.ts` |
 | 主题主色 | `--qsw-primary: #0080ff` | 在业务 CSS 覆盖即可换肤 |
 
 各形态入口对照：
 
 | 使用方式 | 入口 | 是否需构建 |
 | --- | --- | --- |
-| npm 组件库 | `import { QswButton } from '@qsw/ui'` | 是（Vite/Webpack 等） |
+| npm 组件库 | `import { QswButton } from '@qingshu/ui'` | 是（Vite/Webpack 等） |
 | Vue 源码 | 复制 `packages/ui/src/components/Button` | 是（需编译 SFC） |
 | Tailwind 源码 | 复制 `packages/ui-components/Button/Inline.vue` | 否（纯 HTML + 原子类，但需 Tailwind 运行时/构建） |
 | CSS 源码 | 复制 `packages/ui-components-css/Button/` | 否 |
@@ -141,7 +141,7 @@ module.exports = {
 
 | 现象 | 先检查 | 说明 |
 | --- | --- | --- |
-| 组件无样式 | 是否已 `import '@qsw/ui/style.css'` | 样式必须全局引入一次，按需引入组件不会自动带 CSS |
+| 组件无样式 | 是否已 `import '@qingshu/ui/style.css'` | 样式必须全局引入一次，按需引入组件不会自动带 CSS |
 | peer 依赖警告 | 业务项目 Vue 版本 | 需 ≥ 3.3；版本过低升级 Vue 或评估兼容性 |
 | `exports` 解析失败 | 打包器是否支持 `exports` 字段 | 老打包器可能不认 `exports`，改用明确路径 `dist/index.js` |
 | Tailwind 形态颜色不生效 | `primary` 色是否配置 | 见上方 `tailwind.config.js`，UnoCSS 同理配 `theme.colors.primary` |
@@ -153,7 +153,7 @@ module.exports = {
   </div>
   <div class="faq-item">
     <h4>能同时用安装方式和复制源码方式吗？</h4>
-    <p>技术上可以，但不建议混用——容易出现 class 前缀冲突或样式重复。选一条路线走到底：要么统一用 <code>@qsw/ui</code>，要么统一复制某一形态源码。</p>
+    <p>技术上可以，但不建议混用——容易出现 class 前缀冲突或样式重复。选一条路线走到底：要么统一用 <code>@qingshu/ui</code>，要么统一复制某一形态源码。</p>
   </div>
   <div class="faq-item">
     <h4>组件库需要后端服务吗？</h4>

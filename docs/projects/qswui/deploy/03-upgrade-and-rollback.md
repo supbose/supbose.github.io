@@ -12,11 +12,11 @@ stack: 'pnpm + git + npm version'
 
 ## 介绍
 
-Qsw UI 的「升级」涉及两条线：作为消费者升级 `@qsw/ui` 依赖版本，以及作为维护者发布新版本并同步文档站/CHANGELOG。回滚则是版本或构建产物出问题时回到上一个可用状态。本篇给出升级步骤、锁文件与产物一致性要求、回滚清单与验证方法。VitePress alpha 与 shiki 双版本等升级风险见[限制与错误](/projects/qswui/reference/04-limits-and-errors.html)。
+Qsw UI 的「升级」涉及两条线：作为消费者升级 `@qingshu/ui` 依赖版本，以及作为维护者发布新版本并同步文档站/CHANGELOG。回滚则是版本或构建产物出问题时回到上一个可用状态。本篇给出升级步骤、锁文件与产物一致性要求、回滚清单与验证方法。VitePress alpha 与 shiki 双版本等升级风险见[限制与错误](/projects/qswui/reference/04-limits-and-errors.html)。
 
 ## 核心特性
 
-- **版本双轨** — 组件库版本（`packages/ui` 0.1.0）与仓库整体版本（根 0.0.24-beta.0）独立升级，CHANGELOG 记整体版本。
+- **版本双轨** — 组件库版本（`packages/ui` 0.1.0）与仓库整体版本（根 0.0.24-beta.1）独立升级，CHANGELOG 记整体版本。
 - **锁文件唯一复现** — `pnpm-lock.yaml` 固定所有依赖（含 shiki 双版本、vitepress alpha 传递依赖），升级后必须提交。
 - **构建产物重生成** — 升级组件库后 `dist/` 需重建；整站升级后 `dist-docs-new/`、`dist-h5/` 需重建。
 - **git 可回滚** — 版本与源码改动走 git，回滚用 revert/历史 tag；产物不入库（构建生成）。
@@ -24,7 +24,7 @@ Qsw UI 的「升级」涉及两条线：作为消费者升级 `@qsw/ui` 依赖�
 
 ## 使用场景
 
-- **消费者升级**：业务项目把 `@qsw/ui` 升到新版本，验证组件无破坏。
+- **消费者升级**：业务项目把 `@qingshu/ui` 升到新版本，验证组件无破坏。
 - **维护者发版**：改组件 → 提版本 → 构建 → 发 npm → 更新 CHANGELOG 与文档站。
 - **升级出问题回滚**：新版本构建失败或运行异常，回到上一版。
 
@@ -34,13 +34,13 @@ Qsw UI 的「升级」涉及两条线：作为消费者升级 `@qsw/ui` 依赖�
 
 ```bash
 # 业务项目根目录
-pnpm update @qsw/ui
-# 或指定版本：pnpm add @qsw/ui@<version>
+pnpm update @qingshu/ui
+# 或指定版本：pnpm add @qingshu/ui@<version>
 ```
 
 验证：
 
-1. `node_modules/@qsw/ui/package.json` 的 version 为目标版本。
+1. `node_modules/@qingshu/ui/package.json` 的 version 为目标版本。
 2. 重新引入 `style.css` 后页面组件样式正常（token 默认值可能变化）。
 3. 关键组件（Button/Modal/Table 等）冒烟测试通过，无 Props 破坏。
 
@@ -49,10 +49,10 @@ pnpm update @qsw/ui
 ### 维护者发版步骤
 
 1. **改组件**：按[组件使用](/projects/qswui/guide/02-using-components.html)与 token/一致性约束完成改动。
-2. **提版本**：`pnpm --filter @qsw/ui version patch`（更新 `packages/ui/package.json` 的 `version`）。
-3. **本地全门禁**：`pnpm run check:sync`、`pnpm --filter @qsw/ui lint:tokens`、`pnpm --filter @qsw/ui types`、`pnpm --filter @qsw/ui build`。
-4. **发布**：`pnpm --filter @qsw/ui publish`。
-5. **更新整体版本与 CHANGELOG**：若属整体发版，更新根 `package.json` 的 `version` 与 `CHANGELOG.md`（当前整体 `0.0.24-beta.0`）。
+2. **提版本**：`pnpm --filter @qingshu/ui version patch`（更新 `packages/ui/package.json` 的 `version`）。
+3. **本地全门禁**：`pnpm run check:sync`、`pnpm --filter @qingshu/ui lint:tokens`、`pnpm --filter @qingshu/ui types`、`pnpm --filter @qingshu/ui build`。
+4. **发布**：`pnpm --filter @qingshu/ui publish`。
+5. **更新整体版本与 CHANGELOG**：若属整体发版，更新根 `package.json` 的 `version` 与 `CHANGELOG.md`（当前整体 `0.0.24-beta.1`）。
 6. **重建整站**：`pnpm run build:site`，确认文档站与预览站同步。
 7. **提交锁文件**：`pnpm-lock.yaml` 有变化则一并提交。
 
@@ -70,8 +70,8 @@ pnpm update <pkg>            # 升级指定依赖并更新锁文件
 
 | 场景 | 回滚动作 | 验证 |
 | --- | --- | --- |
-| 消费者升级失败 | 业务项目把 `@qsw/ui` 降回旧版本（`pnpm add @qsw/ui@<old>`） | 组件恢复正常 |
-| 组件库版本错误 | git revert 版本提交，或直接改 `packages/ui/package.json` 版本后重建 | `pnpm --filter @qsw/ui build` 通过 |
+| 消费者升级失败 | 业务项目把 `@qingshu/ui` 降回旧版本（`pnpm add @qingshu/ui@<old>`） | 组件恢复正常 |
+| 组件库版本错误 | git revert 版本提交，或直接改 `packages/ui/package.json` 版本后重建 | `pnpm --filter @qingshu/ui build` 通过 |
 | 源码改坏 | `git revert <commit>` 或 `git checkout <tag> -- packages/ui` | 三门禁 + build 通过 |
 | 锁文件升级出问题 | `git checkout <good-commit> -- pnpm-lock.yaml`，再 `pnpm install` | 构建可复现 |
 | 构建产物异常 | 删除 `packages/ui/dist` 等产物目录后重建 | 产物齐全 |

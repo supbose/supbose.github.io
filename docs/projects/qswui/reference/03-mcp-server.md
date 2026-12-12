@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '03 MCP 服务器'
-tagline: '@qsw/ui-mcp-server 的双模式、7 个工具与 npx 零配置接入'
+tagline: '@qingshu/ui-mcp-server 的双模式、7 个工具与 npx 零配置接入'
 parent: '/projects/qswui/'
 icon: /icons/qswui.svg
 stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
@@ -12,7 +12,7 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
 
 ## 介绍
 
-`@qsw/ui-mcp-server`（可执行命令 `qsw-ui-mcp`，包版本 `0.1.0`）是一个 MCP（Model Context Protocol）服务器，让 AI 助手（Claude Desktop、Cursor、VS Code Copilot、Trae 等支持 MCP 的客户端）通过 stdio 协议查询 Qsw UI 组件库的组件列表、API、文档、示例与 Vue SFC 源码。
+`@qingshu/ui-mcp-server`（可执行命令 `qsw-ui-mcp`，包版本 `0.1.0`）是一个 MCP（Model Context Protocol）服务器，让 AI 助手（Claude Desktop、Cursor、VS Code Copilot、Trae 等支持 MCP 的客户端）通过 stdio 协议查询 Qsw UI 组件库的组件列表、API、文档、示例与 Vue SFC 源码。
 
 与旧版 `@qsw/mcp-server` 单一"动态读源码"模式不同，当前包支持**双模式**：
 
@@ -25,7 +25,7 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
 
 - **双模式运行** — 发布模式内嵌数据零依赖仓库，开发模式实时读源码；由 `tryFindProjectRoot()` 能否定位到 `packages/ui` 决定。
 - **7 个查询工具** — 覆盖列表、API、文档、示例、源码、搜索与配置指南。
-- **npx 零配置接入** — 客户端配 `npx -y @qsw/ui-mcp-server` 即可，前置仅 Node.js ≥ 18。
+- **npx 零配置接入** — 客户端配 `npx -y @qingshu/ui-mcp-server` 即可，前置仅 Node.js ≥ 18。
 - **内嵌 metadata** — 发布时 `scripts/gen-metadata.mjs` 复用 `loader.js` 提取逻辑生成 `dist/metadata.json`，运行时零仓库依赖。
 - **stdio 通信** — `StdioServerTransport` 与客户端通信，启动信息写 stderr（不污染协议输出）。
 - **中文搜索** — `search_components` 按名称、描述、文档内容加权匹配，支持「弹窗」「表单」「loading」。
@@ -44,7 +44,7 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
 
 ### 方式 A：发布模式（推荐，npx 零配置）
 
-前置条件仅 Node.js ≥ 18，无需克隆仓库、无需安装。各客户端配置本质相同：command 为 `npx`，args 为 `-y @qsw/ui-mcp-server`。
+前置条件仅 Node.js ≥ 18，无需克隆仓库、无需安装。各客户端配置本质相同：command 为 `npx`，args 为 `-y @qingshu/ui-mcp-server`。
 
 **Claude Desktop**（Windows：`%APPDATA%\Claude\claude_desktop_config.json`；macOS：`~/Library/Application Support/Claude/claude_desktop_config.json`）：
 
@@ -53,7 +53,7 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
   "mcpServers": {
     "qsw-ui": {
       "command": "npx",
-      "args": ["-y", "@qsw/ui-mcp-server"]
+      "args": ["-y", "@qingshu/ui-mcp-server"]
     }
   }
 }
@@ -66,7 +66,7 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
   "mcpServers": {
     "qsw-ui": {
       "command": "npx",
-      "args": ["-y", "@qsw/ui-mcp-server"]
+      "args": ["-y", "@qingshu/ui-mcp-server"]
     }
   }
 }
@@ -79,20 +79,20 @@ stack: 'TypeScript + @modelcontextprotocol/sdk + zod'
   "servers": {
     "qsw-ui": {
       "command": "npx",
-      "args": ["-y", "@qsw/ui-mcp-server"]
+      "args": ["-y", "@qingshu/ui-mcp-server"]
     }
   }
 }
 ```
 
-**Trae / 通用客户端**：新增 stdio 类型服务器，command 填 `npx`，args 填 `-y @qsw/ui-mcp-server`。
+**Trae / 通用客户端**：新增 stdio 类型服务器，command 填 `npx`，args 填 `-y @qingshu/ui-mcp-server`。
 
 ### 方式 B：开发模式（组件库仓库内）
 
 ```bash
 # 仓库根执行
 pnpm install
-pnpm --filter @qsw/ui-mcp-server build   # tsc 编译 + 生成内嵌 metadata.json
+pnpm --filter @qingshu/ui-mcp-server build   # tsc 编译 + 生成内嵌 metadata.json
 node packages/ui-mcp-server/dist/index.js # 在仓库内启动 → 自动进入开发模式
 ```
 
@@ -151,7 +151,7 @@ node packages/ui-mcp-server/dist/index.js # 在仓库内启动 → 自动进入�
 | 变量 / 项 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `QSW_UI_ROOT` | 否 | 自动查找 | 组件库根目录绝对路径；设置后强制读仓库源码，未设则从 cwd 向上找 `packages/ui`，找不到回退内嵌数据 |
-| npm 包名 | — | `@qsw/ui-mcp-server` | 发布模式的包，含内嵌 `dist/metadata.json` |
+| npm 包名 | — | `@qingshu/ui-mcp-server` | 发布模式的包，含内嵌 `dist/metadata.json` |
 | bin 命令 | — | `qsw-ui-mcp` | `package.json` 的 `bin` 字段指向 `dist/index.js` |
 | 通信协议 | — | stdio | `StdioServerTransport`；日志写 stderr |
 | 服务名 / 版本 | — | `qsw-ui-mcp` / `0.1.0` | `McpServer` 初始化参数 |
@@ -163,12 +163,12 @@ node packages/ui-mcp-server/dist/index.js # 在仓库内启动 → 自动进入�
 
 | 命令 | 作用 |
 | --- | --- |
-| `pnpm --filter @qsw/ui-mcp-server build` | `tsc` 编译 + 生成 `dist/metadata.json` |
-| `pnpm --filter @qsw/ui-mcp-server dev` | `tsc --watch`，仅监听编译，不重新生成 metadata |
+| `pnpm --filter @qingshu/ui-mcp-server build` | `tsc` 编译 + 生成 `dist/metadata.json` |
+| `pnpm --filter @qingshu/ui-mcp-server dev` | `tsc --watch`，仅监听编译，不重新生成 metadata |
 | `node packages/ui-mcp-server/test.mjs` | 集成测试，覆盖 7 工具与错误处理（开发模式） |
-| `npx -y @qsw/ui-mcp-server@latest` | 取发布模式的最新数据 |
+| `npx -y @qingshu/ui-mcp-server@latest` | 取发布模式的最新数据 |
 
-npm 发布由 `.cnb.yml` 的手动流水线完成：web 按钮触发，`pnpm --filter @qsw/ui-mcp-server build` 后 `publish --no-git-checks`，registry 与 access 由包内 `publishConfig` 固定为 npmjs / public，认证用 `NPM_TOKEN`。
+npm 发布由 `.cnb.yml` 的手动流水线完成：web 按钮触发，`pnpm --filter @qingshu/ui-mcp-server build` 后 `publish --no-git-checks`，registry 与 access 由包内 `publishConfig` 固定为 npmjs / public，认证用 `NPM_TOKEN`。
 
 ## 注意事项
 
@@ -183,7 +183,7 @@ npm 发布由 `.cnb.yml` 的手动流水线完成：web 按钮触发，`pnpm --f
 | 组件名查不到 | 名称写法 | 用 `list_components` 拿准确名；四种写法均支持 |
 | Windows 路径问题 | 配置里的斜杠 | 用正斜杠 `/` 或双反斜杠 `\\`，如 `e:/cnb.cool/supbose/qsw/ui` |
 
-**发布状态提示**：取证时 `https://registry.npmjs.org/@qsw%2Fui-mcp-server` 返回 404，即源码已配好发布流水线但包尚未真正上架。发布模式接入前请确认 npm 包已发布；未发布时用开发模式（方式 B）跑通，或先按 `publishConfig` 发布到自己的 registry。
+**发布状态提示**：取证时 `https://registry.npmjs.org/@qingshu%2Fui-mcp-server` 与 `https://registry.npmjs.org/@qingshu%2Fui` 均返回 200，两个包已在 npmjs 正式上架，发布模式（方式 A）的 npx 配置可直接用。npm 包版本与仓库整体版本独立：包版本 `0.1.0`，仓库整体 `0.0.24-beta.1`。若公司内网无法访问 npmjs，可改用开发模式（方式 B）读取仓库源码，或按包内 `publishConfig` 把包发到自有 registry。
 
 <div class="faq">
   <div class="faq-item">
@@ -196,7 +196,7 @@ npm 发布由 `.cnb.yml` 的手动流水线完成：web 按钮触发，`pnpm --f
   </div>
   <div class="faq-item">
     <h4>为什么不再提供 Tailwind / CSS 形态源码？</h4>
-    <p>仓库已删除 <code>packages/ui-components</code> 与 <code>packages/ui-components-css</code> 两个快照目录，MCP 的 <code>get_component_source</code> 相应收窄为仅 Vue SFC。组件库本体仍是 <code>@qsw/ui</code>，详见[组件使用](/projects/qswui/guide/02-using-components.html)。</p>
+    <p>仓库已删除 <code>packages/ui-components</code> 与 <code>packages/ui-components-css</code> 两个快照目录，MCP 的 <code>get_component_source</code> 相应收窄为仅 Vue SFC。组件库本体仍是 <code>@qingshu/ui</code>，详见[组件使用](/projects/qswui/guide/02-using-components.html)。</p>
   </div>
 </div>
 

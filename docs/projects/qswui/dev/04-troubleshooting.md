@@ -34,10 +34,10 @@ stack: '全链路'
 
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
-| build 第一步就停 | `pnpm --filter @qsw/ui lint:tokens` 输出 | 按行号改硬编码视觉值为 `var(--qsw-*)` |
+| build 第一步就停 | `pnpm --filter @qingshu/ui lint:tokens` 输出 | 按行号改硬编码视觉值为 `var(--qsw-*)` |
 | vite build 报错 | 终端错误栈 | 检查 SCSS 语法、组件 import 路径 |
 | 没有 .d.ts | vue-tsc 步骤输出 | 修类型错误；确认 clean-dts 未误删 |
-| 产物缺失 | `ls packages/ui/dist` | 重跑 `pnpm --filter @qsw/ui build` |
+| 产物缺失 | `ls packages/ui/dist` | 重跑 `pnpm --filter @qingshu/ui build` |
 
 ### token 合规失败
 
@@ -61,7 +61,7 @@ stack: '全链路'
 
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
-| 客户端无工具图标 | 配置 JSON 是否正确、是否重启 | npx 模式填 `npx -y @qsw/ui-mcp-server`；开发模式跑 `pnpm --filter @qsw/ui-mcp-server build` 并核对 dist/index.js 路径 |
+| 客户端无工具图标 | 配置 JSON 是否正确、是否重启 | npx 模式填 `npx -y @qingshu/ui-mcp-server`；开发模式跑 `pnpm --filter @qingshu/ui-mcp-server build` 并核对 dist/index.js 路径 |
 | 启动即退出 | stderr 日志 | 初始化失败写 stderr 且退出码 1；开发模式设 `QSW_UI_ROOT` 为含 packages/ui 的仓库根，发布模式确认内嵌 metadata 完整 |
 | 查组件返回空 | 组件名写法 | 用 `list_components` 拿准确名 |
 | 需要 Tailwind / CSS 形态 | 源码目录 | 快照目录已删除，复制 Vue SFC 模板自行改造 |
@@ -72,7 +72,7 @@ stack: '全链路'
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
 | 文档站预览空白 | `docs-new/public/demo/` 有无产物 | 跑 `pnpm run h5:build` 同步 |
-| 预览是旧组件 | `@qsw/ui/dist` 是否重建 | 先 `pnpm --filter @qsw/ui build` |
+| 预览是旧组件 | `@qingshu/ui/dist` 是否重建 | 先 `pnpm --filter @qingshu/ui build` |
 | hash 路由跳不过 | key 是否在白名单 | 按 kebab-case 核对 App.vue readHash |
 | h5:build 报不一致 | check:sync | 补演示文件与路由 |
 
@@ -92,9 +92,9 @@ stack: '全链路'
 | 命令 | 用途 |
 | --- | --- |
 | `pnpm run check:sync` | 三处一致性 |
-| `pnpm --filter @qsw/ui lint:tokens` | token 合规 |
-| `pnpm --filter @qsw/ui types` | 类型检查 |
-| `pnpm --filter @qsw/ui build` | 组件库完整构建 |
+| `pnpm --filter @qingshu/ui lint:tokens` | token 合规 |
+| `pnpm --filter @qingshu/ui types` | 类型检查 |
+| `pnpm --filter @qingshu/ui build` | 组件库完整构建 |
 | `pnpm run build:site` | 聚合构建 |
 | `node packages/ui-mcp-server/test.mjs` | MCP 功能测试 |
 | `pnpm run h5:dev` / `h5:build` | H5 预览 |

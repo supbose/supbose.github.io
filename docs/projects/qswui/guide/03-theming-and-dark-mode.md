@@ -58,7 +58,7 @@ Qsw UI 的主题体系建立在 74 个 `--qsw-*` CSS 变量之上：组件样式
 ### 使用 useDark
 
 ```ts
-import { useDark } from '@qsw/ui'
+import { useDark } from '@qingshu/ui'
 
 const { mode, setMode, toggle } = useDark()
 // mode: Ref<'light' | 'dark' | 'auto'>
@@ -134,7 +134,7 @@ useDark({ target: () => panelRef.value, storageKey: 'panel-theme' })
 <div class="faq">
   <div class="faq-item">
     <h4>为什么演示面板要设边框下限，而公开 token 不设？</h4>
-    <p>演示面板的职责是「始终让用户看见按钮」，所以把宽度夹到 ≥1px、透明度 ≥10%，避免拖到底时彩色轮廓按钮消失；<code>@qsw/ui</code> 作为库则允许业务方把 opacity 设为 0 做无边框设计。这是演示层的约束，不是库的约束。</p>
+    <p>演示面板的职责是「始终让用户看见按钮」，所以把宽度夹到 ≥1px、透明度 ≥10%，避免拖到底时彩色轮廓按钮消失；<code>@qingshu/ui</code> 作为库则允许业务方把 opacity 设为 0 做无边框设计。这是演示层的约束，不是库的约束。</p>
   </div>
   <div class="faq-item">
     <h4>auto 模式下为什么没有 .dark class？</h4>

@@ -12,7 +12,7 @@ stack: 'VitePress 2 alpha + GitHub Actions'
 
 ## 介绍
 
-仓库里有两套 VitePress 文档站：`docs/`（老站，标题 TailUno Component）与 `docs-new/`（新站，标题 `@qsw/ui`，42 组件 + Token 设置面板 + H5 内嵌预览）。当前主推 docs-new，`build:site` 聚合命令构建的是新站。本篇讲清两套站的构建命令、产物落点、H5 预览如何随站部署，以及 GitHub Pages 自动发布工作流。组件库产物发布另见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
+仓库里有两套 VitePress 文档站：`docs/`（老站，标题 TailUno Component）与 `docs-new/`（新站，标题 `@qingshu/ui`，42 组件 + Token 设置面板 + H5 内嵌预览）。当前主推 docs-new，`build:site` 聚合命令构建的是新站。本篇讲清两套站的构建命令、产物落点、H5 预览如何随站部署，以及 GitHub Pages 自动发布工作流。组件库产物发布另见[构建与发布](/projects/qswui/deploy/01-build-and-publish.html)。
 
 所有命令在仓库根 `qsw/ui` 执行。文档站用 `vitepress 2.0.0-alpha.2`（预发布版本）。
 
@@ -37,7 +37,7 @@ stack: 'VitePress 2 alpha + GitHub Actions'
 ### 前置条件
 
 - Node.js ≥ 18、pnpm、`pnpm install` 完成。
-- 新站依赖 `@qsw/ui` 已构建（`build:site` 会自动先构建，单独 `docs:new:build` 需提前准备）。
+- 新站依赖 `@qingshu/ui` 已构建（`build:site` 会自动先构建，单独 `docs:new:build` 需提前准备）。
 
 ### 本地开发
 
@@ -63,7 +63,7 @@ pnpm run docs:new:preview # 预览新站构建产物
 
 ```bash
 node scripts/check-component-sync.cjs \
-  && pnpm --filter @qsw/ui build \
+  && pnpm --filter @qingshu/ui build \
   && pnpm run h5:build \
   && pnpm run docs:new:build
 ```
@@ -76,7 +76,7 @@ node scripts/check-component-sync.cjs \
 
 | 项 | 值 / 说明 |
 | --- | --- |
-| title | `@qsw/ui` |
+| title | `@qingshu/ui` |
 | 组件文档 | `docs-new/components/*.md`，侧边栏逐组件列出 |
 | 演示插件 | `vitepress-demo-plugin` + markdown-it-container 渲染示例 |
 | 自定义组件 | AppearanceCycleButton / TokenSettings / MobilePreview / H5ThemeBridge |

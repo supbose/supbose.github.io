@@ -12,7 +12,7 @@ stack: 'pnpm workspace + Vue 3 + Vite'
 
 ## 介绍
 
-Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为权威源码，派生出组件文档站、H5 预览应用与 MCP 查询服务三消费端。本篇讲清各构建单元的职责、Vue SFC 组件的形态、源码到产物到消费端的数据流，以及把各单元粘合起来的校验脚本。这是理解整个仓库的入口，改动前先读本篇可避免破坏下游。
+Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qingshu/ui` 组件库为权威源码，派生出组件文档站、H5 预览应用与 MCP 查询服务三消费端。本篇讲清各构建单元的职责、Vue SFC 组件的形态、源码到产物到消费端的数据流，以及把各单元粘合起来的校验脚本。这是理解整个仓库的入口，改动前先读本篇可避免破坏下游。
 
 ## 核心特性
 
@@ -39,11 +39,11 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
 | 包 | 目录 | 角色 | 可发布 |
 | --- | --- | --- | --- |
 | `tailuno-components` | 根 | 编排脚本、两套文档站、校验 | 否 |
-| `@qsw/ui` | packages/ui | 42 组件权威实现 + token | 是（`0.1.0`） |
+| `@qingshu/ui` | packages/ui | 42 组件权威实现 + token | 是（`0.1.0`） |
 | `@tailuno/ui-components` | packages/ui-components | Tailwind 形态快照 | 否（0.0.2） |
 | `@tailuno/ui-components-css` | packages/ui-components-css | CSS 形态快照 | 否（0.0.2） |
-| `@qsw/demo-h5` | packages/demo-h5 | H5 预览应用 | 否（private） |
-| `@qsw/ui-mcp-server` | packages/ui-mcp-server | MCP 查询服务 | 是（`0.1.0`） |
+| `@qingshu/demo-h5` | packages/demo-h5 | H5 预览应用 | 否（private） |
+| `@qingshu/ui-mcp-server` | packages/ui-mcp-server | MCP 查询服务 | 是（`0.1.0`） |
 | `@tailuno/markdown-it-demo-plugin` / `@tailuno/scripts` | packages/* | 文档演示插件 / 辅助脚本 | 否（0.0.2） |
 
 ### 组件目录结构
@@ -121,7 +121,7 @@ Qsw UI 是一个 pnpm workspace 单仓多包工程：以 `@qsw/ui` 组件库为�
 | --- | --- | --- |
 | 新增组件被 check:sync 拦 | 是否漏文档/演示/路由 | 三处缺一不可 |
 | 组件样式被 lint 拦 | 是否硬编码视觉值 | 用 var(--qsw-*) 或 mixin |
-| H5 预览是旧版 | workspace 产物是否重建 | 改组件后先 build @qsw/ui |
+| H5 预览是旧版 | workspace 产物是否重建 | 改组件后先 build @qingshu/ui |
 | MCP 查不到新组件 | 运行模式与包版本 | 发布模式数据定格于发包时，需新版本；开发模式启动时读取，需重启 |
 
 <div class="faq">

@@ -11,11 +11,11 @@ icon: /icons/qswui.svg
 
 ## 介绍
 
-Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `--qsw-*` CSS 变量为实现主题，95% 以上组件为纯 DOM + CSS，build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。仓库是 pnpm workspace 单仓多包，从 `@qsw/ui` 组件库、`@qsw/demo-h5` 预览应用、`@qsw/ui-mcp-server` MCP 服务器到两套 VitePress 文档站，在同一仓库内构建与校验。
+Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `--qsw-*` CSS 变量为实现主题，95% 以上组件为纯 DOM + CSS，build 产物是一份 `style.css` 加 ESM/CJS 双格式 JS。仓库是 pnpm workspace 单仓多包，从 `@qingshu/ui` 组件库、`@qingshu/demo-h5` 预览应用、`@qingshu/ui-mcp-server` MCP 服务器到两套 VitePress 文档站，在同一仓库内构建与校验。
 
 本页是全部文档的索引，按「使用指南 / 参考手册 / 组件 / 部署运维 / 开发维护」五类组织，共 58 篇。每篇都可以单独阅读，跨篇引用使用站内链接。
 
-- 当前版本：仓库整体 `0.0.24-beta.0`（根 `package.json` 顶层 `version`，与 CHANGELOG 一致）；可发布组件库 `@qsw/ui` 为 `0.1.0`——两者是不同构建单元，分别记录
+- 当前版本：仓库整体 `0.0.24-beta.1`（根 `package.json` 顶层 `version`，与 CHANGELOG 一致）；可发布组件库 `@qingshu/ui` 为 `0.1.0`——两者是不同构建单元，分别记录
 - 运行时要求：业务项目 Vue ≥ 3.3；源码构建需 Node.js ≥ 18 与 pnpm
 - 组件权威计数：42 个（以 `packages/ui/src/index.ts` 的 `components` 数组为准，由 CI 强制）
 
@@ -30,7 +30,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | [01 安装与引入](/projects/qswui/guide/01-getting-started.html) | npm 安装与免安装复制源码两条路线、全局样式引入、按需/全局注册、首个组件冒烟验证 |
 | [02 组件使用](/projects/qswui/guide/02-using-components.html) | 42 组件清单与能力、Vue SFC 源码位置、常用组件用法与共同约定 |
 | [03 换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html) | 覆盖 `--qsw-*` token 换肤、`useDark()` 三种模式、亮/暗/护眼三套主题、演示面板下限约束 |
-| [04 H5 预览应用](/projects/qswui/guide/04-h5-preview.html) | `@qsw/demo-h5` 启动与构建、演示文件约定、真机扫码预览与同步到文档站机制 |
+| [04 H5 预览应用](/projects/qswui/guide/04-h5-preview.html) | `@qingshu/demo-h5` 启动与构建、演示文件约定、真机扫码预览与同步到文档站机制 |
 | [05 在线预览与真机查看](/projects/qswui/guide/05-online-preview.html) | 本站为静态参考；权威文档站与 H5 预览应用的入口、真机扫码步骤、外链约定 |
 
 ### 参考手册
@@ -99,7 +99,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 
 | 文档 | 内容 |
 | --- | --- |
-| [01 构建与发布](/projects/qswui/deploy/01-build-and-publish.html) | `@qsw/ui` library 构建链、产物清单、`files`/`exports`/`sideEffects` 配置、npm 发布要点 |
+| [01 构建与发布](/projects/qswui/deploy/01-build-and-publish.html) | `@qingshu/ui` library 构建链、产物清单、`files`/`exports`/`sideEffects` 配置、npm 发布要点 |
 | [02 文档站与预览站部署](/projects/qswui/deploy/02-docs-and-preview-deploy.html) | docs 老站与 docs-new 新站构建、`build:site` 聚合、H5 同步、GitHub Pages 工作流 |
 | [03 升级与回滚](/projects/qswui/deploy/03-upgrade-and-rollback.html) | 版本升级步骤、锁文件与构建产物一致性、回滚清单与验证、缓存清理 |
 
@@ -134,7 +134,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 <div class="faq">
   <div class="faq-item">
     <h4>为什么有两套文档站（docs 与 docs-new）？</h4>
-    <p><code>docs/</code> 是早期 TailUno 演示稿文档（标题 TailUno Component），<code>docs-new/</code> 是迁移到 <code>@qsw/ui</code> 后按 token 体系重构的新站（42 组件、Token 设置面板、H5 预览）。当前主推 docs-new；<code>build:site</code> 构建的是 docs-new。老站保留供历史对照，新增组件只进 docs-new。</p>
+    <p><code>docs/</code> 是早期 TailUno 演示稿文档（标题 TailUno Component），<code>docs-new/</code> 是迁移到 <code>@qingshu/ui</code> 后按 token 体系重构的新站（42 组件、Token 设置面板、H5 预览）。当前主推 docs-new；<code>build:site</code> 构建的是 docs-new。老站保留供历史对照，新增组件只进 docs-new。</p>
   </div>
   <div class="faq-item">
     <h4>改一处组件，为什么 CI 要跑三个检查？</h4>

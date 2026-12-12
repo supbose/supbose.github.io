@@ -12,7 +12,7 @@ stack: 'GitHub Actions + Node.js test + vue-tsc'
 
 ## 介绍
 
-Qsw UI 的验证体系分本地与 CI 两层：本地有 MCP 服务器的功能测试（`test.mjs`）与类型/token/一致性检查；CI 有质量门禁与构建部署工作流，另有 `.cnb.yml` 的 web 手动 npm 发布流水线（`@qsw/ui` 与 `@qsw/ui-mcp-server`）。本篇汇总测试文件、CI 阶段、门禁项与本地复现命令，让改动在提交前就能按 CI 标准自检。校验脚本原理见[Token 合规与三处一致性校验](/projects/qswui/dev/02-token-and-sync-checks.html)。
+Qsw UI 的验证体系分本地与 CI 两层：本地有 MCP 服务器的功能测试（`test.mjs`）与类型/token/一致性检查；CI 有质量门禁与构建部署工作流，另有 `.cnb.yml` 的 web 手动 npm 发布流水线（`@qingshu/ui` 与 `@qingshu/ui-mcp-server`）。本篇汇总测试文件、CI 阶段、门禁项与本地复现命令，让改动在提交前就能按 CI 标准自检。校验脚本原理见[Token 合规与三处一致性校验](/projects/qswui/dev/02-token-and-sync-checks.html)。
 
 ## 核心特性
 
@@ -36,9 +36,9 @@ Qsw UI 的验证体系分本地与 CI 两层：本地有 MCP 服务器的功能�
 ```bash
 # 仓库根执行，顺序与 ui-token-check 门禁一致
 pnpm install --no-frozen-lockfile
-pnpm --filter @qsw/ui lint:tokens   # 门禁 1：token 合规
+pnpm --filter @qingshu/ui lint:tokens   # 门禁 1：token 合规
 pnpm run check:sync                  # 门禁 2：三处一致性
-pnpm --filter @qsw/ui types          # 门禁 3：类型检查
+pnpm --filter @qingshu/ui types          # 门禁 3：类型检查
 ```
 
 验证：三项退出码 0。与 CI 用同一套命令，本地过则 CI 基本过。
@@ -60,7 +60,7 @@ VitePress 默认从 5173 起按顺序占用空闲端口，本机当前实例落�
 | --- | --- | --- |
 | 组件文档 | `/components/<slug>` | 每个组件页含真实渲染的示例块与右侧预览窗 |
 | 组件源码 | `/components/<slug>.md` | 直接读 md 源文件，验证文档内容 |
-| H5 演示 | `/demo/index.html` | `@qsw/demo-h5` 构建产物，随文档站发布 |
+| H5 演示 | `/demo/index.html` | `@qingshu/demo-h5` 构建产物，随文档站发布 |
 | 构建产物 | `pnpm run docs:new:build` | 输出到 `dist-docs-new/`，用于部署到 GitHub Pages |
 
 dev server 对不存在的路由也会返回 200（SPA 回退），所以判断页面是否存在要看实际渲染内容或 md 源文件，不能只看 HTTP 状态码。本地地址仅用于开发核对，不写进对外组件页外链——对外统一用官方站点 `https://ui.qsw.us.ci/`。
@@ -76,7 +76,7 @@ node packages/ui-mcp-server/test.mjs
 
 ### 类型检查范围
 
-`pnpm --filter @qsw/ui types` 执行 `vue-tsc --noEmit`，覆盖 `packages/ui` 全部 Vue/TS 源码。构建时还有一次 `vue-tsc --emitDeclarationOnly` 产出 `.d.ts`，两者共用类型规则。
+`pnpm --filter @qingshu/ui types` 执行 `vue-tsc --noEmit`，覆盖 `packages/ui` 全部 Vue/TS 源码。构建时还有一次 `vue-tsc --emitDeclarationOnly` 产出 `.d.ts`，两者共用类型规则。
 
 ### CI 工作流
 
@@ -87,9 +87,9 @@ node packages/ui-mcp-server/test.mjs
 | 环境 | `node-version: 20` | 固定 Node 20 |
 | 安装 pnpm | `npm install --global pnpm` | — |
 | 安装依赖 | `pnpm install --no-frozen-lockfile` | 允许锁文件更新 |
-| Design Token 校验 | `pnpm --filter @qsw/ui lint:tokens` | 门禁 1 |
+| Design Token 校验 | `pnpm --filter @qingshu/ui lint:tokens` | 门禁 1 |
 | 组件三处一致性 | `pnpm run check:sync` | 门禁 2 |
-| 类型检查 | `pnpm --filter @qsw/ui types` | 门禁 3 |
+| 类型检查 | `pnpm --filter @qingshu/ui types` | 门禁 3 |
 
 **gh-pages.yml**（`name: github pages`）：
 

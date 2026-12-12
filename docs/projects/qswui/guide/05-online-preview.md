@@ -14,7 +14,7 @@ stack: '外部文档站 + H5 预览应用 + MCP 双模式查询'
 
 本站（homepage 文档站的 qswui 项目）保留 42 个组件的**静态参考页**：Props / Events / Slots、类型定义、可复制示例与 Vue SFC 源码位置。这些内容是可离线阅读的快照，但**不包含可交互的内联组件示例，也不再内嵌本地预览窗**。
 
-组件的**权威文档**在 qsw/ui 仓库自己的文档站 `docs-new/`，那里每个组件页都有真实渲染的示例块和右侧固定预览窗；可交互 H5 演示由 `@qsw/demo-h5` 构建，随文档站一起部署，支持真机扫码。两者是「静态补充」与「权威实时文档」的关系——遇到不一致时，以 qsw/ui 文档站为准。
+组件的**权威文档**在 qsw/ui 仓库自己的文档站 `docs-new/`，那里每个组件页都有真实渲染的示例块和右侧固定预览窗；可交互 H5 演示由 `@qingshu/demo-h5` 构建，随文档站一起部署，支持真机扫码。两者是「静态补充」与「权威实时文档」的关系——遇到不一致时，以 qsw/ui 文档站为准。
 
 本页说明怎么从本站跳转到权威源、怎么在真机上看效果，以及为什么本站不复制那套预览机制。
 
@@ -24,15 +24,15 @@ stack: '外部文档站 + H5 预览应用 + MCP 双模式查询'
 | --- | --- | --- |
 | 组件完整文档与内联示例 | qsw/ui 文档站 | [在线文档](https://ui.qsw.us.ci/)；每个组件页直链为 `https://ui.qsw.us.ci/components/<组件名>`，本站 42 篇组件页顶部已给出各自直链 |
 | 组件 Props / Events 权威定义 | qsw/ui 仓库源码 | `docs-new/components/<组件>.md`，类型定义取 `packages/ui/src/components/*/types.ts` |
-| 可交互演示、换肤与真机扫码 | H5 预览应用 `@qsw/demo-h5` | qsw/ui 文档站顶部「H5 预览」入口 |
-| AI 助手查询组件 API | MCP 服务器 `@qsw/ui-mcp-server`（npx 发布模式 / 源码开发模式） | 见 [MCP 服务器](/projects/qswui/reference/03-mcp-server.html) |
+| 可交互演示、换肤与真机扫码 | H5 预览应用 `@qingshu/demo-h5` | qsw/ui 文档站顶部「H5 预览」入口 |
+| AI 助手查询组件 API | MCP 服务器 `@qingshu/ui-mcp-server`（npx 发布模式 / 源码开发模式） | 见 [MCP 服务器](/projects/qswui/reference/03-mcp-server.html) |
 | 本地静态参考（本页所在站） | homepage 的 qswui 文档包 | [组件目录](/projects/qswui/README.html#组件) 42 篇 |
 
 组件直链遵循上游站点的 `cleanUrls` 约定（地址不带 `.html`），slug 与本站组件页文件名、H5 demo 路由三者一致。例如 Alert 对应 `.../components/alert`，InputOtp 对应 `.../components/input-otp`。上游若重新部署并改变路径规则，这些直链需同步更新——这是采用直链的维护代价；若某条直链失效，可先回退到文档站首页的「组件」导航定位。
 
 ## 使用场景
 
-- **选型确认（动态）**：在 qsw/ui 文档站点开组件的示例块，直接看到真实渲染效果与交互，再决定是否引入 `@qsw/ui`。
+- **选型确认（动态）**：在 qsw/ui 文档站点开组件的示例块，直接看到真实渲染效果与交互，再决定是否引入 `@qingshu/ui`。
 - **静态速查（离线）**：用本站组件页快速查 Props 表、类型定义与可复制示例，无需联网打开外部站点。
 - **换肤评估**：在 H5 预览应用里切换亮 / 暗 / 护眼主题与季节色板，观察同一组件在不同 `--qsw-*` token 下的表现；token 全表见 [Design Token](/projects/qswui/reference/02-design-tokens.html)。
 - **真机验收**：通过 H5 预览应用的二维码在手机上打开，验证触摸、字体与视口表现，而不是依赖桌面浏览器缩放模拟。
@@ -52,7 +52,7 @@ stack: '外部文档站 + H5 预览应用 + MCP 双模式查询'
 ## 真机查看步骤
 
 1. 从本站顶部入口或 [qsw/ui 在线文档](https://ui.qsw.us.ci/) 进入上游文档站。
-2. 点击顶部导航的「H5 预览」，打开 `@qsw/demo-h5` 构建出的预览应用。
+2. 点击顶部导航的「H5 预览」，打开 `@qingshu/demo-h5` 构建出的预览应用。
 3. 使用页面里的真机扫码入口：手机与电脑需在同一网络；若二维码地址是 `localhost`，按弹层提示改成电脑的局域网 IP 后再扫。
 4. 在手机上切换组件、主题与色板，确认视觉与交互；如需对照 API，回到本站组件页或上游组件页查询。
 5. 若只需桌面快速查看，上游每个组件页右侧的预览窗已按组件 hash 定位，无需单独打开 H5 应用。

@@ -46,7 +46,7 @@ import type {
   InputProps, InputSize, InputStatus, InputType,
   ModalProps, ModalEmits,
   TableProps, TabsProps, ToastProps,
-} from '@qsw/ui'
+} from '@qingshu/ui'
 ```
 
 验证：IDE 对导入类型有补全，且类型检查通过（`vue-tsc --noEmit`）。完整导出清单以 `packages/ui/src/index.ts` 的 `export type` 行为准。
@@ -54,8 +54,8 @@ import type {
 ### 用 QswUI 插件全局注册
 
 ```ts
-import { QswUI } from '@qsw/ui'
-import '@qsw/ui/style.css'
+import { QswUI } from '@qingshu/ui'
+import '@qingshu/ui/style.css'
 
 createApp(App).use(QswUI).mount('#app')
 ```
@@ -114,7 +114,7 @@ API 工具内部：`readComponentApi()` 读 `types.ts` 提取 `defineProps`/`def
   </div>
   <div class="faq-item">
     <h4>组件的版本跟包版本一致吗？</h4>
-    <p>组件随 <code>@qsw/ui</code> 包一起发版（当前 <code>0.1.0</code>），没有单独组件版本。仓库整体版本 <code>0.0.24-beta.0</code> 是文档站/CHANGELOG 口径，二者区分见[总览](/projects/qswui/index.html)。</p>
+    <p>组件随 <code>@qingshu/ui</code> 包一起发版（当前 <code>0.1.0</code>），没有单独组件版本。仓库整体版本 <code>0.0.24-beta.1</code> 是文档站/CHANGELOG 口径，二者区分见[总览](/projects/qswui/index.html)。</p>
   </div>
 </div>
 

@@ -7,13 +7,13 @@ parent: '/projects/qswui/'
 icon: /icons/qswui.svg
 ---
 
-本页按构建单元登记 Qsw UI 的直接依赖，版本取自仓库根 `pnpm-lock.yaml` 的锁定项（形如 `vue@3.5.13`），声明范围取自各 `package.json`。协议（SPDX）按各库公开许可填写，未在仓库内逐字核对许可证文件处标注「以包内 LICENSE 为准」；`packages/ui`、`ui-components`、`ui-components-css`、`markdown-it-demo-plugin`、`scripts` 五个包自身无声明依赖（`@qsw/ui` 的 Vue 是 peerDependency），故不单列依赖表。
+本页按构建单元登记 Qsw UI 的直接依赖，版本取自仓库根 `pnpm-lock.yaml` 的锁定项（形如 `vue@3.5.13`），声明范围取自各 `package.json`。协议（SPDX）按各库公开许可填写，未在仓库内逐字核对许可证文件处标注「以包内 LICENSE 为准」；`packages/ui`、`ui-components`、`ui-components-css`、`markdown-it-demo-plugin`、`scripts` 五个包自身无声明依赖（`@qingshu/ui` 的 Vue 是 peerDependency），故不单列依赖表。
 
-口径：workspace 内部包（`@qsw/ui`、`@qsw/demo-h5` 等）不算第三方依赖，但在「内部依赖」小节列出调用关系。传递依赖数量大，仅列需重点关注的许可风险与版本冲突点。
+口径：workspace 内部包（`@qingshu/ui`、`@qingshu/demo-h5` 等）不算第三方依赖，但在「内部依赖」小节列出调用关系。传递依赖数量大，仅列需重点关注的许可风险与版本冲突点。
 
 ## 根工程 tailuno-components
 
-根 `package.json` 聚合文档站与构建工具链，`version: 0.0.24-beta.0`。
+根 `package.json` 聚合文档站与构建工具链，`version: 0.0.24-beta.1`。
 
 ### 直接依赖
 
@@ -47,7 +47,7 @@ icon: /icons/qswui.svg
 | `@types/markdown-it-container` | `^2.0.10` | MIT | 容器插件类型定义 |
 | `@types/qrcode` | `^1.5.6` | MIT | qrcode 类型定义 |
 
-## @qsw/ui（组件库，可发布）
+## @qingshu/ui（组件库，可发布）
 
 发布包本身 `dependencies` 为空，仅声明 Vue 为 peer；下列是构建/类型产出所需开发依赖。
 
@@ -61,7 +61,7 @@ icon: /icons/qswui.svg
 | `typescript` | `^5.7.3` / 5.7.3 | Apache-2.0 | TS 编译基础 |
 | `vue`（devDependency） | `^3.5.13` / 3.5.13 | MIT | 本地开发与类型产出时的 Vue 版本 |
 
-## @qsw/ui-mcp-server（MCP 服务器）
+## @qingshu/ui-mcp-server（MCP 服务器）
 
 | 库 | 版本 | 协议 | 用途 |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ icon: /icons/qswui.svg
 | `typescript` | `^5.7.3` / 5.7.3 | Apache-2.0 | `tsc` 构建到 `dist/` |
 | `@types/node` | `^22.13.5` | MIT | Node 类型定义 |
 
-## @qsw/demo-h5（H5 预览应用）
+## @qingshu/demo-h5（H5 预览应用）
 
 | 库 | 版本 | 协议 | 用途 |
 | --- | --- | --- | --- |
@@ -89,9 +89,9 @@ icon: /icons/qswui.svg
 
 | 消费方 | 依赖 | 形式 | 说明 |
 | --- | --- | --- | --- |
-| `@qsw/demo-h5` | `@qsw/ui` | `workspace:*` | 预览应用直接引用本地组件库源码产物 |
-| 根工程 → `@qsw/ui` | 本包 | pnpm `--filter` | `build:site` 先构建组件库再构建预览与文档 |
-| `@qsw/ui-mcp-server` | 独立 npm 包 `0.1.0` | 发布模式内嵌数据 / 开发模式读文件 | 发布模式读包内 `dist/metadata.json`；开发模式按 `QSW_UI_ROOT` 或自动查找根目录读 `packages/ui`、`docs-new` |
+| `@qingshu/demo-h5` | `@qingshu/ui` | `workspace:*` | 预览应用直接引用本地组件库源码产物 |
+| 根工程 → `@qingshu/ui` | 本包 | pnpm `--filter` | `build:site` 先构建组件库再构建预览与文档 |
+| `@qingshu/ui-mcp-server` | 独立 npm 包 `0.1.0` | 发布模式内嵌数据 / 开发模式读文件 | 发布模式读包内 `dist/metadata.json`；开发模式按 `QSW_UI_ROOT` 或自动查找根目录读 `packages/ui`、`docs-new` |
 
 ## 关键传递依赖与许可风险
 

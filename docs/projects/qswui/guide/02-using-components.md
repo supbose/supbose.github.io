@@ -14,7 +14,7 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 本篇是 Qsw UI 组件的「地图」：列出全部 42 个组件的标签名、中文说明与主要能力，说明组件源码形态（仅 Vue SFC）与获取方式，并给出贯穿所有组件的命名与样式约定。组件以 `packages/ui/src/index.ts` 的 `components` 数组为唯一注册基准，该数组由 CI 的 `check-component-sync.cjs` 强制与文档站、H5 演示保持一致。
 
-组件的精确 Props/Events/Slots 定义不在本文逐一展开——类型从包根导出，可用 `import type { AlertProps } from '@qsw/ui'` 获取，或通过[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具向 AI 查询。本文聚焦「有哪些组件、怎么选形态、共同规则是什么」。
+组件的精确 Props/Events/Slots 定义不在本文逐一展开——类型从包根导出，可用 `import type { AlertProps } from '@qingshu/ui'` 获取，或通过[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具向 AI 查询。本文聚焦「有哪些组件、怎么选形态、共同规则是什么」。
 
 ## 核心特性
 
@@ -28,7 +28,7 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 ## 使用场景
 
 - **查有没有现成组件**：在本页组件清单按名称/能力检索，找到后用[安装与引入](/projects/qswui/guide/01-getting-started.html)的方式引入。
-- **选源码形态**：业务用 Tailwind → 复制 tailwind 形态；无原子类框架 → 复制 CSS 形态或直接用 `@qsw/ui`；要完整 Vue 能力 → 用 `@qsw/ui`。
+- **选源码形态**：业务用 Tailwind → 复制 tailwind 形态；无原子类框架 → 复制 CSS 形态或直接用 `@qingshu/ui`；要完整 Vue 能力 → 用 `@qingshu/ui`。
 - **查组件精确 API**：导入 Props 类型，或用 MCP `get_component_api` / `get_component_source` 工具。
 - **换肤 / 暗色模式**：见[换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html)。
 
@@ -99,8 +99,8 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 ```vue
 <script setup lang="ts">
-import { QswButton, QswModal, QswToast } from '@qsw/ui'
-import type { ButtonProps, ButtonVariant } from '@qsw/ui'
+import { QswButton, QswModal, QswToast } from '@qingshu/ui'
+import type { ButtonProps, ButtonVariant } from '@qingshu/ui'
 </script>
 ```
 
@@ -119,9 +119,9 @@ import type { ButtonProps, ButtonVariant } from '@qsw/ui'
 | 组件命名 | `Qsw` + PascalCase / `qsw-` + kebab-case | 如 `QswButton` / `<qsw-button>` |
 | CSS 类名 | `qsw-` 前缀 + BEM | 如 `qsw-btn`、`qsw-btn--primary` |
 | 视觉值 | 全部 `var(--qsw-*)` | 禁止硬编码，由 `check-tokens.cjs` 强制 |
-| Props 类型 | 从包根导出 | `import type { ButtonProps } from '@qsw/ui'` |
+| Props 类型 | 从包根导出 | `import type { ButtonProps } from '@qingshu/ui'` |
 | 主题模式 | `useDark()`：light / dark / auto | 默认存 `localStorage` 键 `qsw-theme` |
-| 样式入口 | `@qsw/ui/style.css` | 全局一次；组件 CSS 合并为单文件 |
+| 样式入口 | `@qingshu/ui/style.css` | 全局一次；组件 CSS 合并为单文件 |
 
 ## 注意事项
 
@@ -143,7 +143,7 @@ import type { ButtonProps, ButtonVariant } from '@qsw/ui'
   </div>
   <div class="faq-item">
     <h4>能只复制单个组件、不带整套 token 吗？</h4>
-    <p>不建议。组件样式依赖 <code>--qsw-*</code> 变量，缺 token 时颜色/尺寸会退化为浏览器默认值。至少引入 <code>packages/ui/src/styles/index.scss</code> 的 token 定义，或整体引入 <code>@qsw/ui/style.css</code>。</p>
+    <p>不建议。组件样式依赖 <code>--qsw-*</code> 变量，缺 token 时颜色/尺寸会退化为浏览器默认值。至少引入 <code>packages/ui/src/styles/index.scss</code> 的 token 定义，或整体引入 <code>@qingshu/ui/style.css</code>。</p>
   </div>
 </div>
 

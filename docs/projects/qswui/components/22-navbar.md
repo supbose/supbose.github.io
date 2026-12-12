@@ -28,26 +28,26 @@ Navbar（`qsw-navbar`）是 Qsw UI 组件库中的第 22 个组件，权威实�
 - **演示主题** — 居中布局 / 自定义插槽，覆盖该组件的主要配置项组合。
 - **Vue SFC 权威实现** — 42 个组件均为 Vue SFC；旧版 Tailwind / CSS 形态快照目录已从仓库删除。
 - **Token 驱动** — 样式只消费 `var(--qsw-*)`，由 `check-tokens.cjs` 在构建与 CI 中强制，覆盖变量即可换肤。
-- **类型从包根导出** — `import type { NavbarItem, NavbarProps } from '@qsw/ui'`，无需深入组件目录。
+- **类型从包根导出** — `import type { NavbarItem, NavbarProps } from '@qingshu/ui'`，无需深入组件目录。
 
 ## 使用场景
 
 - 在业务页面中使用 `qsw-navbar` 实现对应 UI 需求，入口见下方快速上手。
-- 复制 Vue SFC 源码到不使用 `@qsw/ui` 的项目，需自备 token 与原子类框架；旧版 Tailwind / CSS 快照已删除。
+- 复制 Vue SFC 源码到不使用 `@qingshu/ui` 的项目，需自备 token 与原子类框架；旧版 Tailwind / CSS 快照已删除。
 - 通过 MCP `get_component_api(component="Navbar")` 让 AI 助手读取该组件的最新 API。
-- 在 H5 预览应用 `@qsw/demo-h5` 中扫码查看该组件的真机效果，见[H5 预览应用](/projects/qswui/guide/04-h5-preview.html)。
+- 在 H5 预览应用 `@qingshu/demo-h5` 中扫码查看该组件的真机效果，见[H5 预览应用](/projects/qswui/guide/04-h5-preview.html)。
 
 ## 快速上手
 
 ### 安装与引入
 
 ```bash
-pnpm add @qsw/ui
+pnpm add @qingshu/ui
 ```
 
 ```ts
-import { QswNavbar } from '@qsw/ui'
-import '@qsw/ui/style.css'
+import { QswNavbar } from '@qingshu/ui'
+import '@qingshu/ui/style.css'
 ```
 
 或免安装复制源码：从 `packages/ui/src/components/Navbar/` 取 Vue SFC，或从对应形态目录取 Tailwind / CSS 写法。
@@ -117,7 +117,7 @@ export interface NavbarProps {
 使用类型：
 
 ```ts
-import type { NavbarItem, NavbarProps } from '@qsw/ui'
+import type { NavbarItem, NavbarProps } from '@qingshu/ui'
 ```
 
 ## 组件源码
@@ -130,13 +130,13 @@ import type { NavbarItem, NavbarProps } from '@qsw/ui'
 | 类型定义 | 同目录 `types.ts` | 构建产出 `.d.ts`，由包根统一导出 |
 | MCP 源码查询 | `get_component_source` | 只接受 `component` 参数，返回 Vue SFC |
 
-复制 Vue SFC 到不使用 `@qsw/ui` 的工程时，需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。
+复制 Vue SFC 到不使用 `@qingshu/ui` 的工程时，需自行带上 `packages/ui/src/styles/index.scss` 的 token 定义，否则颜色与尺寸会退化为浏览器默认值。
 
 ## 注意事项
 
 | 现象 | 先检查 | 怎么处理 |
 | --- | --- | --- |
-| `qsw-navbar` 未渲染或样式缺失 | 是否引入 `@qsw/ui/style.css` | 入口引入一次全局样式，token 才会生效 |
+| `qsw-navbar` 未渲染或样式缺失 | 是否引入 `@qingshu/ui/style.css` | 入口引入一次全局样式，token 才会生效 |
 | 需要 Tailwind / CSS 形态 | 源码目录 | 快照目录已删除，复制 Vue SFC 模板到自己的工程 |
 | Props 类型导入失败 | `src/index.ts` 是否导出了该类型 | 从包根导入对应类型；未导出的需从组件目录深层 import |
 | 文档示例与源码行为不一致 | `types.ts` 与 `docs-new/components/navbar.md` | 源码是权威，文档是快照；冲突时以 `types.ts` 为准 |
