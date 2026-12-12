@@ -99,11 +99,12 @@ watch(isHome, (home) => {
   }
 })
 
-// —— 移动端抽屉分类导航 ——
+// —— 移动端抽屉项目导航 ——
+// 项目页链接（与首页项目卡一致）
+const projectHref = id => withBase('/projects/' + id + '/')
 // 插槽内容属于本组件作用域，inject 不到 VPNav.vue 内层 provide 的 close-screen；
-// 改为派发汉堡按钮 click 走 VitePress 自己的 toggle 来关闭抽屉
-function pickMobileFilter(key) {
-  setFilter(key)
+// 点击项目后派发汉堡按钮 click 走 VitePress 自己的 toggle 来关闭抽屉
+function closeMobileMenu() {
   const hamburger = document.querySelector('.VPNavBarHamburger')
   if (hamburger && hamburger.getAttribute('aria-expanded') === 'true') hamburger.click()
 }
@@ -225,17 +226,20 @@ onMounted(() => {
     </template>
 
     <!-- 移动端抽屉：VitePress nav/socialLinks 均为空，原生菜单是空白的；
-         这里把首页分类导航装进抽屉，让窄屏也有分类入口 -->
+         这里直接列出项目名，点击跳转对应项目页 -->
     <template #nav-screen-content-before>
-      <nav class="gp-mobile-nav" aria-label="移动端项目分类">
-        <div class="gp-mobile-nav-label">// 项目分类</div>
-        <button
-          v-for="f in filters"
-          :key="f.key"
-          class="gp-mobile-cat"
-          :class="{ active: uiState.filter === f.key }"
-          @click="pickMobileFilter(f.key)"
-        >{{ f.label }}</button>
+      <nav class="gp-mobile-nav" aria-label="移动端项目导航">
+        <div class="gp-mobile-nav-label">// 项目</div>
+        <a
+          v-for="p in projects"
+          :key="p.id"
+          class="gp-mobile-project"
+          :href="projectHref(p.id)"
+          @click="closeMobileMenu"
+        >
+          <span class="gp-mobile-project-name">{{ p.name }}</span>
+          <span class="gp-mobile-project-full">{{ p.fullName }}</span>
+        </a>
       </nav>
     </template>
 
@@ -432,7 +436,7 @@ onMounted(() => {
   }
 }
 
-/* —— 移动端抽屉分类导航：装进 VitePress 空白的 nav-screen —— */
+/* —— 移动端抽屉项目导航：装进 VitePress 空白的 nav-screen —— */
 .gp-mobile-nav {
   display: flex;
   flex-direction: column;
@@ -446,29 +450,32 @@ onMounted(() => {
   color: var(--text-mute);
   padding: 0 12px 10px;
 }
-.gp-mobile-cat {
-  appearance: none;
-  width: 100%;
+.gp-mobile-project {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: transparent;
   color: var(--text);
-  font-size: var(--fs-base);
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  text-decoration: none;
+  transition: background 0.18s, border-color 0.18s;
 
   &:hover {
     background: var(--bg-elev);
+    border-color: var(--border);
   }
-  &.active {
-    background: var(--accent-dim);
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 600;
-  }
+}
+.gp-mobile-project-name {
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+.gp-mobile-project-full {
+  font-size: var(--fs-sm-2);
+  color: var(--text-mute);
+  white-space: nowrap;
 }
 
 /* —— 页脚：C 方案两行居中纯文本（12px / 行高 1.9 / 无图标）—— */
