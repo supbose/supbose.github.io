@@ -194,12 +194,12 @@ onMounted(() => {
         >{{ f.label }}</button>
       </nav>
       <div v-else class="gp-crumb" aria-label="面包屑">
-        <b>//</b>
-        <span>projects</span>
-        <span class="sep">/</span>
-        <span>{{ crumb.project }}</span>
-        <span v-if="crumb.page" class="sep">/</span>
-        <span v-if="crumb.page">{{ crumb.page }}</span>
+        <b class="crumb-deco">//</b>
+        <span class="crumb-seg">projects</span>
+        <span class="sep crumb-sep">/</span>
+        <span class="crumb-project">{{ crumb.project }}</span>
+        <span v-if="crumb.page" class="sep crumb-sep">/</span>
+        <span v-if="crumb.page" class="crumb-seg">{{ crumb.page }}</span>
       </div>
     </template>
 
@@ -347,6 +347,16 @@ onMounted(() => {
     font-size: var(--fs-xs);
     gap: var(--sp-6);
     margin-left: 8px;
+    /* 移动端只显示项目名，省出顶栏空间：隐藏 //、projects、/ 分隔符与页码 */
+    .crumb-deco,
+    .crumb-seg,
+    .crumb-sep {
+      display: none;
+    }
+    .crumb-project {
+      color: var(--accent);
+      font-weight: 600;
+    }
   }
 }
 
