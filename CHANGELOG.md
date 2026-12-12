@@ -66,6 +66,30 @@
 
 
 
+
+## [1.0.28] - 2026-12-13
+### 🚀 新增功能
+
+- [1fd6fbe](/-/commit/1fd6fbe0dc04db9ef07156b6b7ead8d4f1651958) 新增(theme): 文档页新增返回顶部按钮，滚动一屏后淡入 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+- [2da90c9](/-/commit/2da90c90304a9a2168f02458bb8e1b21d10d194c) 新增(theme): 移动端抽屉改列项目名，点击直达项目页 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+
+### 🩹 修复 Bug
+
+- [b639a37](/-/commit/b639a377f26e6f874a9cb0a0c909c05005d20a37) 修复(theme): info 卡片长行内 code 响应式换行，修复窄屏裁切 (.workbuddy/memory/2026-12-13.md, theme/src/06-components.scss)
+- [8554083](/-/commit/8554083bfc21f57a83d0c6777b4dff8231b35ce6) 修复(theme): 修复项目头部徽章在窄屏挤压标题导致逐字竖排 (.workbuddy/memory/2026-12-13.md, theme/components/ProjectHeader.vue)
+- [dab69e3](/-/commit/dab69e3ecae14a33a4566da11f03fa962c40ad5b) 修复(theme): 移动端抽屉加入项目分类导航，修复汉堡菜单空白 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+
+### 📝 文档更新
+
+- [84cb912](/-/commit/84cb91288a9f16bd9cde3dee90cd1099a6fd4f75) 文档(.workbuddy): 更新文档页页脚统一复用首页模板的说明 (.workbuddy/memory/2026-12-13.md)
+
+### 💄 代码格式
+
+- [0fd2854](/-/commit/0fd28549d107ce550446a0ec161fa44869c01572) 格式(theme): 文档页页脚复用首页模板，统一居中两行布局 (theme/src/07-doc-page.scss)
+- [3e4e51b](/-/commit/3e4e51ba4b9eda3cea6bcdd210876dbeb996a6ba) 格式(theme): 移动端顶栏隐藏面包屑，避免与项目标题重复 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+- [8a2dc73](/-/commit/8a2dc73e460971cc1dab2a62978e2ee8d46a0cb5) 格式(theme): 移动端面包屑项目名改用中文 fullName (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+- [e798748](/-/commit/e7987486cbc8c6086438340c5ecdf07af2f69808) 格式(theme): 移动端顶栏面包屑精简为只显示项目名 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue)
+
 ## [1.0.27] - 2026-12-13
 ### 🚀 新增功能
 
