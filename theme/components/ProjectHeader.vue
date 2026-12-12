@@ -37,7 +37,7 @@ const download = computed(() => fm.value.download || '')
 const website = computed(() => fm.value.website || '')
 
 // 开源标识：按路由 /projects/<id>/ 在 projects.js 找项目，带 openSource 字段才显示
-// 字段形如 openSource: { license, notice }：芯片显示 notice · license，协议名跳站内协议页
+// 字段形如 openSource: { license, notice }：双段徽章左段 license、右段协议名，整枚跳站内协议页
 const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
 const openSource = computed(() => projects.find((p) => p.id === projectId.value)?.openSource || null)
 const hasSeal = computed(() => !!openSource.value)
@@ -78,14 +78,12 @@ const metaCells = computed(() =>
         </div>
       </div>
 
-      <!-- 开源标识：状态灯芯片，位于按钮左侧；协议名跳站内「开源协议与声明」页 -->
+      <!-- 开源标识：方案3 双段徽章（shields 风格），位于按钮左侧；整枚跳站内「开源协议与声明」页 -->
       <div v-if="hasSeal" class="h-seal">
-        <span class="seal-chip" role="img" :aria-label="`${title} ${sealLabel}`">
-          <span class="seal-dot"></span>
-          <span class="seal-label">{{ openSource.notice }}</span>
-          <span class="seal-sep">·</span>
-          <a class="seal-license" :href="licenseHref">{{ openSource.license }}</a>
-        </span>
+        <a class="seal-badge" :href="licenseHref" :title="sealLabel" :aria-label="`${title} ${sealLabel}`">
+          <span class="badge-label">license</span>
+          <span class="badge-value">{{ openSource.license }}</span>
+        </a>
       </div>
 
       <div v-if="hasLinks" class="h-links">
@@ -253,7 +251,7 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   color: var(--text-dim);
 }
 
-/* 开源标识：状态灯芯片，电青描边 + 脉冲圆点，与控制台语言一致 */
+/* 开源标识：方案3 双段徽章（shields 风格）——左段 license 深底白字，右段协议名电青底深字 */
 .h-seal {
   flex: none;
   align-self: center;
@@ -262,60 +260,46 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   justify-content: center;
 }
 
-.seal-chip {
+.seal-badge {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: var(--sp-6) 11px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-pill);
-  background: var(--accent-dim);
-  color: var(--accent);
+  align-items: stretch;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
   font-family: $mono;
   font-size: var(--fs-3xs);
-  letter-spacing: 0.06em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.18s, box-shadow 0.18s;
+  transition: filter 0.18s, box-shadow 0.18s;
 
   &:hover {
-    background: rgba(53, 168, 189, 0.2);
+    filter: brightness(1.12);
     box-shadow: 0 0 0 3px var(--accent-dim);
   }
-}
 
-.seal-sep {
-  color: var(--accent);
-  opacity: 0.6;
-}
-
-.seal-license {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px dashed var(--accent);
-  line-height: 1;
-  &:hover {
-    opacity: 0.75;
+  .badge-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 7px;
+    background: var(--bg-elev-2);
+    color: var(--text-dim);
+    border: 1px solid var(--border-strong);
+    border-right: none;
   }
-}
 
-.seal-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent-glow);
-  animation: seal-pulse 2s ease-in-out infinite;
-}
-
-@keyframes seal-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seal-dot { animation: none; }
+  .badge-value {
+    display: inline-flex;
+    align-items: center;
+    max-width: 210px;
+    padding: 0 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--accent);
+    color: var(--ink-on-accent);
+    border: 1px solid var(--accent);
+    font-weight: 500;
+  }
 }
 
 .h-links {
