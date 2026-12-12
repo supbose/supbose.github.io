@@ -63,6 +63,12 @@
 
 
 
+
+## [1.0.26-beta.1] - 2026-12-13
+### 🚀 新增功能
+
+- [d6dc02f](/-/commit/d6dc02f115b9b32d6ef7eb1d77736cc5f4192804) 新增(theme): 在项目详情页添加开源状态灯芯片标识 (.workbuddy/memory/2026-12-13.md, theme/components/ProjectHeader.vue, theme/data/site.js)
+
 ## [1.0.26-beta.0] - 2026-12-13
 ### 📝 文档更新
 
