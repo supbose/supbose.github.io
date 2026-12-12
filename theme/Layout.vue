@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, onMounted, nextTick } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { site, projects } from './data/site'
@@ -89,6 +89,9 @@ function setFilter(key) {
   }
 }
 watch(isHome, (home) => {
+  // 首页/详情页切换时立即校正返回顶部按钮（首页强制隐藏）
+  if (home) showBackTop.value = false
+  else onScrollForBackTop()
   if (!home) return
   if (pendingScroll) {
     pendingScroll = false
@@ -107,6 +110,16 @@ const projectHref = id => withBase('/projects/' + id + '/')
 function closeMobileMenu() {
   const hamburger = document.querySelector('.VPNavBarHamburger')
   if (hamburger && hamburger.getAttribute('aria-expanded') === 'true') hamburger.click()
+}
+
+// —— 文档页返回顶部：仅在非首页、滚动超过约一屏后淡入 ——
+const showBackTop = ref(false)
+function onScrollForBackTop() {
+  // 首页是 scroll-snap 全屏结构，不需要返回顶部
+  showBackTop.value = !isHome.value && window.scrollY > window.innerHeight * 0.9
+}
+function scrollBackToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
 }
 
 // —— 主题管理：沿用原站 data-theme 机制与 localStorage 键 ——
@@ -162,6 +175,10 @@ onMounted(() => {
   // 客户端拿到真实域名，驱动页脚 Powered by / 地区按钮按站点切换
   hostname.value = window.location.hostname
 
+  // 返回顶部： passive 监听滚动，首次进入也计算一次（如从详情页中途刷新）
+  window.addEventListener('scroll', onScrollForBackTop, { passive: true })
+  onScrollForBackTop()
+
   // 还原用户偏好，默认深色不跟随系统
   const saved = localStorage.getItem(THEME_KEY)
   if (THEME_ORDER.includes(saved)) theme.value = saved
@@ -177,6 +194,9 @@ onMounted(() => {
       return
     }
   }
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScrollForBackTop)
 })
 </script>
 
@@ -282,6 +302,22 @@ onMounted(() => {
         </div>
       </footer>
       <RegionPrompt />
+      <!-- 文档页返回顶部：滚动超过一屏后淡入，首页不显示 -->
+      <Transition name="gp-btt">
+        <button
+          v-if="showBackTop"
+          class="gp-back-top"
+          type="button"
+          title="返回顶部"
+          aria-label="返回顶部"
+          @click="scrollBackToTop"
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.5 3 8.5l.9.9L8 5.3l4.1 4.1.9-.9-5-5Z" fill="currentColor"/>
+            <path d="M7.3 5.8h1.4v6.4H7.3V5.8Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </Transition>
     </template>
   </Layout>
 </template>
@@ -518,6 +554,66 @@ onMounted(() => {
 
   &:hover {
     color: var(--accent);
+  }
+}
+
+/* —— 文档页返回顶部：右下角固定圆钮，沿用顶栏 gp-toggle 工业风 —— */
+.gp-back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg-elev);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 4px 18px var(--shadow-modal, rgba(0, 0, 0, 0.35));
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
+
+  svg {
+    display: block;
+    flex: none;
+  }
+
+  &:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+/* 淡入淡出 + 轻微上浮 */
+.gp-btt-enter-active,
+.gp-btt-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.gp-btt-enter-from,
+.gp-btt-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 720px) {
+  .gp-back-top {
+    right: 16px;
+    bottom: 20px;
+    width: 40px;
+    height: 40px;
   }
 }
 </style>
