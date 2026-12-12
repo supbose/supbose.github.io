@@ -65,6 +65,18 @@
 
 
 
+
+## [1.0.27] - 2026-12-13
+### 🚀 新增功能
+
+- [e4aacc5](/-/commit/e4aacc5ab592fbd2d500e612886b950b19b515ff) 新增(theme): 开源标识改为方案3双段徽章(shields风格) (.workbuddy/memory/2026-12-13.md, theme/components/ProjectHeader.vue)
+
+### 📝 文档更新
+
+- [75aaea7](/-/commit/75aaea771c7a2b249dbc52aeacdef8d0515765a3) 文档(qsm): 更改开源协议为 PolyForm-Noncommercial-1.0.0 (.workbuddy/memory/2026-12-13.md, docs/projects/qsm/license/LICENSE, docs/projects/qsm/license/PROJECT_NOTICE.md, theme/data/projects.js)
+- [c00b13e](/-/commit/c00b13e620736b6d895fbe6e07b656e6ed80d57a) 文档(skill): 新增 navpanel 增量更新预演报告 (.workbuddy/skills/homepage-doc-writer/navpanel-增量更新预演报告.md)
+- [ecad39c](/-/commit/ecad39c4447a235a7def4f3939e2df272677c05b) 文档(skill): 新增 homepage-doc-writer 详细使用说明 USAGE.md (.workbuddy/skills/homepage-doc-writer/USAGE.md)
+
 ## [1.0.26-beta.2] - 2026-12-13
 ### 📝 文档更新
 
