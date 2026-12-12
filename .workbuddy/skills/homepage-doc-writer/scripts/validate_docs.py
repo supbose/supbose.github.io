@@ -8,17 +8,45 @@ Checks: registration in theme/data/projects.js, required files, frontmatter,
 icon, subproject paths, four-category doc structure (guide/reference/deploy/dev),
 doc-center README, internal .html links, leftover template placeholders,
 version consistency, README article coverage, article numbering, dist parity,
-Vue parse risks (bare angle brackets / interpolation), and built output.
+Vue parse risks (bare angle brackets / interpolation), a structural detail
+floor for the four-category articles, and built output.
 
 Pass --legacy for older projects that predate the four-category structure.
+The repo root is discovered by walking upward from this script (markers:
+docs/.vitepress/config.mjs + theme/data/projects.js); set HOMEPAGE_ROOT to
+override explicitly, which is useful when validating a throwaway test tree.
 """
 
+import os
 import re
 import sys
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
-ROOT = SKILL_DIR.parent.parent.parent
+
+
+def is_repo_root(path):
+    """A homepage repo root has both the VitePress config and the project registry."""
+    return ((path / "docs" / ".vitepress" / "config.mjs").is_file()
+            and (path / "theme" / "data" / "projects.js").is_file())
+
+
+def find_repo_root(start):
+    """Locate the repo root by walking upward from the script (no hardcoded depth).
+
+    HOMEPAGE_ROOT overrides the search, mainly for regression tests that build a
+    throwaway repo tree. An invalid override is an error, never a silent fallback.
+    """
+    override = os.environ.get("HOMEPAGE_ROOT")
+    if override:
+        return Path(override).resolve() if is_repo_root(Path(override).resolve()) else None
+    for candidate in (start, *start.parents):
+        if is_repo_root(candidate):
+            return candidate
+    return None
+
+
+ROOT = find_repo_root(Path(__file__).resolve().parent)
 
 failures = []
 warnings = []
@@ -31,6 +59,13 @@ ALLOWED_LITERAL_TEMPLATES = {"newVersion"}
 ALLOWED_ANGLE_TAGS = {"Tip", "Warning"}
 
 CATEGORIES = ("guide", "reference", "deploy", "dev")
+
+# 详尽度机器下限：只锁结构性骨架（防「骨架文」），不锁字数、不锁代码块。
+# 阈值取自 8 个项目 75 篇专题的实测最薄值（83 行 / 5 章 / 1 表）再留余量。
+DETAIL_MIN_LINES = 60
+DETAIL_MIN_H2 = 4
+DETAIL_MIN_TABLES = 1
+DETAIL_REQUIRED_H2 = ("注意事项",)
 
 
 def ok(msg):
@@ -205,6 +240,34 @@ def check_dist_parity(pid, doc_dir):
         ok(f"dist 产物与源码一一对应（{len(actual)} 篇）")
 
 
+def check_detail_floor(pid, doc_dir):
+    """结构性详尽度下限：防骨架文，不限制篇幅上限。
+
+    只对四类专题文章生效。阈值取实测最薄值再留余量：行数、## 章节数、
+    表格数下限，以及必备章节「注意事项」。代码块不设下限（架构类文章可无）。
+    """
+    for category in CATEGORIES:
+        for article in sorted((doc_dir / category).glob("[0-9][0-9]-*.md")):
+            text = article.read_text(encoding="utf-8")
+            lines = len(text.splitlines())
+            h2_count = len(re.findall(r"^## ", text, re.M))
+            tables = text.count("| --- |")
+            reasons = []
+            if lines < DETAIL_MIN_LINES:
+                reasons.append(f"仅 {lines} 行 < {DETAIL_MIN_LINES}")
+            if h2_count < DETAIL_MIN_H2:
+                reasons.append(f"仅 {h2_count} 个 ## 章节 < {DETAIL_MIN_H2}")
+            if tables < DETAIL_MIN_TABLES:
+                reasons.append(f"仅 {tables} 张表格 < {DETAIL_MIN_TABLES}")
+            for heading in DETAIL_REQUIRED_H2:
+                if f"## {heading}" not in text:
+                    reasons.append(f"缺必备章节 ## {heading}")
+            if reasons:
+                rel = article.relative_to(ROOT)
+                bad(f"{rel} 详尽度不足：{'；'.join(reasons)}（见约定 4.0 节）")
+    ok("四类专题文章达到详尽度结构下限")
+
+
 def check_vue_parse_risks(rel, body):
     """检测会被 Vue 编译器当成未闭合标签/插值的裸写法。"""
     prose = strip_code_blocks(body)
@@ -224,6 +287,13 @@ def main():
         print(__doc__)
         return 2
     pid = args[0]
+    if ROOT is None:
+        override = os.environ.get("HOMEPAGE_ROOT")
+        hint = (f"HOMEPAGE_ROOT={override} 指向的目录缺少 docs/.vitepress/config.mjs 或 theme/data/projects.js"
+                if override else
+                "从脚本位置向上未找到同时含 docs/.vitepress/config.mjs 与 theme/data/projects.js 的目录")
+        bad(f"无法定位 homepage 仓库根目录：{hint}（可设 HOMEPAGE_ROOT 显式指定）")
+        return 2
     print(f"Validating project docs: {pid}  (root: {ROOT})")
     if legacy:
         warn("--legacy: 跳过四类文档结构检查、README 覆盖与编号检查")
@@ -303,6 +373,8 @@ def main():
                 bad(f"{category}/ 下没有 NN-slug.md 文章")
             else:
                 ok(f"{category}/ 有 {len(articles)} 篇文章")
+
+        check_detail_floor(pid, doc_dir)
 
         article_pages = [doc_dir / "README.md"]
         for category in CATEGORIES:

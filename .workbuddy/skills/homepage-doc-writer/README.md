@@ -26,11 +26,9 @@ skill 会完成：分析源码 → 生成文档 → 登记站点数据 → 生�
 
 ### 让文档写得更详细（默认已详尽）
 
-本 skill 默认按「**取证到什么写什么，篇幅不设上限**」执行：模板和 navpanel 样板里的「2–3 段」「3–5 条」「可省略」只是最低起点，不是天花板。事实表采集到的每条命令、参数、默认值、端口、路径、错误码、限制、版本、协议、边界都会落进文章；表格列全、接口带请求响应样例、排障给可执行检查命令。想再强调时，在话术里加一句即可：
+本 skill 默认按「**取证到什么写什么，篇幅不设上限；数量提示只是下限**」执行，用户要求详细时主动展开原理、调用链、数据流转和失败场景，可加篇目不再确认。完整规则（事实利用率、深度维度等）见根目录 `文档写作约定.md` 第 4.0 节——**这是唯一权威，本目录其他文件不复制细则**。想再强调时，在话术里加一句即可：
 
 > 按本项目规范，为 `demo` 生成项目文档，源码在 `E:/projects/demo`。写详细些：配置项列全并标出处，接口给请求响应样例，故障排查写清检查命令，素材多的主题单独成篇。
-
-AI 会据此进一步展开原理、调用链、数据流转和失败场景，并可主动增加篇目，不再回头确认篇幅。详见 `SKILL.md` 的「详尽度硬要求」和根目录 `文档写作约定.md` 第 4.0 节。
 
 ### 升级已有文档
 
@@ -94,7 +92,7 @@ theme/data/projects.js            # 追加 demo 条目；无顶层子页时 subp
 theme/data/site.js                # 可选：首页/顶栏归类
 ```
 
-四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`（表中主题是最低集合，事实表覆盖更多就加文章）。**四类结构的项目一律 `subprojects: []`**（样板 navpanel 与 launcher/qsm/qsc 等均已清空）：文章已被构建期扫描收进四类分组，若再登记到 `subprojects`，左树会把同一篇显示两次。模式 B 升级时清空它是硬性步骤，不是可选项。**篇数和篇幅都不设上限，详细度由源码取证结果决定，不由模板示例条目数决定。**
+四类文档缺一不可；某类确实不适用时要先确认，不能静默省略。文件名 `NN-短英文.md`，类内从 `01` 连续编号。各类写什么见 `references/category-map.md`（表中主题是最低集合，事实表覆盖更多就加文章）。**四类结构的项目一律 `subprojects: []`**（样板 navpanel 与 launcher/qsm/qsc 等均已清空）：文章已被构建期扫描收进四类分组，若再登记到 `subprojects`，左树会把同一篇显示两次。模式 B 升级时清空它是硬性步骤，不是可选项。**篇数和篇幅都不设上限，详细度由源码取证结果决定（口径见 `文档写作约定.md` 第 4.0 节）。**
 
 **关键提醒**：四类文章和文档中心也用 `layout: DocLayout` + `sidebar: false`+ `parent`，正文首行 `[← 返回 …]`，首标题 `##`——不是默认布局、不是 `#` 开头。
 
@@ -131,7 +129,13 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py demo
 npm run docs:build
 ```
 
-校验脚本退出码：通过 `0`，存在失败 `1`，参数错误 `2`。校验四类结构尚未建立的旧项目时加 `--legacy` 跳过分类检查：
+改动校验脚本后必须跑回归测试——它在临时仓库里注入 8 类缺陷（版本不一致、README 漏链、编号跳号、dist 残留、裸尖括号、大写占位符、骨架文等），断言每项都被抓到，不碰正式文档：
+
+```bash
+python .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py
+```
+
+校验脚本退出码：通过 `0`，存在失败 `1`，仓库根定位失败 `2`。校验四类结构尚未建立的旧项目时加 `--legacy` 跳过分类检查：
 
 ```bash
 python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --legacy
@@ -150,12 +154,12 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 │   ├── deps.md.tpl              # 依赖页模板（库/版本/协议/用途 四列）
 │   ├── readme.md.tpl            # 文档中心模板（四类分类表 + 阅读路径）
 │   ├── topic.md.tpl             # 四类文章模板（DocLayout + 主链骨架）
-│   ├── subproject.md.tpl        # 顶层子项目页模板（仅老项目用，新项目不用）
 │   └── facts-sheet.md           # 源码事实采集表
 ├── references/
 │   └── category-map.md          # 四类文档的主题菜单与写作重点
-└── scripts/
-    └── validate_docs.py         # 文档包校验脚本
+├── scripts/
+│   ├── validate_docs.py         # 文档包校验脚本
+│   └── test_validate_docs.py    # 校验器回归测试（故障注入，临时仓库）
 ```
 
 模板中的 `{{...}}` 是占位符，产出时必须全部替换；校验脚本会检查残留。采集事实时把 `facts-sheet.md` 复制到工作记忆填写，**不要**复制进 `docs/`。
@@ -164,11 +168,11 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 
 ## 6. 维护约定
 
-- 改写作规范（frontmatter、排版、链接规则、详尽度、版本号真源）→ 改根目录 `文档写作约定.md`（第 4.0 节详尽度总纲、第 6.1 节版本号真源）。**版本号必须逐字取自源码清单的顶层 version**：Android 读 gradle.properties 的 `QSC_VERSION_NAME`（构建真源优先），其余有 package.json 读其顶层 `version`，Rust 读 Cargo.toml；嵌套的 `devEngines.packageManager.version` 等工具约束不算产品版本。
+- 改写作规范（frontmatter、排版、链接规则、详尽度、版本号真源）→ 改根目录 `文档写作约定.md`（第 4.0 节详尽度总纲、第 6.1 节版本号真源）。详尽度细则只在第 4.0 节维护；本目录各处只留一句底线 + 指向，不要复制细则。**版本号必须逐字取自源码清单的顶层 version**：Android 读 gradle.properties 的 `QSC_VERSION_NAME`（构建真源优先），其余有 package.json 读其顶层 `version`，Rust 读 Cargo.toml；嵌套的 `devEngines.packageManager.version` 等工具约束不算产品版本。
 - 改执行顺序、产出清单、接入步骤 → 改 `SKILL.md`（「详尽度硬要求」在开头）。
 - 改四类主题菜单 → 改 `references/category-map.md`。
 - 改源码取证点 → 改 `assets/facts-sheet.md`（采集量直接决定文档详细度）。
-- 新增/调整校验项 → 改 `scripts/validate_docs.py`，并用现有项目回归测试。
+- 新增/调整校验项 → 改 `scripts/validate_docs.py`，跑 `scripts/test_validate_docs.py`（故障注入回归，8/8 通过）并用现有项目复验。
 - 本目录已纳入 git 跟踪；`.cnb.yml` 的 GitHub 同步 `exclude` 含 `.workbuddy/`，因此这些内部文件不会外发到公开站点仓库。
 
 献策或修正时保持 SKILL.md 的描述字段中位、无尖括号（skill 校验器要求），改完可用 skill-creator 的 `quick_validate.py` 复验结构。
