@@ -56,6 +56,32 @@
 
 
 
+
+## [1.0.23-beta.0] - 2026-12-12
+### 🩹 修复 Bug
+
+- [0f3208a](/-/commit/0f3208aa9e42c3eee6af9c27a41fc9524d03c289) 修复(skill): 校验器补 deps Tip 检查并修表格/注释误报，回归扩至 12 项 (.workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py)
+- [2df87dd](/-/commit/2df87dd371d02005469ae08ef94650ff033166c2) 修复(skill): 补校验器 5 项检查并确立版本号真源约定 (.workbuddy/memory/2026-12-12.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, docs/projects/innokit/README.md, docs/projects/innokit/index.md, theme/data/projects.js, 文档写作约定.md)
+
+### ♻️ 代码重构
+
+- [de10a49](/-/commit/de10a49b236cc3417c7a7ce9e46c2cb80679eca8) 重构(skill): 补完 5 项待办（孤儿模板/ROOT 定位/规范去重/回归测试/详尽度下限） (.workbuddy/memory/2026-12-12.md, .workbuddy/skills/homepage-doc-writer/README.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/assets/subproject.md.tpl, .workbuddy/skills/homepage-doc-writer/assets/topic.md.tpl, .workbuddy/skills/homepage-doc-writer/references/category-map.md, .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, 文档写作约定.md)
+
+### 📝 文档更新
+
+- [53a77df](/-/commit/53a77dfd924d0928bdd67aa3ab0e2a588d22bdab) 文档(skill): 补全 SKILL.md 校验项清单并修正事实表文档路径示例 (.workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md)
+- [5298773](/-/commit/52987730fbbfc3df6267dda68dc222ed280a12a3) 文档(docs): 修 launcher deps 两处未注册 Tip 为 tip-launcher 变体 (docs/projects/launcher/deps.md)
+- [017a40b](/-/commit/017a40b1cc84d9b65d00035b4e802f4cd6ae0e74) 文档(.workbuddy): 修 navpanel Tip 并对齐依赖页与标题层级规范 (.workbuddy/memory/2026-12-12.md, docs/projects/navpanel/index.md, 文档写作约定.md)
+- [ea33060](/-/commit/ea33060e435f2a857937c7b251bf66a27274e620) 文档(docs): 补齐骨架章节、subprojects 与代码块语言标签 (docs/projects/innokit/deploy/01-build-and-release.md, docs/projects/innokit/dev/01-architecture.md, docs/projects/innokit/dev/02-troubleshooting.md, docs/projects/innokit/guide/01-build-installer.md, docs/projects/innokit/index.md, docs/projects/launcher/README.md, docs/projects/launcher/deploy/01-build-and-release.md, docs/projects/launcher/dev/01-architecture.md, docs/projects/launcher/guide/02-pkgtool.md, docs/projects/launcher/index.md, docs/projects/launcher/reference/02-cli-and-manifest.md, docs/projects/navpanel/deploy/01-docker.md, docs/projects/navpanel/deploy/04-upgrade-backup-rollback.md, docs/projects/navpanel/dev/01-architecture.md, docs/projects/navpanel/dev/02-frontend.md, docs/projects/navpanel/dev/04-troubleshooting.md, docs/projects/navpanel/guide/01-getting-started.md, docs/projects/navpanel/guide/03-panel-usage.md, docs/projects/navpanel/guide/04-panel-settings.md, docs/projects/navpanel/index.md, docs/projects/navpanel/reference/02-configuration.md, docs/projects/navpanel/reference/03-data-model.md, docs/projects/qsc/README.md, docs/projects/qsc/deploy/01-build-and-release.md, docs/projects/qsc/dev/01-architecture.md, docs/projects/qsc/dev/02-troubleshooting.md, docs/projects/qsc/guide/02-scan-login.md, docs/projects/qsc/index.md, docs/projects/qsc/reference/01-build-config.md, docs/projects/qsc/reference/02-udb.md, docs/projects/qsc/reference/03-qup.md, docs/projects/qsc/reference/04-scan.md, docs/projects/qsm/deploy/02-backend-deploy.md, docs/projects/qsm/deploy/03-upgrade-rollback.md, docs/projects/qsm/dev/01-architecture.md, docs/projects/qsm/dev/03-troubleshooting.md, docs/projects/qsm/guide/01-getting-started.md, docs/projects/qsm/guide/02-search-and-download.md, docs/projects/qsm/guide/03-playback-and-transcode.md, docs/projects/qsm/guide/04-settings-and-sources.md, docs/projects/qsm/index.md, docs/projects/qsm/reference/01-api.md, docs/projects/qsm/reference/02-configuration.md, docs/projects/qsm/reference/03-data-model.md, docs/projects/qsm/reference/04-security-and-limits.md, docs/projects/qsplayer/README.md, docs/projects/qsplayer/deploy/01-build-and-package.md, docs/projects/qsplayer/dev/03-troubleshooting.md, docs/projects/qsplayer/guide/01-qsplayer.md, docs/projects/qsplayer/guide/02-qstranscode.md, docs/projects/qsplayer/guide/03-qscut.md, docs/projects/qsplayer/guide/04-qsvault.md, docs/projects/qsplayer/index.md, docs/projects/qsplayer/reference/01-cli-and-config.md, docs/projects/rbump/dev/01-architecture.md, docs/projects/rbump/dev/02-troubleshooting.md, docs/projects/rbump/index.md, docs/projects/rbump/reference/01-cli-and-config.md, docs/projects/uikit/dev/01-architecture.md, docs/projects/uikit/index.md, docs/projects/uikit/reference/01-components-and-config.md, theme/data/projects.js)
+- [d280675](/-/commit/d280675de30396102a3893a68c8582fafc28c4a8) 文档(qsplayer): 多应用项目改为每个应用单独一篇并写入规范 (.workbuddy/memory/2026-12-12.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/references/category-map.md, docs/projects/qsplayer/README.md, docs/projects/qsplayer/dev/01-architecture.md, docs/projects/qsplayer/guide/01-qsplayer.md, docs/projects/qsplayer/guide/02-qstranscode.md, docs/projects/qsplayer/guide/02-transcode-cut-vault.md, docs/projects/qsplayer/guide/03-qscut.md, docs/projects/qsplayer/guide/04-qsvault.md, docs/projects/qsplayer/guide/05-qsvaultlist.md, docs/projects/qsplayer/guide/06-qstray.md, docs/projects/qsplayer/index.md, 文档写作约定.md)
+
+### 🔧 工具变更
+
+- [2a0de0a](/-/commit/2a0de0a60675db517c8499bbf88021fc0bc36bef) 工具(.workbuddy): 更新工作日志 (.workbuddy/memory/2026-12-12.md)
+- [63dacbc](/-/commit/63dacbcd2c420b77584ad8f8744e38e2232058d2) 工具(.workbuddy): 更新工作日志 (.workbuddy/memory/2026-12-12.md)
+- [d043ff0](/-/commit/d043ff0e0078aca147af773e5d20e0b415c18299) 工具(.workbuddy): 更新工作日志 (.workbuddy/memory/2026-12-12.md)
+- [78705ba](/-/commit/78705baee467480943ea81ae739b3888ffa7d555) 工具(.workbuddy): 更新工作日志 (.workbuddy/memory/2026-12-12.md)
+
 ## [1.0.22] - 2026-12-11
 ### 🩹 修复 Bug
 
