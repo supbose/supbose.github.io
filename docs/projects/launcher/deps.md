@@ -54,7 +54,7 @@ icon: /icons/launcher.svg
 | chrono | 0.4.45 | MIT OR Apache-2.0 | — |
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 | 各 Windows API 绑定共用 |
 
-<Tip>workspace 统一依赖解析：src-core 与 src-windui 共享同一份根 Cargo.lock，一条 `cargo build` 覆盖两个 crate，共享依赖只编一遍。src-pkgtool 被 workspace `exclude`，见其独立文档页。</Tip>
+<p class="tip tip-launcher">workspace 统一依赖解析：src-core 与 src-windui 共享同一份根 Cargo.lock，一条 `cargo build` 覆盖两个 crate，共享依赖只编一遍。src-pkgtool 被 workspace `exclude`，见其独立文档页。</p>
 
 ## 打包工具（src-pkgtool）
 
@@ -91,4 +91,4 @@ icon: /icons/launcher.svg
 | rfd | 0.17.2 | MIT | windui 另引入一份对话框依赖（与直接依赖 0.14.1 并存） |
 | windows-sys | 0.48.0 / 0.61.2 | MIT OR Apache-2.0 | rfd 与 windui 的 Windows API 绑定（编译期偶发崩溃即来自此处，故独立宽松 profile） |
 
-<Tip>rusqlite / libsqlite3-sys 本身按 MIT 发布；`bundled` 特性静态编入的 SQLite C 源码按公有领域（public domain）释出，无额外许可义务。</Tip>
+<p class="tip tip-launcher">rusqlite / libsqlite3-sys 本身按 MIT 发布；`bundled` 特性静态编入的 SQLite C 源码按公有领域（public domain）释出，无额外许可义务。</p>
