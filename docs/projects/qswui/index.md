@@ -8,7 +8,7 @@ icon: /icons/qswui.svg
 iconBg: 'linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.06))'
 github: https://cnb.cool/supbose/qsw/ui
 download: ''
-website: https://mingneo.github.io/tailuno-components/
+website: https://ui.qsw.us.ci/
 version: v0.0.20
 platform: '跨平台（Vue 3 / Node.js 18+）'
 type: Web 应用
@@ -20,7 +20,7 @@ stack: 'Vue 3 + TypeScript + Vite 6 + Sass + Design Token'
 <div class="info-grid">
   <div class="info-item">
     <div class="label">① 权威文档与在线预览</div>
-    <div class="value">完整组件文档、可交互示例、真机扫码与 H5 演示在 qsw/ui 文档站：<a href="https://mingneo.github.io/tailuno-components/" target="_blank" rel="noopener">打开在线文档</a> · <a href="/projects/qswui/guide/05-online-preview.html">跳转与真机查看说明</a></div>
+    <div class="value">完整组件文档、可交互示例、真机扫码与 H5 演示在 qsw/ui 文档站：<a href="https://ui.qsw.us.ci/" target="_blank" rel="noopener">打开在线文档</a> · <a href="/projects/qswui/guide/05-online-preview.html">跳转与真机查看说明</a></div>
   </div>
   <div class="info-item">
     <div class="label">② 组件目录（42 篇静态参考）</div>

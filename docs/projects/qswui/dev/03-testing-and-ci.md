@@ -63,7 +63,7 @@ VitePress 默认从 5173 起按顺序占用空闲端口，本机当前实例落�
 | H5 演示 | `/demo/index.html` | `@qsw/demo-h5` 构建产物，随文档站发布 |
 | 构建产物 | `pnpm run docs:new:build` | 输出到 `dist-docs-new/`，用于部署到 GitHub Pages |
 
-dev server 对不存在的路由也会返回 200（SPA 回退），所以判断页面是否存在要看实际渲染内容或 md 源文件，不能只看 HTTP 状态码。本地地址仅用于开发核对，不写进对外组件页外链——对外统一用官方站点 `https://mingneo.github.io/tailuno-components/`。
+dev server 对不存在的路由也会返回 200（SPA 回退），所以判断页面是否存在要看实际渲染内容或 md 源文件，不能只看 HTTP 状态码。本地地址仅用于开发核对，不写进对外组件页外链——对外统一用官方站点 `https://ui.qsw.us.ci/`。
 
 ### MCP 功能测试
 

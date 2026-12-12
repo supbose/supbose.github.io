@@ -22,7 +22,7 @@ stack: '外部文档站 + H5 预览应用 + MCP 动态查询'
 
 | 需求 | 去哪里 | 地址 / 路径 |
 | --- | --- | --- |
-| 组件完整文档与内联示例 | qsw/ui 文档站 | [在线文档](https://mingneo.github.io/tailuno-components/)；每个组件页直链为 `https://mingneo.github.io/tailuno-components/components/<组件名>`，本站 42 篇组件页顶部已给出各自直链 |
+| 组件完整文档与内联示例 | qsw/ui 文档站 | [在线文档](https://ui.qsw.us.ci/)；每个组件页直链为 `https://ui.qsw.us.ci/components/<组件名>`，本站 42 篇组件页顶部已给出各自直链 |
 | 组件 Props / Events 权威定义 | qsw/ui 仓库源码 | `docs-new/components/<组件>.md`，类型定义取 `packages/ui/src/components/*/types.ts` |
 | 可交互演示、换肤与真机扫码 | H5 预览应用 `@qsw/demo-h5` | qsw/ui 文档站顶部「H5 预览」入口 |
 | AI 助手动态查询组件 API | MCP 服务器 `@qsw/mcp-server` | 见 [MCP 服务器](/projects/qswui/reference/03-mcp-server.html) |
@@ -51,7 +51,7 @@ stack: '外部文档站 + H5 预览应用 + MCP 动态查询'
 
 ## 真机查看步骤
 
-1. 从本站顶部入口或 [qsw/ui 在线文档](https://mingneo.github.io/tailuno-components/) 进入上游文档站。
+1. 从本站顶部入口或 [qsw/ui 在线文档](https://ui.qsw.us.ci/) 进入上游文档站。
 2. 点击顶部导航的「H5 预览」，打开 `@qsw/demo-h5` 构建出的预览应用。
 3. 使用页面里的真机扫码入口：手机与电脑需在同一网络；若二维码地址是 `localhost`，按弹层提示改成电脑的局域网 IP 后再扫。
 4. 在手机上切换组件、主题与色板，确认视觉与交互；如需对照 API，回到本站组件页或上游组件页查询。

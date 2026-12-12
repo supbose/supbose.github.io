@@ -147,7 +147,7 @@ export const projects = [
     icon: '/icons/qswui.svg',
     github: 'https://cnb.cool/supbose/qsw/ui',
     download: '',
-    website: 'https://mingneo.github.io/tailuno-components/',
+    website: 'https://ui.qsw.us.ci/',
     version: 'v0.0.20',
     detailTitle: 'Qsw UI (qswui)',
     tagline: 'Vue 3 轻量组件库，42 组件、三形态源码、Design Token 驱动换肤，配套 MCP 让 AI 直接查组件',

@@ -10,7 +10,7 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 [← 返回 Qsw UI](/projects/qswui/)
 
-> **权威源**：本页为静态参考补充，Props / Events / Slots 的权威定义见 qsw/ui 仓库 `docs-new/components/col.md`，可交互示例与真机扫码见 [qsw/ui col 组件页](https://mingneo.github.io/tailuno-components/components/col)。
+> **权威源**：本页为静态参考补充，Props / Events / Slots 的权威定义见 qsw/ui 仓库 `docs-new/components/col.md`，可交互示例与真机扫码见 [qsw/ui col 组件页](https://ui.qsw.us.ci/components/col)。
 
 ## 介绍
 
