@@ -18,5 +18,5 @@
     "docs:preview": "vitepress preview docs"
   },
   "type": "module",
-  "version": "1.0.25"
+  "version": "1.0.26-beta.0"
 }
