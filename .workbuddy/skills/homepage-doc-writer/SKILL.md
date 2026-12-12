@@ -74,7 +74,12 @@ theme/data/site.js                       # 可选：homeCategories / navCategori
 
 必查来源与采集点：
 
-- 身份：`README`、`package.json` / `Cargo.toml` / `build.gradle.kts` → 名称、描述、版本、技术栈、平台、链接。
+- 身份：`README`、`package.json` / `Cargo.toml` / `build.gradle.kts` / `gradle.properties` → 名称、描述、版本、技术栈、平台、链接。
+- **版本号真源（硬约定）**：展示版本必须逐字取自源码清单文件，**打开读顶层 `version`**，不沿用文档旧值——
+  - Android 项目读 `gradle.properties` 的 `QSC_VERSION_NAME`（构建真源优先，与 `package.json` 冲突时以它为准，如 qsc）；
+  - 其余有 `package.json` 的项目读其**顶层** `version`（`devEngines.packageManager.version` 等嵌套字段是工具版本约束，不是产品版本）；
+  - 无 `package.json` 的 Rust 项目读 `Cargo.toml` 的 `[package] version`。
+  - 多构建单元各有版本时（如 qsm 客户端 1.1.5 / 服务端 `SERVER_VERSION` 1.1.6）分别写清，不互相覆盖。详见 `文档写作约定.md` 第 6.1 节。
 - 构建单元：目录结构、构建脚本、CI → 模块划分、产物、构建/测试/打包命令（逐字抄）、每个单元职责与调用关系。
 - 配置：配置定义文件、`.env.example`、CLI 帮助 → 变量名 / 键、默认值、取值范围、来源文件、是否需重启、配置间依赖。
 - 行为：入口文件、路由/API 定义、服务层、数据模型 → 每个接口的路径方法参数响应、每个流程的触发→处理→结果、数据落点、缓存、并发/事务、失败分支与错误码。

@@ -9,7 +9,7 @@ iconBg: 'linear-gradient(135deg, rgba(255,170,80,0.22), rgba(255,170,80,0.06))'
 github: https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust
 download: https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust
 website: https://37o3u85x3zk0c8z1k2a.traesite.cn/
-version: v1.1.6
+version: v0.0.14
 platform: 'Windows x64'
 type: 开发者工具
 stack: 'Rust + Wind UI + Inno Setup 6.7.3'
@@ -17,7 +17,7 @@ stack: 'Rust + Wind UI + Inno Setup 6.7.3'
 
 ## 项目定位
 
-inno-kit（仓库名 `inno-setup-rust`，产品自称 **inno-build-lite**）是一套基于 **Inno Setup 6.7.3（Unicode）** 的 Windows 客户端安装打包模板，配了一个图形化配置台。模板版本 `0.0.11`（`package.json`），当前产品版本 `1.1.6`（`build.json` 的 `version`，产物名随它变化），仓库 `https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust`。
+inno-kit（仓库名 `inno-setup-rust`，产品自称 **inno-build-lite**）是一套基于 **Inno Setup 6.7.3（Unicode）** 的 Windows 客户端安装打包模板，配了一个图形化配置台。当前版本 `0.0.14`，以仓库根 `package.json` 的 `version` 为唯一真源；打包产物名里的版本号来自图形配置台里填写的构建版本，与模板版本是两个独立口径，仓库 `https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust`。
 
 它解决的是「每次发版都要手改 Inno Setup 脚本」的痛点。设计上两条铁律：
 

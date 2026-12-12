@@ -164,7 +164,7 @@ python .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py qsm --lega
 
 ## 6. 维护约定
 
-- 改写作规范（frontmatter、排版、链接规则、详尽度）→ 改根目录 `文档写作约定.md`（第 4.0 节是详尽度总纲）。
+- 改写作规范（frontmatter、排版、链接规则、详尽度、版本号真源）→ 改根目录 `文档写作约定.md`（第 4.0 节详尽度总纲、第 6.1 节版本号真源）。**版本号必须逐字取自源码清单的顶层 version**：Android 读 gradle.properties 的 `QSC_VERSION_NAME`（构建真源优先），其余有 package.json 读其顶层 `version`，Rust 读 Cargo.toml；嵌套的 `devEngines.packageManager.version` 等工具约束不算产品版本。
 - 改执行顺序、产出清单、接入步骤 → 改 `SKILL.md`（「详尽度硬要求」在开头）。
 - 改四类主题菜单 → 改 `references/category-map.md`。
 - 改源码取证点 → 改 `assets/facts-sheet.md`（采集量直接决定文档详细度）。

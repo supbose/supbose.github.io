@@ -13,7 +13,7 @@ icon: /icons/innokit.svg
 
 inno-kit 是一套基于 Inno Setup 6.7.3（Unicode）的 Windows 安装打包模板，配图形化配置台：`build.json` 是唯一数据源，`Main.iss` 模板永不改写。本页按四类组织全部 8 篇文档，每篇可单独阅读。打包使用者通常只看使用指南与参考手册，维护者再看部署运维与开发维护。
 
-- 当前版本：模板 `0.0.11`（package.json），产品版本 `1.1.6`（build.json）
+- 当前版本：`0.0.14`（以仓库根 `package.json` 的 `version` 为唯一真源）
 - 目标系统：Windows x64，安装到 `{localappdata}`
 - 依赖：随包 Inno Setup 编译器，无需另装；使用配置台无需 Python / Node
 - 发布目录：`release/`（exe + 配置 + 产物自包含）

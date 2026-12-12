@@ -7,7 +7,8 @@ Usage:
 Checks: registration in theme/data/projects.js, required files, frontmatter,
 icon, subproject paths, four-category doc structure (guide/reference/deploy/dev),
 doc-center README, internal .html links, leftover template placeholders,
-and (optionally) built output from npm run docs:build.
+version consistency, README article coverage, article numbering, dist parity,
+Vue parse risks (bare angle brackets / interpolation), and built output.
 
 Pass --legacy for older projects that predate the four-category structure.
 """
@@ -21,6 +22,15 @@ ROOT = SKILL_DIR.parent.parent.parent
 
 failures = []
 warnings = []
+
+# 已知配置字面量：这些 {{...}} 是文档要展示的字面文本，不是未替换的模板占位符。
+ALLOWED_LITERAL_TEMPLATES = {"newVersion"}
+
+# 已知组件名标签：虽未注册，但 VitePress/Vue 能容忍其作为原生元素渲染，构建不失败。
+# 其余大写尖括号（如 Vec<Toast>）会被当成未闭合标签，导致 Vue 解析失败。
+ALLOWED_ANGLE_TAGS = {"Tip", "Warning"}
+
+CATEGORIES = ("guide", "reference", "deploy", "dev")
 
 
 def ok(msg):
@@ -65,21 +75,42 @@ def strip_code_blocks(text):
     return re.sub(r"```.*?```", "", text, flags=re.S)
 
 
+def strip_inline_code(text):
+    """Remove inline `code` spans so generics like `Vec<Toast>` are not flagged."""
+    return re.sub(r"`[^`\n]*`", "", text)
+
+
+def strip_vpre(text):
+    """Remove <code v-pre>...</code> blocks (literal {{...}} shown on purpose)."""
+    return re.sub(r"<code\s+v-pre[^>]*>.*?</code>", "", text, flags=re.S)
+
+
 def has_placeholder(text):
     """Detect unfinished {{...}} placeholders.
 
-    Skill templates use lowercase placeholders ({{title}}, {{id}}, {{tagline}}).
-    Ignore legitimate literal templates in docs: Docker Go templates {{.Field}}
-    and camelCase config variables like rbump's {{newVersion}}.
+    Strict whitelist: only Docker Go templates {{.Field}} and known literal
+    config variables (ALLOWED_LITERAL_TEMPLATES) are legitimate. Any other
+    {{...}} — including CamelCase ones like {{ProjectName}} — is a leftover
+    template placeholder.
     """
     for inner in re.findall(r"\{\{([^{}\n]*)\}\}", text):
         s = inner.strip()
         if s.startswith("."):
             continue
-        if any(ch.isupper() for ch in s):
+        if s in ALLOWED_LITERAL_TEMPLATES:
             continue
         return True
     return False
+
+
+def has_vue_interpolation(text):
+    """Detect a live {{...}} that Vue/VitePress would try to evaluate."""
+    return "{{" in text and "}}" in text
+
+
+def normalize_version(v):
+    """'v1.2.3' -> '1.2.3'; tolerate surrounding quotes."""
+    return v.strip().strip("'\"").lstrip("vV")
 
 
 def html_to_md(href):
@@ -91,6 +122,101 @@ def html_to_md(href):
     return None
 
 
+def check_version_consistency(pid, block, doc_dir):
+    """projects.js version vs index.md frontmatter version."""
+    if not block:
+        return
+    m = re.search(r"version:\s*'([^']*)'", block)
+    if not m:
+        bad("projects.js 条目缺少 version 字段")
+        return
+    js_version = m.group(1).strip()
+    index_path = doc_dir / "index.md"
+    idx_version = frontmatter(index_path).get("version", "") if index_path.exists() else ""
+    if not js_version:
+        # 合法留空（如 rbump 版本由 tag 决定），但提示补全展示位。
+        warn(f"projects.js version 为空；index.md 版本为 {idx_version or '(空)'}（如非刻意留空请补全）")
+        return
+    if not idx_version:
+        bad(f"index.md frontmatter 缺少 version（projects.js 为 {js_version}）")
+        return
+    if normalize_version(js_version) != normalize_version(idx_version):
+        bad(f"版本号不一致：projects.js={js_version}，index.md={idx_version}（以源码版本真源为准）")
+    else:
+        ok(f"版本号一致：{js_version}")
+
+
+def check_readme_coverage(pid, doc_dir):
+    """README.md 文档中心必须链接四类目录下的全部专题文章。"""
+    readme = doc_dir / "README.md"
+    if not readme.exists():
+        return  # 缺 README 已由主流程报错
+    text = readme.read_text(encoding="utf-8")
+    # 只认「文档分类」章节内的链接：同一篇可能在阅读路径/FAQ 里顺带提到，
+    # 但文档中心的全量索引是「文档分类」表，必须在这里覆盖每一篇。
+    cat_start = text.find("## 文档分类")
+    cat_end = text.find("## 推荐阅读路径", cat_start + 1) if cat_start >= 0 else -1
+    if cat_start >= 0 and cat_end > cat_start:
+        text = text[cat_start:cat_end]
+    linked = set(re.findall(r"\]\((/projects/[^)\s]+)\)", text))
+    missing = []
+    total = 0
+    for category in CATEGORIES:
+        for article in sorted((doc_dir / category).glob("[0-9][0-9]-*.md")):
+            total += 1
+            href = f"/projects/{pid}/{category}/{article.stem}.html"
+            if href not in linked:
+                missing.append(href)
+    if missing:
+        for href in missing:
+            bad(f"README.md 文档中心未链接文章：{href}")
+    elif total:
+        ok(f"README.md 文档中心覆盖全部 {total} 篇专题文章")
+
+
+def check_article_numbering(pid, doc_dir):
+    """每类文章编号必须从 01 连续、无跳号。"""
+    for category in CATEGORIES:
+        articles = sorted((doc_dir / category).glob("[0-9][0-9]-*.md"))
+        if not articles:
+            continue
+        nums = sorted(int(a.name[:2]) for a in articles)
+        if nums != list(range(1, len(nums) + 1)):
+            bad(f"{category}/ 文章编号不连续：{nums}，应为 1..{len(nums)}")
+        else:
+            ok(f"{category}/ 文章编号连续 01..{len(nums):02d}")
+
+
+def check_dist_parity(pid, doc_dir):
+    """构建产物 html 与源码 md 一一对应，检测 emptyOutDir:false 留下的旧产物。"""
+    dist = ROOT / "docs" / ".vitepress" / "dist" / "projects" / pid
+    if not dist.exists():
+        return  # 主流程已 warn
+    expected = {p.relative_to(doc_dir).with_suffix(".html").as_posix()
+                for p in doc_dir.rglob("*.md")}
+    actual = {p.relative_to(dist).as_posix() for p in dist.rglob("*.html")}
+    stale = sorted(actual - expected)
+    missing = sorted(expected - actual)
+    for rel in stale:
+        bad(f"dist 残留旧产物（源码已无对应 md，emptyOutDir:false 所致）：{rel}")
+    if missing:
+        warn(f"dist 缺 {len(missing)} 个产物（可能未重新构建）：{missing[:5]}")
+    if not stale and not missing:
+        ok(f"dist 产物与源码一一对应（{len(actual)} 篇）")
+
+
+def check_vue_parse_risks(rel, body):
+    """检测会被 Vue 编译器当成未闭合标签/插值的裸写法。"""
+    prose = strip_code_blocks(body)
+    prose = strip_vpre(prose)
+    prose = strip_inline_code(prose)
+    for tag in re.findall(r"<([A-Z][A-Za-z0-9_]*)>", prose):
+        if tag not in ALLOWED_ANGLE_TAGS:
+            bad(f"{rel} 裸尖括号 <{tag}> 会被 Vue 当成标签导致构建失败（加反引号或 <code v-pre>）")
+    if has_vue_interpolation(prose):
+        bad(f"{rel} 裸 {{{{...}}}} 会被 Vue 当插值求值（配置字面量用 <code v-pre> 包裹）")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     legacy = "--legacy" in sys.argv[1:]
@@ -100,7 +226,7 @@ def main():
     pid = args[0]
     print(f"Validating project docs: {pid}  (root: {ROOT})")
     if legacy:
-        warn("--legacy: 跳过四类文档结构检查")
+        warn("--legacy: 跳过四类文档结构检查、README 覆盖与编号检查")
 
     projects_js = ROOT / "theme" / "data" / "projects.js"
     doc_dir = ROOT / "docs" / "projects" / pid
@@ -153,6 +279,7 @@ def main():
             text = path.read_text(encoding="utf-8")
             if has_placeholder(text):
                 bad(f"模板占位符未替换: {path.relative_to(ROOT)}")
+            check_vue_parse_risks(path.relative_to(ROOT).as_posix(), text)
             for href in re.findall(r"\]\((/projects/[^)\s]+)\)", text):
                 md = html_to_md(href)
                 if md is None:
@@ -166,7 +293,7 @@ def main():
         bad(f"文档目录不存在: {doc_dir}")
 
     if not legacy and doc_dir.exists():
-        for category in ("guide", "reference", "deploy", "dev"):
+        for category in CATEGORIES:
             cat_dir = doc_dir / category
             if not cat_dir.is_dir():
                 bad(f"缺少四类目录之一: {category}/")
@@ -177,10 +304,8 @@ def main():
             else:
                 ok(f"{category}/ 有 {len(articles)} 篇文章")
 
-        # 四类文章与 README 都按 navpanel 样板使用 DocLayout + parent + 首行返回链接，
-        # 正文首标题必须是 ##（Hero 已渲染 h1）。
         article_pages = [doc_dir / "README.md"]
-        for category in ("guide", "reference", "deploy", "dev"):
+        for category in CATEGORIES:
             article_pages.extend(sorted((doc_dir / category).glob("[0-9][0-9]-*.md")))
         for path in article_pages:
             if not path.exists():
@@ -214,22 +339,27 @@ def main():
             bad("缺少 README.md 文档中心（四类总索引）")
         else:
             text = readme.read_text(encoding="utf-8")
-            for category in ("guide", "reference", "deploy", "dev"):
+            for category in CATEGORIES:
                 if f"{category}/" not in text:
                     bad(f"README.md 文档中心缺少 {category}/ 分类入口")
             ok("README.md 文档中心包含四类入口")
 
         index_text = (doc_dir / "index.md").read_text(encoding="utf-8") if (doc_dir / "index.md").exists() else ""
-        for category in ("guide", "reference", "deploy", "dev"):
+        for category in CATEGORIES:
             if f"/projects/{pid}/{category}/" not in index_text:
                 bad(f"index.md「文档导航」缺少 {category}/ 首篇链接")
         if "README.html" not in index_text:
             bad("index.md「文档导航」缺少文档中心 README.html 链接")
 
+    # 新增的五项检查
+    check_version_consistency(pid, block, doc_dir)
+    if not legacy and doc_dir.exists():
+        check_readme_coverage(pid, doc_dir)
+        check_article_numbering(pid, doc_dir)
+    check_dist_parity(pid, doc_dir)
+
     dist = ROOT / "docs" / ".vitepress" / "dist" / "projects" / pid
-    if dist.exists():
-        ok("构建产物目录存在")
-    else:
+    if not dist.exists():
         warn("未找到构建产物，请运行 npm run docs:build 后复验")
 
     print(f"\n结果: {len(failures)} 失败, {len(warnings)} 警告")
