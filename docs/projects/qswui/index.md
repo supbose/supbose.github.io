@@ -19,16 +19,16 @@ stack: 'Vue 3 + TypeScript + Vite 6 + Sass + Design Token'
 
 <div class="info-grid">
   <div class="info-item">
-    <div class="label">① 在线组件预览（移动 Demo）</div>
-    <div class="value">文档站内嵌手机 / 平板外壳，直接操作 42 个组件的真实 H5 演示，可切亮/暗/护眼主题：<a href="/projects/qswui/guide/05-online-preview.html">打开在线组件预览</a></div>
+    <div class="label">① 权威文档与在线预览</div>
+    <div class="value">完整组件文档、可交互示例、真机扫码与 H5 演示在 qsw/ui 文档站：<a href="https://mingneo.github.io/tailuno-components/" target="_blank" rel="noopener">打开在线文档</a> · <a href="/projects/qswui/guide/05-online-preview.html">跳转与真机查看说明</a></div>
   </div>
   <div class="info-item">
-    <div class="label">② 组件目录（42 篇，带移动预览）</div>
-    <div class="value">每个组件一篇，含 Props / Events / Slots、类型定义与示例，右侧预览对应组件：<a href="/projects/qswui/components/01-alert.html">从 Alert 开始</a> · <a href="/projects/qswui/README.html#组件">完整清单</a></div>
+    <div class="label">② 组件目录（42 篇静态参考）</div>
+    <div class="value">每个组件一篇，含 Props / Events / Slots、类型定义与示例，顶部标注权威源：<a href="/projects/qswui/components/01-alert.html">从 Alert 开始</a> · <a href="/projects/qswui/README.html#组件">完整清单</a></div>
   </div>
 </div>
 
-左侧文档树的分组**默认折叠**，点分组标题即可展开：在线预览在使用指南 `05`，42 个组件已独立成「组件」分组（`01`–`42`），点任一组件右侧即显示该组件的移动端预览。若你打开的地址不是最新构建，这两个入口不会出现。
+本站是 qswui 的**静态参考补充**：组件页可离线速查，但可交互示例与真机效果以 qsw/ui 文档站为准，遇到差异请信赖上游。左侧文档树分组**默认折叠**，点分组标题即可展开：使用指南 `05` 说明如何跳转与真机查看，42 个组件独立成「组件」分组（`01`–`42`）。
 
 ## 项目定位
 
@@ -59,9 +59,9 @@ Qsw UI（仓库 `supbose/qsw/ui`，包名前缀 `@qsw`，早期品牌 TailUno Co
 | 分类 | 覆盖内容 | 入口 |
 | --- | --- | --- |
 | 文档中心 | 全部文档的分类索引、推荐阅读路径与文档约定 | [Qsw UI 文档中心](/projects/qswui/README.html) |
-| 使用指南 | 安装引入、组件使用、主题换肤、暗色与季节色板、H5 预览、在线组件预览 | [01 安装与引入](/projects/qswui/guide/01-getting-started.html) |
+| 使用指南 | 安装引入、组件使用、主题换肤、暗色与季节色板、H5 预览、在线预览与真机查看 | [01 安装与引入](/projects/qswui/guide/01-getting-started.html) |
 | 参考手册 | 组件 API、Design Token、MCP 工具、脚本命令、限制与错误 | [01 组件 API 参考](/projects/qswui/reference/01-component-api.html) |
-| 组件 | 42 个组件逐篇 API 与示例，右侧带对应组件移动预览 | [01 Alert 提示](/projects/qswui/components/01-alert.html) |
+| 组件 | 42 个组件逐篇 API 与示例（静态参考，标注权威源外链） | [01 Alert 提示](/projects/qswui/components/01-alert.html) |
 | 部署运维 | 组件包发布、文档站与预览站构建部署、CI、升级回滚 | [01 构建与发布](/projects/qswui/deploy/01-build-and-publish.html) |
 | 开发维护 | 架构与数据流、token 合规与一致性校验、测试 CI、故障排查 | [01 架构与数据流](/projects/qswui/dev/01-architecture.html) |
 

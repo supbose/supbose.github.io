@@ -10,12 +10,7 @@ stack: 'Vue 3 SFC + Tailwind + CSS'
 
 [← 返回 Qsw UI](/projects/qswui/)
 
-<script setup>
-import QswComponentPreview from '../.preview/QswComponentPreview.vue'
-</script>
-
-<qsw-component-preview component="text" />
-
+> **权威源**：本页为静态参考补充，Props / Events / Slots 的权威定义见 qsw/ui 仓库 `docs-new/components/text.md`，可交互示例与真机扫码见 [qsw/ui text 组件页](https://mingneo.github.io/tailuno-components/components/text)。
 
 ## 介绍
 
@@ -25,17 +20,13 @@ Text（`qsw-text`）是 Qsw UI 组件库中的第 38 个组件，权威实现位
 
 组件的视觉值全部来自 `--qsw-*` Design Token，不硬编码色值或尺寸；换肤与暗色模式见[换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html)。查询某组件的精确 Props/Events/Slots 也可用[MCP 服务器](/projects/qswui/reference/03-mcp-server.html)的 `get_component_api` 工具动态读取 `types.ts`。
 
-## 多端预览
-
-页面右侧的预览窗已定位到本组件：iframe 加载 H5 预览应用的 `#/text` 路由，与真机扫码看到的是同一套演示。工具栏可在手机（9:19.5）与平板（4:3）之间切换，也可收起预览、在新窗口打开或复制当前地址到手机查看。预览窗是本页局部引入的组件，样式与站点主题隔离——在预览里切换主题只影响 iframe，不改变本站外观。
-
 ## 核心特性
 
 - **通用文本展示组件** — 详见下方示例与 API 表。
 - **支持语义色** — 详见下方示例与 API 表。
 - **脱敏处理（手机号/姓名/银行卡/邮箱）** — 详见下方示例与 API 表。
 - **金额格式化与文本省略** — 详见下方示例与 API 表。
-- **演示主题** — 语义色 / 尺寸 / 脱敏显示 / 金额格式化 / 文本省略 / 多端预览，覆盖该组件的主要配置项组合。
+- **演示主题** — 语义色 / 尺寸 / 脱敏显示 / 金额格式化 / 文本省略，覆盖该组件的主要配置项组合。
 - **三种源码形态** — Vue SFC 为权威实现；Tailwind 行内类与 CSS 类形态按覆盖情况提供，能力对齐但实现深度不同。
 - **Token 驱动** — 样式只消费 `var(--qsw-*)`，由 `check-tokens.cjs` 在构建与 CI 中强制，覆盖变量即可换肤。
 - **类型从包根导出** — `import type { TextColor, TextType, TextSize, TextProps } from '@qsw/ui'`，无需深入组件目录。

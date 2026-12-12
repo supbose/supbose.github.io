@@ -31,7 +31,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 | [02 组件使用](/projects/qswui/guide/02-using-components.html) | 42 组件清单与能力、三种源码形态（vue/tailwind/css）、常用组件用法与共同约定 |
 | [03 换肤与暗色模式](/projects/qswui/guide/03-theming-and-dark-mode.html) | 覆盖 `--qsw-*` token 换肤、`useDark()` 三种模式、亮/暗/护眼三套主题、演示面板下限约束 |
 | [04 H5 预览应用](/projects/qswui/guide/04-h5-preview.html) | `@qsw/demo-h5` 启动与构建、演示文件约定、真机扫码预览与同步到文档站机制 |
-| [05 在线组件预览](/projects/qswui/guide/05-online-preview.html) | 文档站内手机/平板外壳 iframe 预览 42 组件 demo、主题色板、复制链接与产物来源 |
+| [05 在线预览与真机查看](/projects/qswui/guide/05-online-preview.html) | 本站为静态参考；权威文档站与 H5 预览应用的入口、真机扫码步骤、外链约定 |
 
 ### 参考手册
 
@@ -46,7 +46,7 @@ Qsw UI 是一套基于 Vue 3 + TypeScript 的轻量组件库：42 个组件以 `
 
 ### 组件
 
-42 个组件逐篇参考：Props / Events / Slots、类型定义、可复制示例与三种源码形态覆盖；每篇右侧提供对应组件的移动端预览。
+42 个组件逐篇参考：Props / Events / Slots、类型定义、可复制示例与三种源码形态覆盖。每篇为静态快照并标注权威源外链；可交互示例与真机扫码请到 qsw/ui 文档站。
 
 | 文档 | 内容 |
 | --- | --- |

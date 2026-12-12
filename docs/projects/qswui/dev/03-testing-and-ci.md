@@ -43,6 +43,28 @@ pnpm --filter @qsw/ui types          # 门禁 3：类型检查
 
 验证：三项退出码 0。与 CI 用同一套命令，本地过则 CI 基本过。
 
+### 本地启动权威文档站（docs-new）
+
+本站（homepage 的 qswui 文档包）只是静态参考；**可交互示例与真机预览在 qsw/ui 仓库的 `docs-new/` 文档站**。维护时若要核对某个组件的实时效果，在本地启动它：
+
+```bash
+# 在 qsw/ui 仓库根执行
+pnpm run docs:new:dev       # = vitepress dev docs-new
+```
+
+VitePress 默认从 5173 起按顺序占用空闲端口，本机当前实例落在 **5174**（进程为 `vitepress dev docs-new`，仅监听 IPv6 `::1`）。因此本地访问地址是 `http://localhost:5174/`，组件页如 `http://localhost:5174/components/alert`，H5 演示在 `http://localhost:5174/demo/index.html`。端口不固定——若 5173 被占用会顺延，以终端实际输出为准。
+
+核对要点：
+
+| 项 | 本地 dev 地址 | 说明 |
+| --- | --- | --- |
+| 组件文档 | `/components/<slug>` | 每个组件页含真实渲染的示例块与右侧预览窗 |
+| 组件源码 | `/components/<slug>.md` | 直接读 md 源文件，验证文档内容 |
+| H5 演示 | `/demo/index.html` | `@qsw/demo-h5` 构建产物，随文档站发布 |
+| 构建产物 | `pnpm run docs:new:build` | 输出到 `dist-docs-new/`，用于部署到 GitHub Pages |
+
+dev server 对不存在的路由也会返回 200（SPA 回退），所以判断页面是否存在要看实际渲染内容或 md 源文件，不能只看 HTTP 状态码。本地地址仅用于开发核对，不写进对外组件页外链——对外统一用官方站点 `https://mingneo.github.io/tailuno-components/`。
+
 ### MCP 功能测试
 
 ```bash

@@ -99,7 +99,7 @@ theme/data/site.js                       # 可选：homeCategories / navCategori
 
 主题菜单与写作重点见 `references/category-map.md`；建议主题是最低集合，事实表覆盖了更多主题就新增文章。文件名 `NN-短英文.md`，类内从 `01` 连续编号。某类确实不适用时先向用户确认，不得静默省略。
 
-**组件库项目可选第五类 `components/`**：项目本身是组件库、且每个组件都有独立 API/示例需要成篇时，把组件逐篇放进 `components/NN-组件名.md`（从 `01` 连续编号，不混进 `reference/`）。这是可选类：只在目录存在时校验器才纳入覆盖/编号/详尽度检查，普通项目不建该目录。`config.mjs` 的 `SUBDIR_LABELS` 需加 `components: '组件'`；README 加「组件」分类表、index 导航加「组件」首篇链接。组件页可在 md 内局部 `<script setup>` 引入项目专属预览组件（放在该项目 `.preview/` 下、kebab-case 标签、scoped 样式），iframe 地址带 `#/组件名` hash 定位到对应 demo；不注册进 theme、不影响其他项目。
+**组件库项目可选第五类 `components/`**：项目本身是组件库、且每个组件都有独立 API/示例需要成篇时，把组件逐篇放进 `components/NN-组件名.md`（从 `01` 连续编号，不混进 `reference/`）。这是可选类：只在目录存在时校验器才纳入覆盖/编号/详尽度检查，普通项目不建该目录。`config.mjs` 的 `SUBDIR_LABELS` 需加 `components: '组件'`；README 加「组件」分类表、index 导航加「组件」首篇链接。**组件页默认写成静态参考**：给出 Props / Events / Slots、类型定义、可复制示例与源码形态覆盖，并在返回链接后标注「权威源」——指向上游仓库的组件源码路径（如 `docs-new/components/<组件>.md`）与权威文档站地址。**不要在本站复制上游的预览机制**：局部 `<script setup>` 预览组件 + `.preview/` + iframe demo 静态产物会在上游重建后过期，且缺内联示例与真机扫码，是不完整副本；动态预览、可交互示例、真机扫码应留在上游文档站，本站用外链指引：默认给文档站首页 + 站内「组件」导航（可部署状态未知时最稳）；**用户确认上游会部署且给出规范路径后，改为每篇直达上游组件页**（如 `https://<官方站>/components/<slug>`，slug 与本站文件名、demo 路由一致，遵循上游 `cleanUrls` 是否带 `.html`），并在开发维护篇记录本地启动方式（如 `vitepress dev docs-new` 的实际端口）供维护者核对。直链维护代价：上游改路径需同步更新。若用户明确要求站内预览，先确认产物同步策略与维护责任再实现。
 
 **多应用项目（多个 bin / exe / 独立服务）按 `文档写作约定.md` 第 4.6 节拆篇**：每个维护中的应用在 `guide/` 下单独一篇完整专题（入口/参数/用法/验证/机制/排障），共性配置与参数总表留 `reference/`、多应用总览与协作机制留 `dev/01-architecture.md`，已搁置应用不单独成篇只在架构篇说明。不要按功能把多个应用挤进一篇，也不要把单个应用再拆成四类各一篇；`subprojects` 仍一律 `[]`。
 
