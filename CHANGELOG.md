@@ -1,3 +1,8 @@
+## [1.0.32] - 2026-12-13
+### 🩹 修复 Bug
+
+- [79a7189](/-/commit/79a7189783fd5457bf3f28a6167f2c72f94b93a0) 修复(projects): add missing download and website urls for rbump (theme/data/projects.js)
+
 ## [1.0.31] - 2026-12-13
 ### 📝 文档更新
 
