@@ -175,6 +175,7 @@ npm run docs:build
 - **开源协议目录**：**仅当 `projects.js` 该项目条目有 `openSource` 字段时**才要求 `license/LICENSE` + `license/PROJECT_NOTICE.md` 存在，且 `README.md` 含 `license/` 分类入口、`index.md` 含 `license/` 导航链接（与 Hero 芯片、左树分组显示条件一致）；无 `openSource` 则整项跳过。后者按 DocLayout 页校验（`layout`/`sidebar`/`parent`/`icon`/首行返回链接），且须含代码片段导入 `<<< @/projects/<id>/license/LICENSE` 把协议全文渲染进页；但**不参与** NN 编号与详尽度下限（固定文件名、法律文本）；
 
 - **版本一致性**：`projects.js` 的 `version` 与 `index.md` frontmatter 一致，且须等于源码版本真源；
+- **链接值冲突**：`github` / `download` / `website` 在 `projects.js` 与 `index.md` frontmatter **按需独立填写**，单边留空合法（详情页按钮读 frontmatter、首页卡片读 projects.js，无值即不显示）；仅当两处都有值且值不同时报 FAIL；
 - **README 覆盖率**：README「文档分类」章节须链接全部文章（推荐阅读路径不计数）；
 - **文章编号连续**：每类目录下 `NN-slug.md` 的编号须为 1..N，无跳号；
 - **dist 一致性**：dist 产物与源码一一对应，检测 `emptyOutDir: false` 导致的旧产物残留；
@@ -232,7 +233,7 @@ npm run docs:build
 1. **读现状**：读 `文档写作约定.md` + 样板，再读目标项目现有 `README.md` 与相关类文章，摸清已写了什么。
 2. **重新取证**：从源码复核身份、版本、API、配置、依赖、行为，列出与现有文档的差异清单，请用户确认要改哪些。
 3. **定点改写**：只改确认过的文章，沿用其 frontmatter（`DocLayout` / `parent` / 返回链接）与 `##` 主链骨架；事实以源码为准，取不到的写「待确认」。新增主题按 `NN-slug.md` 追加，不改既有编号。
-4. **同步关联页**：变化涉及全局事实时，连带更新 `index.md`（部署速览、版本）、`deps.md`（版本/协议）、`README.md`（文章清单）、`projects.js` 的 `version`。不涉及时不动。
+4. **同步关联页**：变化涉及全局事实时，连带更新 `index.md`（部署速览、版本）、`deps.md`（版本/协议）、`README.md`（文章清单）、`projects.js` 的 `version`。不涉及时不动。`github` / `download` / `website` 按需独立填写、单边留空合法，不强制连带同步；只有两处都有值时才需保持一致（否则校验报「链接值冲突」）。
 5. **校验交付**：跑不带 `--legacy` 的校验脚本 + `npm run docs:build`，按第 6 步列改动清单、待确认项。**不删 dist**（无删页，不需清残留）。
 
 ### 分支 C 专项：调用指令要求「更改协议」

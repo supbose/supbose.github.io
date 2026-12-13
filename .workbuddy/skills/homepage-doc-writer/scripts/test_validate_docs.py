@@ -77,6 +77,30 @@ def inject_version(tmp):
     p.write_text(text[:start] + new_block + text[end if end > 0 else len(text):], encoding="utf-8")
 
 
+def inject_link_conflict(tmp):
+    """Both sides filled with different values: must be reported."""
+    p = tmp / "theme" / "data" / "projects.js"
+    text = p.read_text(encoding="utf-8")
+    start = text.find(f"id: '{SAMPLE_PID}'")
+    end = text.find("\n  {", start + 1)
+    block = text[start:end if end > 0 else len(text)]
+    m = re.search(r"website:\s*'([^']*)'", block)
+    if not m:
+        raise RuntimeError("fixture 中找不到 website 字段，无法注入")
+    new_block = block.replace(m.group(0), "website: 'https://conflict.example/'", 1)
+    p.write_text(text[:start] + new_block + text[end if end > 0 else len(text):], encoding="utf-8")
+
+
+def one_side_link_empty_ok(tmp):
+    """Frontmatter empty while projects.js has a value: legal, must pass."""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "index.md"
+    text = p.read_text(encoding="utf-8")
+    new, n = re.subn(r"^website:.*$", "website: ''", text, count=1, flags=re.M)
+    if n == 0:
+        raise RuntimeError("fixture index.md 中找不到 website 字段")
+    p.write_text(new, encoding="utf-8")
+
+
 def inject_readme_link(tmp):
     p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
     text = p.read_text(encoding="utf-8")
@@ -295,6 +319,8 @@ def scatter_dynamic_ok(tmp):
 CASES = [
     ("基线：未注入缺陷应为 0 失败", None, None),
     ("版本号不一致", inject_version, "版本号不一致"),
+    ("链接两处有值但不一致", inject_link_conflict, "链接值冲突"),
+    ("单边有值 / 另一边留空放行（不误报）", one_side_link_empty_ok, "__NO_FAIL__"),
     ("README 文档分类漏链", inject_readme_link, "README.md 文档中心未链接文章"),
     ("文章编号跳号", inject_numbering, "文章编号不连续"),
     ("dist 旧产物残留", inject_dist_stale, "dist 残留旧产物"),

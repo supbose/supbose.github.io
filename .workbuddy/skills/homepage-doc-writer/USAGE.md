@@ -144,7 +144,7 @@ AI 动手前会先读 `theme/data/projects.js` 和目标目录 `docs/projects/<i
 
 ### 第 4 步 · 接入站点（关键，不能省）
 
-1. 在 `theme/data/projects.js` 的 `projects` 数组追加条目，字段照抄相邻结构（含 `id/name/fullName/desc/tags/accent/icon/github/version/detailTitle/tagline/subprojects/iconBg/platform/type/lang`）。
+1. 在 `theme/data/projects.js` 的 `projects` 数组追加条目，字段照抄相邻结构（含 `id/name/fullName/desc/tags/accent/icon/github/download/website/version/detailTitle/tagline/subprojects/iconBg/platform/type/lang`）。
 2. 左树/右目录由 `config.mjs` 构建期扫描自动生成，**新文章无需登记** `subprojects`；四类结构一律 `subprojects: []`。
 3. `index.md` 文档导航写六行（文档中心 + 四类首篇 + 开源协议）；`README.md` 用五类分类表汇总全部文章与协议页。
 4. `config.mjs` 的 `SUBDIR_LABELS` 必须含 `license: '开源协议'`。

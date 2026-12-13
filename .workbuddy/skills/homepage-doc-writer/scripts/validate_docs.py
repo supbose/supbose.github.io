@@ -209,6 +209,27 @@ def check_version_consistency(pid, block, doc_dir):
         ok(f"版本号一致：{js_version}")
 
 
+def check_link_consistency(pid, block, doc_dir):
+    """Flag conflicting link values between projects.js and index.md frontmatter.
+
+    Empty on either side is legal: detail-page buttons read frontmatter while
+    home cards read projects.js, and a link only renders where a value exists.
+    Only flag the case where BOTH sides provide a value and they disagree.
+    """
+    if not block:
+        return
+    index_path = doc_dir / "index.md"
+    if not index_path.exists():
+        return
+    fm = frontmatter(index_path)
+    for key in ("github", "download", "website"):
+        js_match = re.search(r"\b" + key + r":\s*(?:'([^']*)'|\"([^\"]*)\")", block)
+        js_val = (js_match.group(1) or js_match.group(2) or "").strip() if js_match else ""
+        fm_val = (fm.get(key) or "").strip().strip("'\"")
+        if js_val and fm_val and js_val != fm_val:
+            bad(f"链接值冲突：{key} 两处都有值但不一致（projects.js={js_val}，index.md={fm_val}）")
+
+
 def check_readme_coverage(pid, doc_dir):
     """README.md 文档中心必须链接四类目录下的全部专题文章。"""
     readme = doc_dir / "README.md"
@@ -614,6 +635,7 @@ def main():
 
     # 新增的五项检查
     check_version_consistency(pid, block, doc_dir)
+    check_link_consistency(pid, block, doc_dir)
     if not legacy and doc_dir.exists():
         check_readme_coverage(pid, doc_dir)
         check_article_numbering(pid, doc_dir)

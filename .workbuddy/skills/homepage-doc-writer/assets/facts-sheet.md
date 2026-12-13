@@ -17,7 +17,7 @@
 | platform | {{}} | 构建目标 |
 | stack | {{}} | 语言 + 框架 + 关键库 |
 | version（真源与优先级） | {{}} | **硬约定**：Android 读 gradle.properties 的 QSC_VERSION_NAME（构建真源优先）；其余有 package.json 读其顶层 version（嵌套 devEngines/engines 的 version 不算）；无 package.json 的 Rust 读 Cargo.toml [package] version。打开清单逐字抄，不沿用旧文档 |
-| github / download / website | {{}} | README 徽章 / 仓库设置 |
+| github / download / website | {{}} | README 徽章 / 仓库设置；按需填入 `index.md` frontmatter 与 `projects.js`，单边留空合法，两处都填须一致 |
 | icon | /icons/{{id}}.svg | 需生成或确认已存在 |
 | 项目定位 / 适用读者 | {{}} | README 首段、使用场景说明 |
 
