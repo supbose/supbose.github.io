@@ -19,9 +19,12 @@ function norm(p) {
 }
 
 // 当前项目（路径 /projects/<id>/...），供左文档树与面包屑使用
+// id 需剥离 .html：SPA 点击「总览」链接（/projects/<id>，无尾斜杠）时
+// VitePress 会把 route.path 归一成 /projects/<id>.html，不剥离则查不到项目、
+// 左文档树 v-if 判空不渲染、三栏塌成两栏（正文挤成 210px 窄列）。
 const project = computed(() => {
   const m = route.path.match(/^\/projects\/([^/]+)(?:\/|$)/)
-  return m ? projects.find((p) => p.id === m[1]) || null : null
+  return m ? projects.find((p) => p.id === m[1].replace(/\.html$/, '')) || null : null
 })
 
 // 页面种类：overview / client / server / deps ...

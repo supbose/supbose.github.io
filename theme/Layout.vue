@@ -48,7 +48,8 @@ const crumb = computed(() => {
   const path = route.path
   const m = path.match(/^\/projects\/([^/]+)(?:\/|$)/)
   if (!m) return { project: '', page: '' }
-  const id = m[1]
+  // SPA 导航到 /projects/<id>.html 时 m[1] 带 .html 后缀，需剥离才能显示纯项目 id
+  const id = m[1].replace(/\.html$/, '')
   const seg = path.replace(/^\/projects\/[^/]+\/?/, '').replace(/\.html$/, '').replace(/\/$/, '')
   return { project: id, page: !seg || seg === 'index' ? 'overview' : seg }
 })
