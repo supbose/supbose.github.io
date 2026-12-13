@@ -1,3 +1,9 @@
+## [1.0.33] - 2026-12-13
+### 📝 文档更新
+
+- [7648dfd](/-/commit/7648dfd05a9b5783796f831c1493c83de479e601) 文档(skill): 补链接值冲突检查，空值与单边配置放行 (.workbuddy/memory/2026-12-13.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/USAGE.md, .workbuddy/skills/homepage-doc-writer/assets/facts-sheet.md, .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py, 文档写作约定.md)
+- [a2774f4](/-/commit/a2774f46d6f87162344746dc0f9aef5d5a529fcc) 文档(rbump): 补齐详情页 download/website 链接 (docs/projects/rbump/index.md)
+
 ## [1.0.32] - 2026-12-13
 ### 🩹 修复 Bug
 
