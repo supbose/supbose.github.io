@@ -7,8 +7,8 @@ tags: [命令行, Rust, 版本管理]
 icon: /icons/rbump.svg
 iconBg: 'linear-gradient(135deg, rgba(255,183,77,0.22), rgba(255,183,77,0.06))'
 github: https://cnb.cool/mznjs/rust/rbump
-download: ''
-website: ''
+download: https://crates.io/crates/rbump
+website: https://docs.rs/rbump
 version: v0.1.7
 platform: 'Linux / macOS / Windows'
 type: 命令行工具
