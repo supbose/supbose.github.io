@@ -67,6 +67,13 @@
 
 
 
+
+## [1.0.29] - 2026-12-13
+### 🩹 修复 Bug
+
+- [2d46021](/-/commit/2d46021ba23ef08b7a24fca28854284d926720ed) 修复(skill): 校验器新增乱码检查 + 回归用例 + SKILL 写入规范，修复 2 个协议用例遗留失败 (.workbuddy/memory/2026-12-13.md, .workbuddy/skills/homepage-doc-writer/SKILL.md, .workbuddy/skills/homepage-doc-writer/scripts/test_validate_docs.py, .workbuddy/skills/homepage-doc-writer/scripts/validate_docs.py)
+- [fdac5aa](/-/commit/fdac5aa962f13f8d33d4812e9dc11e3984b1bbed) 修复(docs): 修复 8 个项目协议页「本站副本」提示的 UTF-8 双重编码乱码 (docs/projects/innokit/license/PROJECT_NOTICE.md, docs/projects/launcher/license/PROJECT_NOTICE.md, docs/projects/navpanel/license/PROJECT_NOTICE.md, docs/projects/qsc/license/PROJECT_NOTICE.md, docs/projects/qsplayer/license/PROJECT_NOTICE.md, docs/projects/qswui/license/PROJECT_NOTICE.md, docs/projects/rbump/license/PROJECT_NOTICE.md, docs/projects/uikit/license/PROJECT_NOTICE.md)
+
 ## [1.0.28] - 2026-12-13
 ### 🚀 新增功能
 
