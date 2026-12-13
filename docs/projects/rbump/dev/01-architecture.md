@@ -2,17 +2,17 @@
 layout: DocLayout
 sidebar: false
 title: '架构与安全'
-tagline: '模块划分、VersionProvider 抽象、git 外调、设计决策与安全约束'
+tagline: '模块划分、混合生态判定、统一 tag 函数、两遍写入、设计决策与安全约束'
 parent: '/projects/rbump/'
 icon: /icons/rbump.svg
-stack: 'Rust 1.75+ / clap / toml_edit'
+stack: 'Rust stable / clap 4 / toml_edit 0.22'
 ---
 
 [← 返回 rbump](/projects/rbump/)
 
 ## 介绍
 
-rbump 是纯 Rust 实现的版本管理 CLI，目标行为对齐原 TypeScript 版工具。本篇面向维护者，讲清模块怎么划分、双生态怎么抽象、git 为什么外调、关键设计决策与安全约束。配置与命令的精确规格见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)，完整事实源是仓库 `docs/DEVELOPMENT.md`。
+rbump 是纯 Rust 实现的版本管理 CLI，目标行为对齐原 TypeScript 版工具（`@mznjs/mbump`）。本篇面向维护者，讲清模块怎么划分、双生态与混合仓库如何判定、tag 命名为何统一、一次发版的流水线、关键设计决策与安全约束。配置与命令的精确规格见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)，完整事实源是仓库源码（`src/`）与 `docs/DEVELOPMENT.md`。
 
 ## 核心特性
 
@@ -20,65 +20,117 @@ rbump 是纯 Rust 实现的版本管理 CLI，目标行为对齐原 TypeScript �
 
 ```text
 src/
-├── main.rs                 入口：模式分发（config / path / rust）
+├── main.rs                 入口：智能位置参数识别 + 三种模式分发 + 脏工作区确认
+├── lib.rs                  库入口（cli/config/core/types/utils 对外暴露）
 ├── cli/
-│   ├── args.rs             clap derive 定义 + help 文本
-│   ├── interactive.rs      dialoguer 版本类型选择
-│   └── errors.rs           友好错误映射
+│   ├── mod.rs
+│   ├── args.rs             clap derive 定义 + HELP_FOOTER 用法示例 + effective_* 合并
+│   ├── interactive.rs      dialoguer 版本类型选择 / 逐包选择 / 继续确认
+│   └── errors.rs           友好错误映射 display_error
 ├── config/
 │   ├── mod.rs              查找 → 解析(toml/yaml) → 合并默认值 → 缓存
-│   └── schema.rs           Config 结构 + 默认值 + 校验
+│   └── schema.rs           validate_config(_with) 校验（空 message/prefix/包路径）
 ├── core/
-│   ├── version.rs          VersionManager：预览/更新/发布/提交编排
-│   ├── git.rs              GitManager：全部 Command 外调
+│   ├── mod.rs
+│   ├── version.rs          VersionManager：预览/两遍写入/发布/提交编排
+│   ├── git.rs              GitManager：全部 Command 外调系统 git
 │   ├── changelog.rs        ChangelogManager：分组/格式检测/插入
-│   └── provider.rs         trait VersionProvider + Node/Rust 两实现
-├── types.rs                ReleaseType / PackageInfo / Config 等
+│   └── provider.rs         trait VersionProvider + Node/Rust 实现 + 生态判定 + tag 命名
+├── types.rs                ReleaseType / ProjectType / PackageInfo / Config / UpdateOptions 等
 └── utils/
-    ├── semver.rs           inc / is_prerelease / 宽松解析（v 前缀容忍）
+    ├── mod.rs
+    ├── semver.rs           inc / is_prerelease / 宽松解析（v、=、缺位补 0、防溢出）
     ├── security.rs         路径越界校验 + 发布命令白名单
-    ├── path.rs             path-like 判定（./ ../ 绝对路径）
-    └── logger.rs           分级日志 + spinner / emoji 输出
+    ├── path.rs             is_path_like 判定 + resolve / clean_path
+    └── logger.rs           分级日志 + spinner / emoji 输出 + 颜色开关
+tests/
+└── integration_test.rs     临时 git 仓库端到端测试
 ```
 
-### 三种运行模式
+### 三种运行模式（main.rs 的分发）
 
-1. **rust 模式**：`--rust` 或指定路径下有 `Cargo.toml` 且 `-r`；以 `<root>/Cargo.toml` 构造单包配置走 RustVersionProvider，发布命令固定 `cargo publish`。
-2. **path 模式**：首个位置参数是路径；`resolve(cwd, path)` 下找 `package.json`（配合 `-r` 找 `Cargo.toml`），以包名构造单包配置。
-3. **config 模式（默认）**：加载 `.rbump.config.*`；未指定包名时——有 `default` 用 `default`，仅一个包用该包，多包报错并列出可选名；`all` 或无类型进入交互 / 批量流程。
+1. **rust 模式**（`--rust`）：以 `<root>/Cargo.toml` 构造单包配置走 `RustVersionProvider`，`releaseType` 固定 `patch`，不加载配置文件，档位来自 CLI 开关；发布命令固定 `cargo publish`。路径参数若 path-like 则切到该目录。
+2. **path 模式**（首个位置参数是路径）：`resolve(cwd, path)` 下找 `package.json`（带 `-r` 则等价切到 rust 模式找 `Cargo.toml`），加载目标目录配置的 defaults/git/publish，`packagePaths` 覆盖为单包；`--show-config` 生效。
+3. **config 模式（默认）**：加载 `.rbump.config.*`；未指定包名时——有 `default` 用 `default`，仅一个包用该包，多包报错列出可选名；`all` 进入批量/交互流程。
+
+注意：0.1.7 的**混合仓库**靠 `project_type_for_path` 按每包文件名判生态，属于 config 模式的能力，与全局 `-r` 模式是两条独立路径——混合仓库不给包加 `-r`。
 
 ### 关键设计决策
 
-- **`trait VersionProvider`**：四方法 `type / get_package_info / update_version / default_tag_format`，Node 与 Rust 两实现一一对应原 `IVersionProvider`；未来扩展 Go.mod 等只加实现、不改核心。
-- **Cargo.toml 用 `toml_edit` 写回**：保留注释 / 空行 / 格式，比原正则替换更稳，兼容行为是只改 `[package] version`。
+- **`trait VersionProvider`**：四方法 `project_type / get_package_info / update_version / default_tag_format`，Node 与 Rust 两实现对应原 `IVersionProvider`；新增生态（如 go.mod）只加实现、不改核心。
+- **按路径判生态**（`provider_for_path`）：`project_type_for_path` 以文件名（`Cargo.toml`/`package.json`）判定，文件名不匹配时回退子串匹配、兜底 Node——这是 0.1.7 支持混合仓库的基础。
+- **统一 tag 命名**（`tag_name_for`）：前缀为 `v` 时走 provider 默认规则，否则所有包统一 `{前缀}{version}`；冲突检测、预览、打 tag 三处共用，避免规则漂移。
+- **两遍写入**：`update_version_inner` 先解析所有包的新版本并逐个校验 tag 冲突（第一遍），全部通过后再写文件（第二遍），批量中途失败不会留下部分包已改的状态。
+- **发布前置校验**：发布命令白名单在所有写入之前统一校验，非法命令整体失败。
+- **Cargo.toml 用 `toml_edit` 写回**：保留注释 / 空行 / 格式，比原正则替换更稳，只改 `[package] version`。
 - **package.json 用 `serde_json::to_string_pretty`（2 空格）**：与原 `JSON.stringify(parsed, null, 2)` 一致。
-- **日志前缀 `[rbump]` + emoji**：`--verbose` 开 debug 级，沿用原中文输出文案便于用户无感切换。
-- **同步实现**：全流程串行，不引入 tokio / async，减少依赖与复杂度。
+- **有序映射**：`IndexMap` 保留 `packagePaths` 声明顺序，保证 `all` 批量与 JS 对象语义一致（default 包先处理）。
+- **同步实现**：全流程串行，不引入 tokio / async。
 - **git 外调**：全程 `std::process::Command` 调系统 git CLI，不引入 git2 / libgit2，避免跨平台编译负担。
+- **日志**：`[rbump]` 风格 + emoji，`--verbose` 开 debug 级；`NO_COLOR` / `CLICOLOR=0` 显式关色（Windows 兜底）。
 
 ### 技术选型
 
 | 领域 | crate | 版本 | 替代的原依赖 |
 | --- | --- | --- | --- |
-| CLI 解析 | `clap`（derive） | 4.x | 手写 parser.ts |
+| CLI 解析 | `clap`（derive） | 4.6.6 | 手写 parser.ts |
 | 交互 | `dialoguer` | 0.11 | inquirer |
 | JSON | `serde` + `serde_json` | 1.x | JSON.parse/stringify |
 | YAML | `serde_yaml` | 0.9 | 自写 yaml parser |
 | TOML | `toml` | 0.8 | toml npm 包 |
 | Cargo.toml 保格式写回 | `toml_edit` | 0.22 | 正则替换 |
-| semver | `semver` | 1.x（自实现 inc） | npm semver |
-| 错误 | `anyhow` + `thiserror` | — | Error throw |
+| semver | `semver` | 1.x（inc 自实现） | npm semver |
+| 表格预览 | `comfy-table` | =7.2.1（精确锁定） | console.table |
+| 进度条 | `indicatif` | 0.17 | ora |
+| 错误 | `anyhow` + `thiserror` | 1 / 2 | Error throw |
 | 日期 | `chrono` | 0.4 | new Date() |
 | 有序映射 | `indexmap` | 2.x | JS 对象顺序语义 |
 
 完整版本与协议见[依赖页](/projects/rbump/deps.html)。
 
+### VersionProvider 的扩展点
+
+| 方法 | 职责 |
+| --- | --- |
+| `project_type` | 生态标识（`ProjectType::Node` / `Rust`），决定默认发布命令 |
+| `get_package_info` | 读当前版本与包名（缺 version 用 `0.0.0`） |
+| `update_version` | 写回新版本（Node 全量 pretty、Rust 保格式） |
+| `default_tag_format` | 该生态的默认 tag 格式（前缀 `v` 时生效） |
+
+新增生态需实现四方法，并在 `project_type_for_path` 里加文件名判定分支；核心编排不改。
+
+## 一次发版的流水线
+
+从命令到提交的顺序是固定的（理解它才知道 dry-run 停在哪、失败留在哪一步；取自 `main.rs` 与 `core/version.rs`）：
+
+```text
+1. 解析参数 + 智能识别位置参数（包名 / 版本类型 / 路径）
+2. 三种模式分发（rust / path / config）
+3. --show-config 分支：打印合并配置并提前退出（不落盘）
+4. 前置检查
+   ├─ 合并 CLI 与 defaults
+   ├─ Git 工作区脏检查（dry-run 只警告；非 TTY 无 -u 退出码 1）
+   └─ 按每包路径判生态，构造 provider
+5. dry-run 分支？
+   ├─ 是 → preview_update：算每包新版本 + tag（不校验冲突），表格打印，结束（零落盘）
+   └─ 否 → 继续
+6. 第一遍：解析所有包新版本 + 逐个校验 tag 冲突 → 任一冲突整体中止
+   └─ 若带 --publish：发布命令白名单在此前已统一校验，非法则中止
+7. 第二遍：全部校验通过后才写版本文件
+8. 生成 CHANGELOG（仅 default 包或非批量模式；autoCommit 时 git add -A）
+9. 发布（--publish，按包生态执行命令，cwd=包目录）
+10. Git commit（模板替换）→ tag（默认包走 commitAndPush，子包独立 tag）→ push（按开关）
+```
+
+`all` 不带类型的交互路径略有不同：TTY 下先逐包收集选择，再逐包 `update_version`（`auto_commit=false`、`push=false`），最后 `git_commit_and_push` 统一提交并为每包独立打 tag；非 TTY 直接报错要求显式类型。
+
 ## 安全边界
 
-- **路径越界校验**（`utils/security.rs`）：清单文件路径不得超出项目根目录，防止配置被篡改后写坏系统文件。
-- **发布命令白名单**：`[publish].command` 受白名单约束，不是任意 shell 命令。
+- **路径越界校验**（`utils/security.rs`）：`validate_path` 要求清单路径解析后以项目根为前缀，防止配置被篡改后写坏系统文件。
+- **发布命令白名单**（`validate_command`）：只接受 `pnpm/npm/cargo/yarn/bun publish` 开头的命令，且命令中不得包含分号、竖线、反引号、`$`、换行符或 `&&` 等注入字符；在任何写入前校验。
 - **脏工作区**：默认要求干净；交互确认、非交互中止（退出码 1），`-u` 显式豁免；dry-run 只读，仅警告不阻断。
-- **tag 重复检测**：打 tag 前检测是否已存在，避免覆盖。
+- **tag 冲突检测**：`git rev-parse --verify <tag>`，批量第一遍统一校验，冲突在任何写入前中止，避免「版本已改、tag 没打」。
+- **git 失败可见化**：对 add/commit/tag/push 检查退出码并 warn 输出；`git add -A` 而非 `-u`，保证新增 CHANGELOG 进提交；`core.autocrlf=false` 避免 Windows 行尾干扰。
 
 ## 与原 TS 版的关键差异
 
@@ -87,64 +139,27 @@ src/
 | 运行时 | Node.js ≥ 18 + npm | 无（原生二进制） |
 | 配置格式 | TS/JS/JSON/YAML/TOML | 仅 TOML / YAML |
 | Cargo.toml 写回 | 正则替换 | `toml_edit`（保留注释格式） |
-| `rbump patch` 单位置参数 | 误判为包名 | 自动识别为类型，操作 default 包 |
+| `rbump patch` 单位置参数 | 误判为包名 | 智能识别为类型，操作 default 包 |
+| 混合仓库 | 需切换模式 | 按每包文件名自动判生态 |
 | dry-run 脏工作区 | 阻断 | 仅警告（只读不落盘） |
-| 发布依赖 | 需 Node 生态 | 仅系统 git + 显式发布命令 |
+| 批量 tag 一致性 | 检测与创建规则可能不一致 | 统一 `tag_name_for`，写入前全量校验 |
+| 发布依赖 | 需 Node 生态 | 仅系统 git + 显式白名单命令 |
 
-## 版本类型的完整集合
+## 测试
 
-rbump 支持 9 种版本类型（`ReleaseType`），不止"大中小"三种：
+`tests/integration_test.rs` 做临时 git 仓库端到端：建仓 → 多次 commit → bump → 断言版本文件 / commit / tag / CHANGELOG。单元测试分布在各模块：semver 全类型与预发布边界表、provider 的 roundtrip 与格式保留、tag 命名、changelog 格式检测与「顶部空行不累积」、security 的路径越界与命令注入拒绝。构建 / 测试命令：
 
-| 类型 | 语义 | 典型场景 |
-| --- | --- | --- |
-| `major` / `minor` / `patch` | 语义化版本三段递增 | 常规发版 |
-| `pre-patch` / `pre-minor` / `pre-major` | 预发布递增（如 1.2.3-beta.0 → beta.1） | 灰度/preview |
-| `next` | 自动判断下一个版本 | 不想手动选类型 |
-| `as-is` | 版本不变，只重新生成 changelog/提交 | 补发说明 |
-| `conventional` | 按 conventional commits 推断类型 | 提交信息规范的项目 |
-
-单个位置参数若是版本类型（如 `rbump patch`）会被**智能识别为类型而非包名**——所以 `rbump patch` 与 `rbump <包名>` 不会混淆。非交互环境必须显式传类型，否则报"未指定版本类型"。
-
-## 一次发版的流水线
-
-从命令到提交，rbump 的顺序是固定的（理解它才知道 dry-run 停在哪、失败留在哪一步）：
-
-```text
-1. 解析参数 + 定位项目
-   └─ 智能区分包名 / 版本类型 / 路径
-2. 加载配置（默认 <-> RBUMP_CONFIG 环境变量指定）
-   └─ --show-config 打印合并后的终值
-3. 前置检查
-   ├─ Git 工作区脏检查（dry-run 只警告不阻断；非 TTY 无 -u 直接退出码 1）
-   └─ 版本 provider 识别（Node package.json / Rust Cargo.toml）
-4. 计算新版本 + 生成 CHANGELOG
-   └─ 从 commit 历史生成，不手工编辑
-5. dry-run 分支？
-   ├─ 是 → 打印旧/新版本、tag、changelog 计划、commit/push/publish 开关，结束（零落盘）
-   └─ 否 → 继续
-6. 落盘更新版本文件 + CHANGELOG.md
-7. git add -A（≥0.1.1 修复了旧版 -u 漏掉未跟踪 CHANGELOG 的问题）
-8. commit（用 commitMessage 模板）
-9. tag（Node 默认 v<x>；Rust 为 <包名>@<版本>；--tag-prefix 可覆盖）
-10. push / publish（按开关）
+```bash
+cargo build --release
+cargo test
+cargo clippy -- -D warnings
 ```
 
-## VersionProvider 的扩展点
-
-当前只有 Node 与 Rust 两个实现，新增生态（如 go.mod）只需实现四个方法，不改核心编排：
-
-| 方法 | 职责 |
-| --- | --- |
-| `type` | 生态标识 |
-| `get_package_info` | 读当前版本与包名 |
-| `update_version` | 写回新版本 |
-| `default_tag_format` | 该生态的 tag 默认格式 |
+## 注意事项
 
 ::: tip 配置格式 ≠ 被操作对象
-rbump 自身配置只能是 TOML/YAML（`.rbump.config.toml/.yaml/.yml`）；`package.json`/`Cargo.toml` 出现在 `packagePaths` 里是**被改的版本文件**，不是 rbump 的配置格式。混淆这两者会导致"写了 package.json 却说没配置"。
+rbump 自身配置只能是 TOML/YAML（`.rbump.config.toml/.yaml/.yml`）；`package.json`/`Cargo.toml` 出现在 `packagePaths` 里是**被改的版本文件**，不是 rbump 的配置格式。混淆这两者会导致「写了 package.json 却说没配置」。
 :::
-
-## 注意事项
 
 ::: tip 明确跳过项（Non-Goals）
 `.ts/.js/.mjsx/.json` 配置、`package.json` 作为 rbump 自身配置、npm 依赖链（tsx / inquirer / ora / consola）、NODE_NO_WARNINGS 与 npm 生命周期钩子一律不支持。但 `package.json` / `Cargo.toml` 作为**被操作对象**仍照常读写。
@@ -152,6 +167,8 @@ rbump 自身配置只能是 TOML/YAML（`.rbump.config.toml/.yaml/.yml`）；`pa
 
 | 维护动作 | 注意点 |
 | --- | --- |
-| 加新 Provider | 实现 `VersionProvider` 四方法 + 在模式分发里接入，核心编排不改 |
-| 改配置字段 | 同步 `config/schema.rs`、默认值、DEVELOPMENT.md 字段表与 GETTING-STARTED.md |
-| 加升级类型 | 改 `utils/semver.rs` 的 inc 逻辑与 `types.rs` 的 ReleaseType 枚举，补 semver 测试 |
+| 加新 Provider | 实现 `VersionProvider` 四方法 + 在 `project_type_for_path` 加判定分支，核心编排不改 |
+| 改配置字段 | 同步 `src/types.rs`、默认值、`config/schema.rs` 校验、`docs/DEVELOPMENT.md` 与本套参考手册 |
+| 改 tag 规则 | 只改 `provider.rs` 的 `tag_name_for`，确保冲突检测 / 预览 / 打 tag 三处仍共用同一函数 |
+| 加升级类型 | 改 `utils/semver.rs` 的 inc 逻辑与 `types.rs` 的 `ReleaseType` 枚举，补 semver 测试 |
+| 改流水线顺序 | 保持「先校验全部、再写入」的两遍结构，避免批量半改状态回归 |

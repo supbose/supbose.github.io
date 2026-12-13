@@ -16,7 +16,7 @@ rbump 以开源方式发布。本页说明本项目采用的许可协议、版�
 - 开源协议：MIT License
 - 版权所有者：supbose
 - 协议原文：[MIT License 官方文本](https://opensource.org/license/mit)
-- 仓库地址：https://cnb.cool/supbose/mznjs/rbump
+- 仓库地址：https://cnb.cool/mznjs/rust/rbump
 
 ## 核心特性
 
@@ -40,7 +40,7 @@ MIT 许可的核心允许与限制如下，完整条款以仓库 `LICENSE` 为�
 ## 协议原文
 
 - 官方文本：[MIT License](https://opensource.org/license/mit)
-- 仓库文件：https://cnb.cool/supbose/mznjs/rbump/blob/main/LICENSE（以仓库实际分支与路径为准）
+- 仓库文件：https://cnb.cool/mznjs/rust/rbump/blob/main/LICENSE（以仓库实际分支与路径为准）
 - 本站副本：下方展示的 `LICENSE` 全文（与本页同目录，逐字复制自项目仓库）
 
 <<< @/projects/rbump/license/LICENSE

@@ -2,66 +2,74 @@
 layout: DocLayout
 sidebar: false
 title: '故障排查'
-tagline: '链接器、命令找不到、清单文件、脏工作区、配置未生效等按症状处理'
+tagline: '链接器、命令找不到、清单文件、脏工作区、配置未生效、tag 不符等按症状处理'
 parent: '/projects/rbump/'
 icon: /icons/rbump.svg
-stack: 'Rust 1.75+ / 系统 git'
+stack: 'Rust stable / 系统 git'
 ---
 
 [← 返回 rbump](/projects/rbump/)
 
 ## 介绍
 
-本文按症状汇总 rbump 的常见问题，每条给出先检查什么、怎么处理。问题主要来自三类：工具链 / PATH、目标项目状态、配置与字段名。首次使用建议先跑 `rbump patch --dry-run` 预览，多数问题会在预览阶段暴露。
+本文按症状汇总 rbump 的常见问题，每条给出先检查什么、怎么处理。问题主要来自四类：工具链 / PATH、目标项目状态、配置与字段名、版本与 tag 规则。首次使用建议先跑 `rbump --show-config` 与 `rbump patch --dry-run`，多数问题会在这两个只读诊断步暴露。全参数见[命令与配置参考](/projects/rbump/reference/01-cli-and-config.html)，底层机制见[架构与安全](/projects/rbump/dev/01-architecture.html)。
 
 ## 核心特性
 
-- 排障顺序遵循「环境 → 项目状态 → 配置」：先确认命令能跑，再确认项目干净，最后确认配置加载。
-- `--show-config` 与 `--dry-run` 是最有用的两个诊断入口：前者看配置终值，后者看发版计划。
+- 排障顺序遵循「环境 → 项目状态 → 配置 → tag 规则」：先确认命令能跑，再确认项目干净，再确认配置加载，最后确认版本 / tag 结果。
+- `--show-config` 与 `--dry-run` 是最有用的两个诊断入口：前者看配置终值，后者看发版计划，都不落盘。
 
-## 三类问题的收窄顺序
-
-排障遵循「环境 → 项目状态 → 配置」，每类有各自的快速判定：
+## 四类问题的收窄顺序
 
 ```text
 【环境类】命令跑不起来
    ├─ rbump: command not found → cargo install --path . 或 ~/.cargo/bin 不在 PATH
    ├─ linker link.exe not found → 装 VS Build Tools「C++ 桌面开发」或换 stable-gnu
-   └─ 交互菜单没出现 → stdin 非 TTY（CI/脚本）→ 显式传版本类型参数
+   ├─ --version 显示旧版本 → 装了多个 / 未 --force 更新
+   └─ 交互菜单没出现 → stdin 非 TTY（CI/脚本）→ 显式传版本类型
 
 【项目状态类】命令跑了但中止
    ├─ "检测到未提交的 Git 更改" → 工作区脏
    │    ├─ 确认可发布 → -u/--allow-uncommitted
-   │    └─ CI 非 TTY 没 -u → 直接退出码 1（dry-run 只警告）
-   ├─ "Cargo.toml 不存在" → Rust 项目漏了 -r
+   │    └─ CI 非 TTY 没 -u → 退出码 1（dry-run 只警告）
+   ├─ "Cargo.toml 不存在" → Rust 单包模式漏了 -r 或路径不对
+   ├─ "未找到 package.json" → 路径模式指向非 Node 目录
    └─ 路径越界安全错误 → packagePaths 含 ../ 越出根目录
 
 【配置类】跑了但结果不对
    ├─ 配置没生效 → 文件名严格 .rbump.config.toml/.yaml/.yml + 项目根目录运行
-   ├─ YAML/TOML 字段没生效 → 必须 camelCase（autoCommit/tagPrefix/commitMessage/skipChecks）
-   ├─ CHANGELOG 没进提交 → 二进制 < 0.1.1（旧版 git add -u 漏未跟踪文件）
-   └─ tag 名不对 → Rust 模式 <包名>@<版本> / Node 默认 v，--tag-prefix 覆盖
+   ├─ "配置错误: git.commitMessage / git.tagPrefix / packagePaths 不能为空" → 对应字段被写空
+   ├─ YAML/TOML 字段没生效 → 必须 camelCase（autoCommit/tagPrefix/commitMessage）
+   └─ --show-config 没反应 → 处于 Rust 单包模式（该模式不加载配置）
+
+【版本与 tag 类】结果不符预期
+   ├─ tag 名不对 → 前缀 v 时 Rust 为 <包名>@<版本>；非 v 则所有包统一 {前缀}{version}
+   ├─ 预发布升级结果意外 → npm 毕业规则（低位为 0 才毕业）
+   ├─ "版本 X 已存在（tag Y）" → tag 冲突，写入前已整体中止；删 tag 或换版本
+   └─ CHANGELOG.md 没进提交 → 二进制 < 0.1.1（旧版 git add -u 漏未跟踪文件）
 ```
 
 ## 两个诊断入口的分工
 
-| 入口 | 看什么 | 是否落盘 |
-| --- | --- | --- |
-| `rbump --show-config` | 合并后的配置**终值**（含环境/默认值覆盖结果） | 否 |
-| `rbump patch --dry-run` | 发版**计划**：旧/新版本、tag、changelog 计划、commit/push/publish 开关 | 否 |
+| 入口 | 看什么 | 是否落盘 | 备注 |
+| --- | --- | --- | --- |
+| `rbump --show-config` | 合并后的配置**终值**（含环境/默认值覆盖结果、按生态的发布命令） | 否 | Rust 单包模式不支持 |
+| `rbump patch --dry-run` | 发版**计划**：旧/新版本、tag、CHANGELOG 计划、commit/push/publish 开关 | 否 | 不校验 tag 冲突（因不落盘） |
 
-先 `--show-config` 确认配置对不对，再 `--dry-run` 确认计划对不对——两步都只读，是 CI 前的安全预检。dry-run 遇脏工作区只警告不阻断（因为不写入），正式运行则中止。
+先 `--show-config` 确认配置对不对，再 `--dry-run` 确认计划对不对——两步都只读，是 CI 前的安全预检。dry-run 遇脏工作区只警告不阻断，正式运行则中止。
 
 ## 版本类型与 tag 的对应关系
 
-| 场景 | 命令 | 产出 tag |
+| 场景 | 命令 | 产出 tag（前缀为默认 `v`） |
 | --- | --- | --- |
 | Node patch | `rbump patch` | `v1.2.3` |
+| Node 子包 | `rbump cli patch` | `cli@1.2.3` |
 | Rust 单包 | `rbump -r patch` | `<包名>@1.2.3` |
 | 自定义前缀 | `rbump patch --tag-prefix rel-` | `rel-1.2.3` |
+| 自定义前缀（Rust / 子包） | 混合仓库 `tagPrefix = "rel-"` | `rel-1.2.3`（所有包统一，不再 name@ver） |
 | 预发布 | `rbump pre-patch` | `v1.2.3-beta.1`（按现有预发布递增） |
 
-tag 格式由 VersionProvider 的 `default_tag_format` 决定，`--tag-prefix` 只覆盖前缀部分。
+tag 格式由 `tag_name_for` 统一决定：前缀为 `v` 时走各 provider 默认规则，非 `v` 时所有包统一 `{前缀}{version}`。冲突检测、预览、打 tag 三处共用同一函数，不会出现「预览与实打不一致」。
 
 ## 注意事项
 
@@ -70,20 +78,25 @@ tag 格式由 VersionProvider 的 `default_tag_format` 决定，`--tag-prefix` �
 | 现象 | 先检查 | 处理办法 |
 | --- | --- | --- |
 | 编译报 linker `link.exe` not found（Windows） | 是否装 MSVC 链接器 | 装 Visual Studio Build Tools 勾选「使用 C++ 的桌面开发」，或改用 GNU target（`stable-gnu`） |
-| `rbump: command not found` | 是否在 PATH | `cargo install --path .` 或确认 `~/.cargo/bin` 在 PATH；也可直接用绝对路径 |
-| 提示 Cargo.toml 不存在 / 未找到 package.json | Rust 项目是否加 `-r`、路径是否正确 | Rust 项目加 `-r`；路径模式指向含清单的目录 |
+| `rbump: command not found` | `~/.cargo/bin` 是否在 PATH | `cargo install --path .` 或确认 PATH；也可直接用绝对路径 |
+| `--version` 显示旧版本 | 是否装了多个 rbump | crates.io 版 `cargo install rbump --force`；源码版重新安装 |
+| 提示 Cargo.toml 不存在 / 未找到 package.json | Rust 模式是否加 `-r`、路径是否正确 | Rust 单包模式加 `-r`；路径模式指向含清单的目录；混合仓库靠文件名判生态、不用 `-r` |
 | 提示检测到未提交的 Git 更改并中止 | 工作区是否脏 | 先 `git add -A && git commit`；确认安全时加 `-u/--allow-uncommitted`；CI 非 TTY 须显式处理 |
+| 报「配置错误: xxx 不能为空」 | commitMessage / tagPrefix / packagePaths | 三项不能写空字符串；路径模式可省略 packagePaths，其余两项仍须非空 |
 | 配置没生效 / 用了默认配置 | 文件名、当前目录 | 名字严格 `.rbump.config.toml/.yaml/.yml`；在项目根目录运行；`rbump --show-config` 核对 |
-| YAML/TOML 字段 snake_case 没生效 | 字段名大小写 | 用 camelCase（`autoCommit`、`tagPrefix`、`commitMessage`、`skipChecks`） |
+| YAML/TOML 字段 snake_case 没生效 | 字段名大小写 | 用 camelCase（`autoCommit`、`tagPrefix`、`commitMessage`） |
 | CHANGELOG.md 没进提交 | 二进制版本是否 ≥ 0.1.1 | 旧版 `git add -u` 漏掉未跟踪文件，0.1.1 改为 `git add -A`；重新构建 |
 | 路径越界安全错误 | `packagePaths` 路径 | 路径须为项目内相对路径，不得 `../` 越出根目录 |
-| 交互菜单没出现 | 是否 TTY | CI / 脚本非 TTY 须显式传类型参数 |
-| tag 名不符合预期 | 是否 Rust 模式 / `tagPrefix` | Rust 模式用 `<包名>@<版本>`；Node 默认 `v`，可用 `--tag-prefix` 覆盖 |
+| 交互菜单没出现 | 是否 TTY | CI / 脚本非 TTY 须显式传类型参数（如 `rbump all patch`） |
+| tag 名不符合预期 | 是否 Rust 模式 / `tagPrefix` 值 | 前缀 `v` 时 Rust 为 `<包名>@<版本>`；改成非 `v` 则所有包统一 `{前缀}{version}` |
+| 「版本 X 已存在（tag Y）」 | 目标 tag 是否已打过 | 0.1.7 写入前统一校验、整体中止；确认后 `git tag -d <tag>` 或换版本号再跑 |
+| 预发布升级结果和预期不同 | 当前是否预发布、低位是否为 0 | release 递增遵循 npm 毕业规则，见[参考手册](/projects/rbump/reference/01-cli-and-config.html) |
+| 发布命令被拒（Unsafe publish command） | `[publish].command` 内容 | 须以 pnpm/npm/cargo/yarn/bun publish 之一开头，且不含分号、竖线、反引号、`$`、`&&` 等注入字符 |
 
 <div class="faq">
   <div class="faq-item">
     <h4>怎么确认 rbump 实际用了哪份配置？</h4>
-    <p>运行 <code>rbump --show-config</code> 打印合并后的最终结果；必要时用环境变量显式指定：<code>RBUMP_CONFIG=./path/to/.rbump.config.toml rbump ...</code>。</p>
+    <p>运行 <code>rbump --show-config</code> 打印合并后的最终结果（含配置文件路径与按生态的发布命令）；必要时用环境变量显式指定：<code>RBUMP_CONFIG=./path/to/.rbump.config.toml rbump ...</code>。</p>
   </div>
   <div class="faq-item">
     <h4>CI 里脏工作区怎么处理？</h4>
@@ -91,7 +104,11 @@ tag 格式由 VersionProvider 的 `default_tag_format` 决定，`--tag-prefix` �
   </div>
   <div class="faq-item">
     <h4>dry-run 到底改不改文件？</h4>
-    <p>完全不改。<code>-d/--dry-run</code> 只打印旧版本、新版本、tag、CHANGELOG 计划与 commit/push/publish 开关，不落盘、不提交、不推送。首次使用或 CI 前强烈建议先跑一次。</p>
+    <p>完全不改。<code>-d/--dry-run</code> 只打印旧版本、新版本、tag、CHANGELOG 计划与 commit/push/publish 开关，不落盘、不提交、不推送。注意 dry-run 下不校验 tag 冲突（因为不写入），所以「预览没报冲突」不代表正式跑一定不冲突。</p>
+  </div>
+  <div class="faq-item">
+    <h4>批量更新中途失败会留下半改状态吗？</h4>
+    <p>不会。0.1.7 先用第一遍解析所有包并逐个校验 tag 冲突，全部通过后才在第二遍写文件；发布命令白名单也在写入前统一校验。要么整体成功，要么在任何写入前中止。</p>
   </div>
   <div class="faq-item">
     <h4>为什么配置里写 package.json 不算用了 JS 配置？</h4>
@@ -99,7 +116,7 @@ tag 格式由 VersionProvider 的 `default_tag_format` 决定，`--tag-prefix` �
   </div>
   <div class="faq-item">
     <h4>go.mod / 其他生态能支持吗？</h4>
-    <p>当前只有 Node 与 Rust 两个 <code>VersionProvider</code> 实现。扩展新生态只需新增实现 <code>type/get_package_info/update_version/default_tag_format</code> 四方法，不改核心编排。</p>
+    <p>当前只有 Node 与 Rust 两个 <code>VersionProvider</code> 实现。扩展新生态只需新增实现 <code>project_type/get_package_info/update_version/default_tag_format</code> 四方法，并在路径判定里加分支，不改核心编排。</p>
   </div>
 </div>
 
