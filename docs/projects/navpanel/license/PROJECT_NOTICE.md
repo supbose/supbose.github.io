@@ -41,7 +41,7 @@ MIT 许可的核心允许与限制如下，完整条款以仓库 `LICENSE` 为�
 
 - 官方文本：[MIT License](https://opensource.org/license/mit)
 - 仓库文件：https://cnb.cool/supbose/python/siteWeb/blob/main/LICENSE（以仓库实际分支与路径为准）
-- æ¬ç«å¯æ¬ï¼ä¸æ¹å±ç¤ºç `LICENSE` å¨æï¼ä¸æ¬é¡µåç®å½ï¼éå­å¤å¶èªé¡¹ç®ä»åºï¼
+- 本站副本：下方展示的 `LICENSE` 全文（与本页同目录，逐字复制自项目仓库）
 
 <<< @/projects/navpanel/license/LICENSE
 
