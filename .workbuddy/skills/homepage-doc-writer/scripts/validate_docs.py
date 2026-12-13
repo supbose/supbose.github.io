@@ -396,6 +396,33 @@ def check_vue_parse_risks(rel, body):
         bad(f"{rel} 裸 {{{{...}}}} 会被 Vue 当插值求值（配置字面量用 <code v-pre> 包裹）")
 
 
+# UTF-8 双重编码乱码特征：中文 UTF-8 字节被按 Latin-1 解读后再以 UTF-8 存盘。
+# 典型表现「本站」→「æ¬」：高位 Latin-1 字母（Ã..ÿ）后跟 C1 控制字符 U+0080..U+009F。
+# 正常中文文档不会出现 C1 控制字符，故以此为零误报的判定信号。
+MOJIBAKE_RE = re.compile(r"[\u00c0-\u00ff][\u0080-\u009f]")
+
+
+def check_mojibake(rel, body):
+    """检测 UTF-8 被按 Latin-1 解码后重新存盘产生的乱码（如「本站副本」→「æ¬ç«...」）。
+
+    这类乱码含 C1 控制字符（U+0080..U+009F），正常文档不会出现，故零误报。
+    报告时尝试无损逆转，给出原文提示便于修复。
+    """
+    m = MOJIBAKE_RE.search(body)
+    if not m:
+        return
+    line_no = body[:m.start()].count("\n") + 1
+    snippet = body[m.start():m.start() + 40].split("\n")[0]
+    hint = ""
+    try:
+        fixed = snippet.encode("latin-1").decode("utf-8")
+        hint = f"，可逆转为「{fixed.strip()}」"
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        pass
+    bad(f"{rel} 第 {line_no} 行含 UTF-8/Latin-1 双重编码乱码「{snippet.strip()}」{hint}"
+        "（写入脚本须显式 encoding='utf-8'，勿做 encode/decode 链式转换）")
+
+
 def check_home_scatter():
     """首页项目图标散点坐标必须能容纳全部项目，不能重叠或越界。
 
@@ -507,6 +534,7 @@ def main():
             if has_placeholder(text):
                 bad(f"模板占位符未替换: {path.relative_to(ROOT)}")
             check_vue_parse_risks(path.relative_to(ROOT).as_posix(), text)
+            check_mojibake(path.relative_to(ROOT).as_posix(), text)
             for href in re.findall(r"\]\((/projects/[^)\s]+)\)", text):
                 md = html_to_md(href)
                 if md is None:

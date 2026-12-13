@@ -198,22 +198,57 @@ def inject_license_snippet_missing(tmp):
     p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def inject_license_name_mismatch(tmp):
-    """openSource.license 改为 MIT-2 但声明页仍写 MIT：模拟更改协议漏改声明页，必须被捕获。"""
+def _patch_license_name(tmp, new_name):
+    """把 SAMPLE_PID 条目的 openSource.license 改成指定值（协议无关，避免硬编码 MIT）。"""
     p = tmp / "theme" / "data" / "projects.js"
     text = p.read_text(encoding="utf-8")
-    # 只改 SAMPLE_PID 那条的 license（qsm 的 openSource 行）
-    text = re.sub(
-        r"(id:\s*'" + re.escape(SAMPLE_PID) + r"'[\s\S]{0,600}?openSource\s*:\s*\{\s*license\s*:\s*)'MIT'",
-        r"\1'MIT-2'", text, count=1)
-    p.write_text(text, encoding="utf-8")
+    m = re.search(
+        r"(id:\s*'" + re.escape(SAMPLE_PID) + r"'[\s\S]{0,600}?openSource\s*:\s*\{\s*license\s*:\s*['\"])([^'\"]+)(['\"])",
+        text)
+    if not m:
+        raise RuntimeError("fixture 中找不到 openSource.license，无法注入")
+    p.write_text(text[:m.start(2)] + new_name + text[m.end(2):], encoding="utf-8")
+    return m.group(2)
+
+
+def inject_license_name_mismatch(tmp):
+    """openSource.license 追加 -2 后缀但声明页未同步：模拟更改协议漏改声明页，必须被捕获。
+    协议无关——qsm 现为 PolyForm 而非 MIT，硬编码 'MIT' 会让注入静默失效。"""
+    p = tmp / "theme" / "data" / "projects.js"
+    text = p.read_text(encoding="utf-8")
+    m = re.search(
+        r"(id:\s*'" + re.escape(SAMPLE_PID) + r"'[\s\S]{0,600}?openSource\s*:\s*\{\s*license\s*:\s*['\"])([^'\"]+)(['\"])",
+        text)
+    if not m:
+        raise RuntimeError("fixture 中找不到 openSource.license，无法注入")
+    _patch_license_name(tmp, m.group(2) + "-2")
 
 
 def inject_license_fulltext_mismatch(tmp):
-    """把 LICENSE 全文首行从 MIT License 改成别的：必须被捕获。"""
-    p = tmp / "docs" / "projects" / SAMPLE_PID / "license" / "LICENSE"
+    """LICENSE 全文首部与协议不符必须被捕获。
+    qsm 现为 PolyForm（非标准协议，校验器有意不臆断全文首部），故先把协议名与声明页
+    同步为 MIT（标准协议、会触发全文首部检查），LICENSE 全文保持原样，只制造一处缺陷。"""
+    _patch_license_name(tmp, "MIT")
+    notice = tmp / "docs" / "projects" / SAMPLE_PID / "license" / "PROJECT_NOTICE.md"
+    text = notice.read_text(encoding="utf-8")
+    text = re.sub(r"PolyForm-Noncommercial-1\.0\.0", "MIT", text)
+    notice.write_text(text, encoding="utf-8")
+
+
+def inject_mojibake(tmp):
+    """往 README 注入 UTF-8/Latin-1 双重编码乱码（如「本站副本」→ æ¬ç«...），必须被捕获。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
     text = p.read_text(encoding="utf-8")
-    p.write_text(text.replace("MIT License", "Some Other License", 1), encoding="utf-8")
+    good = "本站副本：下方展示的全文"
+    bad_text = good.encode("utf-8").decode("latin-1")  # 模拟写盘时的双重编码
+    p.write_text(text + "\n- " + bad_text + "\n", encoding="utf-8")
+
+
+def clean_utf8_chinese_ok(tmp):
+    """合法 UTF-8 中文（含书名号、破折号、emoji）不是乱码，不得误报。"""
+    p = tmp / "docs" / "projects" / SAMPLE_PID / "README.md"
+    text = p.read_text(encoding="utf-8")
+    p.write_text(text + "\n- 本站副本：正常 UTF-8 中文 ——《测试》中文与 emoji ✅\n", encoding="utf-8")
 
 
 def no_open_source_license_absent_ok(tmp):
@@ -279,6 +314,8 @@ CASES = [
     ("更改协议漏改声明页被捕获", inject_license_name_mismatch, "正文未提到"),
     ("LICENSE 全文与协议不符被捕获", inject_license_fulltext_mismatch, "全文首部与协议"),
     ("无 openSource 配置时 license 缺失放行（不误报）", no_open_source_license_absent_ok, "__NO_FAIL__"),
+    ("UTF-8/Latin-1 双重编码乱码被捕获", inject_mojibake, "双重编码乱码"),
+    ("合法 UTF-8 中文放行（不误报）", clean_utf8_chinese_ok, "__NO_FAIL__"),
 ]
 
 

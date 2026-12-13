@@ -179,10 +179,21 @@ npm run docs:build
 - **文章编号连续**：每类目录下 `NN-slug.md` 的编号须为 1..N，无跳号；
 - **dist 一致性**：dist 产物与源码一一对应，检测 `emptyOutDir: false` 导致的旧产物残留；
 - **Vue 解析风险**：裸 `<Tag>`、裸 `{{...}}`、未注册的 `<Tip>`——扫描**全部 md（含 deps.md / index.md）**，`<Tip>` 已无白名单；
+- **编码乱码**：全部 md 扫描 UTF-8/Latin-1 双重编码乱码（UTF-8 中文被误按 Latin-1 解码再存盘）；命中 C1 控制字符即报，正常中文文档不会触发；
 - **详尽度下限**：四类文章（及存在的 `components/` 组件类）每篇 `##`≥4、表格≥1、行数≥60、含「注意事项」章节；
 - **首页图标散点（全局检查）**：`HomeContent.vue` 图标坐标须为 `scatterPoints` 动态分配，不得 `scatter[i % ...]` 取模复用或裸 `scatter[i]`，否则新增项目会重叠 / SSR 崩溃。
 
 任何 `[FAIL]` 都必须修完再交付；构建产物缺失时先跑构建再复验。校验旧项目（四类结构尚未建立）时加 `--legacy`。
+
+#### 批量写入的字面安全（防乱码 / 防行尾污染）
+
+用脚本批量改写 md 时，曾出现「UTF-8 中文被按 Latin-1 解码后重新存盘」的双重编码乱码（中文变成 Latin-1 字母加控制字符的错字），以及 CRLF 文件被改成 LF 导致全量 diff。三条硬规则：
+
+1. **文件 I/O 一律显式 `encoding="utf-8"`**——`read_text` / `write_text` / `open` 都要带，不依赖系统默认编码（Windows 默认 gbk 会把 UTF-8 字节读错）；
+2. **只改局部时用字节级读写**——`open(path, "rb")` 读 bytes、按 `b"\n"` 切分、只替换命中行的 `bytes`，再 `open(path, "wb")` 写回。这样编码与行尾（CRLF/LF）都不被碰，diff 干净；
+3. **禁止无意义的 `encode()/decode()` 链**——尤其不要把已解码的文本再 `.encode("utf-8").decode("latin-1")`。确需转码时先验证可逆：`s.encode("latin-1").decode("utf-8")` 应还原出原文。
+
+写完后跑校验脚本，乱码检查会兜底捕获（见上方「编码乱码」项）。
 
 ### 第 6 步：交付说明
 
