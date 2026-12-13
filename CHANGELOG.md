@@ -68,6 +68,12 @@
 
 
 
+
+## [1.0.30] - 2026-12-13
+### 🩹 修复 Bug
+
+- [bd2e908](/-/commit/bd2e908504e3b94cdac4c268c5d4cbf166d90f93) 修复(theme): 修复点击总览后 route.path 带 .html 导致项目查找失败、左栏消失、正文塌成窄列 (.workbuddy/memory/2026-12-13.md, theme/Layout.vue, theme/components/DocLayout.vue)
+
 ## [1.0.29] - 2026-12-13
 ### 🩹 修复 Bug
 
