@@ -1,3 +1,9 @@
+## [1.0.34] - 2026-12-14
+### 📝 文档更新
+
+- [c6ca662](/-/commit/c6ca662cb8139c985f2f48bb99b86b35ac4566c4) 文档(rbump): 按v0.1.13源码全量刷新文档 (.workbuddy/memory/2026-12-14.md)
+- [7c4177c](/-/commit/7c4177c83fc268fe1c7d46a26509fa33c9771427) 文档(rbump): 按 v0.1.13 源码全量刷新文档包 (docs/projects/rbump/README.md, docs/projects/rbump/deploy/01-install-and-verify.md, docs/projects/rbump/deps.md, docs/projects/rbump/dev/01-architecture.md, docs/projects/rbump/dev/02-troubleshooting.md, docs/projects/rbump/guide/01-getting-started.md, docs/projects/rbump/index.md, docs/projects/rbump/reference/01-cli-and-config.md, docs/projects/rbump/reference/02-language-and-i18n.md, theme/data/projects.js)
+
 ## [1.0.33] - 2026-12-13
 ### 📝 文档更新
 
