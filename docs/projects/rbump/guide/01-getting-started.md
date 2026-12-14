@@ -2,7 +2,7 @@
 layout: DocLayout
 sidebar: false
 title: '快速上手'
-tagline: '从环境准备到单包/Rust/Monorepo/混合仓库发版，含 dry-run 与九种升级类型'
+tagline: '从环境准备到单包/Rust/Monorepo/混合仓库发版，含 dry-run、九种升级类型与语言切换'
 parent: '/projects/rbump/'
 icon: /icons/rbump.svg
 stack: 'Rust stable / 系统 git'
@@ -21,7 +21,8 @@ stack: 'Rust stable / 系统 git'
 - **混合 Monorepo（0.1.7）**：`[packagePaths]` 里可混写 `package.json` 与 `Cargo.toml` 路径，rbump 按文件名逐包判定生态，无需全局切换、无需给混合包加 `-r`。
 - **有序批量**：`all` 用 `IndexMap` 保留配置声明顺序处理；不带类型时逐包交互选版本、最后统一提交并为每包独立打 tag。
 - **dry-run**：完整预览旧版本、新版本、tag、CHANGELOG 与 commit/push/publish 开关，不落盘；遇脏工作区仅警告不阻断。
-- **安全**：路径越界校验、发布命令白名单（在写入前校验）、脏工作区确认。
+- **安全**：路径越界校验、发布命令白名单（在写入前校验、带词边界）、脏工作区确认。
+- **中英双语（0.1.13）**：`--lang` / `-L` / `-l`、配置 `language`、`RBUMP_LANG` 与系统 locale 决定输出语言；精确规则见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html)。
 
 ## 使用场景
 
@@ -50,7 +51,7 @@ stack: 'Rust stable / 系统 git'
 # 从 crates.io 安装（最省事），或从源码安装（在 rbump 仓库根目录）
 cargo install rbump
 # cargo build --release && cargo install --path .
-rbump --version      # 应输出 rbump 0.1.7
+rbump --version      # 应输出 rbump 0.1.13
 ```
 
 详细的分平台工具链安装见[安装与验证](/projects/rbump/deploy/01-install-and-verify.html)。
@@ -70,7 +71,7 @@ rbump patch --no-push # 只本地提交打 tag，不推远端（避免误推）
 
 ### 3. 单包 Rust 项目
 
-含 `Cargo.toml` 的目录可加 `-r`（或 `--rust`）显式声明 Rust 模式；rbump 用 `toml_edit` 保格式写回，注释、空行、排版都保留：
+含 `Cargo.toml` 的目录可加 `-r`（或 `--rust`）显式声明 Rust 模式；rbump 用 `toml_edit` 保格式写回，注释、空行、排版都保留。0.1.12 起 Rust 模式也读取目标目录配置的 `defaults` / `git` / `publish`（`packagePaths` 由根 `Cargo.toml` 覆盖为单包），因此 `-r` 同样支持 `--show-config`：
 
 ```bash
 rbump -r patch       # Cargo.toml 0.4.1 -> 0.4.2，tag 为 <包名>@0.4.2
@@ -125,7 +126,7 @@ rbump all patch          # 三个包一起升 patch，各自按生态写回、�
 rbump --show-config      # 发布命令按每个包的实际类型分别显示
 ```
 
-判定规则：`file_name == "Cargo.toml"` → Rust；`file_name == "package.json"` → Node；文件名不匹配时回退到路径子串包含 `Cargo.toml` 判 Rust，其余兜底 Node。所以混合包**不用加 `-r`**；`-r` 只用于独立的 Rust 单包模式（不加载配置文件）。
+判定规则：`file_name == "Cargo.toml"` → Rust；`file_name == "package.json"` → Node；文件名不匹配时回退到路径子串包含 `Cargo.toml` 判 Rust，其余兜底 Node。所以混合包**不用加 `-r`**；`-r` 用于独立的 Rust 单包模式，该模式同样读取目标目录的 `defaults` / `git` / `publish` 配置（`packagePaths` 由根 `Cargo.toml` 覆盖为单包），并支持 `--show-config`。
 
 ### 6. 路径模式
 
@@ -168,7 +169,7 @@ rbump -r patch -P               # Rust 模式：更新后 cargo publish
 
 ### 九种升级类型
 
-预发布标识符统一为 `beta`（如 `1.3.0-beta.0`）。下表以当前 `1.2.3` 为例；预发布版递增时遵循 npm semver 的「毕业」规则，完整边界见[参考手册·版本类型](/projects/rbump/reference/01-cli-and-config.html)：
+预发布标识符统一为 `beta`（如 `1.3.0-beta.0`）。下表以当前 `1.2.3` 为例；预发布版递增时遵循 npm semver 的「毕业」规则，完整边界见[参考手册·版本类型](/projects/rbump/reference/01-cli-and-config.html)。`conventional` 从 0.1.12 起不再固定按 patch 递增，而是按 commit 真推断级别，预览菜单与正式计算共用同一结果。
 
 | 类型 | 规则 | 结果 |
 | --- | --- | --- |
@@ -180,9 +181,22 @@ rbump -r patch -P               # Rust 模式：更新后 cargo publish
 | `pre-minor` | 预发布且 minor 未变则 +1；否则 minor +1 加 `-beta.0` | `1.3.0-beta.0`；`1.3.0-beta.0` → `1.3.0-beta.1` |
 | `pre-major` | 预发布且 major 未变则 +1；否则 major +1 加 `-beta.0` | `2.0.0-beta.0` |
 | `as-is` | 保持当前版本（配合 `--custom` 写死） | 不变 / `--custom 2.0.0` |
-| `conventional` | 按 patch 递增，并解析 conventional commits 生成分组 CHANGELOG | `1.2.4`（顺带产出 CHANGELOG） |
+| `conventional` | 读自上次 tag 以来的 commit subject 真推断级别：`feat!`/`BREAKING` → major，`feat` → minor，`fix`/`perf` → patch，无可发布 commit 回退 patch；并生成分组 CHANGELOG | `1.2.3`：`feat` → `1.3.0`；仅 `fix` → `1.2.4` |
 
 版本号解析较宽松：允许前导 `v`（`v1.2.3`）与 `=`（`=1.2.3`）、允许缺省 patch 位（`1.2` 视为 `1.2.0`）；超出 `u64` 范围的数字会优雅报错，不会 panic。
+
+### 10. 切换输出语言（0.1.13）
+
+rbump 支持中英双语，语言在 CLI 入口按「配置 `language` > `--lang` > `RBUMP_LANG` > 系统 locale > 默认英文」决策，help、预览表格、错误提示与 CHANGELOG 分组标题都跟随：
+
+```bash
+rbump --lang zh --help       # 中文帮助
+rbump -l en patch            # 英文输出（-l 是 -L 的小写别名）
+RBUMP_LANG=en rbump patch    # 环境变量临时切换
+rbump -l en --show-config    # 配置表「输出语言」行显示 en
+```
+
+在 `.rbump.config.toml` 顶层写 `language = "zh"` 可固定语言（优先级最高，连 `--help` 都跟随）；中文系统被 Git Bash 伪造成英文 locale 时，程序用 `sys-locale` 读系统首选语言兜底。完整优先级、取值规则与排障见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html)。
 
 ### 验证
 
@@ -201,6 +215,7 @@ rbump 只读取 `.rbump.config.toml` / `.rbump.config.yaml` / `.rbump.config.yml
 | 项 | 默认 | 说明 |
 | --- | --- | --- |
 | 配置文件 | 无 → 内置默认 | 仅 TOML / YAML，字段 camelCase |
+| 输出语言 | 自动检测（非中文即英文） | 顶层 `language`，或 `--lang`/`-L`/`-l`、`RBUMP_LANG` |
 | 升级类型 | `patch`（可通过 `[defaults].releaseType` 改） | 不传类型时的默认值 |
 | tag 前缀 | `v` | 可用 `--tag-prefix` 覆盖；非 `v` 时所有包统一 `{前缀}{version}` |
 | git 行为 | autoCommit / push / tag / changelog 均 true | 用 `--no-push` 等逐项关闭 |
@@ -215,6 +230,8 @@ rbump 只读取 `.rbump.config.toml` / `.rbump.config.yaml` / `.rbump.config.yml
 | 找不到 package.json / Cargo.toml | 是否加 `-r`、路径是否正确 | Rust 单包模式忘加 `-r` 或路径模式指错目录；混合仓库靠文件名判生态、不用 `-r` |
 | 交互菜单没出现 | 是否非 TTY 环境 | CI / 脚本须显式传类型，交互仅 TTY 可用 |
 | tag 名不符合预期 | 是否 Rust 模式 / 是否改了前缀 | 前缀 `v` 时 Rust 为 `<包名>@<版本>`；改成非 `v` 则所有包统一 `{前缀}{version}` |
-| 批量中途报冲突 | 是否目标 tag 已存在 | 0.1.7 在写入前统一校验所有包的 tag，冲突则整体中止，不会留下半改状态 |
+| 批量中途报冲突 | 是否目标 tag 已存在 | 写入前统一校验所有包的 tag，冲突则整体中止，不会留下半改状态 |
+| 批量部分包失败 | 是否为交互批量、是否有包报错 | 0.1.12 起有包失败即返回非零退出码（成功包仍统一提交），CI 可据此判定失败 |
+| 输出语言不对 | 配置 `language` / `--lang` / 系统 locale | 按五级优先级排查，详见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html) |
 
 更多症状见[故障排查](/projects/rbump/dev/02-troubleshooting.html)。

@@ -93,7 +93,7 @@ cd rbump
 cargo build --release
 ```
 
-首次编译联网下载依赖（clap / serde / toml / comfy-table / indicatif 等）通常 1–3 分钟。产物：
+首次编译联网下载依赖（clap / serde / toml / comfy-table / indicatif / sys-locale 等）通常 1–3 分钟；`sys-locale` 为 0.1.13 新增的纯 Rust 依赖，用于双语自动检测。产物：
 
 - Linux / macOS：`target/release/rbump`
 - Windows：`target/release/rbump.exe`
@@ -126,7 +126,7 @@ sudo cp target/release/rbump /usr/local/bin/          # Linux/macOS
 ## 验证
 
 ```bash
-rbump --version    # 输出 rbump 0.1.7
+rbump --version    # 输出 rbump 0.1.13
 rbump --help       # 列出全部选项（含 after_help 中的用法示例）
 ```
 
@@ -136,9 +136,10 @@ rbump --help       # 列出全部选项（含 after_help 中的用法示例）
 cd <你的项目根目录>   # 须为 git 仓库
 rbump --show-config  # 确认加载的配置与合并值
 rbump patch --dry-run # 预览不落盘；确认能解析版本、列出 tag / CHANGELOG 计划
+rbump -l en --show-config  # 确认「输出语言」行（0.1.13 起，默认自动检测）
 ```
 
-`--show-config` 打印配置文件路径、每个包路径、各字段终值和按生态显示的发布命令；`--dry-run` 用表格打印每个包的旧/新版本、tag、CHANGELOG 计划及 commit/push/publish 开关，二者都不落盘，是上线前的安全预检组合。
+`--show-config` 打印配置文件路径、输出语言、每个包路径、各字段终值和按生态显示的发布命令；`--dry-run` 用表格打印每个包的旧/新版本、tag、CHANGELOG 计划及 commit/push/publish 开关，二者都不落盘，是上线前的安全预检组合。输出语言可用 `--lang` / `-L` / `-l` 临时指定，详见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html)。
 
 ## 卸载
 

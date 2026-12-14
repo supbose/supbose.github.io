@@ -122,7 +122,7 @@ export const projects = [
     github: 'https://cnb.cool/mznjs/rust/rbump',
     download: 'https://crates.io/crates/rbump',
     website: 'https://docs.rs/rbump',
-    version: 'v0.1.7',
+    version: 'v0.1.13',
     detailTitle: 'rbump',
     tagline: '企业级版本管理工具，纯 Rust 实现、零 Node 依赖，支持单包和 Monorepo',
     iconBg: 'linear-gradient(135deg, var(--tag-sky-g1), var(--tag-sky-g2))',

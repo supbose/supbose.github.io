@@ -45,10 +45,13 @@ rbump [PACKAGE|PATH] [TYPE] [选项]
 | `--publish` | `-P` | 更新后执行发布命令（见 `[publish].command`） |
 | `--show-config` | `-c` | 打印当前合并后的配置并退出 |
 | `--rust` | `-r` | Rust 项目模式，操作 `Cargo.toml` |
+| `--lang <LANG>` | `-L` / `-l` | 输出语言 `zh` / `en`（`-l` 为 0.1.13 新增的小写别名，与 `-L` 并存） |
 | `--version` | `-V` | 显示版本号 |
 | `--help` | `-h` | 显示帮助 |
 
 CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：`--no-commit/-n` 对应 `!effective_auto_commit`，`--no-push/-p`、`--no-tag`、`--no-changelog` 同理；`--tag-prefix` 优先于配置的 `tagPrefix`。
+
+语言相关参数在解析前由 `pre_scan_lang()` 预扫描原始 argv（`--lang=<v>` / `--lang <v>` / `-L <v>` / `-l <v>`），与 `peek_language()` 预读的配置语言一起交给 `detect()`，使 `--help` 也跟随最终语言；`localized_command()` 再按当前语言重写 about / after_help 与每个参数的 help。语言五级链与取值见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html)。
 
 ## 配置文件
 
@@ -68,7 +71,13 @@ CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：
 
 ### 字段全表
 
-配置分四段，字段均为 camelCase（`#[serde(rename_all = "camelCase", default)]`）。
+配置分一个顶层字段 `language` 与四段，段内字段均为 camelCase（`#[serde(rename_all = "camelCase", default)]`）。
+
+**顶层 `language`（0.1.13）** —— 输出语言：
+
+| 字段 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `language` | string | 未设置 → 自动检测 | `zh` / `en`（大小写不敏感，接受 `zh-CN` / `en_US` 等）；优先级最高，覆盖 `--lang`、`RBUMP_LANG` 与系统信号，连 `--help` 都跟随；非法值忽略并回落 |
 
 **[packagePaths]** —— 声明要管理的包：
 
@@ -110,11 +119,25 @@ CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：
 | `allowUncommitted` | bool | `false` | 默认容忍脏工作区 |
 | `publish` | bool | `false` | 默认发布 |
 
-`--show-config` 打印合并后的实际配置：配置文件路径、每个包路径、各字段终值、按包显示的发布命令。配置模式与 Node 路径模式生效；Rust 单包模式不加载配置、不使用它。
+`--show-config` 打印合并后的实际配置：配置文件路径、输出语言（显式值或「自动检测」）、每个包路径、各字段终值、按包显示的发布命令。配置模式、Node 路径模式与 Rust 模式均生效；0.1.12 起 Rust 模式也读取目标目录的 `defaults` / `git` / `publish`，并在脏工作区检查前打印后退出。
 
 ## 版本类型与毕业规则
 
 九种类型（`ReleaseType`，`serde(rename_all = "kebab-case")`）：`major / minor / patch / next / pre-patch / pre-minor / pre-major / as-is / conventional`。解析宽松：容忍前导 `v` / `=`，缺 patch 位补 0，超范围数字报错不 panic。
+
+### conventional 真推断（0.1.12）
+
+`conventional` 不再固定按 patch 递增：`VersionManager::conventional_version()` 取 `get_commits_since_last_tag()` 的 commit subject，交给 `infer_release_type()` 推断级别，再走对应的 inc 函数。推断规则取最高级：
+
+| commit subject | 推断级别 | 当前 `1.2.3` 的结果 |
+| --- | --- | --- |
+| `feat!: ...`、`fix(scope)!: ...`、`BREAKING CHANGE: ...` | major | `2.0.0` |
+| `feat(cli): ...` | minor | `1.3.0` |
+| `fix: ...` / `perf: ...` | patch | `1.2.4` |
+| 混合 `fix` + `feat` + `chore` | 取最高 → minor | `1.3.0` |
+| 仅 `docs` / `chore` / 无 commit | 无命中 → 回退 patch | `1.2.4` |
+
+破坏性变更只认 subject 里的 `!:` 或 `BREAKING` 开头（subject-only，不读 body footer）。预览菜单 `preview_of()` 与正式计算共用 `conventional_version()`，避免「菜单显示一个版本、实际算出另一个」；`interactive.rs` 的测试逐项核对菜单值与计算值一致。
 
 ### 正式版递增
 
@@ -124,7 +147,7 @@ CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：
 | `minor` | `inc_minor` | `1.3.0`（patch 清零） |
 | `patch` / `next` | `inc_patch` | `1.2.4` |
 | `as-is` | 原样 | `1.2.3` |
-| `conventional` | `inc_patch` | `1.2.4`（并生成分组 CHANGELOG） |
+| `conventional` | `conventional_version()` → `infer_release_type` | 按 commit 真推断：有 `feat` → minor、有 `fix`/`perf` → patch、有 `feat!`/`BREAKING` → major、无可发布 commit → patch；并生成分组 CHANGELOG |
 
 ### 预发布「毕业」行为（对齐 npm semver）
 
@@ -178,23 +201,26 @@ CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：
 
 关键：**只要前缀不是 `v`，所有包（含 Node 主包与 Rust 包）都用 `{前缀}{version}`，不再区分主包 / 子包 / 生态**。前缀等于 `v` 时才走各 provider 的默认规则。`--tag-prefix` 与 `[git].tagPrefix` 都影响此值。打 tag 前用 `git rev-parse --verify <tag>` 检测冲突；0.1.7 的批量流程在第一遍就校验所有包，任一冲突在任何写入前中止。
 
-默认包判定（`is_default_package`）在 0.1.7 也更精确：键名为 `default`，或 Node 清单位于仓库根且非单包路径模式，或 Rust 清单，均视为默认包——决定谁生成 CHANGELOG、谁走主包提交流程。
+默认包判定（`is_default_package`）要求：键名为 `default`，或 Node 清单位于仓库根且非单包路径模式，或 Cargo.toml 位于仓库根（0.1.12 修正：workspace 子包 `crates/*/Cargo.toml` 不再误判为默认包，避免错误触发生成 CHANGELOG）——决定谁生成 CHANGELOG、谁走主包提交流程。
 
 ## CHANGELOG 生成
 
-- `conventional` 类型解析自上次 tag 以来的 conventional commits（无 tag 取最近 50 条），按 emoji 分组追加到 `CHANGELOG.md`。
+- `conventional` 类型解析自上次 tag 以来的 conventional commits（无 tag 取最近 50 条），按 emoji 分组追加到 `CHANGELOG.md`；其版本级别同时由这些 commit 真推断（见上文）。
 - 格式检测：`## [x.y.z]` → keepachangelog；`# Changelog` 或 `## x.y` → conventional；否则 unknown（新建写 `# Changelog` 头）。标题分别为 `## [ver] - YYYY-MM-DD` 与 `## {name} v{ver} (date)`。
 - emoji / 分组顺序（`TYPE_ORDER`）：feat🚀(新增功能)、fix🩹(修复 Bug)、perf🔥(性能优化)、refactor♻️(代码重构)、docs📝(文档更新)、style💄(代码格式)、chore🔧(工具变更)、build📦(构建系统)、ci👷(CI/CD)、test✅(测试用例)、revert⏪(回退变更)、breaking💥(破坏性变更)。
 - commit scope 为空时按改动文件首级目录推断：`src`/`lib`→core、`dist`→build、`docs`→docs、`test`/`tests`/`__tests__`→tests、`examples`→examples、`.github`→ci、`scripts`→scripts，其余用目录名。行格式：`- [short7](url) 中文类型(scope): 去类型消息 (文件列表)`。
 - commit 链接 host 自动推断：github `/commit/`、gitlab `/-/commit/`、bitbucket `/commits/`、gitee 与 coding `/commit/`、其余 `/-/commit/`；`commitPath` 可覆盖。
+- commit 类型短标签与分组标题本地化（`get_type_chinese()` / `get_type_title()`）：随当前语言输出「新增功能 / Features」等；emoji 与 `TYPE_ORDER` 固定不变，已写入的历史内容不回改。
 - 顶部空行修复（0.1.7，`67272e3`）：插入前去掉 entry 前导换行、清理插入点连续空行，多次更新不会在文件顶部累积空行。
+- 插入位置修复（0.1.12 P2-1，`170856e`）：新条目优先插在第一个二级版本标题（`^## \[ver\]`）之前；没有版本条目但有主标题时插到主标题首行之后，保留 `# Changelog` 在文件开头，避免把主标题顶到后面。
 
 ## 发布与安全边界
 
-- **发布命令白名单**（`validate_command`）：命令须以 `pnpm publish` / `npm publish` / `cargo publish` / `yarn publish` / `bun publish` 之一开头，且不含 `;`、`|`、反引号、`$`、`\n`、`&&` 注入字符。校验在**任何文件写入之前**执行，非法命令直接整体失败。
+- **发布命令白名单**（`validate_command`）：命令须以 `pnpm publish` / `npm publish` / `cargo publish` / `yarn publish` / `bun publish` 之一开头，且不含 `;`、`|`、反引号、`$`、`\n`、`&&` 注入字符；0.1.12 增加词边界（P3，`4a280d0`）：前缀后必须是字符串结束或空白，`cargo publishx` / `npm publishfoo` / `pnpm publish--access` 均被拒。校验在**任何文件写入之前**执行，非法命令直接整体失败。
 - **路径越界校验**（`validate_path`）：包清单路径解析后必须以项目根目录为前缀，防止配置被篡改后写坏系统文件。
 - **脏工作区**：默认要求干净；`--allow-uncommitted/-u` 显式豁免；dry-run 仅警告不阻断；非 TTY 环境且未豁免时直接中止（退出码 1）。
-- **git 失败可见化**：`git add/commit/tag/push` 检查退出码并以 warn 输出；`nothing to commit` 视为成功；`git add -A` 保证新增 CHANGELOG 进提交。
+- **git 失败可见化**：`git add/commit/tag/push` 检查退出码；`nothing to commit` 视为成功；`git add -A` 保证新增 CHANGELOG 进提交；0.1.12 起非默认包的 commit 失败写入 `result.error` 并返回非零退出码，不再继续打 tag / push（`953e3ae`）。
+- **批量失败退出码**：交互批量逐包更新时统计失败数，任一包失败即返回退出码 1（`batch_exit_code`），CI 可据此判定失败；成功的包仍统一提交。
 - **颜色控制**：`NO_COLOR` 存在或 `CLICOLOR=0` 时显式关闭 console 着色（Windows 下 console 不自动检查这两个变量）。
 
 ## 注意事项
@@ -206,4 +232,5 @@ CLI 的每个布尔开关通过 `Cli::effective_*()` 与配置默认值合并：
 | 预发布升级结果和预期不同 | 当前是否为预发布、低位是否为 0 | release 递增遵循 npm 毕业规则，见上方边界表 |
 | `--custom` 与类型同时传 | 是否混用 | `--custom` 等同 `as-is`，优先级最高，单独使用写死版本 |
 | 发布命令被拒 | 是否含注入字符 / 非白名单前缀 | 命令须以五种 publish 之一开头且无 `;`、`|`、`` ` ``、`$`、`&&` |
-| `--show-config` 没反应 | 是否处于 Rust 单包模式 | Rust 模式不加载配置、不使用该选项；配置模式与 Node 路径模式生效 |
+| `--show-config` 没反应 | 运行目录与配置位置 | 配置模式、Node 路径模式与 Rust 模式均生效；确认运行目录含 `.rbump.config.*`，且命令在脏检查前返回 |
+| 输出语言不符合预期 | 配置 `language` / `--lang` / 系统 locale | 按五级优先级排查，见[语言与国际化](/projects/rbump/reference/02-language-and-i18n.html) |
