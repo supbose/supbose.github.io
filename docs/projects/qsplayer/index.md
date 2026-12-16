@@ -9,7 +9,7 @@ iconBg: 'linear-gradient(135deg, rgba(210,153,34,0.22), rgba(210,153,34,0.06))'
 github: https://cnb.cool/supbose/rust/player/qsPlayer
 download: https://cnb.cool/supbose/rust/player/qsPlayer
 website: https://qsplayer.traesite.cn/
-version: v1.2.16
+version: v1.2.17
 platform: Windows x64
 type: 桌面应用
 stack: 'Rust + egui + libmpv'
@@ -72,7 +72,11 @@ qsPlayer 是一个 **Rust 单一 crate、多 bin** 的桌面音视频工具集�
   </div>
   <div class="info-item">
     <div class="label">方式二 · 分发布局</div>
-    <div class="value">把维护中的 6 个 exe 放同一目录（sibling 机制依赖同目录），带上运行库；<code>qsTray.exe</code> 可独立常驻。打包清单与运行库见 <a href="/projects/qsplayer/deploy/01-build-and-package.html">构建与打包</a>。</div>
+    <div class="value">把维护中的 6 个 exe 放同一目录（sibling 机制依赖同目录），带上运行库；<code>qsTray.exe</code> 由播放器启动时自动拉起，也可独立常驻。打包清单与运行库见 <a href="/projects/qsplayer/deploy/01-build-and-package.html">构建与打包</a>。</div>
+  </div>
+  <div class="info-item">
+    <div class="label">方式三 · 使用说明网站</div>
+    <div class="value">先看 <a href="https://qsplayer.traesite.cn/" target="_blank" rel="noopener">qsPlayer 使用说明</a> 的图文流程（首次启动 / 快捷键 / 工具箱 / 格式 / 加密 / 安全边界），再按本站的参数与架构篇深入。源码在仓库 <code>site/</code>，配置见 <code>site/site.config.json</code>。</div>
   </div>
 </div>
 
@@ -81,12 +85,12 @@ qsPlayer 是一个 **Rust 单一 crate、多 bin** 的桌面音视频工具集�
 1. **准备**：从[构建与打包](/projects/qsplayer/deploy/01-build-and-package.html) 获取各 exe 与运行库，保持 6 个维护中 exe 在同一目录。
 2. **启动**：双击 `qsPlayer.exe`，打开媒体即可播放；快捷键与历史续播见[qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html)。
 3. **联动**：在播放器点「转码 / 剪裁 / 加密」会拉起对应 sibling exe；若窗口已开，则写 `%TEMP%\qs<名>-inbox` 由目标窗口轮询取走。验证方式是目标窗口出现任务且播放器不被阻塞。
-4. **托盘**：需要关窗常驻时启动 `qsTray.exe`；双击托盘图标应拉起或激活播放器，见[qsTray 系统托盘](/projects/qsplayer/guide/06-qstray.html)。
+4. **托盘**：播放器启动时会自动拉起同目录 `qsTray.exe`（找不到就静默跳过，不影响播放）；关窗后双击托盘图标应拉起或激活播放器，见[qsTray 系统托盘](/projects/qsplayer/guide/06-qstray.html)。也可单独启动托盘进程。
 
 ## 注意事项
 
 ::: warning 版本口径
-版本号唯一来源是 `package.json`（当前 `1.2.16`）；`Cargo.toml` 里的 `0.1.3` 只是包标识，不参与发版命名。
+版本号唯一来源是 `package.json` 顶层 `version`（当前 `1.2.17`）；`Cargo.toml` 里的 `0.1.3` 只是包标识，不参与发版命名。仓库自带的 `site/site.config.json` 目前写 `v1.2.15`（官网页面由此动态取版本），属于源码里的独立配置，改版时需单独同步，详见[构建与打包](/projects/qsplayer/deploy/01-build-and-package.html)。
 :::
 
 ::: tip 已搁置的 bin

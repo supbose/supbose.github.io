@@ -38,6 +38,15 @@ icon: /icons/qsplayer.svg
 | `vault-crypto` | chacha20 / argon2 / sha2 / blake3 / zeroize / getrandom / qrcodegen / hmac / sha1 | qsVault、qsVaultList |
 | （无 feature） | — | qsTray（仅 windows-sys）、qsEdit / qsEditNew（已搁置） |
 
+直接依赖表里的版本是本 crate 实际选用的那一版；`Cargo.lock` 中另有同名库的其他版本，属于传递依赖、不是本项目的直接约束：
+
+| 库 | 锁文件中的全部版本 | 本项目直接选用 | 说明 |
+| --- | --- | --- | --- |
+| `getrandom` | `0.3.4` / `0.4.3` | `0.4.3` | 版本声明来自 `Cargo.toml` 的 `0.4.3`；`0.3.4` 由其他依赖树引入 |
+| `windows-sys` | `0.52.0` / `0.59.0` / `0.61.2` | `0.61.2` | 本 crate 仅托盘使用 `windows-sys 0.61`，只开 `Win32_Foundation` / `Win32_UI_Shell` / `Win32_UI_WindowsAndMessaging` 三个 feature；其余两版来自传递依赖 |
+
+> `src/kit/` 与 `site/` 都是仓库内代码 / 静态页面，没有独立清单，不引入新的直接依赖；`site/` 只使用原生 HTML / CSS / JavaScript。
+
 ## 关键传递依赖（`cargo tree -e normal`，版本取 `Cargo.lock`）
 
 | 库 | 版本 | 协议 | 用途 |

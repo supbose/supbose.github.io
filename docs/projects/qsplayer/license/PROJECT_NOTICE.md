@@ -60,4 +60,8 @@ MIT 许可的核心允许与限制如下，完整条款以仓库 `LICENSE` 为�
     <h4>许可信息会变更吗？</h4>
     <p>以项目仓库最新提交为准；重大变更会在版本发布说明中标注，使用时请核对所用版本的 LICENSE。</p>
   </div>
+  <div class="faq-item">
+    <h4>源码 package.json 的 license 字段与本页不同，怎么办？</h4>
+    <p>待确认：源码 <code>package.json</code> 写的是 <code>ISC</code>，且仓库当前没有根目录 LICENSE 文件；本站沿用 MIT 默认文本展示。此处存在口径差异，正式商用或再分发前请让维护者明确实际许可，并以仓库届时提供的 LICENSE 原文为准。</p>
+  </div>
 </div>

@@ -13,7 +13,7 @@ icon: /icons/qsplayer.svg
 
 qsPlayer 是 Rust 单 crate 多 bin 的桌面音视频工具集：6 个维护中的可执行文件覆盖播放、转码、剪裁、加密播放、批量加解密与系统托盘。**每个应用单独一篇完整专题**（使用指南下 6 篇），共性内容放参考手册、部署运维与开发维护。本页按四类组织全部 13 篇文档。
 
-- 当前版本：`1.2.16`（以 `package.json` 为准）
+- 当前版本：`1.2.17`（以 `package.json` 顶层 `version` 为准）
 - 技术栈：Rust + egui + libmpv（渲染走 glow，禁用 wgpu）
 - 各 bin 经 sibling exe 或收件箱目录协作，不共享进程内存
 
@@ -24,10 +24,10 @@ qsPlayer 是 Rust 单 crate 多 bin 的桌面音视频工具集：6 个维护中
 | 文档 | 内容 |
 | --- | --- |
 | [01 qsPlayer 播放器](/projects/qsplayer/guide/01-qsplayer.html) | 主窗口：打开媒体、播放列表、快捷键、历史续播、工具箱 |
-| [02 qsTranscode 转码压缩](/projects/qsplayer/guide/02-qstranscode.html) | 参数档案、四态按钮、进程级暂停、收件箱入列 |
-| [03 qsCut 视频裁剪](/projects/qsplayer/guide/03-qscut.html) | 五段布局、入出点区间、毫秒级导出 |
+| [02 qsTranscode 转码压缩](/projects/qsplayer/guide/02-qstranscode.html) | 参数档案、四态按钮、进程级暂停与 PID 复用防护、输出格式、收件箱入列 |
+| [03 qsCut 视频裁剪](/projects/qsplayer/guide/03-qscut.html) | 五段布局、入出点区间、真实波形、分割删段与毫秒级导出 |
 | [04 qsVault 加密播放](/projects/qsplayer/guide/04-qsvault.html) | `.qsv` 容器、`qsv://` 流式播放、许可证与 TOTP |
-| [05 qsVaultList 批量加解密](/projects/qsplayer/guide/05-qsvaultlist.html) | 三选一认证、多密钥、批量任务、播放与暂停两套控制 |
+| [05 qsVaultList 批量加解密](/projects/qsplayer/guide/05-qsvaultlist.html) | 三选一认证、多密钥、批量任务、设置页 TOTP 续期、播放与暂停两套控制 |
 | [06 qsTray 系统托盘](/projects/qsplayer/guide/06-qstray.html) | 独立常驻、单实例互斥、双击拉起/激活、右键菜单 |
 
 ### 参考手册
@@ -71,7 +71,7 @@ qsPlayer 是 Rust 单 crate 多 bin 的桌面音视频工具集：6 个维护中
 - **环境变量**：调试用 `QS_DEBUG_WIN=1` 输出窗口枚举诊断；其余共享配置与收件箱路径见[命令行与配置](/projects/qsplayer/reference/01-cli-and-config.html)。
 - **数据路径**：统一写 `%APPDATA%/qsPlayer/` 与 `%TEMP%/qs*-inbox`，不写本机实际用户目录。
 - **链接规则**：跨页一律写真实 `.html` 路径（`cleanUrls: false`）；同类目录内部可用相对 `.md`，一篇内不混用两种风格。
-- **版本真源**：项目根 `package.json` 顶层 `version`（当前 `1.2.16`）。`Cargo.toml` 中的 `0.1.3` 只是包标识，不参与发版命名；`projects.js` 与总览页 `version` 必须与 `package.json` 一致。
+- **版本真源**：项目根 `package.json` 顶层 `version`（当前 `1.2.17`）。`Cargo.toml` 中的 `0.1.3` 只是包标识，不参与发版命名；`projects.js` 与总览页 `version` 必须与 `package.json` 一致。`site/site.config.json` 是官网页面单独读取的版本（源码里当前为 `v1.2.15`），不与发版版本自动同步。
 
 ## 注意事项
 

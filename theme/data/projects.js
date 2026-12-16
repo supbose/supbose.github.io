@@ -51,7 +51,7 @@ export const projects = [
     github: 'https://cnb.cool/supbose/rust/player/qsPlayer',
     download: 'https://cnb.cool/supbose/rust/player/qsPlayer',
     website: 'https://qsplayer.traesite.cn/',
-    version: 'v1.2.16',
+    version: 'v1.2.17',
     detailTitle: '音视频播放器 (qsPlayer)',
     tagline: '基于 libmpv 的桌面音视频播放器，支持转码、裁剪与加密视频播放',
     iconBg: 'linear-gradient(135deg, var(--tag-amber-g1), var(--tag-amber-g2))',
