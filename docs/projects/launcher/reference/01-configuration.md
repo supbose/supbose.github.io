@@ -20,6 +20,7 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 - 所有字段可省略，逐项回落内置默认（见 `src-core/src/defaults.rs`）。
 - 数组型 `manifest_url` 支持单地址字符串或多地址数组（按序 + 并发故障转移）。
 - 取值有归一化规则：`retry_times` 0 按 1、上限 10；并发 1~8；解压上限有范围与相互约束。
+- 同一份配置结构由 `launcherclient` 与 `lite` 两个客户端共用；lite 打包时固定写入 `services: []`、`required_libs_enabled: false`、`fail_open: true`（详见[lite 精简版](/projects/launcher/guide/03-lite.html)），其余字段口径一致。
 
 ## 配置项一览
 
@@ -36,7 +37,6 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 | `parts_concurrency` | `3` | 1~8 | 分卷并发下载数；CDN 单连接限速时调大，服务端限连接时调小 |
 | `require_sha256` | `true` | bool | 是否强制要求清单提供校验值；显式 false 才放行缺校验包 |
 | `required_libs_enabled` | `true` | bool | 必要库补齐总开关，关闭后清单下发也不检测不安装、不弹界面 |
-| `launcher_template` | 自动判定 | F / H（大小写不敏感） | 界面模板；非法值回落 F。缺省时无参直启 F、带参调用 H |
 | `max_extract_total_mb` | `8192` | 64~1048576 | 解压产物总量上限（防 zip bomb），超范围回落默认 |
 | `max_extract_entry_mb` | `512` | 1~65536 | 单文件解压上限，不得超过总量上限 |
 | `max_versions` | `2` | usize，0 用默认 | 保留的版本目录数（含当前版本，旧目录即回滚资产） |
@@ -75,7 +75,6 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 | `QSLTD_NAME` | `name`（标题） |
 | `QSLTD_MANIFEST_URLS` | `manifest_url` |
 | `QSLTD_HOMEPAGE` | `homepage` |
-| `QSLTD_LAUNCHER_TEMPLATE` | `launcher_template` |
 | `QSLTD_RETRY_TIMES` | `retry_times` |
 | `QSLTD_MAX_VERSIONS` | `max_versions` |
 | `QSLTD_SERVICES` | `services` |
@@ -85,7 +84,7 @@ launcherclient 的配置随 exe 分发在**同目录**（其次查找当前工�
 ```powershell
 python scripts/build.py --target launcher --app-name qsm `
   --manifest-url https://qsw.us.ci/update/qsm/version.json `
-  --template F --retry-times 5 --max-versions 3 --service QsmServer
+  --retry-times 5 --max-versions 3 --service QsmServer
 ```
 
 优先级链完整形态：**命令行参数 > update.json > 编译期烘焙默认 > 代码内置默认**。
@@ -110,7 +109,6 @@ python scripts/build.py --target launcher --app-name qsm `
 | `manifest_url` | CLI `--manifest` > update.json > 内置默认 | 支持单字符串或多地址数组（`OneOrMany`），多地址按序故障转移 |
 | `app_name` | CLI `--app-name` > update.json > 内置 `qsm` | 决定配置/下载/安装目录**和拉取的清单路径** |
 | `name`（标题） | CLI `--name` > update.json > 编译期烘焙 | 有归一规则；最长 64 字符 |
-| `template` | CLI `--template` > update.json > 自动判定 | F / H 模板，大小写不敏感 |
 | `current_version` | CLI `--current-version` > 本地 app.json 探测 | 强制指定时跳过探测 |
 | `require_sha256` | 默认 true；update.json 可设 false；CLI `--allow-missing-sha256` 只能再放宽 | **只能关校验不能开** |
 | `parts_concurrency` | update.json > 默认 3 | CDN 单连接限速时调大明显提速 |

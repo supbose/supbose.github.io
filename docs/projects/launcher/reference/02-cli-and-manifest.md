@@ -20,30 +20,33 @@ launcherclient 支持多个命令行参数用于集成场景；pkgtool 产出的
 - **`--check-only` 无副作用检测**：不建窗、不下载、不拉起，只用退出码表达结果（`0` 无更新 / `1` 检测失败 / `2` 有更新可跳过 / `3` 必须更新）。
 - **校验只能关不能开**：`--allow-missing-sha256` 仅放行「清单没给摘要」的包，不能反过来跳过已有摘要的校验。
 - **清单契约单一来源**：`version.json` 由 pkgtool 生成，字段与客户端消费端一一对应，详见下文契约表。
-- **界面可离线预览**：`--preview --stage 0..16` 渲染各状态屏，`--screenshot` 截图，不依赖服务端。
+- **界面可离线预览**：`--preview --stage 0..17` 渲染各状态屏，`--screenshot` 截图，不依赖服务端；lite 用 `--demo --stage 0..7` 演示六态弹窗。
 
 ## 命令行参数
 
 ```bash
-launcherclient.exe [--app-name <名称>] [--name <标题>] [--launch <目标程序>]
-                   [--manifest <清单地址>] [--current-version <版本>]
-                   [--template <F|H>] [--check-only] [--allow-missing-sha256]
+launcherclient.exe [--app-name <名称>] [--name <标题>] [--launch <目标程序路径>]
+                   [--manifest <manifest地址>] [--current-version <版本>]
+                   [--check-only] [--allow-missing-sha256]
 ```
 
 | 参数 | 说明 | 默认 |
 | --- | --- | --- |
 | `--app-name` | 应用名，决定配置 / 下载 / 安装目录与拉取的清单 | update.json 的 `app_name`，再回落内置默认 `qsm` |
-| `--name` | 启动器标题（标题栏与系统窗口标题），最长 64 字符 | update.json 的 `name`，再回落编译期烘焙标题 |
-| `--launch` | 更新完成后拉起的目标程序，相对路径按安装目录解析 | 自动定位安装目录中的主程序 |
-| `--manifest` | 服务器 version.json 地址，覆盖 update.json | 内置默认地址 |
+| `--name` | 启动器标题（标题栏与系统窗口标题），换行剔除、最长 64 字符截断 | update.json 的 `name`，再回落编译期烘焙标题 |
+| `--launch` | 更新完成后拉起的目标程序，相对路径按安装目录解析 | 空 = 自动定位安装目录中的主程序 |
+| `--manifest` | 服务器 version.json 地址，覆盖 update.json | `defaults::DEFAULT_MANIFEST_URLS` |
 | `--current-version` | 强制指定当前版本，覆盖本地 app.json 探测 | 自动探测 |
-| `--template` | 强制界面模板 F / H（大小写不敏感） | 自动判定 |
 | `--check-only` | 纯检测：不建窗、不下载、不拉起，按退出码结束 | 关闭 |
-| `--allow-missing-sha256` | 放行「清单没给 SHA256」的包，只能关校验不能开 | 关闭 |
+| `--allow-missing-sha256` | 放行「清单没给 SHA256」的包，只能关校验不能开 | 关闭（即校验闸开启） |
+
+上表由 `src-core/src/cli.rs` 的 `CLI_SPECS` 统一渲染，`gen_cli_docs` 示例可做一致性校验；新增 / 修改参数须改 `CLI_SPECS` 与 `parse_from`，手改文档会被一致性检查打回。未知参数仅打印警告不中断，重复传取最后一次。
 
 `--check-only` 退出码：`0` 无更新 / `1` 检测失败 / `2` 有更新（可跳过）/ `3` 必须更新（首次安装、命中 `min_version` 门槛或 `force_update`）。
 
-开发期还支持 windui 的预览参数：`--preview --stage <0-16>` 离线渲染各状态屏、`--screenshot <路径>` 截图。
+开发期还支持 windui 的预览参数：`--preview --stage <0-17>` 离线渲染各状态屏（0–10 主流程、11–16 必要库六屏、17 手动安装提示）、`--screenshot <路径>` 截图。lite 的演示参数不同：`--demo --stage <0-7>`（`checking` / `available` / `downloading` / `verifying` / `done` / `error` / `check-timeout` / `paused`），另有 `--log-preview`（弹出阶段详情）与 `--update-preview`（弹出更新详情）。
+
+内部提权标记 `--__elevated-retry` / `--__resume-update` / `--__app-dir <目录>` 由 `runas` 副本自动携带（防死循环、跳过选择屏直接续跑、锚定提权前数据目录），非用户参数，解析时静默消费，不进对外文档。
 
 ## version.json 清单契约
 

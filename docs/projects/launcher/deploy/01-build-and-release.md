@@ -12,19 +12,20 @@ stack: 'Rust + Wind UI + Tokio'
 
 ## 介绍
 
-launcher 仓库包含两个构建单元：客户端（src-core + src-windui，在 workspace 内）与打包工具（src-pkgtool，被 workspace 排除）。发版经统一 Python 脚本同步版本号、构建并把产物复制到 `dist/<版本号>/`。本篇面向维护者，把构建命令、发版参数、版本隔离与回滚验证写全。
+launcher 仓库包含三个构建单元：完整客户端（src-core + src-windui，在 workspace 内）、精简版 lite（lite，workspace 内第三个成员）与打包工具（src-pkgtool，被 workspace 排除）。发版经统一 Python 脚本同步版本号、构建并把产物复制到 `dist/<版本号>/`。本篇面向维护者，把构建命令、发版参数、版本隔离与回滚验证写全。
 
 ## 核心特性
 
-- workspace 统一依赖解析：src-core 与 src-windui 共享根 Cargo.lock，一条 `cargo build` 覆盖两个 crate。
+- workspace 统一依赖解析：src-core、src-windui 与 lite 共享根 Cargo.lock，一条 `cargo build` 覆盖三个 crate。
 - src-pkgtool 自带独立 Cargo.lock 与宽松 release profile（规避 windows-sys 编译崩溃）。
 - `src-windui` 以本地路径依赖引用 wind-ui-rust，需按 Cargo.toml 注释把 fork 的 `feat/tray-set-visible` 分支 clone 到声明路径。
 - 版本目录隔离：每个版本装进 `app_<version>` 独立目录，旧目录保留作回滚资产。
 
 ## 使用场景
 
-- **本地开发**：`cargo run -p launcherclient-windui` 直接跑客户端；`--preview --stage` 看状态屏。
+- **本地开发**：`cargo run -p launcherclient-windui` 跑完整客户端、`--preview --stage 0-17` 看状态屏；`cargo run -p lite` 跑精简版、`--demo` 看六态弹窗。
 - **打客户端发版包**：统一脚本同步版本号 + 烘焙产品线参数 + 构建 + 复制到 dist。
+- **打 lite 精简包**：`npm run lite:release` / `lite:release:service`，产物输出到 `dist/<版本>/lite/` 或 `lite-service/`。
 - **打打包工具**：单独构建 src-pkgtool。
 - **回滚**：新版本出问题时切回旧版本目录。
 
@@ -45,9 +46,13 @@ launcher 仓库包含两个构建单元：客户端（src-core + src-windui，�
 # 构建整个 workspace（core + 客户端）
 cargo build --release
 
-# 只构建 / 运行客户端
+# 只构建 / 运行完整客户端
 cargo build -p launcherclient-windui --release
 cargo run -p launcherclient-windui
+
+# 只构建 / 运行 lite 精简版
+cargo build -p lite --release
+cargo run -p lite
 
 # 测试（纯逻辑，无系统副作用）
 cargo test -p qsltd-updater-core
@@ -61,6 +66,16 @@ cd src-pkgtool
 cargo build --release          # 用本 crate 自己的宽松 release profile
 ```
 
+### 打包 lite 精简版
+
+```powershell
+npm run lite:build:dry                 # 先预览最终配置与产物路径，不落盘
+npm run lite:release                   # 无服务精简包 → dist/<版本>/lite/
+npm run lite:release:service           # 带服务包 → dist/<版本>/lite-service/
+```
+
+lite 由 `scripts/build_lite.py` 打包，参数优先级为 CLI > `QSLTD_*` 环境变量 > `lite/config/update.json` 模板；默认固定 `services: []`、`required_libs_enabled: false`、`fail_open: true`。详见[lite 精简版下载器](/projects/launcher/guide/03-lite.html)。
+
 ### 发版脚本
 
 ```powershell
@@ -68,13 +83,13 @@ python scripts/build.py --target launcher
 python scripts/build.py --target pkgtool
 ```
 
-脚本统一同步版本号并构建，产物复制到 `dist/<版本号>/`。`package.json` 的 `qsm:release` 预设展示了完整发版参数（应用名、清单镜像、模板、重试次数、服务名等）：
+脚本统一同步版本号并构建，产物复制到 `dist/<版本号>/`。`package.json` 的 `qsm:release` 预设展示了完整发版参数（应用名、清单镜像、重试次数、服务名等）：
 
 ```powershell
 python scripts/build.py --target launcher --name "聚合音乐" --app-name qsm `
   --manifest-url https://qsc.cdn.qcsm.ltd/update/qsm/version_2.json `
   --manifest-url https://qsw.us.ci/update/qsm/version.json `
-  --homepage https://qsm.us.ci --template F --retry-times 5 --max-versions 3 --service QsmServer
+  --homepage https://qsm.us.ci --retry-times 5 --max-versions 3 --service QsmServer
 ```
 
 ### 验证

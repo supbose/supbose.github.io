@@ -33,7 +33,7 @@ export const projects = [
     github: 'https://cnb.cool/supbose/rust/wind-ui/newLauncherclient',
     download: 'https://1827033908.share.123pan.cn/123pan/tVd8jv-L3Ewh',
     website: 'https://launcherclient.qsw.us.ci/',
-    version: 'v1.1.5-beta.0',
+    version: 'v1.1.8',
     detailTitle: '通用启动器 (Launcher)',
     tagline: '通用程序下载安装器，支持自更新、必要库检测与离线安装',
     subprojects: [],
