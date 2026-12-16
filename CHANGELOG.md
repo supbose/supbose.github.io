@@ -1,3 +1,9 @@
+## [1.0.35] - 2026-12-16
+### 📝 文档更新
+
+- [783923c](/-/commit/783923cc87d4495e1559abbcf63a9b489fbd5db7) 文档(launcher): 按 v1.1.8 源码刷新文档，新增 lite 精简版专题 (.workbuddy/memory/2026-12-16.md)
+- [1ed1cce](/-/commit/1ed1cced327cb93e3172cd83afb146e8ba9375ef) 文档(launcher): 按 v1.1.8 源码刷新文档，新增 lite 精简版专题 (docs/projects/launcher/README.md, docs/projects/launcher/deploy/01-build-and-release.md, docs/projects/launcher/deps.md, docs/projects/launcher/dev/01-architecture.md, docs/projects/launcher/dev/02-troubleshooting.md, docs/projects/launcher/guide/01-end-user.md, docs/projects/launcher/guide/03-lite.md, docs/projects/launcher/index.md, docs/projects/launcher/reference/01-configuration.md, docs/projects/launcher/reference/02-cli-and-manifest.md, theme/data/projects.js)
+
 ## [1.0.34] - 2026-12-14
 ### 📝 文档更新
 
