@@ -1,3 +1,9 @@
+## [1.0.36] - 2026-12-16
+### 📝 文档更新
+
+- [9acb2bc](/-/commit/9acb2bc6a10dfef8c1e9f14140b8c8fbf15edabb) 文档(.workbuddy): 更新 qsPlayer 文档至 v1.2.17 版本 (.workbuddy/memory/2026-12-16.md)
+- [c5435a9](/-/commit/c5435a97d5b238ef98894721a669e49d6ea052ba) 文档(qsplayer): 按 v1.2.17 源码增量刷新文档包 (docs/projects/qsplayer/README.md, docs/projects/qsplayer/deploy/01-build-and-package.md, docs/projects/qsplayer/deps.md, docs/projects/qsplayer/dev/01-architecture.md, docs/projects/qsplayer/dev/02-security.md, docs/projects/qsplayer/dev/03-troubleshooting.md, docs/projects/qsplayer/guide/01-qsplayer.md, docs/projects/qsplayer/guide/02-qstranscode.md, docs/projects/qsplayer/guide/03-qscut.md, docs/projects/qsplayer/guide/04-qsvault.md, docs/projects/qsplayer/guide/05-qsvaultlist.md, docs/projects/qsplayer/guide/06-qstray.md, docs/projects/qsplayer/index.md, docs/projects/qsplayer/license/PROJECT_NOTICE.md, docs/projects/qsplayer/reference/01-cli-and-config.md, theme/data/projects.js)
+
 ## [1.0.35] - 2026-12-16
 ### 📝 文档更新
 
