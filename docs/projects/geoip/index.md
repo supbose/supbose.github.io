@@ -6,9 +6,9 @@ tagline: 'Netlify Function 版 IP 归属地查询，五库合并、按需加载�
 tags: [Web, Serverless, Node.js]
 icon: /icons/geoip.svg
 iconBg: 'linear-gradient(135deg, var(--tag-sky-g1), var(--tag-sky-g2))'
-github: https://cnb.cool/supbose/geoip
-download: ''
-website: ''
+github: https://github.com/supbose/a-geoip-api
+download: https://geo.qsw.us.ci/
+website: https://geo.qsw.us.ci/
 version: v1.0.15
 platform: 'Netlify Serverless'
 type: Web 应用
