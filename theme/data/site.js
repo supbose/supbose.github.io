@@ -73,5 +73,5 @@ export const navCategories = [
   { name: '安全 / 身份', icon: '🛡', ids: ['qsc'] },
   { name: '工具 / 自动化', icon: '⚙', ids: ['launcher', 'innokit', 'rbump'] },
   { name: '组件 / UI', icon: '🧩', ids: ['uikit'] },
-  { name: 'Web / 导航', icon: '🔗', ids: ['navpanel'] }
+  { name: 'Web / 导航', icon: '🔗', ids: ['navpanel', 'geoip'] }
 ]
