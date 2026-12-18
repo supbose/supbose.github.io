@@ -86,6 +86,23 @@ function scanProjectDocs() {
 
 const projectDocs = scanProjectDocs()
 
+// 项目级链接同步：把 projects.js 的 github/download/website 注入项目文档的 frontmatter，
+// 让 ProjectHeader 等只读 frontmatter 的组件拿到真源值。以后只改 projects.js 一处即可，
+// 无需再手动同步各 index.md 的 frontmatter（md 文件本身不改动）。
+// 路径形如 projects/<id>/... 或 projects/<id>.md；仅对已登记项目注入，且空串保留 md 原值。
+const LINK_KEYS = ['github', 'download', 'website']
+const projectById = Object.fromEntries(projects.map((p) => [p.id, p]))
+
+function syncProjectLinks(data) {
+  const m = (data.relativePath || '').match(/^projects\/([^/]+?)(?:\.md|\/|$)/)
+  const p = m && projectById[m[1]]
+  if (!p) return
+  const fm = data.frontmatter || (data.frontmatter = {})
+  for (const key of LINK_KEYS) {
+    if (p[key]) fm[key] = p[key]
+  }
+}
+
 // 侧边栏：每个产品固定包含「总览 + 子项目页 + 第三方依赖」目录树，
 // 子项目来自 projects.js 的 subprojects 字段，依赖专页统一为 /projects/<id>/deps.html
 const sidebar = {}
@@ -116,6 +133,8 @@ export default defineConfig({
   // 若开启，链接为 /qsm 但文件是 qsm.html，EdgeOne 的 SPA 回退会误返首页、GitHub Pages 会 404。
   cleanUrls: false,
   ignoreDeadLinks: true,
+  // 构建/开发期把 projects.js 的项目级链接同步进 frontmatter（单一真源）
+  transformPageData: syncProjectLinks,
   // 关闭 VitePress 自带外观切换（html.dark），改用自定义 data-theme 机制保持工业深色为默认
   appearance: false,
 
