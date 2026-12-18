@@ -1,3 +1,17 @@
+## [1.0.37] - 2026-12-18
+### 🚀 新增功能
+
+- [640b8b2](/-/commit/640b8b241cb62799b158dc6f875346a1b117e95e) 新增(docs): 构建期同步 projects.js 链接到 frontmatter，消除双源维护 (docs/.vitepress/config.mjs)
+
+### 🩹 修复 Bug
+
+- [97fa109](/-/commit/97fa109502820c2c3813932393b31b17ff8930f4) 修复(geoip): 同步详情页 frontmatter 的 GitHub/下载/官网链接 (docs/projects/geoip/index.md, theme/data/projects.js)
+
+### 📝 文档更新
+
+- [32aa0cc](/-/commit/32aa0cc76d6c0c66a5f3150f82a3c5a8232a4a45) 文档(.workbuddy): 新增geoip项目文档包并实现构建期链接同步 (.workbuddy/memory/2026-12-18.md)
+- [dd813f7](/-/commit/dd813f7a1bb5c05e2c4417896d6de1ced4295668) 文档(geoip): 新增 IP 归属地查询项目文档包（四类 15 篇 + 协议） (docs/projects/geoip/README.md, docs/projects/geoip/deploy/01-netlify-git-build.md, docs/projects/geoip/deploy/02-local-cli-deploy.md, docs/projects/geoip/deploy/03-database-update.md, docs/projects/geoip/deploy/04-upgrade-rollback.md, docs/projects/geoip/deps.md, docs/projects/geoip/dev/01-architecture.md, docs/projects/geoip/dev/02-parsers.md, docs/projects/geoip/dev/03-testing-and-bench.md, docs/projects/geoip/dev/04-troubleshooting.md, docs/projects/geoip/guide/01-getting-started.md, docs/projects/geoip/guide/02-query-scenarios.md, docs/projects/geoip/guide/03-web-page.md, docs/projects/geoip/index.md, docs/projects/geoip/license/LICENSE, docs/projects/geoip/license/PROJECT_NOTICE.md, docs/projects/geoip/reference/01-api.md, docs/projects/geoip/reference/02-configuration.md, docs/projects/geoip/reference/03-data-sources.md, docs/projects/geoip/reference/04-limits-and-errors.md, docs/public/icons/geoip.svg, theme/data/projects.js, theme/data/site.js)
+
 ## [1.0.36] - 2026-12-16
 ### 📝 文档更新
 
