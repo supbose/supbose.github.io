@@ -321,10 +321,7 @@ onUnmounted(() => {
           <a v-if="site.icp" class="gp-link" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
           <span v-if="site.police" class="gp-foot-sep">·</span>
           <a v-if="site.police" class="gp-link" :href="policeUrl" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0 1 3v5c0 4 3 7 7 8 4-1 7-4 7-8V3L8 0Zm0 2.2 5 2.1V8c0 3-2.3 5.5-5 6.4-2.7-.9-5-3.4-5-6.4V4.3l5-2.1Z"/>
-              <path d="M8 4.5 5.5 6v2.2c0 1.6 1.1 2.9 2.5 3.3 1.4-.4 2.5-1.7 2.5-3.3V6L8 4.5Z"/>
-            </svg>
+            <img class="gp-beian-icon" src="/beian.png" alt="公安备案" width="15" height="15" />
             {{ site.police }}
           </a>
         </div>
@@ -630,6 +627,15 @@ onUnmounted(() => {
   svg {
     display: block;
     flex: none;
+  }
+
+  /* 公安备案图标：PNG 徽标，深色底上保持清晰，垂直居中不挤压行高 */
+  .gp-beian-icon {
+    display: block;
+    flex: none;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
   }
 
   &:hover {
