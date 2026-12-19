@@ -116,6 +116,17 @@ function closeMobileMenu() {
 // —— 页脚巨型字标：按容器宽度自适应字号，底部裁切（全站共享页脚） ——
 const wordmarkWrap = ref(null)
 const wordmarkEl = ref(null)
+// 字标进入视口时自动播放特效（滚动到底部触发，不依赖鼠标悬停）
+const wordmarkInView = ref(false)
+let wordmarkObserver = null
+function observeWordmark() {
+  const wrap = wordmarkWrap.value
+  if (!wrap || typeof IntersectionObserver === 'undefined') return
+  wordmarkObserver = new IntersectionObserver((entries) => {
+    wordmarkInView.value = entries[0]?.isIntersecting ?? false
+  }, { threshold: 0.35 })
+  wordmarkObserver.observe(wrap)
+}
 function fitWordmark() {
   const wrap = wordmarkWrap.value
   const el = wordmarkEl.value
@@ -198,6 +209,8 @@ onMounted(() => {
   // 页脚字标：挂载后按真实宽度适配；窗口尺寸变化时重算
   fitWordmark()
   window.addEventListener('resize', fitWordmark)
+  // 滚动到底部、字标进入视口时自动播放特效
+  observeWordmark()
 
   // 返回顶部： passive 监听滚动，首次进入也计算一次（如从详情页中途刷新）
   window.addEventListener('scroll', onScrollForBackTop, { passive: true })
@@ -222,6 +235,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', onScrollForBackTop)
   window.removeEventListener('resize', fitWordmark)
+  wordmarkObserver?.disconnect()
 })
 </script>
 
@@ -328,7 +342,7 @@ onUnmounted(() => {
         </div>
         </div>
         <!-- 底部巨型渐变字标：装饰性，不参与语义；宽度由 fitWordmark 按容器自适应 -->
-        <div class="gp-wordmark-wrap" ref="wordmarkWrap" aria-hidden="true">
+        <div class="gp-wordmark-wrap" :class="{ 'is-inview': wordmarkInView }" ref="wordmarkWrap" aria-hidden="true">
           <span class="gp-wordmark" ref="wordmarkEl" data-text="qingshu">qingshu</span>
         </div>
       </footer>
@@ -652,8 +666,10 @@ onUnmounted(() => {
   }
 }
 
-/* 悬停霓虹呼吸：用 drop-shadow 基于字形 alpha 发光，不覆盖渐变本体；
-   两层光晕（青、蓝紫）明暗交替，移开即停 */
+/* 霓虹呼吸：用 drop-shadow 基于字形 alpha 发光，不覆盖渐变本体；
+   两层光晕（青、蓝紫）明暗交替。滚动到底部（字标进入视口）即自动播放，
+   离开视口停止；hover 作为补充触发方式一并保留 */
+.gp-wordmark-wrap.is-inview .gp-wordmark,
 .gp-wordmark-wrap:hover .gp-wordmark {
   animation: gp-wordmark-neon 1.15s ease-in-out infinite alternate;
 }
@@ -675,6 +691,7 @@ onUnmounted(() => {
 
 /* 尊重系统「减少动态效果」偏好：不播放呼吸动画，保持静态字标 */
 @media (prefers-reduced-motion: reduce) {
+  .gp-wordmark-wrap.is-inview .gp-wordmark,
   .gp-wordmark-wrap:hover .gp-wordmark {
     animation: none;
   }
