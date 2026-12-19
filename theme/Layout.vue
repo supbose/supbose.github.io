@@ -113,6 +113,22 @@ function closeMobileMenu() {
   if (hamburger && hamburger.getAttribute('aria-expanded') === 'true') hamburger.click()
 }
 
+// —— 页脚巨型字标：按容器宽度自适应字号，底部裁切（全站共享页脚） ——
+const wordmarkWrap = ref(null)
+const wordmarkEl = ref(null)
+function fitWordmark() {
+  const wrap = wordmarkWrap.value
+  const el = wordmarkEl.value
+  if (!wrap || !el) return
+  // 先用基准字号量出「qingshu」的实际宽度，再按比例缩放到略宽于容器
+  el.style.fontSize = '100px'
+  const unit = el.getBoundingClientRect().width
+  if (!unit) return
+  const size = 100 * (wrap.clientWidth * 1.04) / unit
+  el.style.fontSize = size + 'px'
+  wrap.style.height = (size * 0.72) + 'px'
+}
+
 // —— 文档页返回顶部：仅在非首页、滚动超过约一屏后淡入 ——
 const showBackTop = ref(false)
 function onScrollForBackTop() {
@@ -176,6 +192,10 @@ onMounted(() => {
   // 客户端拿到真实域名，驱动页脚 Powered by / 地区按钮按站点切换
   hostname.value = window.location.hostname
 
+  // 页脚字标：挂载后按真实宽度适配；窗口尺寸变化时重算
+  fitWordmark()
+  window.addEventListener('resize', fitWordmark)
+
   // 返回顶部： passive 监听滚动，首次进入也计算一次（如从详情页中途刷新）
   window.addEventListener('scroll', onScrollForBackTop, { passive: true })
   onScrollForBackTop()
@@ -198,6 +218,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   window.removeEventListener('scroll', onScrollForBackTop)
+  window.removeEventListener('resize', fitWordmark)
 })
 </script>
 
@@ -264,9 +285,10 @@ onUnmounted(() => {
       </nav>
     </template>
 
-    <!-- 页脚：C 方案居中两行布局 + 原项目的徽章/备案图标显示规则 -->
+    <!-- 页脚：C 方案居中两行布局 + 底部巨型字标（全站共享模板） -->
     <template #layout-bottom>
       <footer class="gp-footer">
+        <div class="gp-foot-inner">
         <div class="gp-foot-line">
           <span>© {{ site.author }} &nbsp;·&nbsp; {{ site.name }}&nbsp;<span class="gp-foot-ver">{{ versionLabel }}</span></span>
           <span class="gp-foot-sep">·</span>
@@ -300,6 +322,11 @@ onUnmounted(() => {
             </svg>
             <span>EdgeOne</span>
           </a>
+        </div>
+        </div>
+        <!-- 底部巨型渐变字标：装饰性，不参与语义；宽度由 fitWordmark 按容器自适应 -->
+        <div class="gp-wordmark-wrap" ref="wordmarkWrap" aria-hidden="true">
+          <span class="gp-wordmark" ref="wordmarkEl" data-text="qingshu">qingshu</span>
         </div>
       </footer>
       <RegionPrompt />
@@ -514,18 +541,25 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-/* —— 页脚：C 方案两行居中纯文本（12px / 行高 1.9 / 无图标）—— */
+/* —— 页脚：两行居中备案信息 + 底部巨型渐变字标 ——
+   信息块 flex:1 吸收剩余高度并居中，字标带固定在最底；首页 100vh 吸附屏与文档页矮页脚都适用 */
 .gp-footer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--sp-28) 24px;
-  /* 用 text-dim 而非 text-mute：C 方案的 12px 小字在深色底上需要更高对比度 */
+  overflow: hidden;
+  /* 用 text-dim 而非 text-mute：12px 小字在深色底上需要更高对比度 */
   color: var(--text-dim);
   font-size: var(--fs-xs-2);
   line-height: 1.9;
   letter-spacing: 0;
+}
+.gp-foot-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-28) 24px var(--sp-16);
 }
 .gp-foot-line {
   display: flex;
@@ -555,6 +589,49 @@ onUnmounted(() => {
 
   &:hover {
     color: var(--accent);
+  }
+}
+
+/* —— 页脚巨型字标：青→蓝→紫横向渐变 + 颗粒质感 + 底部裁切 ——
+   站点电青配色，装饰性（aria-hidden），不随主题切换；字号/裁切高度由 fitWordmark 按容器宽度设定 */
+.gp-wordmark-wrap {
+  position: relative;
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0.82;
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
+}
+.gp-wordmark {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  font-family: "Arial Black", "Helvetica Neue", Inter, system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  /* 站点电青：与 --accent #35a8bd 同源，向右过渡到蓝紫 */
+  background: linear-gradient(96deg, #35a8bd 0%, #4c9af3 45%, #7c8cf5 72%, #bc8cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+
+  /* 颗粒层：同文字形状裁切噪点，overlay 混入渐变，制造磨砂质感 */
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.72'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    pointer-events: none;
   }
 }
 
