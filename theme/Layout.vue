@@ -658,12 +658,25 @@ onUnmounted(() => {
   font-family: Impact, "Arial Narrow Bold", sans-serif;
   font-weight: 900;
   letter-spacing: -0.02em;
-  /* 沉稳青蓝紫渐变：压低明度、去掉高饱和亮色，静态即为最终色调 */
-  background: linear-gradient(96deg, #1f6b7c 0%, #2a6098 45%, #47509e 72%, #6b4f96 100%);
+  /* 方案13 暗涌擦亮：暗色字身（全暗调，不刺眼），静态即为最终色调 */
+  background: linear-gradient(96deg, #223c45 0%, #2c4553 50%, #333d52 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   user-select: none;
+
+  /* 暗冷微光擦亮层：比字身略亮的暗青，从左往右缓缓擦过后归零；默认收起不显示 */
+  &::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(96deg, #476673 0%, #54657f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+  }
 
   /* 颗粒层：同文字形状裁切噪点，overlay 混入渐变，制造磨砂质感 */
   &::after {
@@ -681,20 +694,30 @@ onUnmounted(() => {
   }
 }
 
-/* 忽隐忽现 + 颗粒：滚动到底部（字标进入视口）时，字标整体明暗呼吸（若隐若现），
-   同时噪点层缓慢滚动活化磨砂质感；静态时不动、外观与原来一致；hover 作补充 */
+/* 方案13 暗涌擦亮：滚动到底部（字标进入视口）时三层动画叠加——
+   ① 字身整体明度极慢呼吸；② 暗冷微光从左缓缓擦亮；③ 颗粒流动活化磨砂质感。
+   静态时三层不动、外观与暗色字身一致；hover 作补充 */
 .gp-wordmark-wrap.is-inview .gp-wordmark,
 .gp-wordmark-wrap:hover .gp-wordmark {
-  animation: gp-wordmark-flicker 3.6s ease-in-out infinite;
+  animation: gp-wordmark-breath 4.2s ease-in-out infinite;
+}
+.gp-wordmark-wrap.is-inview .gp-wordmark::before,
+.gp-wordmark-wrap:hover .gp-wordmark::before {
+  animation: gp-wordmark-wipe 3.4s ease-in-out infinite;
 }
 .gp-wordmark-wrap.is-inview .gp-wordmark::after,
 .gp-wordmark-wrap:hover .gp-wordmark::after {
-  animation: gp-wordmark-grain 1.2s steps(6) infinite;
+  animation: gp-wordmark-grain 2.4s steps(5) infinite;
 }
-/* 透明度缓慢起伏：亮 → 半隐 → 亮，营造忽隐忽现的沉静感 */
-@keyframes gp-wordmark-flicker {
-  0%, 100% { opacity: 0.62; }
-  50%      { opacity: 0.12; }
+/* 明度缓慢起伏：亮 → 半隐 → 亮，营造忽隐忽现的沉静感 */
+@keyframes gp-wordmark-breath {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 0.2; }
+}
+/* 暗冷微光从左侧擦亮到整行，停一拍后归零重来 */
+@keyframes gp-wordmark-wipe {
+  0%       { clip-path: inset(0 100% 0 0); }
+  55%, 100% { clip-path: inset(0 0 0 0); }
 }
 @keyframes gp-wordmark-grain {
   0%   { background-position: 0 0; }
@@ -705,6 +728,8 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .gp-wordmark-wrap.is-inview .gp-wordmark,
   .gp-wordmark-wrap:hover .gp-wordmark,
+  .gp-wordmark-wrap.is-inview .gp-wordmark::before,
+  .gp-wordmark-wrap:hover .gp-wordmark::before,
   .gp-wordmark-wrap.is-inview .gp-wordmark::after,
   .gp-wordmark-wrap:hover .gp-wordmark::after {
     animation: none;
