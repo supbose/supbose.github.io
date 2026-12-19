@@ -135,9 +135,13 @@ function fitWordmark() {
   el.style.fontSize = '100px'
   const unit = el.getBoundingClientRect().width
   if (!unit) return
-  // 按容器宽度撑满（略溢出两端自然裁切），保证巨型字标的视觉体量；
-  // 上限半屏仅在极端宽矮屏兜底，避免贴底字标顶到居中信息块（常规视口不触发）
-  const size = Math.min(100 * (wrap.clientWidth * 1.04) / unit, window.innerHeight * 0.5)
+  // 按容器宽度撑满（略溢出两端自然裁切），保证巨型字标的视觉体量。
+  // 高度上限只在「大屏绝对定位贴底」时启用（与 CSS 媒体查询条件一致），
+  // 防止极端宽屏的贴底字标顶到整屏居中的备案信息块；
+  // 矮屏为流式布局、字标与信息块依次排列不会重叠，故不限高，务必按宽度撑满
+  const rawSize = 100 * (wrap.clientWidth * 1.04) / unit
+  const isOverlay = window.innerWidth >= 961 && window.innerHeight >= 721
+  const size = isOverlay ? Math.min(rawSize, window.innerHeight * 0.5) : rawSize
   el.style.fontSize = size + 'px'
   // 裁切高度取接近整行，让字形（含 q/g 的下伸部）完整露出，不再被截掉下半
   wrap.style.height = (size * 0.95) + 'px'
