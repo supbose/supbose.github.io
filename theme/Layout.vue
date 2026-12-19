@@ -640,7 +640,7 @@ onUnmounted(() => {
   width: max-content;
   max-width: none;
   white-space: nowrap;
-  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-family: "Courier New", Consolas, monospace;
   font-weight: 700;
   letter-spacing: -0.06em;
   /* 站点电青：与 --accent #35a8bd 同源，向右过渡到蓝紫 */
