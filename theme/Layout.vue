@@ -126,7 +126,8 @@ function fitWordmark() {
   if (!unit) return
   const size = 100 * (wrap.clientWidth * 1.04) / unit
   el.style.fontSize = size + 'px'
-  wrap.style.height = (size * 0.72) + 'px'
+  // 裁切高度取接近整行，让字形（含 q/g 的下伸部）完整露出，不再被截掉下半
+  wrap.style.height = (size * 0.95) + 'px'
 }
 
 // —— 文档页返回顶部：仅在非首页、滚动超过约一屏后淡入 ——
@@ -599,9 +600,10 @@ onUnmounted(() => {
   flex: none;
   width: 100%;
   overflow: hidden;
-  line-height: 0.82;
-  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
+  line-height: 0.95;
+  /* 淡出只作用于最底部一小段，不再吃掉字母主体 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
 }
 .gp-wordmark {
   position: relative;
