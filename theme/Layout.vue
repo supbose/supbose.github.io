@@ -666,33 +666,21 @@ onUnmounted(() => {
   }
 }
 
-/* 霓虹呼吸：用 drop-shadow 基于字形 alpha 发光，不覆盖渐变本体；
-   两层光晕（青、蓝紫）明暗交替。滚动到底部（字标进入视口）即自动播放，
-   离开视口停止；hover 作为补充触发方式一并保留 */
-.gp-wordmark-wrap.is-inview .gp-wordmark,
-.gp-wordmark-wrap:hover .gp-wordmark {
-  animation: gp-wordmark-neon 1.15s ease-in-out infinite alternate;
+/* 颗粒流动：滚动到底部（字标进入视口）时噪点层滚动，活化磨砂质感；
+   静态时颗粒层不动、外观与原来一致；hover 作为补充触发一并保留 */
+.gp-wordmark-wrap.is-inview .gp-wordmark::after,
+.gp-wordmark-wrap:hover .gp-wordmark::after {
+  animation: gp-wordmark-grain 0.6s steps(6) infinite;
 }
-@keyframes gp-wordmark-neon {
-  from {
-    filter:
-      drop-shadow(0 0 0.04em rgba(53, 168, 189, 0.45))
-      drop-shadow(0 0 0.10em rgba(76, 154, 243, 0.3));
-  }
-  to {
-    filter:
-      drop-shadow(0 0 0.02em rgba(191, 246, 255, 0.9))
-      drop-shadow(0 0 0.06em rgba(53, 168, 189, 0.95))
-      drop-shadow(0 0 0.18em rgba(53, 168, 189, 0.75))
-      drop-shadow(0 0 0.36em rgba(76, 154, 243, 0.55))
-      drop-shadow(0 0 0.7em rgba(124, 140, 245, 0.4));
-  }
+@keyframes gp-wordmark-grain {
+  0%   { background-position: 0 0; }
+  100% { background-position: 180px 180px; }
 }
 
-/* 尊重系统「减少动态效果」偏好：不播放呼吸动画，保持静态字标 */
+/* 尊重系统「减少动态效果」偏好：不播放颗粒动画，保持静态字标 */
 @media (prefers-reduced-motion: reduce) {
-  .gp-wordmark-wrap.is-inview .gp-wordmark,
-  .gp-wordmark-wrap:hover .gp-wordmark {
+  .gp-wordmark-wrap.is-inview .gp-wordmark::after,
+  .gp-wordmark-wrap:hover .gp-wordmark::after {
     animation: none;
   }
 }
