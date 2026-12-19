@@ -640,9 +640,9 @@ onUnmounted(() => {
   width: max-content;
   max-width: none;
   white-space: nowrap;
-  font-family: "Arial Black", "Helvetica Neue", Inter, system-ui, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.055em;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: -0.06em;
   /* 站点电青：与 --accent #35a8bd 同源，向右过渡到蓝紫 */
   background: linear-gradient(96deg, #35a8bd 0%, #4c9af3 45%, #7c8cf5 72%, #bc8cff 100%);
   -webkit-background-clip: text;
