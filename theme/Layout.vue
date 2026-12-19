@@ -135,16 +135,21 @@ function fitWordmark() {
   el.style.fontSize = '100px'
   const unit = el.getBoundingClientRect().width
   if (!unit) return
-  // 按容器宽度撑满（略溢出两端自然裁切），保证巨型字标的视觉体量。
-  // 高度上限只在「大屏绝对定位贴底」时启用（与 CSS 媒体查询条件一致），
-  // 防止极端宽屏的贴底字标顶到整屏居中的备案信息块；
-  // 矮屏为流式布局、字标与信息块依次排列不会重叠，故不限高，务必按宽度撑满
-  const rawSize = 100 * (wrap.clientWidth * 1.04) / unit
-  const isOverlay = window.innerWidth >= 961 && window.innerHeight >= 721
-  const size = isOverlay ? Math.min(rawSize, window.innerHeight * 0.5) : rawSize
+  // 始终按容器宽度撑满（略溢出两端自然裁切），保证字标 100% 宽度。
+  // 不再对字号设高度上限：宽屏下上限会把字标压小、两侧留白，违背撑满效果。
+  // 极端宽屏下贴底大字标可能与居中信息块交叠，改由 CSS 提升信息块层级解决。
+  const size = 100 * (wrap.clientWidth * 1.04) / unit
   el.style.fontSize = size + 'px'
   // 裁切高度取接近整行，让字形（含 q/g 的下伸部）完整露出，不再被截掉下半
-  wrap.style.height = (size * 0.95) + 'px'
+  const wmH = size * 0.95
+  wrap.style.height = wmH + 'px'
+  // 首页大屏字标 absolute 贴底：字标过高会侵入中央备案信息块。
+  // 动态给信息块加下内边距，使其在字标上方留白区居中；常规视口算得 0，保持整屏正中不变。
+  const footer = wrap.parentElement
+  if (footer) {
+    const needPad = Math.max(0, 2 * wmH + 80 - window.innerHeight)
+    footer.style.setProperty('--wm-pad', Math.min(needPad, window.innerHeight * 0.55) + 'px')
+  }
 }
 
 // —— 文档页返回顶部：仅在非首页、滚动超过约一屏后淡入 ——
@@ -576,6 +581,8 @@ onUnmounted(() => {
   letter-spacing: 0;
 }
 .gp-foot-inner {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -593,6 +600,10 @@ onUnmounted(() => {
     left: 0;
     right: 0;
     bottom: 0;
+  }
+  /* 字标贴底过高时，信息块上移到字标上方留白区（--wm-pad 由 fitWordmark 按字标高度算） */
+  html:has(.Layout.home-bento) .gp-foot-inner {
+    padding-bottom: var(--wm-pad, 0px);
   }
 }
 .gp-foot-line {
