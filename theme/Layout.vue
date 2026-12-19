@@ -658,30 +658,12 @@ onUnmounted(() => {
   font-family: Impact, "Arial Narrow Bold", sans-serif;
   font-weight: 900;
   letter-spacing: -0.02em;
-  /* 站点电青：与 --accent #35a8bd 同源，向右过渡到蓝紫 */
-  background: linear-gradient(96deg, #35a8bd 0%, #4c9af3 45%, #7c8cf5 72%, #bc8cff 100%);
+  /* 沉稳青蓝紫渐变：压低明度、去掉高饱和亮色，静态即为最终色调 */
+  background: linear-gradient(96deg, #1f6b7c 0%, #2a6098 45%, #47509e 72%, #6b4f96 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   user-select: none;
-
-  /* 色相流动层：首尾同色的高饱和循环渐变（青→蓝→紫→品红→青），滚动时横向流动。
-     默认隐藏，静态外观完全由主渐变决定，不影响 fitWordmark 宽度计算 */
-  &::before {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-      #35a8bd 0%, #4c9af3 16%, #7c8cf5 32%, #bc8cff 48%,
-      #e879f9 66%, #bc8cff 80%, #35a8bd 100%);
-    background-size: 200% 100%;
-    background-position: 0 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    opacity: 0;
-    pointer-events: none;
-  }
 
   /* 颗粒层：同文字形状裁切噪点，overlay 混入渐变，制造磨砂质感 */
   &::after {
@@ -699,21 +681,20 @@ onUnmounted(() => {
   }
 }
 
-/* 色相流动 + 颗粒：滚动到底部（字标进入视口）时，高饱和渐变横向流动（色彩变化明显），
-   同时噪点层滚动活化磨砂质感；静态时两层不动、外观与原来一致；hover 作补充 */
-.gp-wordmark-wrap.is-inview .gp-wordmark::before,
-.gp-wordmark-wrap:hover .gp-wordmark::before {
-  opacity: 1;
-  animation: gp-wordmark-hue 3.2s linear infinite;
+/* 忽隐忽现 + 颗粒：滚动到底部（字标进入视口）时，字标整体明暗呼吸（若隐若现），
+   同时噪点层缓慢滚动活化磨砂质感；静态时不动、外观与原来一致；hover 作补充 */
+.gp-wordmark-wrap.is-inview .gp-wordmark,
+.gp-wordmark-wrap:hover .gp-wordmark {
+  animation: gp-wordmark-flicker 3.6s ease-in-out infinite;
 }
 .gp-wordmark-wrap.is-inview .gp-wordmark::after,
 .gp-wordmark-wrap:hover .gp-wordmark::after {
-  animation: gp-wordmark-grain 0.6s steps(6) infinite;
+  animation: gp-wordmark-grain 1.2s steps(6) infinite;
 }
-/* 渐变首尾同色（青），平移一整轮后无缝衔接、无跳变 */
-@keyframes gp-wordmark-hue {
-  from { background-position: 0% 0; }
-  to { background-position: 200% 0; }
+/* 透明度缓慢起伏：亮 → 半隐 → 亮，营造忽隐忽现的沉静感 */
+@keyframes gp-wordmark-flicker {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 0.25; }
 }
 @keyframes gp-wordmark-grain {
   0%   { background-position: 0 0; }
@@ -722,8 +703,8 @@ onUnmounted(() => {
 
 /* 尊重系统「减少动态效果」偏好：不播放动画，保持静态字标 */
 @media (prefers-reduced-motion: reduce) {
-  .gp-wordmark-wrap.is-inview .gp-wordmark::before,
-  .gp-wordmark-wrap:hover .gp-wordmark::before,
+  .gp-wordmark-wrap.is-inview .gp-wordmark,
+  .gp-wordmark-wrap:hover .gp-wordmark,
   .gp-wordmark-wrap.is-inview .gp-wordmark::after,
   .gp-wordmark-wrap:hover .gp-wordmark::after {
     animation: none;
