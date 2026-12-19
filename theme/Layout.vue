@@ -693,8 +693,8 @@ onUnmounted(() => {
 }
 /* 透明度缓慢起伏：亮 → 半隐 → 亮，营造忽隐忽现的沉静感 */
 @keyframes gp-wordmark-flicker {
-  0%, 100% { opacity: 0.85; }
-  50%      { opacity: 0.25; }
+  0%, 100% { opacity: 0.62; }
+  50%      { opacity: 0.12; }
 }
 @keyframes gp-wordmark-grain {
   0%   { background-position: 0 0; }
