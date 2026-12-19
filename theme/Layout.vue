@@ -636,6 +636,24 @@ onUnmounted(() => {
   color: transparent;
   user-select: none;
 
+  /* 悬停流动层：首尾同色的循环渐变，默认透明，静态外观完全由主渐变决定。
+     hover 时淡入并平移流动，移开淡出即停（不影响 fitWordmark 的宽度计算） */
+  &::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+      #35a8bd 0%, #4c9af3 25%, #7c8cf5 42%, #bc8cff 50%,
+      #7c8cf5 58%, #4c9af3 75%, #35a8bd 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
   /* 颗粒层：同文字形状裁切噪点，overlay 混入渐变，制造磨砂质感 */
   &::after {
     content: attr(data-text);
@@ -649,6 +667,25 @@ onUnmounted(() => {
     opacity: 0.5;
     mix-blend-mode: overlay;
     pointer-events: none;
+  }
+
+  /* 悬停时启动流动：渐变首尾同色 + background-size 200%，平移一整轮后无缝衔接 */
+  .gp-wordmark-wrap:hover &::before {
+    opacity: 1;
+    animation: gp-wordmark-flow 2.8s linear infinite;
+  }
+}
+
+/* 流动动画：走完 200% 正好回到同色起点，循环无跳变 */
+@keyframes gp-wordmark-flow {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* 尊重系统「减少动态效果」偏好：不播放流动动画，保持静态字标 */
+@media (prefers-reduced-motion: reduce) {
+  .gp-wordmark-wrap:hover .gp-wordmark::before {
+    animation: none;
   }
 }
 
