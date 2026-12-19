@@ -124,8 +124,9 @@ function fitWordmark() {
   el.style.fontSize = '100px'
   const unit = el.getBoundingClientRect().width
   if (!unit) return
-  // 宽度撑满略溢出；同时限制不超过视口高度的一段，矮屏下不与居中信息块重叠
-  const size = Math.min(100 * (wrap.clientWidth * 1.04) / unit, window.innerHeight * 0.34)
+  // 按容器宽度撑满（略溢出两端自然裁切），保证巨型字标的视觉体量；
+  // 上限半屏仅在极端宽矮屏兜底，避免贴底字标顶到居中信息块（常规视口不触发）
+  const size = Math.min(100 * (wrap.clientWidth * 1.04) / unit, window.innerHeight * 0.5)
   el.style.fontSize = size + 'px'
   // 裁切高度取接近整行，让字形（含 q/g 的下伸部）完整露出，不再被截掉下半
   wrap.style.height = (size * 0.95) + 'px'
@@ -564,13 +565,17 @@ onUnmounted(() => {
   justify-content: center;
   padding: var(--sp-28) 24px var(--sp-16);
 }
-/* 首页：页脚独占一屏（100vh 吸附屏），备案信息块需在整屏垂直水平居中；
-   让字标脱离流贴底，信息块 flex:1 占满整屏即自然居中（文档页保持原流式布局） */
-html:has(.Layout.home-bento) .gp-wordmark-wrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+/* 首页大屏：页脚独占一屏（100vh 吸附屏），备案信息块需在整屏垂直水平居中；
+   让字标脱离流贴底，信息块 flex:1 占满整屏即自然居中。
+   条件与 06-components.scss 的 min-height:100vh 一致：矮屏/窄屏页脚非整屏，
+   字标须回到流式，否则 absolute 脱离流后底部被 overflow:hidden 裁掉、信息块重叠 */
+@media (min-width: 961px) and (min-height: 721px) {
+  html:has(.Layout.home-bento) .gp-wordmark-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
 }
 .gp-foot-line {
   display: flex;
