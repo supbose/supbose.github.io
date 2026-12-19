@@ -650,18 +650,17 @@ onUnmounted(() => {
   color: transparent;
   user-select: none;
 
-  /* 流光层：一道斜向亮带在字身内横向扫过（可见的动态），默认隐藏。
-     静态外观完全由主渐变决定，不影响 fitWordmark 宽度计算 */
+  /* 色相流动层：首尾同色的高饱和循环渐变（青→蓝→紫→品红→青），滚动时横向流动。
+     默认隐藏，静态外观完全由主渐变决定，不影响 fitWordmark 宽度计算 */
   &::before {
     content: attr(data-text);
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg,
-      transparent 40%,
-      rgba(255, 255, 255, 0.9) 50%,
-      transparent 60%);
-    background-size: 250% 100%;
-    background-position: 200% 0;
+    background: linear-gradient(90deg,
+      #35a8bd 0%, #4c9af3 16%, #7c8cf5 32%, #bc8cff 48%,
+      #e879f9 66%, #bc8cff 80%, #35a8bd 100%);
+    background-size: 200% 100%;
+    background-position: 0 0;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -685,22 +684,21 @@ onUnmounted(() => {
   }
 }
 
-/* 流光 + 颗粒：滚动到底部（字标进入视口）时，一道亮带横扫字身（明显可见），
+/* 色相流动 + 颗粒：滚动到底部（字标进入视口）时，高饱和渐变横向流动（色彩变化明显），
    同时噪点层滚动活化磨砂质感；静态时两层不动、外观与原来一致；hover 作补充 */
 .gp-wordmark-wrap.is-inview .gp-wordmark::before,
 .gp-wordmark-wrap:hover .gp-wordmark::before {
   opacity: 1;
-  animation: gp-wordmark-sheen 2.4s ease-in-out infinite;
+  animation: gp-wordmark-hue 3.2s linear infinite;
 }
 .gp-wordmark-wrap.is-inview .gp-wordmark::after,
 .gp-wordmark-wrap:hover .gp-wordmark::after {
   animation: gp-wordmark-grain 0.6s steps(6) infinite;
 }
-/* 亮带从右侧扫到左侧并循环；background-size 250% 保证亮带在字身外停留、扫过清晰 */
-@keyframes gp-wordmark-sheen {
-  0%   { background-position: 200% 0; }
-  60%  { background-position: -100% 0; }
-  100% { background-position: -100% 0; }
+/* 渐变首尾同色（青），平移一整轮后无缝衔接、无跳变 */
+@keyframes gp-wordmark-hue {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
 }
 @keyframes gp-wordmark-grain {
   0%   { background-position: 0 0; }
