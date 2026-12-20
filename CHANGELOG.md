@@ -1,3 +1,33 @@
+## [1.0.38] - 2026-12-20
+### 🚀 新增功能
+
+- [06c5761](/-/commit/06c5761f00f80e186d9e4641db0eb973415f42e3) 新增(footer): 字标特效换成色相流动（高饱和渐变横向流动） (theme.bak/Layout.vue.2026-12-19-sheen.bak, theme/Layout.vue)
+- [2506fb3](/-/commit/2506fb325411909c74b43055ebbdb798a0d260d9) 新增(footer): 字标特效叠加流光横扫，解决颗粒流动无可见变化 (theme.bak/Layout.vue.2026-12-19-grainweak.bak, theme/Layout.vue)
+- [0b07796](/-/commit/0b07796325f2009f7c6e9fbcee22ea0259f11924) 新增(footer): 字标滚动特效换成颗粒流动（噪点层滚动） (theme.bak/Layout.vue.2026-12-19-neoninview.bak, theme/Layout.vue)
+- [1c8ea04](/-/commit/1c8ea045c2c99b4fb341de5bac8642b7858443e5) 新增(footer): 字标特效改为滚动到底部自动触发（IntersectionObserver） (theme.bak/Layout.vue.2026-12-19-neonhover.bak, theme/Layout.vue)
+- [03ce60e](/-/commit/03ce60e7cce6899ce74457fea6db08b4813347aa) 新增(footer): 字标 hover 特效换成霓虹呼吸（drop-shadow 发光） (theme.bak/Layout.vue.2026-12-19-flownow.bak, theme/Layout.vue)
+- [317bc36](/-/commit/317bc369905ce79844d92251eb94eaac0a598a11) 新增(footer): 字标 hover 时启动无缝流动渐变，移开即停 (theme.bak/Layout.vue.2026-12-19-hoverflow.bak, theme/Layout.vue)
+- [bd42c69](/-/commit/bd42c69ecb308e9520886ab7e6e8bfe728cf8d94) 新增(footer): 全站页脚加 qingshu 巨型渐变字标 (theme.bak/Layout.vue.2026-12-19-wordmark.bak, theme/Layout.vue)
+
+### 🩹 修复 Bug
+
+- [22f4df4](/-/commit/22f4df45e4e06f8c0aa530ff31c083dbe9492e2b) 修复(footer): 字标宽度恒定撑满，宽屏动态上移信息块避免遮挡 (theme.bak/Layout.vue.2026-12-19-cap2.bak, theme/Layout.vue)
+- [ecc95bb](/-/commit/ecc95bbb834b0d8afbceb4060d2770f16457299b) 修复(footer): 字标高度上限仅限大屏，矮屏按宽度撑满不再留白 (theme.bak/Layout.vue.2026-12-19-heightcap.bak, theme/Layout.vue)
+- [5048dfa](/-/commit/5048dfacde956c05fbde1207e52437e40489e333) 修复(footer): 字标恢复撑满宽度，矮屏回退流式避免裁切重叠 (theme/Layout.vue)
+- [10ba154](/-/commit/10ba15454faeb18442941d096a6401760ee40da8) 修复(footer): 首页备案信息块整屏居中，字标限高沉底不重叠 (theme/Layout.vue)
+- [5df75eb](/-/commit/5df75eb4088354e100cd32a4d8224f3b180b92ad) 修复(footer): 字标裁切高度加大、淡出下移，完整显示 qingshu (theme/Layout.vue)
+
+### 💄 代码格式
+
+- [f7f983b](/-/commit/f7f983ba9e5a4934a64f6ac5726eb7fdcf16d30b) 格式(footer): 公安备案图标替换为 beian.png 警徽图片 (.workbuddy/memory/2026-12-19.md)
+- [0a22980](/-/commit/0a22980bf1d7306845fcf56deafbdd851b35a1f1) 格式(footer): 公安备案图标换成 beian.png 警徽图 (docs/public/beian.png, theme.bak/Layout.vue.2026-12-19-beian.bak, theme/Layout.vue)
+- [b5daad3](/-/commit/b5daad3413f4bf7178695cc55f66b1617653faa9) 格式(footer): 字标落地方案13暗涌擦亮（暗色字身+微光擦亮+颗粒+明度呼吸） (theme.bak/Layout.vue.2026-12-19-flicker2.bak, theme/Layout.vue)
+- [cccaf43](/-/commit/cccaf433c87ae33850121b5d0de1815387162074) 格式(footer): 字标呼吸透明度整体调淡（0.62↔0.12） (theme.bak/Layout.vue.2026-12-19-flicker.bak, theme/Layout.vue)
+- [e41e3a0](/-/commit/e41e3a0088748ddd2959f02474e34db4281756b3) 格式(footer): 字标颜色压暗，特效换成忽隐忽现透明度呼吸 (theme.bak/Layout.vue.2026-12-19-hue.bak, theme/Layout.vue)
+- [8c7aac8](/-/commit/8c7aac87b67c94f97fc9fdae881e3015b08de932) 格式(footer): 字标字体换成 Impact (theme.bak/Layout.vue.2026-12-19-fontcourier2.bak, theme/Layout.vue)
+- [1db82d8](/-/commit/1db82d84854155e42e3e450405a7c4c27420cdfe) 格式(footer): 字标字体换成 Courier New (theme.bak/Layout.vue.2026-12-19-fontcourier.bak, theme/Layout.vue)
+- [20245c8](/-/commit/20245c88b9b83c2db7f6b008f36e412b81e20e8a) 格式(footer): 字标字体换成等宽 Mono（Cascadia Code/Consolas） (theme.bak/Layout.vue.2026-12-19-fontarial.bak, theme/Layout.vue)
+
 ## [1.0.37] - 2026-12-18
 ### 🚀 新增功能
 
