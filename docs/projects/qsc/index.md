@@ -5,6 +5,8 @@ title: '青数身份验证器 (qsc)'
 tagline: 'Android 动态验证码 App，替代 Google Authenticator，支持加密备份与扫码登录'
 tags: [移动端, Android, 安全]
 icon: /icons/qsc.png
+headerIcon: /icons/qsc-header.png
+headerIconLarge: true
 iconBg: 'linear-gradient(135deg, rgba(248,81,73,0.22), rgba(248,81,73,0.06))'
 github: https://cnb.cool/qingshu.work/Android/qsc
 download: https://qsc.us.ci/

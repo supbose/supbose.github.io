@@ -24,8 +24,11 @@ const titleAccent = computed(() => (title.value.match(/^(.*?)\s*(\([^)]*\))\s*$/
 const tagline = computed(() => fm.value.tagline || '')
 const tags = computed(() => fm.value.tags || [])
 const icon = computed(() => fm.value.icon || '')
+// 详情页可用 headerIcon 单独指定图标（首页卡片仍读 projects.js 的 icon），headerIconLarge 只放大头部这一处
+const headerIcon = computed(() => fm.value.headerIcon || icon.value)
+const headerIconLarge = computed(() => !!fm.value.headerIconLarge)
 const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, var(--accent-fixed-16), var(--accent-fixed-04))')
-const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(icon.value))
+const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(headerIcon.value))
 
 const version = computed(() => fm.value.version || '')
 const platform = computed(() => fm.value.platform || '')
@@ -62,9 +65,9 @@ const metaCells = computed(() =>
 <template>
   <header class="detail-header" :class="{ compact: props.compact }">
     <div class="h-main">
-      <div class="h-icon" :style="{ background: iconBg }">
-        <img v-if="iconIsImage" class="icon-img" :src="withBase(icon)" :alt="title" />
-        <span v-else class="glyph">{{ icon }}</span>
+      <div class="h-icon" :class="{ large: headerIconLarge }" :style="{ background: iconBg }">
+        <img v-if="iconIsImage" class="icon-img" :src="withBase(headerIcon)" :alt="title" />
+        <span v-else class="glyph">{{ headerIcon }}</span>
       </div>
 
       <div class="h-info">
@@ -193,6 +196,17 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+/* 头部放大档：仅 frontmatter 显式 headerIconLarge: true 的页面生效，首页卡片与其它项目不受影响 */
+.h-icon.large {
+  width: 96px;
+  height: 96px;
+
+  .icon-img {
+    width: 64px;
+    height: 64px;
   }
 }
 
