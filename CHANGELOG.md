@@ -1,3 +1,37 @@
+## [1.0.39] - 2026-12-21
+### 🚀 新增功能
+
+- [cd2431e](/-/commit/cd2431e00c446ba823b639d9d82c7ee7d148264c) 新增(theme): 首页卡片图标改用项目图标目录真实图标 (theme/data/projects.js)
+- [bfc5b48](/-/commit/bfc5b4888f432d82fc2a504c338f0974df99a30b) 新增(docs): 扩 syncProjectLinks 从 projects.js 注入项目级全字段 (docs/.vitepress/config.mjs)
+
+### 🩹 修复 Bug
+
+- [2bf6b69](/-/commit/2bf6b69b824827e8e5b304650525b60e2662d993) 修复(docs): 重建 favicon.ico 为真·7 档多尺寸（与 SVG 同源） (docs/public/favicon.ico)
+- [3cd349c](/-/commit/3cd349c06f0cac1185a250af117de030adebea47) 修复(docs): 重绘 favicon.svg 与 favicon.ico 视觉统一 (docs/public/favicon.svg)
+- [a100b6e](/-/commit/a100b6e42c19543fb4ab3696f9a684124b97fa6e) 修复(theme): 项目内容页图标规格对齐总览页（96 容器/80 图/透明底） (theme/components/ProjectHeader.vue)
+- [e1e2f2e](/-/commit/e1e2f2e27c92122b58a7e7b4d54c95f91ebac080) 修复(theme): 项目子文档页顶部图标改用所属项目统一头部图标 (theme/components/ProjectHeader.vue)
+- [3c1e0f4](/-/commit/3c1e0f49a47883eb2a497c02b2eb0d9ba44acb5d) 修复(qsc): 详情页头部容器背景改透明，保留边框角标与 64px 图标 (docs/projects/qsc/index.md)
+- [88cf5df](/-/commit/88cf5dfd41341486dc27ed40706dccad87ff7658) 修复(qsc): 详情页头部源图改用 64x64，首页图标恢复原始 svg (docs/public/icons/qsc-header.png, theme/data/projects.js)
+
+### 🔥 性能优化
+
+- [41beefb](/-/commit/41beefb2835d6c1ec709911bf7f8d87c8fe3563e) 优化(docs): 首页卡片图标改用 images 项目 64×64 小图 (docs/public/icons/geoip-small.png, docs/public/icons/innokit-small.png, docs/public/icons/launcher-small.png, docs/public/icons/navpanel-small.png, docs/public/icons/qsc-small.png, docs/public/icons/qsm-small.png, docs/public/icons/qsplayer-small.png, docs/public/icons/qswui-small.png, docs/public/icons/rbump-small.png, docs/public/icons/uikit-small.png, theme/data/projects.js)
+
+### 📝 文档更新
+
+- [ee81398](/-/commit/ee81398cf10eb154cf0d91165b028c29a8bbfbba) 文档(.workbuddy): 更新首页图标改用64×64小图的相关记录 (.workbuddy/memory/2026-12-21.md)
+- [11da8d8](/-/commit/11da8d824018352e7adcf221533145bd01639218) 文档(icon): 为 qsc 项目添加文档并补充图标配置 (.gitignore, .workbuddy/memory/2026-12-21.md, docs/public/icons/qsc-header.miora, docs/public/icons/qsc.miora, icon/favicon.ico, icon/favicon.svg, icon/icon-192x192.png, icon/icon-original.png, icon/logo.png, package.json, page.md, 为qsc项目添加文档并选择项目图标.miora)
+- [7d0002d](/-/commit/7d0002de55ac457ebe411433e8f6fd22bf084926) 文档(docs): 9 个项目详情页头部图标改用源码 icon 目录真实图标 (docs/projects/geoip/index.md, docs/projects/innokit/index.md, docs/projects/launcher/index.md, docs/projects/navpanel/index.md, docs/projects/qsm/index.md, docs/projects/qsplayer/index.md, docs/projects/qswui/index.md, docs/projects/rbump/index.md, docs/projects/uikit/index.md, docs/public/icons/geoip-header.png, docs/public/icons/innokit-header.png, docs/public/icons/launcher-header.png, docs/public/icons/navpanel-header.png, docs/public/icons/qsm-header.png, docs/public/icons/qsplayer-header.png, docs/public/icons/qswui-header.png, docs/public/icons/rbump-header.png, docs/public/icons/uikit-header.png, theme/components/ProjectHeader.vue)
+- [c348d7f](/-/commit/c348d7f2ab644783f0fa5e7dd0eebaad01ce9beb) 文档(图标目录检测报告.md): 更新图标目录检测报告为执行完成态 (图标目录检测报告.md)
+- [6c1b312](/-/commit/6c1b3122bd4e2bdd6dd7994d9162934d9f9170ae) 文档(page.md): page.md 补齐 qswui/geoip 两个项目登记 (page.md, 图标目录检测报告.md)
+- [c46935b](/-/commit/c46935b2aa4eb5fdc7910f79cf221996f037bc03) 文档(qsc): 图标放大到 80px 换 192 源图，并把图标提取规则写入约定 (.workbuddy/memory/MEMORY.md, docs/projects/qsc/index.md, docs/public/icons/qsc-header.png, theme/components/ProjectHeader.vue, 文档写作约定.md)
+- [c94a012](/-/commit/c94a0123f6f46db0d9ecbed9a9d11d18c8b39110) 文档(qsc): 详情页头部图标改用源码 icon 目录高清原图并放大 (docs/projects/qsc/index.md, docs/public/icons/qsc-header.png, theme/components/ProjectHeader.vue)
+- [367e830](/-/commit/367e830d93a7b66296bf1871fdf78c14859839f0) 文档(qsc): 按最新源码刷新四类文档并改用真实品牌图标 (docs/projects/qsc/README.md, docs/projects/qsc/deploy/01-build-and-release.md, docs/projects/qsc/deploy/02-release-pipeline.md, docs/projects/qsc/deps.md, docs/projects/qsc/dev/01-architecture.md, docs/projects/qsc/dev/02-troubleshooting.md, docs/projects/qsc/dev/03-testing-and-quality.md, docs/projects/qsc/guide/01-daily-use.md, docs/projects/qsc/guide/02-scan-login.md, docs/projects/qsc/guide/03-hidden-features.md, docs/projects/qsc/index.md, docs/projects/qsc/license/LICENSE, docs/projects/qsc/license/PROJECT_NOTICE.md, docs/projects/qsc/reference/01-build-config.md, docs/projects/qsc/reference/02-udb.md, docs/projects/qsc/reference/03-qup.md, docs/projects/qsc/reference/04-scan.md, docs/projects/qsc/reference/05-config-injection.md, docs/public/icons/qsc.png, theme/data/projects.js)
+
+### 💄 代码格式
+
+- [056b788](/-/commit/056b788dc347f62a47cd1297cb05e8bd19ae09f8) 格式(theme): 首页卡片布局优化（宽卡铺开 + 图标放大） (theme/components/HomeContent.vue)
+
 ## [1.0.38] - 2026-12-20
 ### 🚀 新增功能
 
