@@ -210,8 +210,11 @@ $tip-colors: (
 }
 
 /* 更新日志页：解除 VPDoc 默认 784px/1104px 限制，让 ChangeLogTimeline 的 1500px 容器生效
-   （pageClass 来自 changelog.md frontmatter，SSR 即生效） */
+   （pageClass 来自 changelog.md frontmatter，SSR 即生效）
+   padding:0 清掉 VPDoc 默认底部 128px，避免与 .cl-page 的 96px 叠加撑出大段空白 */
 .Layout.changelog-page .VPDoc {
+  padding: 0;
+
   .container,
   .content,
   .content-container {
@@ -222,6 +225,12 @@ $tip-colors: (
   .aside {
     display: none;
   }
+}
+
+/* changelog 内容区：清掉 VPDoc 默认底部 padding（根节点 128px + .content 128px），
+   避免与 .cl-page 的 96px 叠加撑出大段空白；用后代选择器不依赖 DOM 层级 */
+.Layout.changelog-page .VPDoc .content {
+  padding: 0 !important;
 }
 
 /* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
