@@ -2,14 +2,47 @@
 // 更新日志时间轴：数据由 config.mjs 构建期解析根 CHANGELOG.md 注入 frontmatter，
 // 组件只负责渲染。最新版本节点高亮，每个版本内按提交类型分组、彩色圆点区分。
 // 仅渲染变更描述：commit 短哈希与变更文件列表刻意不显示，描述本身保留为跳转链接。
+// 分页：纯前端按版本切片（每页 PAGE_SIZE 个），页码不进网址；翻页后滚回时间轴顶部。
 import { useData } from 'vitepress'
-import { computed } from 'vue'
+import { computed, ref, nextTick } from 'vue'
 
 const { page } = useData()
 const releases = computed(() => page.value.frontmatter.changelog || [])
 const currentVersion = computed(() => releases.value[0]?.version || '')
 const total = computed(() => releases.value.length)
 const lastDate = computed(() => releases.value[0]?.date || '')
+
+const PAGE_SIZE = 10
+const timelineRef = ref(null)
+const pageIndex = ref(1)
+const pageCount = computed(() => Math.max(1, Math.ceil(total.value / PAGE_SIZE)))
+const paged = computed(() => {
+  const start = (pageIndex.value - 1) * PAGE_SIZE
+  return releases.value.slice(start, start + PAGE_SIZE)
+})
+// 全局索引：让 LATEST 高亮只落在真正的最新版本上，翻页后不会误标当前页首条
+const globalIndex = (i) => (pageIndex.value - 1) * PAGE_SIZE + i
+
+// 页码窗口：页数少时全列；多时显示首尾 + 当前邻页，中间用省略号
+const pageNumbers = computed(() => {
+  const n = pageCount.value
+  const cur = pageIndex.value
+  if (n <= 12) return Array.from({ length: n }, (_, i) => i + 1)
+  const out = [1]
+  if (cur > 4) out.push('…')
+  const from = Math.max(2, cur - 1)
+  const to = Math.min(n - 1, cur + 1)
+  for (let p = from; p <= to; p++) out.push(p)
+  if (cur < n - 3) out.push('…')
+  out.push(n)
+  return out
+})
+
+function go(p) {
+  if (typeof p !== 'number' || p < 1 || p > pageCount.value || p === pageIndex.value) return
+  pageIndex.value = p
+  nextTick(() => timelineRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+}
 </script>
 
 <template>
@@ -25,18 +58,18 @@ const lastDate = computed(() => releases.value[0]?.date || '')
       </div>
     </header>
 
-    <main class="cl-timeline">
+    <main class="cl-timeline" ref="timelineRef">
       <article
-        v-for="(rel, i) in releases"
+        v-for="(rel, i) in paged"
         :key="rel.version"
         class="cl-release"
-        :class="{ current: i === 0 }"
+        :class="{ current: globalIndex(i) === 0 }"
       >
         <div class="cl-card">
           <div class="cl-card-head">
             <span class="cl-ver">{{ rel.version }}</span>
             <span class="cl-date">{{ rel.date }}</span>
-            <span v-if="i === 0" class="cl-latest">LATEST</span>
+            <span v-if="globalIndex(i) === 0" class="cl-latest">LATEST</span>
           </div>
           <div class="cl-card-body">
             <div v-for="g in rel.groups" :key="g.name" class="cl-group">
@@ -53,6 +86,22 @@ const lastDate = computed(() => releases.value[0]?.date || '')
         </div>
       </article>
     </main>
+
+    <nav v-if="pageCount > 1" class="cl-pager" aria-label="更新日志分页">
+      <button class="cl-pg-btn" :disabled="pageIndex === 1" @click="go(pageIndex - 1)">‹ 上一页</button>
+      <template v-for="(p, i) in pageNumbers" :key="i">
+        <span v-if="p === '…'" class="cl-pg-gap">…</span>
+        <button
+          v-else
+          class="cl-pg-btn cl-pg-num"
+          :class="{ active: p === pageIndex }"
+          :aria-current="p === pageIndex ? 'page' : undefined"
+          @click="go(p)"
+        >{{ p }}</button>
+      </template>
+      <button class="cl-pg-btn" :disabled="pageIndex === pageCount" @click="go(pageIndex + 1)">下一页 ›</button>
+      <span class="cl-pg-info">{{ pageIndex }} / {{ pageCount }} 页</span>
+    </nav>
   </div>
 </template>
 
@@ -152,7 +201,37 @@ const lastDate = computed(() => releases.value[0]?.date || '')
 }
 .cl-text:hover { color: var(--accent); border-bottom-color: rgba(53,168,189,.45); }
 
+/* 分页控件：与统计条同款 elev 底 + 边框，当前页青色高亮 */
+.cl-pager {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 7px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--border);
+}
+.cl-pg-btn {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px; line-height: 1; color: var(--text-dim);
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 8px); padding: 8px 12px; cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.cl-pg-btn:hover:not(:disabled):not(.active) {
+  color: var(--accent); border-color: rgba(53,168,189,.4); background: var(--accent-dim);
+}
+.cl-pg-btn:disabled { opacity: .4; cursor: not-allowed; }
+.cl-pg-num { min-width: 34px; text-align: center; padding: 8px 0; }
+.cl-pg-btn.active {
+  color: var(--accent); border-color: rgba(53,168,189,.5);
+  background: var(--accent-dim); font-weight: 600;
+}
+.cl-pg-gap { color: var(--text-mute); font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; padding: 0 2px; }
+.cl-pg-info {
+  margin-left: 8px; color: var(--text-mute); font-size: 11px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
 @media (max-width: 560px) {
+  .cl-pg-btn { padding: 7px 9px; font-size: 11px; }
+  .cl-pg-num { min-width: 30px; padding: 7px 0; }
+  .cl-pg-info { margin-left: 2px; width: 100%; text-align: center; }
   .cl-page { padding: 32px 16px 64px; }
   .cl-head h1 { font-size: 22px; }
   .cl-card-head { padding: 13px 15px; }
