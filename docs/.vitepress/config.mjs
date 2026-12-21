@@ -86,20 +86,53 @@ function scanProjectDocs() {
 
 const projectDocs = scanProjectDocs()
 
-// 项目级链接同步：把 projects.js 的 github/download/website 注入项目文档的 frontmatter，
+// 项目级字段单一真源：把 projects.js 的展示字段注入项目文档 frontmatter，
 // 让 ProjectHeader 等只读 frontmatter 的组件拿到真源值。以后只改 projects.js 一处即可，
-// 无需再手动同步各 index.md 的 frontmatter（md 文件本身不改动）。
-// 路径形如 projects/<id>/... 或 projects/<id>.md；仅对已登记项目注入，且空串保留 md 原值。
-const LINK_KEYS = ['github', 'download', 'website']
+// 无需再手动同步各 index.md / 子页的 frontmatter（md 文件本身不改动）。
+// 路径形如 projects/<id>/... 或 projects/<id>.md；仅对已登记项目注入，空值保留 md 原值。
+//
+// 字段映射：projects.js 字段 → frontmatter 键。
+// - lang → stack：projects.js 用 lang，md/组件用 stack（组件读 fm.stack || fm.lang，stack 优先）。
+// - icon / tags / version / platform / type / 三个链接：所有项目页（总览 + 子页）共享。
+const PROJECT_FIELD_MAP = {
+  github: 'github',
+  download: 'download',
+  website: 'website',
+  version: 'version',
+  platform: 'platform',
+  type: 'type',
+  lang: 'stack',
+  icon: 'icon',
+  tags: 'tags',
+}
+// 仅总览页注入：子页的 title/tagline 是各自内容（如「安装与首次启动」），
+// 绝不能被项目级 detailTitle/tagline 覆盖。
+const OVERVIEW_FIELD_MAP = {
+  detailTitle: 'title',
+  tagline: 'tagline',
+}
+// 刻意不注入：
+// - iconBg：projects.js 是首页卡片渐变，md 是详情页透明底，同名但语义不同，注入会破坏透明头部。
+// - headerIcon / headerIconLarge / headerIconSize：projects.js 无此字段，仅 md 用。
 const projectById = Object.fromEntries(projects.map((p) => [p.id, p]))
 
 function syncProjectLinks(data) {
-  const m = (data.relativePath || '').match(/^projects\/([^/]+?)(?:\.md|\/|$)/)
+  const rel = data.relativePath || ''
+  const m = rel.match(/^projects\/([^/]+?)(?:\.md|\/|$)/)
   const p = m && projectById[m[1]]
   if (!p) return
   const fm = data.frontmatter || (data.frontmatter = {})
-  for (const key of LINK_KEYS) {
-    if (p[key]) fm[key] = p[key]
+  // 所有项目页共享的项目级字段
+  for (const [src, key] of Object.entries(PROJECT_FIELD_MAP)) {
+    if (p[src]) fm[key] = p[src]
+  }
+  // 仅总览页（projects/<id>/index.md 或 projects/<id>.md）注入项目名与简介
+  const tail = rel.replace(/^projects\/[^/]+/, '')
+  const isOverview = tail === '' || tail === '/' || tail === '.md' || tail === '/index.md'
+  if (isOverview) {
+    for (const [src, key] of Object.entries(OVERVIEW_FIELD_MAP)) {
+      if (p[src]) fm[key] = p[src]
+    }
   }
 }
 
