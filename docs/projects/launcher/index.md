@@ -5,7 +5,10 @@ title: '通用启动器 (Launcher)'
 tagline: '通用程序下载安装器，支持自更新、必要库检测与离线安装'
 tags: [桌面端, Windows, Rust]
 icon: /icons/launcher.svg
-iconBg: 'linear-gradient(135deg, rgba(126,231,135,0.22), rgba(126,231,135,0.06))'
+headerIcon: /icons/launcher-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/rust/wind-ui/newLauncherclient
 download: https://1827033908.share.123pan.cn/123pan/tVd8jv-L3Ewh
 website: https://launcherclient.qsw.us.ci/

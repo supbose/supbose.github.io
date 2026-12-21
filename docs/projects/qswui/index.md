@@ -5,7 +5,10 @@ title: 'Qsw UI (qswui)'
 tagline: 'Vue 3 轻量组件库，42 组件、Vue SFC 源码、74 个 Design Token，配套 MCP 服务器让 AI 直接查组件'
 tags: [组件库, Vue 3, TypeScript]
 icon: /icons/qswui.svg
-iconBg: 'linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.06))'
+headerIcon: /icons/qswui-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/qsw/ui
 download: ''
 website: https://ui.qsw.us.ci/

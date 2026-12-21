@@ -5,7 +5,10 @@ title: rbump
 tagline: '纯 Rust 企业级版本管理工具，单包与 Monorepo 通吃，零 Node 依赖，支持 Node/Rust 混合仓库'
 tags: [命令行, Rust, 版本管理]
 icon: /icons/rbump.svg
-iconBg: 'linear-gradient(135deg, rgba(255,183,77,0.22), rgba(255,183,77,0.06))'
+headerIcon: /icons/rbump-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/mznjs/rust/rbump
 download: https://crates.io/crates/rbump
 website: https://docs.rs/rbump

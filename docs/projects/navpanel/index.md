@@ -5,7 +5,10 @@ title: '导航网站 (NavPanel)'
 tagline: '自建导航面板，分组管理常用网站，支持访客只读访问和多用户'
 tags: [Web, Linux, Docker]
 icon: /icons/navpanel.svg
-iconBg: 'linear-gradient(135deg, rgba(188,140,255,0.22), rgba(188,140,255,0.06))'
+headerIcon: /icons/navpanel-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/python/siteWeb
 download: ''
 website: https://37oa4gewztgroq3sqgm.traesite.cn/

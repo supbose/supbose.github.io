@@ -5,7 +5,10 @@ title: '音视频播放器 (qsPlayer)'
 tagline: '基于 libmpv 的桌面音视频播放器，支持转码、裁剪与加密视频播放'
 tags: [桌面端, Windows, Rust]
 icon: /icons/qsplayer.svg
-iconBg: 'linear-gradient(135deg, rgba(210,153,34,0.22), rgba(210,153,34,0.06))'
+headerIcon: /icons/qsplayer-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/rust/player/qsPlayer
 download: https://cnb.cool/supbose/rust/player/qsPlayer
 website: https://qsplayer.traesite.cn/

@@ -167,23 +167,18 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   border-radius: var(--radius-2xl);
   position: relative;
 
-  &::before,
-  &::after {
+  /* 电青角标沿容器圆角走：用圆角 L 形边框替代原来的直角双线，避免与 12px 圆角脱节 */
+  &::before {
     content: "";
     position: absolute;
     top: -1px;
     left: -1px;
-    background: var(--accent);
-  }
-
-  &::before {
-    width: 18px;
-    height: 2px;
-  }
-
-  &::after {
-    width: 2px;
-    height: 18px;
+    width: 28px;
+    height: 28px;
+    border-top: 2px solid var(--accent);
+    border-left: 2px solid var(--accent);
+    border-top-left-radius: var(--radius-2xl);
+    pointer-events: none;
   }
 
   .icon-img {

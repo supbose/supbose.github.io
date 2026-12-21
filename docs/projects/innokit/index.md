@@ -5,7 +5,10 @@ title: 'Inno Setup 打包工具 (inno-kit)'
 tagline: '图形化 Windows 安装包制作工具，配置集中、打包一键完成'
 tags: [工具, Windows, 安装器]
 icon: /icons/innokit.svg
-iconBg: 'linear-gradient(135deg, rgba(255,170,80,0.22), rgba(255,170,80,0.06))'
+headerIcon: /icons/innokit-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust
 download: https://cnb.cool/supbose/rust/wind-ui/inno-setup-rust
 website: https://37o3u85x3zk0c8z1k2a.traesite.cn/

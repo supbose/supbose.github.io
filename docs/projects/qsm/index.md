@@ -5,7 +5,10 @@ title: '聚合音乐 (QSM)'
 tagline: '聚合多个音乐源，一站式搜索、播放与下载的桌面音乐客户端'
 tags: [桌面端, Windows, Tauri]
 icon: /icons/qsm.svg
-iconBg: 'linear-gradient(135deg, rgba(76,154,243,0.25), rgba(76,154,243,0.08))'
+headerIcon: /icons/qsm-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/qsm
 download: ''
 website: https://qsm.us.ci/

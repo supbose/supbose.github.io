@@ -5,7 +5,10 @@ title: 'ui-kit (egui)'
 tagline: '基于 egui 0.37 的独立 UI 组件库，令牌化主题，57 个按需编译组件模块'
 tags: [组件库, Rust, egui]
 icon: /icons/uikit.svg
-iconBg: 'linear-gradient(135deg, rgba(121,192,255,0.22), rgba(121,192,255,0.06))'
+headerIcon: /icons/uikit-header.png
+headerIconLarge: true
+headerIconSize: 80
+iconBg: transparent
 github: https://cnb.cool/supbose/rust/egui/ui-kit
 download: ''
 website: ''
