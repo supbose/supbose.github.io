@@ -87,6 +87,7 @@ const metaCells = computed(() =>
     <div class="h-main">
       <div class="h-icon" :class="{ large: headerIconLarge }" :style="{ background: iconBg }">
         <img v-if="iconIsImage" class="icon-img" :src="withBase(headerIcon)" :alt="title"
+          loading="lazy" decoding="async"
           :style="headerIconSize ? { width: headerIconSize + 'px', height: headerIconSize + 'px' } : null" />
         <span v-else class="glyph">{{ headerIcon }}</span>
       </div>

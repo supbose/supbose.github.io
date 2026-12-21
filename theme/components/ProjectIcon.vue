@@ -14,7 +14,7 @@ const src = computed(() => withBase(props.icon))
 </script>
 
 <template>
-  <img v-if="isImage" class="p-icon" :src="src" :width="size" :height="size" alt="" />
+  <img v-if="isImage" class="p-icon" :src="src" :width="size" :height="size" alt="" loading="lazy" decoding="async" />
   <span v-else class="p-icon" :style="{ fontSize: size + 'px', lineHeight: 1 }">{{ icon }}</span>
 </template>
 

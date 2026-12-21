@@ -321,7 +321,7 @@ onUnmounted(() => {
           <a v-if="site.icp" class="gp-link" :href="site.icpQueryUrl" target="_blank" rel="noopener">{{ site.icp }}</a>
           <span v-if="site.police" class="gp-foot-sep">·</span>
           <a v-if="site.police" class="gp-link" :href="policeUrl" target="_blank" rel="noopener">
-            <img class="gp-beian-icon" src="/beian.png" alt="公安备案" width="15" height="15" />
+            <img class="gp-beian-icon" src="/beian.png" alt="公安备案" width="15" height="15" loading="lazy" decoding="async" />
             {{ site.police }}
           </a>
         </div>
