@@ -27,6 +27,8 @@ const icon = computed(() => fm.value.icon || '')
 // 详情页可用 headerIcon 单独指定图标（首页卡片仍读 projects.js 的 icon），headerIconLarge 只放大头部这一处
 const headerIcon = computed(() => fm.value.headerIcon || icon.value)
 const headerIconLarge = computed(() => !!fm.value.headerIconLarge)
+// 图标显示尺寸（px），仅 frontmatter 显式给出时以行内样式覆盖 CSS 默认档
+const headerIconSize = computed(() => Number(fm.value.headerIconSize) || 0)
 const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, var(--accent-fixed-16), var(--accent-fixed-04))')
 const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(headerIcon.value))
 
@@ -66,7 +68,8 @@ const metaCells = computed(() =>
   <header class="detail-header" :class="{ compact: props.compact }">
     <div class="h-main">
       <div class="h-icon" :class="{ large: headerIconLarge }" :style="{ background: iconBg }">
-        <img v-if="iconIsImage" class="icon-img" :src="withBase(headerIcon)" :alt="title" />
+        <img v-if="iconIsImage" class="icon-img" :src="withBase(headerIcon)" :alt="title"
+          :style="headerIconSize ? { width: headerIconSize + 'px', height: headerIconSize + 'px' } : null" />
         <span v-else class="glyph">{{ headerIcon }}</span>
       </div>
 
