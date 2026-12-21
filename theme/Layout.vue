@@ -615,16 +615,8 @@ onUnmounted(() => {
 }
 .gp-foot-ver {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(53, 168, 189, .5);
-  padding-bottom: 1px;
-  transition: color 0.18s, border-color 0.18s;
-
-  &:hover {
-    color: var(--accent-hover);
-    border-bottom-color: var(--accent);
-  }
 }
 .gp-link {
   display: inline-flex;
