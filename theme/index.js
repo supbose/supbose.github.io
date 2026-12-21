@@ -4,6 +4,7 @@ import ProjectHeader from './components/ProjectHeader.vue'
 import ProjectIcon from './components/ProjectIcon.vue'
 import HomeContent from './components/HomeContent.vue'
 import DocLayout from './components/DocLayout.vue'
+import ChangeLogTimeline from './components/ChangeLogTimeline.vue'
 import './src/theme.scss'
 
 // 站点数据源
@@ -29,5 +30,7 @@ export default {
     // 文档页布局：frontmatter `layout: DocLayout` 时由 VPContent 按名解析，
     // 渲染「返回链接 + 通栏 Hero + 三栏（左文档树 / 正文 / 右目录）」
     app.component('DocLayout', DocLayout)
+    // 更新日志时间轴：数据由 config.mjs 构建期解析根 CHANGELOG.md 注入 frontmatter
+    app.component('ChangeLogTimeline', ChangeLogTimeline)
   }
 }

@@ -86,6 +86,68 @@ function scanProjectDocs() {
 
 const projectDocs = scanProjectDocs()
 
+// 更新日志单一真源：构建期解析仓库根 CHANGELOG.md（由 commits 自动生成），
+// 注入到 /changelog.html 页的 frontmatter，时间轴组件只负责渲染。
+// - 版本：`## [x.y.z] - YYYY-MM-DD`
+// - 分类：`### emoji 分类名`
+// - 提交：`- [短哈希](相对链接) 描述 (文件列表)`
+// commit 相对链接 /-/commit/<sha> 改为 CNB 完整地址，静态站可直接跳转。
+const COMMIT_BASE = 'https://cnb.cool/supbose/homepage'
+// 分类 tone：设计稿的彩色圆点。未知分类统一用 other。
+const CHANGELOG_TONES = {
+  '新增功能': 'feature', '修复 Bug': 'fix', '性能优化': 'perf',
+  '文档更新': 'doc', '代码格式': 'style', '代码重构': 'refactor',
+  'CI/CD': 'ci', '构建系统': 'build', '工具变更': 'tool', '其他': 'other',
+}
+
+function parseChangelog() {
+  const p = resolve(root, 'CHANGELOG.md')
+  if (!existsSync(p)) return []
+  const text = readFileSync(p, 'utf-8')
+  const releases = []
+  let cur = null
+  let group = null
+  for (const line of text.split(/\r?\n/)) {
+    const vm = line.match(/^##\s+\[([^\]]+)\]\s*-\s*(\d{4}-\d{2}-\d{2})/)
+    if (vm) {
+      cur = { version: vm[1], date: vm[2], groups: [] }
+      releases.push(cur)
+      group = null
+      continue
+    }
+    if (!cur) continue
+    const gm = line.match(/^###\s+(.+)$/)
+    if (gm) {
+      // 分类名去掉行首 emoji（如「🚀 新增功能」→「新增功能」）
+      const raw = gm[1].trim()
+      const name = raw.replace(/^[^\p{L}\p{N}]+\s*/u, '').trim() || raw
+      group = { name, tone: CHANGELOG_TONES[name] || 'other', commits: [] }
+      cur.groups.push(group)
+      continue
+    }
+    if (!group) continue
+    const cm = line.match(/^- \[([0-9a-f]+)\]\(([^)]+)\)\s+(.*)$/)
+    if (!cm) continue
+    let textPart = cm[3].trim()
+    let files = ''
+    const tail = textPart.match(/^(.*?)\s+\(([^()]*)\)$/)
+    if (tail) {
+      textPart = tail[1]
+      files = tail[2]
+    }
+    const sha = cm[2].match(/([0-9a-f]{7,})$/)?.[1] || cm[1]
+    group.commits.push({
+      hash: cm[1],
+      url: `${COMMIT_BASE}/-/commit/${sha}`,
+      text: textPart,
+      files,
+    })
+  }
+  return releases
+}
+
+const changelog = parseChangelog()
+
 // 项目级字段单一真源：把 projects.js 的展示字段注入项目文档 frontmatter，
 // 让 ProjectHeader 等只读 frontmatter 的组件拿到真源值。以后只改 projects.js 一处即可，
 // 无需再手动同步各 index.md / 子页的 frontmatter（md 文件本身不改动）。
@@ -117,6 +179,12 @@ const OVERVIEW_FIELD_MAP = {
 const projectById = Object.fromEntries(projects.map((p) => [p.id, p]))
 
 function syncProjectLinks(data) {
+  // 更新日志页：注入解析好的版本数组（单一真源，md 文件保持精简）
+  if ((data.relativePath || '') === 'changelog.md') {
+    const fm = data.frontmatter || (data.frontmatter = {})
+    fm.changelog = changelog
+    return
+  }
   const rel = data.relativePath || ''
   const m = rel.match(/^projects\/([^/]+?)(?:\.md|\/|$)/)
   const p = m && projectById[m[1]]
