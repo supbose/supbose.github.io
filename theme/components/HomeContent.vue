@@ -128,7 +128,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
               <span class="wave-glow" :style="{ background: p.accent + '26' }"></span>
               <span class="wave-orbit"></span>
               <span class="wave-ripple"></span>
-              <ProjectIcon :icon="p.icon" :size="20" />
+              <ProjectIcon :icon="p.icon" :size="28" />
             </span>
           </a>
         </div>
@@ -164,7 +164,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
       >
         <span class="ver">{{ p.version || '—' }}</span>
         <span class="badge" :style="{ background: p.accent + '24' }">
-          <ProjectIcon :icon="p.icon" :size="24" />
+          <ProjectIcon :icon="p.icon" :size="32" />
         </span>
         <h3>{{ p.name }}</h3>
         <div class="full">{{ p.fullName }}</div>
@@ -670,6 +670,30 @@ $bento-warm: (
       transform: translate(3px, -3px);
       color: var(--on-feature);
     }
+  }
+}
+
+/* 宽卡横向铺开（≥561px）：左列项目身份（图标/标题/副名/标签），右列说明（版本/描述/箭头），
+   填满 span 2 的右半留白；窄屏沿用上面的单列竖排，无需额外覆盖 */
+@media (min-width: 561px) {
+  .tile.wide {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "badge  ver"
+      "name   desc"
+      "full   desc"
+      "tags   arrow";
+    column-gap: var(--sp-24);
+
+    .badge { grid-area: badge; margin-bottom: 0; }
+    h3 { grid-area: name; margin: var(--sp-20) 0 0; }
+    .full { grid-area: full; }
+    p { grid-area: desc; margin: var(--sp-20) 0 0; font-size: var(--fs-lg); }
+    .tags { grid-area: tags; align-self: end; }
+    .ver { grid-area: ver; position: static; justify-self: end; }
+    .arrow { grid-area: arrow; position: static; justify-self: end; align-self: end; }
   }
 }
 
