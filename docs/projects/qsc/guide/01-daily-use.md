@@ -4,7 +4,7 @@ sidebar: false
 title: '日常使用'
 tagline: '录入令牌、出码、应用锁、加密备份与纯本地模式，含操作步骤与验证'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Jetpack Compose'
 ---
 
@@ -12,7 +12,7 @@ stack: 'Kotlin + Jetpack Compose'
 
 ## 介绍
 
-青数安全中心（包名 `com.qingshu.securitycenter`，当前版本 1.7.20）是一款**本地优先**的身份与隐私守护工具，在本机生成 TOTP / HOTP / Steam 三种验证码，不需要登录也不需要联网。令牌经 Room + SQLCipher 页级加密保存在本机，不上传任何第三方服务器。应用有三个底部页签：令牌（首页）/ 帮助 / 我的（设置）。本篇讲日常使用全流程，扫码登录见[扫码登录确认](/projects/qsc/guide/02-scan-login.html)。
+青数身份验证器（包名 `com.qingshu.securitycenter`，当前版本 1.7.20）是一款**本地优先**的身份与隐私守护工具，在本机生成 TOTP / HOTP / Steam 三种验证码，不需要登录也不需要联网。令牌经 Room + SQLCipher 页级加密保存在本机，不上传任何第三方服务器。应用有三个底部页签：令牌（首页）/ 帮助 / 我的（设置）。本篇讲日常使用全流程，扫码登录见[扫码登录确认](/projects/qsc/guide/02-scan-login.html)。
 
 ## 核心特性
 

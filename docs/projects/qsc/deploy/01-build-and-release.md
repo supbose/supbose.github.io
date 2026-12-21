@@ -4,7 +4,7 @@ sidebar: false
 title: '构建与发布'
 tagline: 'assemble 命令、AAR 维护、发布前检查清单、ABI 与签名策略'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Gradle + JDK 21 + Android SDK 36'
 ---
 
@@ -123,7 +123,7 @@ app/build.gradle 以本地 AAR 依赖引入
 ## 版本号的单一事实源
 
 - app 版本名：`QSC_VERSION_NAME`（gradle.properties），`versionCode` 由它派生（`major×10000 + minor×100 + patch`）
-- 三个 AAR 各有独立版本（udb 1.1.17 / qup 1.1.22 / scan 1.0.13），各自仓库维护
+- 三个 AAR 各有独立版本（udb 1.1.18 / qup 1.1.26 / scan 1.0.13），各自仓库维护
 - qup 的 `UpdateConfig` 版本检查用 `longVersionCode` 全程 Long 对齐——所以 versionCode 的计算规则不能改，改了会导致升级判断错乱
 
 ## 发版前的安全校验清单

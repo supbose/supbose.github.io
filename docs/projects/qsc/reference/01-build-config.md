@@ -4,7 +4,7 @@ sidebar: false
 title: '构建配置'
 tagline: 'gradle.properties 全表、URL 校验、签名与升级安全开关'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Jetpack Compose'
 ---
 
@@ -12,11 +12,13 @@ stack: 'Kotlin + Jetpack Compose'
 
 ## 介绍
 
-qsc 的构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...` 临时覆盖），发版前只需改配置、不动构建脚本。
+qsc 的构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...` 临时覆盖），发版前只需改配置、不动构建脚本。本篇列出常用开关与生成链；**全部 36 项参数、四条注入通道、key.yml 白名单、库侧 API 参数与应用内配置查看页**见[配置注入与查看](/projects/qsc/reference/05-config-injection.html)。
 
 ## 核心特性
 
-所有 URL 类属性在构建期做形状校验（`^https?://`），坏地址直接构建失败、绝不进包。
+- 所有 URL 类属性在构建期做形状校验（`^https?://\S+$`），坏地址直接构建失败、绝不进包——修补 1.7.22–1.7.24 `https//` 缺冒号导致启动闪退的事故。
+- 配置有四条通道：Gradle 属性 / `package_release.py` 转发白名单（裸名）/ `.cnb.yml` shell 直读密钥 / 脚本直写 `version.json`；写错通道即「配了不生效」，详见配置注入篇。
+- `QSC_ALLOW_SCREENSHOT`（默认 false）可在所有变体注入，true 解除令牌页 FLAG_SECURE；`QSC_ENABLE_CONFIG_VIEWER`（默认 false）开启「关于」长按 10 秒配置查看页。
 
 ## 配置属性
 
@@ -29,8 +31,13 @@ qsc 的构建参数集中在 `gradle.properties`（可被命令行 `-P<KEY>=...`
 | `QSC_CDN_BASE_URL` | `https://qsc.cdn.qcsm.ltd/down/` | 相对 downloadUrl 拼接为完整下载地址 |
 | `QSC_GITHUB_API_URL` / `QSC_GITEE_API_URL` | 官方公开 API | 云备份令牌预检基地址 |
 | `QSC_REQUIRE_HTTPS` | `false` | 置 true 则 release 构建强制 https 并禁止明文流量 |
+| `QSC_CDN_BASE_URL_FALLBACK` | 空（不启用） | 主 CDN 全失败后的最后一跳，建议不同供应商 |
+| `QSC_ALT_DOWNLOAD_URLS` | 空（入口关闭） | 升级抽屉顶部图标长按 3 秒切换的备用下载源 |
 | `QSC_UPDATE_CHECK_INTERVAL_HOURS` 等 4 项 | 24 / true / true / true | qup 行为开关（检查间隔 / 强制升级 / 后台检查 / 仅 WiFi 下载） |
+| `QSC_DOWNLOAD_THREADS` / `QSC_DOWNLOAD_ENABLE_RESUME` | 3 / true | 分段下载线程数（clamp 1–8）/ 断点续传（仅单线程生效）；**从 key.yml 覆盖须带 `ORG_GRADLE_PROJECT_` 前缀** |
 | `QSC_DEBUG_UPDATE_*` 3 项 | true | 升级安全校验开关，**仅 debug 变体生效** |
+| `QSC_ALLOW_SCREENSHOT` | `false` | true 全应用解除 FLAG_SECURE；生产勿开 |
+| `QSC_ENABLE_CONFIG_VIEWER` | `false` | true 开启「关于」长按 10 秒配置查看页 |
 | `QSC_KEYSTORE_*` 4 项 | 未配置 | 提供完整四项则 release 自动签名 |
 
 ## 配置到 BuildConfig 的生成链
@@ -81,3 +88,5 @@ BuildConfig 常量生成
 ::: danger release 安全校验不可关
 `requireChecksum` / `verifyApkIdentity` / `verifyApkSignature` 三项在 release 与 minifiedDebug 变体编译期硬锁 true，任何属性都关不掉——关掉任意一项等于允许安装未经摘要比对 / 包名校验 / 签名校验的 APK。内网联调请改用 debug 变体的 `QSC_DEBUG_UPDATE_*` 属性。
 :::
+
+完整参数表、四条注入通道与配置查看页见[配置注入与查看](/projects/qsc/reference/05-config-injection.html)；发版期的 key.yml 字段见[发版流水线与产物分发](/projects/qsc/deploy/02-release-pipeline.html)。

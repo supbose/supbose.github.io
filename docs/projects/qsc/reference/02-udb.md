@@ -4,7 +4,7 @@ sidebar: false
 title: 'udb 云备份存储库'
 tagline: '六种可插拔驱动、JSON 配置、写入队列与双向同步'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Android Library + WorkManager'
 ---
 
@@ -12,7 +12,7 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 ## 介绍
 
-独立 Android Library 模块（namespace `com.qingshu.udb`，版本 1.1.17，minSdk 24 / compileSdk 36 / JVM 17），纯客户端模块、无需服务端。在 qsc 中以本地 AAR（`app/libs/udb-release.aar`）引入，承担令牌备份到 GitHub / Gitee 私有仓库的存储层。
+独立 Android Library 模块（namespace `com.qingshu.udb`，版本 1.1.18，minSdk 24 / compileSdk 36 / JVM 17），纯客户端模块、无需服务端。在 qsc 中以本地 AAR（`app/libs/udb-release.aar`）引入，承担令牌备份到 GitHub / Gitee 私有仓库的存储层。
 
 本篇是 qsc 参考手册中的库集成篇，只讲 udb 对外 API、配置与同步边界；宿主侧的网络闸门与整体协作见[架构与模块](/projects/qsc/dev/01-architecture.html)。
 
@@ -23,7 +23,7 @@ stack: 'Kotlin + Android Library + WorkManager'
 - **写入队列**：`WriteQueueDriver` 在防抖窗口（默认 2 秒）内合并同一 key 的多次写入再批量提交；失败的写保留在队列等待重试，通过 `FlushResult(submitted / failed / error)` 如实上报
 - **后台同步**：`UdbSyncWorker.schedule(context)` 用 WorkManager 执行「先 flush 写队列 → 再 `PULL_MISSING` 只拉不推」两阶段流程，指数退避重试
 - **双向同步**：四种冲突策略（`MERGE_MISSING` 默认 / `PULL_MISSING` / `REMOTE_WINS` / `LOCAL_WINS`），受控并发（默认 6），**不做删除传播**
-- **令牌安全**：`TokenStore` 基于 EncryptedSharedPreferences（Keystore 派生 AES256-GCM 主密钥）加密保存 PAT / OAuth token；配置类 `toString()` 刻意脱敏
+- **令牌安全**：`TokenStore` 基于自管 AndroidKeyStore + AES/GCM（2026-12 从 EncryptedSharedPreferences 迁移，去掉 security-crypto）加密保存 PAT / OAuth token；配置类 `toString()` 刻意脱敏
 - **GitHub Device Flow**：内置 OAuth Device Flow，不需 client_secret、不需服务端；Gitee 只走手动 PAT
 - **宿主注入口**：`UdbGate.isNetworkAllowed` 联网策略钩子（qsc 纯本地模式）
 

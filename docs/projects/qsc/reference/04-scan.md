@@ -4,7 +4,7 @@ sidebar: false
 title: 'scan 扫码库'
 tagline: 'ScanView、单码自动 / 多码点选、图片批量识别与生命周期'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Android Library + CameraX + ML Kit'
 ---
 

@@ -4,7 +4,7 @@ sidebar: false
 title: '扫码登录确认'
 tagline: 'PC 端扫码登录的手机确认流程、白名单校验、单码/多码规则与令牌扫码录入'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Jetpack Compose'
 ---
 

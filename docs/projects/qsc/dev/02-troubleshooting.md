@@ -4,7 +4,7 @@ sidebar: false
 title: '故障排查'
 tagline: '备份、升级校验、扫码、许可清单、纯本地模式与版本基线按症状处理'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Jetpack Compose'
 ---
 
@@ -94,6 +94,11 @@ stack: 'Kotlin + Jetpack Compose'
 | 扫码识别不到 / 误触 | 稳定窗口、barcodeFormats | 需连续稳定 250ms 才判定；确认 `barcodeFormats` 仅含 `FORMAT_QR_CODE` |
 | 扫码登录被拒 | `origin` 是否白名单内 | 白名单外来源直接拒绝；生产在 `qr_trusted_origins` 配置可信域名 |
 | 新增依赖后构建失败 | 许可清单是否重生成 | 先跑 `python scripts/gen_licenses.py` 生成 ThirdPartyLicenses.kt 并提交，否则 checkLicenses 失败 |
+| key.yml 配了参数不生效 | 注入通道是否正确 | 白名单项写裸名（脚本转 -P）；非白名单项写 `ORG_GRADLE_PROJECT_` 前缀，见[配置注入与查看](/projects/qsc/reference/05-config-injection.html) |
+| 「关于」长按 10 秒进不去配置页 | 该包是否 `QSC_ENABLE_CONFIG_VIEWER=true` | 默认关闭、入口完全隐藏；本地 `./gradlew assembleDebug -PQSC_ENABLE_CONFIG_VIEWER=true` 验证 |
+| 升级抽屉长按 3 秒没切备用源 | 是否在下载中 / ALT 列表是否为空 | 下载中长按无效；空列表则入口不存在，查 key.yml `QSC_ALT_DOWNLOAD_URLS` |
+| 切语言后文案仍是旧语言 | appContext 的 locale | 升级 / 错误文案经 `withAppLocale()` 取当前 locale；补 `values-en/strings.xml` |
+| 令牌页能截屏了 | `QSC_ALLOW_SCREENSHOT` 是否被置 true | 生产包保持 false；true 会解除 FLAG_SECURE、验证码可被系统截获 |
 
 <div class="faq">
   <div class="faq-item">
@@ -114,4 +119,4 @@ stack: 'Kotlin + Jetpack Compose'
   </div>
 </div>
 
-构建见[构建与发布](/projects/qsc/deploy/01-build-and-release.html)，配置见[构建配置](/projects/qsc/reference/01-build-config.html)。
+构建见[构建与发布](/projects/qsc/deploy/01-build-and-release.html)，配置见[构建配置](/projects/qsc/reference/01-build-config.html)与[配置注入与查看](/projects/qsc/reference/05-config-injection.html)，发版产物分发见[发版流水线与产物分发](/projects/qsc/deploy/02-release-pipeline.html)，单测 / 许可校验见[测试与质量护栏](/projects/qsc/dev/03-testing-and-quality.html)。

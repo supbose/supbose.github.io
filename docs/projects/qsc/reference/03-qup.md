@@ -4,7 +4,7 @@ sidebar: false
 title: 'qup 在线升级库'
 tagline: '多地址故障转移、完整性校验、身份三重校验与升级策略裁决'
 parent: '/projects/qsc/'
-icon: /icons/qsc.svg
+icon: /icons/qsc.png
 stack: 'Kotlin + Android Library + WorkManager'
 ---
 
@@ -12,7 +12,7 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 ## 介绍
 
-独立 Android Library 模块（namespace `com.qingshu.qup`，版本 1.1.22，minSdk 24 / compileSdk 36 / JVM 17）。为宿主 App 提供完整的 APK 在线升级链路：版本检查 → APK 下载 → 完整性与身份校验；职责边界克制——**不包含安装逻辑**，宿主在 `onDownloadComplete` 回调后自行唤起系统安装器。
+独立 Android Library 模块（namespace `com.qingshu.qup`，版本 1.1.26，minSdk 24 / compileSdk 36 / JVM 17）。为宿主 App 提供完整的 APK 在线升级链路：版本检查 → APK 下载 → 完整性与身份校验；职责边界克制——**不包含安装逻辑**，宿主在 `onDownloadComplete` 回调后自行唤起系统安装器。
 
 本篇是 qsc 参考手册中的库集成篇，只讲 qup 的检查 / 下载 / 校验 API 与升级策略裁决；宿主侧的多地址配置、模态升级抽屉和网络闸门见[架构与模块](/projects/qsc/dev/01-architecture.html)与[构建配置](/projects/qsc/reference/01-build-config.html)。
 
@@ -20,7 +20,8 @@ stack: 'Kotlin + Android Library + WorkManager'
 
 - **多地址故障转移检查**：`serverUrls` 有序列表，瞬时错误额外重试 1 次，非瞬时错误直接切下一地址；全部不可用抛 `AllEndpointsUnavailable`，宿主可引导走官方下载页兜底
 - **版本比较全程 Long**：对齐 `longVersionCode`，versionCode 编码 `major × 10000 + minor × 100 + patch`；读不到本地版本号时 **fail-closed** 中止检查
-- **带进度下载**：`download(versionInfo): Flow<DownloadProgress>` 每 200ms 发射一次；下载前完成摘要规格解析、HTTPS 校验、WiFi 限制、存储空间预检与历史 APK 清理
+- **带进度下载**：`download(versionInfo): Flow<DownloadProgress>` 每 200ms 发射一次；下载前完成摘要规格解析、HTTPS 校验、WiFi 限制、存储空间预检与历史 APK 清理。进度条由宿主 `DownloadProgressBar` 渲染：总长度已知时以 300ms 平滑追赶动画避免「跳一下到 100%」，chunked 响应（`totalBytes=-1`）走循环动画明确「正在下载」
+- **备用下载源切换**：宿主 `UpdateViewModel` 长按升级抽屉顶部图标 3 秒在 `ALT_DOWNLOAD_URLS` 间循环切源并立即下载，只改 downloadUrl、保留摘要 / 大小 / 版本与全部校验；下载中长按无效（防单飞护栏冲突）。切源列表默认空 = 入口不存在
 - **完整性校验**：`fileSha256` 优先于 `fileMd5`；严格模式下缺摘要 / 占位值 / 格式非法一律在**下载前**拒绝
 - **身份三重校验**：`ApkVerifier` 比对**包名 / versionCode / 签名**——签名校验是防服务端或 CDN 被入侵后下发同包名恶意包的最后一道防线，任一失败先删包再抛错
 - **升级策略裁决**：`resolveUpdateAction` 统一输出 `SILENT / NOTIFY / DIALOG / FORCE_DOWNLOAD`
