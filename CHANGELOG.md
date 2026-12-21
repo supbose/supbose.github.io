@@ -1,3 +1,28 @@
+## [1.0.40] - 2026-12-21
+### 🚀 新增功能
+
+- [4ab5403](/-/commit/4ab540340d85ae405df1d5ea14ac66d01e1e8802) 新增(theme): 新增更新日志时间轴页，页脚版本号可点击进入 (docs/.vitepress/config.mjs, docs/changelog.md, theme/Layout.vue, theme/components/ChangeLogTimeline.vue, theme/index.js)
+
+### 🔥 性能优化
+
+- [27920e5](/-/commit/27920e5c389d1b47eca7fb09390de91b4a4b6c06) 优化(theme): 全站图标添加原生懒加载 (.workbuddy/memory/2026-12-21.md, theme/Layout.vue, theme/components/ProjectHeader.vue, theme/components/ProjectIcon.vue)
+
+### 📝 其他
+
+- [ddd25c1](/-/commit/ddd25c199c7085e6aa5b926d3ce2e04b90870009) footer(.workbuddy): 版本号去除下划线与字体颜色 (.workbuddy/memory/2026-12-21.md, theme/Layout.vue)
+
+### 📝 其他
+
+- [52f49a5](/-/commit/52f49a52cbfa215545d6ebb58dc558bc728d02b3) changelog(.workbuddy): 清除内容区底部空白 (.workbuddy/memory/2026-12-21.md, theme/src/06-components.scss)
+- [4f316e5](/-/commit/4f316e54084bec068a14bcb6a5aa97f7eba0f745) changelog(theme): 解除 VPDoc 宽度限制，版心对齐 1500px (.workbuddy/memory/2026-12-21.md, docs/changelog.md, theme/components/ChangeLogTimeline.vue, theme/src/06-components.scss)
+- [8a90054](/-/commit/8a90054f9556c0f9ebcd1eba10cb764763192cc9) changelog(.workbuddy): 版心宽度 880px 调整为 1120px (.workbuddy/memory/2026-12-21.md, theme/components/ChangeLogTimeline.vue)
+- [853cf87](/-/commit/853cf87d922e1030c24186349b0c2c9cb6f80c74) changelog(.workbuddy): 新增版本分页显示 (.workbuddy/memory/2026-12-21.md, theme/components/ChangeLogTimeline.vue)
+- [1558072](/-/commit/1558072d539312e2cd4916d43c47f3d873892b56) changelog(.workbuddy): 移除 commit 哈希与变更文件列表的显示 (.workbuddy/memory/2026-12-21.md, theme/components/ChangeLogTimeline.vue)
+
+### 👷 CI/CD
+
+- [e171b9f](/-/commit/e171b9f0ce27626f59e012b2365a411fefe97430) CI(.cnb.yml): 更新 .cnb.yml 的排除文件列表 (.cnb.yml)
+
 ## [1.0.39] - 2026-12-21
 ### 🚀 新增功能
 
