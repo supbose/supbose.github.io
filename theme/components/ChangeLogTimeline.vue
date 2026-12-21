@@ -1,6 +1,7 @@
 <script setup>
 // 更新日志时间轴：数据由 config.mjs 构建期解析根 CHANGELOG.md 注入 frontmatter，
 // 组件只负责渲染。最新版本节点高亮，每个版本内按提交类型分组、彩色圆点区分。
+// 仅渲染变更描述：commit 短哈希与变更文件列表刻意不显示，描述本身保留为跳转链接。
 import { useData } from 'vitepress'
 import { computed } from 'vue'
 
@@ -16,7 +17,7 @@ const lastDate = computed(() => releases.value[0]?.date || '')
     <header class="cl-head">
       <div class="cl-eyebrow">Project Log</div>
       <h1>更新日志</h1>
-      <p class="cl-lede">记录站点与文档的版本演进。点击任意提交的短哈希可跳转至对应的代码变更。</p>
+      <p class="cl-lede">记录站点与文档的版本演进。点击任意变更条目可跳转至对应的代码提交。</p>
       <div class="cl-stats">
         <div class="cl-stat latest"><b>v{{ currentVersion }}</b><span>当前版本</span></div>
         <div class="cl-stat"><b>{{ total }}</b><span>个版本</span></div>
@@ -44,9 +45,7 @@ const lastDate = computed(() => releases.value[0]?.date || '')
               </div>
               <ul class="cl-commits">
                 <li v-for="c in g.commits" :key="c.hash">
-                  <a class="cl-hash" :href="c.url" target="_blank" rel="noopener">{{ c.hash }}</a>
-                  <span class="cl-text">{{ c.text }}</span>
-                  <span v-if="c.files" class="cl-files">{{ c.files }}</span>
+                  <a class="cl-text" :href="c.url" target="_blank" rel="noopener">{{ c.text }}</a>
                 </li>
               </ul>
             </div>
@@ -147,12 +146,11 @@ const lastDate = computed(() => releases.value[0]?.date || '')
   content: ""; position: absolute; left: 0; top: 12px;
   width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong);
 }
-.cl-hash {
-  font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px;
-  color: var(--accent); text-decoration: none; margin-right: 7px;
+.cl-text {
+  color: var(--text-dim); text-decoration: none;
+  border-bottom: 1px dashed transparent; transition: color .18s, border-color .18s;
 }
-.cl-hash:hover { color: var(--accent-hover); text-decoration: underline; }
-.cl-files { color: var(--text-mute); font-size: 11px; font-family: var(--font-mono, ui-monospace, monospace); margin-left: 6px; }
+.cl-text:hover { color: var(--accent); border-bottom-color: rgba(53,168,189,.45); }
 
 @media (max-width: 560px) {
   .cl-page { padding: 32px 16px 64px; }
