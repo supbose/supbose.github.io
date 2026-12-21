@@ -33,10 +33,22 @@ const headerIcon = computed(() =>
   fm.value.headerIcon ||
   (projectId.value ? `/icons/${projectId.value}-header.png` : icon.value)
 )
-const headerIconLarge = computed(() => !!fm.value.headerIconLarge)
+// 项目子页（未显式配 headerIcon）自动沿用总览页的图标规格：放大档 / 80px / 透明底。
+// 显式写在 frontmatter 里的值优先级最高，非项目页仍用原来的默认档。
+const useProjectIconSpec = computed(() => !!projectId.value && !fm.value.headerIcon)
+const headerIconLarge = computed(() =>
+  fm.value.headerIconLarge === undefined ? useProjectIconSpec.value : !!fm.value.headerIconLarge
+)
 // 图标显示尺寸（px），仅 frontmatter 显式给出时以行内样式覆盖 CSS 默认档
-const headerIconSize = computed(() => Number(fm.value.headerIconSize) || 0)
-const iconBg = computed(() => fm.value.iconBg || 'linear-gradient(135deg, var(--accent-fixed-16), var(--accent-fixed-04))')
+const headerIconSize = computed(() =>
+  fm.value.headerIconSize === undefined
+    ? (useProjectIconSpec.value ? 80 : 0)
+    : (Number(fm.value.headerIconSize) || 0)
+)
+const iconBg = computed(() =>
+  fm.value.iconBg ||
+  (useProjectIconSpec.value ? 'transparent' : 'linear-gradient(135deg, var(--accent-fixed-16), var(--accent-fixed-04))')
+)
 const iconIsImage = computed(() => /\.(png|svg|jpe?g|webp|gif)$/i.test(headerIcon.value))
 
 const version = computed(() => fm.value.version || '')
@@ -416,6 +428,12 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
     width: 32px;
     height: 32px;
   }
+}
+/* 内容页沿用总览页图标规格时，覆盖 compact 的 60px/小圆角，与 .h-icon.large 的 96px 容器对齐 */
+.compact .h-icon.large {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-2xl);
 }
 .compact .h-title {
   font-size: clamp(22px, 2.6vw, 30px);
