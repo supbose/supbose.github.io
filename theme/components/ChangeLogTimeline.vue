@@ -106,7 +106,7 @@ function go(p) {
 </template>
 
 <style scoped>
-.cl-page { max-width: 880px; margin: 0 auto; padding: 48px 24px 96px; }
+.cl-page { max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; }
 
 .cl-head { margin-bottom: 40px; }
 .cl-eyebrow {
