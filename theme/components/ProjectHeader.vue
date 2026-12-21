@@ -24,8 +24,15 @@ const titleAccent = computed(() => (title.value.match(/^(.*?)\s*(\([^)]*\))\s*$/
 const tagline = computed(() => fm.value.tagline || '')
 const tags = computed(() => fm.value.tags || [])
 const icon = computed(() => fm.value.icon || '')
+// 当前项目 id（/projects/<id>/...），供头部图标回退与开源徽章共用
+const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
 // 详情页可用 headerIcon 单独指定图标（首页卡片仍读 projects.js 的 icon），headerIconLarge 只放大头部这一处
-const headerIcon = computed(() => fm.value.headerIcon || icon.value)
+// 子文档页没写 headerIcon 时，自动用所属项目的统一头部图标 /icons/<id>-header.png，
+// 保证项目总览页与下面各内容页顶部图标一致；非项目页仍回退到 frontmatter.icon。
+const headerIcon = computed(() =>
+  fm.value.headerIcon ||
+  (projectId.value ? `/icons/${projectId.value}-header.png` : icon.value)
+)
 const headerIconLarge = computed(() => !!fm.value.headerIconLarge)
 // 图标显示尺寸（px），仅 frontmatter 显式给出时以行内样式覆盖 CSS 默认档
 const headerIconSize = computed(() => Number(fm.value.headerIconSize) || 0)
@@ -43,7 +50,6 @@ const website = computed(() => fm.value.website || '')
 
 // 开源标识：按路由 /projects/<id>/ 在 projects.js 找项目，带 openSource 字段才显示
 // 字段形如 openSource: { license, notice }：双段徽章左段 license、右段协议名，整枚跳站内协议页
-const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
 const openSource = computed(() => projects.find((p) => p.id === projectId.value)?.openSource || null)
 const hasSeal = computed(() => !!openSource.value)
 const licenseHref = computed(() => withBase(`/projects/${projectId.value}/license/PROJECT_NOTICE.html`))
