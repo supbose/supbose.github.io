@@ -7,7 +7,7 @@ tags: [移动端, Android, 安全]
 icon: /icons/qsc.png
 headerIcon: /icons/qsc-header.png
 headerIconLarge: true
-iconBg: 'linear-gradient(135deg, rgba(248,81,73,0.22), rgba(248,81,73,0.06))'
+iconBg: 'transparent'
 github: https://cnb.cool/qingshu.work/Android/qsc
 download: https://qsc.us.ci/
 website: https://qsc.us.ci/
