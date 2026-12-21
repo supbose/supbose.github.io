@@ -100,7 +100,7 @@ export const projects = [
     id: 'qsc', name: 'qsc', fullName: '身份验证器',
     desc: 'Android TOTP 验证器 / 应用锁 / 加密备份',
     tags: ['移动端', 'Android', '安全'], accent: 'var(--err)',
-    icon: '/icons/qsc.png',
+    icon: '/icons/qsc.svg',
     github: 'https://cnb.cool/qingshu.work/Android/qsc',
     download: 'https://qsc.us.ci/',
     website: 'https://qsc.us.ci/',
