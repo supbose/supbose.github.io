@@ -209,6 +209,21 @@ $tip-colors: (
   }
 }
 
+/* 更新日志页：解除 VPDoc 默认 784px/1104px 限制，让 ChangeLogTimeline 的 1500px 容器生效
+   （pageClass 来自 changelog.md frontmatter，SSR 即生效） */
+.Layout.changelog-page .VPDoc {
+  .container,
+  .content,
+  .content-container {
+    max-width: none;
+    width: 100%;
+  }
+
+  .aside {
+    display: none;
+  }
+}
+
 /* 首页页脚也占满一屏，作为吸附滚动的最后一屏。
    内容用 flex 垂直居中于整屏，无需顶栏补偿（顶栏仅 64px，不会遮挡居中的两行文字） */
 html:has(.Layout.home-bento) .gp-footer {
