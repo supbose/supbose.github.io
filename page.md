@@ -1,3 +1,5 @@
+# 所有项目图标目录
+ - E:\cnb.cool\supbose\images
 # 聚合音乐
  - D:\WorkspaceProject\cnb\supbose\qsm
  - D:\WorkspaceProject\cnb\supbose\python\musicdl-server

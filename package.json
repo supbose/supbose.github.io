@@ -14,7 +14,7 @@
   "private": true,
   "scripts": {
     "docs:build": "vitepress build docs",
-    "docs:dev": "vitepress dev docs",
+    "docs:dev": "vitepress dev docs --open",
     "docs:preview": "vitepress preview docs"
   },
   "type": "module",
