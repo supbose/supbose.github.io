@@ -18,3 +18,7 @@
  - D:\WorkspaceProject\cnb\mznjs\rbump
 # ui-kit
  - E:\cnb.cool\supbose\rust\egui\ui-kit
+# qswui
+ - E:\cnb.cool\supbose\qsw\ui
+# geoip
+ - E:\cnb.cool\supbose\geoip
