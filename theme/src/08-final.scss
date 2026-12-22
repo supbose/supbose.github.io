@@ -190,6 +190,7 @@
   border-radius: var(--radius-md);
   transition: border-color 0.18s, background 0.18s;
 }
+/* 左上电青 L 形角标：单元素画 top+left 两边并带圆角，贴合卡片 --radius-md */
 .doc-main .vp-doc .info-item::before,
 .doc-main .vp-doc .ui-item::before,
 .doc-main .vp-doc .cmd-row::before {
@@ -198,19 +199,11 @@
   top: 0;
   left: 0;
   width: 14px;
-  height: 2px;
-  background: var(--accent);
-}
-.doc-main .vp-doc .info-item::after,
-.doc-main .vp-doc .ui-item::after,
-.doc-main .vp-doc .cmd-row::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 2px;
   height: 14px;
-  background: var(--accent);
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  border-top-left-radius: var(--radius-md);
+  pointer-events: none;
 }
 .doc-main .vp-doc .info-item:hover,
 .doc-main .vp-doc .ui-item:hover,

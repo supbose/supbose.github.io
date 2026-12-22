@@ -229,6 +229,8 @@ html:has(.doc-page) .VPLocalNav {
      display 必须为 table：若用 block，thead/tbody 会各自成块，列宽按内容
      计算而非表格宽度，表格框撑满但内容只占一部分、右侧大片留白。
      列宽交给浏览器 auto 自适应，响应式横向滚动交给外层 .vp-doc（overflow-x:auto）。
+     圆角：border-collapse:collapse 会吞掉圆角，故用 separate + border-spacing:0，
+     单元格边框按「每格右+下、首列左、末列去右、末行去下」分配，保持 1px 细网格。
      视觉：表头电青下划线 + 文字提亮，hover 行首列亮起电青条。 */
   table {
     display: table;
@@ -236,7 +238,9 @@ html:has(.doc-page) .VPLocalNav {
     margin: var(--sp-14) 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
     font-size: var(--fs-sm-2);
   }
 
@@ -248,9 +252,25 @@ html:has(.doc-page) .VPLocalNav {
 
   th,
   td {
-    border: 1px solid var(--border);
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     padding: var(--sp-9) 14px;
     vertical-align: top;
+  }
+
+  th:first-child,
+  td:first-child {
+    border-left: 1px solid var(--border);
+  }
+
+  th:last-child,
+  td:last-child {
+    border-right: 0;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
   }
 
   th {
