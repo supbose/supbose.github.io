@@ -271,8 +271,19 @@ html:has(.doc-page) .VPLocalNav {
     }
   }
 
-  /* 三列表格：均衡列宽分配（默认 auto 会按内容把中间列撑到 ~70%，
-     入口/说明列被挤窄、右侧留白）。fixed + 百分比让内容填充更均匀。 */
+  /* 表格列宽：默认 auto 会按内容把「说明/用途」列撑到 ~85%，字段列被挤到 11~19%，
+     视觉上右侧留白。用 fixed + 按列数的百分比分配，让内容填充均匀。
+     说明性长文本列（末列）给更大权重，字段/参数列给够显示宽度。 */
+  table:has(thead th:nth-child(2)):not(:has(thead th:nth-child(3))) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 28%; }
+      &:nth-child(2) { width: 72%; }
+    }
+  }
+
   table:has(thead th:nth-child(3)):not(:has(thead th:nth-child(4))) {
     table-layout: fixed;
 
@@ -281,6 +292,60 @@ html:has(.doc-page) .VPLocalNav {
       &:nth-child(1) { width: 16%; }
       &:nth-child(2) { width: 44%; }
       &:nth-child(3) { width: 40%; }
+    }
+  }
+
+  table:has(thead th:nth-child(4)):not(:has(thead th:nth-child(5))) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 20%; }
+      &:nth-child(2) { width: 18%; }
+      &:nth-child(3) { width: 18%; }
+      &:nth-child(4) { width: 44%; }
+    }
+  }
+
+  table:has(thead th:nth-child(5)):not(:has(thead th:nth-child(6))) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 18%; }
+      &:nth-child(2) { width: 30%; }
+      &:nth-child(3) { width: 16%; }
+      &:nth-child(4) { width: 18%; }
+      &:nth-child(5) { width: 18%; }
+    }
+  }
+
+  table:has(thead th:nth-child(6)):not(:has(thead th:nth-child(7))) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 19%; }
+      &:nth-child(2) { width: 19%; }
+      &:nth-child(3) { width: 14%; }
+      &:nth-child(4) { width: 14%; }
+      &:nth-child(5) { width: 14%; }
+      &:nth-child(6) { width: 20%; }
+    }
+  }
+
+  table:has(thead th:nth-child(7)) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 16%; }
+      &:nth-child(2) { width: 14%; }
+      &:nth-child(3) { width: 14%; }
+      &:nth-child(4) { width: 16%; }
+      &:nth-child(5) { width: 16%; }
+      &:nth-child(6) { width: 12%; }
+      &:nth-child(7) { width: 12%; }
     }
   }
 
