@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve, join } from 'node:path'
 import { defineConfig } from 'vitepress'
@@ -6,6 +6,21 @@ import { projects } from '../../theme/data/projects.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'))
+const SITE_TITLE = '项目使用指南'
+const SITE_DESC = '个人项目主页与文档站：桌面端、Web、移动端与命令行工具的使用指南'
+// 主域名：仅用于 sitemap 的绝对 URL（sitemap 协议要求绝对地址）。
+// 三域名部署的 canonical 用相对 URL 自动指向当前站，不写死域名，见 transformHead。
+const SITE_ORIGIN = 'https://www.qingshu.work'
+
+// SEO：把 md 相对路径转成站点 URL 路径（cleanUrls:false，但 index.md 产物为目录 index.html）。
+// index.md → /；projects/qsm/index.md → /projects/qsm/；其余 → /path.html。
+// canonical 用相对 URL，各域名自动解析为自身。
+function pageToUrlPath(page) {
+  let p = String(page || '').replace(/\.md$/, '')
+  if (p === 'index' || p === '') return '/'
+  if (p.endsWith('/index')) return '/' + p.slice(0, -'/index'.length) + '/'
+  return '/' + p + '.html'
+}
 
 // 项目文档树：构建期扫描 docs/projects/<id>/ 下的 md，按顶层子页与一级子目录分组，
 // 注入 themeConfig.projectDocs 供 DocTree 渲染；同时带出每篇的 h2 供 DocToc 在 SSR 阶段生成目录。
@@ -212,6 +227,24 @@ function syncProjectLinks(data) {
       if (p[src]) fm[key] = p[src]
     }
   }
+
+  // SEO：项目页 <title> 都带项目名。写 pageData.titleTemplate 只改浏览器标题，
+  // 不动 fm.title —— ProjectHeader 的可见头部仍显示原本的页面标题。
+  // 注意必须写在 data 上：VitePress 在 transformPageData 之前就从 frontmatter
+  // 取过一次 titleTemplate，此时再改 frontmatter 已来不及。
+  // 项目名取 projects.js 的 fullName（如 QSM → 聚合音乐），不是 detailTitle（聚合音乐 (QSM)）。
+  // 总览页 title 已是 detailTitle，本身包含 fullName，不重复追加。
+  const projectTitle = p.fullName || p.name
+  if (!String(fm.title || '').includes(projectTitle)) {
+    data.titleTemplate = `:title - ${projectTitle} | ${SITE_TITLE}`
+  }
+
+  // SEO：description 注入。md 的 tagline 是作者手写的一句话简介，质量高于从正文猜测，
+  // 直接作为 <meta name="description">。总览页 tagline 已由 OVERVIEW_FIELD_MAP 提供。
+  // 若某页既无 description 又无 tagline，用「页面标题 - 项目名」兜底，保证每页都有描述。
+  if (!fm.description) {
+    fm.description = fm.tagline || `${fm.title || fm.name || ''} - ${projectTitle}`.trim()
+  }
 }
 
 // 侧边栏：每个产品固定包含「总览 + 子项目页 + 第三方依赖」目录树，
@@ -236,9 +269,15 @@ for (const p of projects) {
 }
 
 export default defineConfig({
-  title: '项目使用指南',
-  description: '个人项目主页与文档站：桌面端、Web、移动端与命令行工具的使用指南',
+  title: SITE_TITLE,
+  description: SITE_DESC,
   lang: 'zh-CN',
+  // SEO：VitePress 内置 sitemap（构建期自动生成 dist/sitemap.xml）。
+  // hostname 用主域名；三域名部署时各站提交给搜索引擎的 sitemap 指向主站，配合 canonical 归一。
+  sitemap: {
+    hostname: SITE_ORIGIN,
+    lastmodDateOnly: true,
+  },
   // 关闭 cleanUrls：项目主页 index.md 产物为 /projects/qsm/（目录 index.html），
   // 未来功能页为真实 .html（如 /projects/qsm/features.html）；三站纯静态零回退直达。
   // 若开启，链接为 /qsm 但文件是 qsm.html，EdgeOne 的 SPA 回退会误返首页、GitHub Pages 会 404。
@@ -253,6 +292,46 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['link', { rel: 'alternate icon', href: '/favicon.ico' }]
   ],
+
+  // SEO：按页注入社交/meta 标签。静态 head 无法拿到每页 title/description，
+  // 必须用 transformHead 在写 HTML 前拿到构建期上下文再生成。
+  // canonical 用相对 URL（如 /projects/qsm/），浏览器自动解析为当前域名，
+  // 三域名部署无需写死域名即可"各站指向自身"，也避免被判重复内容。
+  transformHead({ page, title, description, pageData }) {
+    // description 用 transformPageData 注入到 fm 的值（VitePress 的 ctx.description
+    // 来自构建早期 frontmatter 副本，拿不到注入值），meta 会按 name 去重覆盖旧的。
+    const desc = pageData?.frontmatter?.description || description || SITE_DESC
+    const fullTitle = String(title || '').includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}`
+    const urlPath = pageToUrlPath(page)
+    // pageData.frontmatter 上的 titleTemplate 已把项目名带进 title，这里直接用 ctx.title。
+    const ogTitle = fullTitle
+    const canonicalHref = urlPath
+    return [
+      ['meta', { name: 'description', content: desc }],
+      ['link', { rel: 'canonical', href: canonicalHref }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: SITE_TITLE }],
+      ['meta', { property: 'og:title', content: ogTitle }],
+      ['meta', { property: 'og:description', content: desc }],
+      ['meta', { property: 'og:url', content: canonicalHref }],
+      ['meta', { name: 'twitter:card', content: 'summary' }],
+      ['meta', { name: 'twitter:title', content: ogTitle }],
+      ['meta', { name: 'twitter:description', content: desc }],
+      ['meta', { name: 'theme-color', content: '#0b0f14' }],
+    ]
+  },
+
+  // SEO：robots.txt 在构建末尾写入 dist（sitemap 由 VitePress 内置生成，在 buildEnd 之前）。
+  buildEnd(siteConfig) {
+    const robots = [
+      'User-agent: *',
+      'Allow: /',
+      '',
+      `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+      '',
+    ].join('\n')
+    writeFileSync(join(siteConfig.outDir, 'robots.txt'), robots, 'utf-8')
+  },
 
   vite: {
     define: {
