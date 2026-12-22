@@ -15,9 +15,11 @@
         force_commit: true
         clear_remote: true
         branch: main
-        # 仅上传以下文件/目录（逗号分隔）
+        # 仅上传以下文件/目录（逗号分隔的白名单）
         # scripts/ 含 clean-dist.mjs，package.json 的 docs:build 前置依赖它，必须同步否则 CI 构建失败
-        include: '.github/,docs/,netlify/,theme,scripts/,*.md,package.json,.gitignore,LICENSE,netlify.toml'
+        # shared/ 含 config.js，被 theme/data/site.js import，也必须同步否则 CI 构建失败
+        # 根目录 md 只列 README.md：不用 *.md，否则内部文档/报告会连带外发；docs/ 已整体纳入，其下 md 照常推送
+        include: '.github/,docs/,netlify/,theme,shared/,scripts/,README.md,package.json,.gitignore,LICENSE,netlify.toml'
         # 排除：内部工作目录（.workbuddy/ 下的 skill 与工作日志仅在 CNB 仓库分发，不外发公开 GitHub）、
         #       备份/评估报告、私有配置与各类临时产物
         exclude: '图标目录检测报告.md,文档写作约定.md,CHANGELOG.md,.workbuddy/,样式布局色彩评估报告.md,配色体检报告.md,主题改造-方案A-B控制台.md,theme.bak,theme.old/,page.md,.vscode/,dist/,.git,node_modules/,*.log,Dockerfile,.env.local,tmp/,.cnb/,.cnb.yml,.trae/,package-lock.json,design-previews/,shots/,.dumate/,_archive/'
