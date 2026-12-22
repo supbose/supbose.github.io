@@ -1,3 +1,22 @@
+## [1.0.42-beta.0] - 2026-12-22
+### 🩹 修复 Bug
+
+- [8ecff10](/-/commit/8ecff10cd6cec7fc14d90db9cfbb0509c2c44267) 修复(theme): 移除按列数的固定列宽模板，改用浏览器 auto 自适应（序号列不再浪费、长命令列不再被挤） (theme/src/07-doc-page.scss)
+- [a6f3777](/-/commit/a6f3777bfee07a705f34d03c5af1241e7ef90704) 修复(theme): 表格 display 改为 table，修复列宽百分比失效导致的右侧留白 (theme/src/07-doc-page.scss)
+
+### 🔥 性能优化
+
+- [9056ba9](/-/commit/9056ba965bf5b66a713ea48199627a64367f4b88) 优化(docs): 全站性能优化（去字体preload/静态资源缓存/图标压缩/geo记忆） (.workbuddy/memory/2026-12-22.md, docs/public/icons/innokit-header.png, docs/public/icons/launcher-header.png, docs/public/icons/qsm-header.png, edgeone.json, netlify.toml, theme/components/RegionPrompt.vue, theme/fonts/fonts.min.css)
+
+### 📝 文档更新
+
+- [caf251f](/-/commit/caf251fdedd9d7b1780f5f9683ab053f0f993691) 文档(.workbuddy): 更新文档记忆记录，记录表格列宽修复过程 (.workbuddy/memory/2026-12-22.md)
+
+### 💄 代码格式
+
+- [2cee0f6](/-/commit/2cee0f63744eb2559a8ec7c3600fdd49668484cd) 格式(theme): 全站表格按列数设均衡列宽，根治2/4/5列表格字段列被挤压 (theme/src/07-doc-page.scss)
+- [4994f2d](/-/commit/4994f2de6b7b9edf29bd87aa6ed08ed813105dbd) 格式(theme): 三列表格改为均衡列宽分配，避免中间列独占导致右侧留白 (theme/src/07-doc-page.scss)
+
 ## [1.0.41] - 2026-12-22
 ### 🩹 修复 Bug
 
