@@ -48,11 +48,15 @@ const isHome = computed(() => {
 const crumb = computed(() => {
   const path = route.path
   const m = path.match(/^\/projects\/([^/]+)(?:\/|$)/)
-  if (!m) return { project: '', page: '' }
+  if (!m) {
+    // 非项目页（更新日志 / 404 等）：直接用文件名做面包屑，避免出现 `// projects /` 空尾段
+    const name = (path.split('/').pop() || '').replace(/\.html$/, '') || 'index'
+    return { isProject: false, project: '', page: name }
+  }
   // SPA 导航到 /projects/<id>.html 时 m[1] 带 .html 后缀，需剥离才能显示纯项目 id
   const id = m[1].replace(/\.html$/, '')
   const seg = path.replace(/^\/projects\/[^/]+\/?/, '').replace(/\.html$/, '').replace(/\/$/, '')
-  return { project: id, page: !seg || seg === 'index' ? 'overview' : seg }
+  return { isProject: true, project: id, page: !seg || seg === 'index' ? 'overview' : seg }
 })
 // 点击顶栏分类后滚回项目屏（Hero 独占首屏，否则筛选结果看不到）
 // 带重试：详情页跳回首页时首页组件异步挂载，nextTick 单次未必拿到元素
@@ -264,11 +268,14 @@ onUnmounted(() => {
       </nav>
       <div v-else class="gp-crumb" aria-label="面包屑">
         <b>//</b>
-        <span>projects</span>
-        <span class="sep">/</span>
-        <span>{{ crumb.project }}</span>
-        <span v-if="crumb.page" class="sep">/</span>
-        <span v-if="crumb.page">{{ crumb.page }}</span>
+        <template v-if="crumb.isProject">
+          <span>projects</span>
+          <span class="sep">/</span>
+          <span>{{ crumb.project }}</span>
+          <span v-if="crumb.page" class="sep">/</span>
+          <span v-if="crumb.page">{{ crumb.page }}</span>
+        </template>
+        <span v-else>{{ crumb.page }}</span>
       </div>
     </template>
 
@@ -710,6 +717,33 @@ onUnmounted(() => {
 .gp-wordmark-wrap:hover .gp-wordmark {
   animation: gp-wordmark-breath 4.2s ease-in-out infinite;
 }
+/* 浅色 / 暖色主题：字身与擦亮层加深，避免浅底上过淡难辨。
+   注意 Vue scoped 下 :global() 只包首段会截断后续选择器，须整体包裹；
+   同理，嵌套在 .gp-wordmark 内的 `html[...] &` 会被编译成裸 html 选择器，
+   把渐变刷到整个 html 上，因此这些覆盖必须写成顶层全路径选择器。 */
+:global(html[data-theme="light"] .gp-wordmark) {
+  /* 只能覆写 background-image：用 background 简写会把基础样式的
+     background-clip: text 重置为 border-box，渐变会铺满整个字标盒子形成深青底带 */
+  background-image: linear-gradient(96deg, #16323c 0%, #1d3644 50%, #222c3d 100%);
+}
+:global(html[data-theme="light"] .gp-wordmark::before) {
+  background-image: linear-gradient(96deg, #2a4a57 0%, #33485c 100%);
+}
+:global(html[data-theme="warm"] .gp-wordmark) {
+  background-image: linear-gradient(96deg, #3d3427 0%, #46392a 50%, #3e3a30 100%);
+}
+:global(html[data-theme="warm"] .gp-wordmark::before) {
+  background-image: linear-gradient(96deg, #5a4c37 0%, #63513c 100%);
+}
+
+/* 浅色 / 暖色：浅底上抬高低谷透明度，避免呼吸到 0.2 时淡到看不见。
+   注意 Vue scoped 下 :global() 只包首段会截断后续类选择器，须整体包裹。 */
+:global(html[data-theme="light"] .gp-wordmark-wrap.is-inview .gp-wordmark),
+:global(html[data-theme="light"] .gp-wordmark-wrap:hover .gp-wordmark),
+:global(html[data-theme="warm"] .gp-wordmark-wrap.is-inview .gp-wordmark),
+:global(html[data-theme="warm"] .gp-wordmark-wrap:hover .gp-wordmark) {
+  animation-name: gp-wordmark-breath-light;
+}
 .gp-wordmark-wrap.is-inview .gp-wordmark::before,
 .gp-wordmark-wrap:hover .gp-wordmark::before {
   animation: gp-wordmark-wipe 3.4s ease-in-out infinite;
@@ -722,6 +756,11 @@ onUnmounted(() => {
 @keyframes gp-wordmark-breath {
   0%, 100% { opacity: 0.6; }
   50%      { opacity: 0.2; }
+}
+/* 浅色 / 暖色主题：浅底上字标不能淡到看不见，抬高呼吸区间下限 */
+@keyframes gp-wordmark-breath-light {
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 0.5; }
 }
 /* 暗冷微光从左侧擦亮到整行，停一拍后归零重来 */
 @keyframes gp-wordmark-wipe {

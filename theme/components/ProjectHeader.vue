@@ -72,14 +72,18 @@ const sealLabel = computed(() => {
 })
 
 const hasLinks = computed(() => !!(download.value || github.value || website.value))
-const metaCells = computed(() =>
-  [
+// 内容子页（compact）不显示四列 meta：PLATFORM/VERSION/TYPE/STACK 由 config.mjs 注入，
+// 与所属项目总览页完全重复，只留标题 + tagline 让头部更紧凑。
+// 图标 / 标题字号 / padding 仍与总览页对齐（用户此前明确要求，不动）。
+const metaCells = computed(() => {
+  if (props.compact) return []
+  return [
     { k: 'PLATFORM', v: platform.value },
     { k: 'VERSION', v: version.value, accent: true },
     { k: 'TYPE', v: type.value },
     { k: 'STACK', v: stack.value },
   ].filter((c) => c.v)
-)
+})
 </script>
 
 <template>

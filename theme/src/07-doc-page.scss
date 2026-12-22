@@ -48,6 +48,15 @@ html:has(.doc-page) .VPLocalNav {
     margin-top: 0;
   }
 
+  /* 返回入口去重：子页正文首行的 [← 返回 XXX] 与 DocLayout 顶部 // return to XXX
+     是同一目的地的双入口。md 源文件保留该链接（独立阅读 / 搜索索引仍可用），
+     这里在模板层隐藏视觉重复行；用 first-child + 项目内链精确命中，避免误伤正文其它段落。 */
+  /* VitePress 会在顶层段落外包一层 div，故两种层级都覆盖 */
+  > p:first-child:has(> a:only-child[href*="/projects/"]),
+  > div > p:first-child:has(> a:only-child[href*="/projects/"]) {
+    display: none;
+  }
+
   /* ① 分节标题：等宽小字 + 01 编号 + 下边框（模版 .sec-head） */
   h2 {
     counter-increment: bodysec;
