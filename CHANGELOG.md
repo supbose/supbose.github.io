@@ -1,3 +1,13 @@
+## [1.0.43] - 2026-12-22
+### 📝 文档更新
+
+- [419e24f](/-/commit/419e24ff88098ebd2da1ee99820cb505277eba38) 文档(.workbuddy): 新增 theme 模板复用指南 (.workbuddy/memory/2026-12-22.md, theme复用指南.md)
+
+### 🔧 工具变更
+
+- [32c8cf1](/-/commit/32c8cf1435847181352b1ac414c435825fa0efc5) 工具(.cnb.yml): 停用 exclude，仅用 include 白名单控制 GitHub 同步 (.cnb.yml, .workbuddy/memory/2026-12-22.md)
+- [76a38ba](/-/commit/76a38ba837c68d72e17dac45be03363c07151b54) 工具(.cnb.yml): 收紧 GitHub 同步白名单，根目录只推送 README.md (.cnb.yml, .workbuddy/memory/2026-12-22.md)
+
 ## [1.0.42] - 2026-12-22
 ### 📝 文档更新
 
