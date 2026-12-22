@@ -1,3 +1,15 @@
+## [1.0.42-beta.1] - 2026-12-22
+### 🩹 修复 Bug
+
+- [b9bbfdc](/-/commit/b9bbfdcdb8294ab0bf4b1eaaf85e2bfa2a95b1af) 修复(.workbuddy): 表格左边框去重，与内部竖线统一为1px细线 (.workbuddy/memory/2026-12-22.md, theme/src/07-doc-page.scss)
+
+### 💄 代码格式
+
+- [af21042](/-/commit/af2104252eb76a8bd3e711316f48573dcb50831e) 格式(theme): 表格与卡片角标改用统一圆角（separate 让表格圆角生效，L角标改圆角） (theme/src/07-doc-page.scss, theme/src/08-final.scss)
+- [fab2a71](/-/commit/fab2a710adaf9739ca40bb9a453d9309c521b357) 格式(theme): 表格首列左边框改回 1px 细线，与整体边框统一 (theme/src/07-doc-page.scss)
+- [f952535](/-/commit/f9525352b530946a43f5a9410db653c32864578f) 格式(theme): 表格补回竖向边框与外框，恢复完整网格（保留电青下划线与 hover 条） (theme/src/07-doc-page.scss)
+- [ee30c65](/-/commit/ee30c650d7140c9cb78ffbd85a79cf156903d193) 格式(theme): 表格改用方案C电青强调（表头下划线+hover首列电青条） (theme/src/07-doc-page.scss)
+
 ## [1.0.42-beta.0] - 2026-12-22
 ### 🩹 修复 Bug
 
