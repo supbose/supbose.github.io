@@ -41,6 +41,8 @@ html:has(.doc-page) .VPLocalNav {
   font-size: var(--fs-md-2);
   line-height: 1.9;
   color: var(--text-dim);
+  /* 表格改回 table 布局后，超宽表格由正文容器兜底横向滚动，避免撑破三栏 */
+  overflow-x: auto;
 
   > :first-child {
     margin-top: 0;
@@ -223,12 +225,14 @@ html:has(.doc-page) .VPLocalNav {
     }
   }
 
-  /* ⑤ 表格：工业描边卡片 + 等宽小表头 */
+  /* ⑤ 表格：工业描边卡片 + 等宽小表头
+     display 必须为 table：若用 block，thead/tbody 会各自成块，列的百分比宽度
+     按内容计算而非表格宽度，导致列宽规则（28%/16%/…）失效、右侧大片留白。
+     响应式横向滚动交给外层 .vp-doc（overflow-x:auto）处理。 */
   table {
-    display: block;
+    display: table;
     width: 100%;
     margin: var(--sp-14) 0;
-    overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     border-collapse: collapse;
