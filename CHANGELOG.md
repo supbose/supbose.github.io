@@ -1,3 +1,8 @@
+## [1.0.44] - 2026-12-22
+### 🩹 修复 Bug
+
+- [1b46471](/-/commit/1b4647169eb6145b10a9bbf48beb7fac219ac800) 修复(theme): 修复浅色/暖色主题字标样式及页面重复元素 (.workbuddy/memory/2026-12-22.md, theme/Layout.vue, theme/components/ProjectHeader.vue, theme/src/07-doc-page.scss)
+
 ## [1.0.43] - 2026-12-22
 ### 📝 文档更新
 
