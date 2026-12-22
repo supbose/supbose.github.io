@@ -225,10 +225,11 @@ html:has(.doc-page) .VPLocalNav {
     }
   }
 
-  /* ⑤ 表格：工业描边卡片 + 等宽小表头
+  /* ⑤ 表格：工业描边卡片 + 电青强调（用户选定方案 C）
      display 必须为 table：若用 block，thead/tbody 会各自成块，列宽按内容
      计算而非表格宽度，表格框撑满但内容只占一部分、右侧大片留白。
-     列宽交给浏览器 auto 自适应，响应式横向滚动交给外层 .vp-doc（overflow-x:auto）。 */
+     列宽交给浏览器 auto 自适应，响应式横向滚动交给外层 .vp-doc（overflow-x:auto）。
+     视觉：表头电青下划线 + 文字提亮，hover 行首列亮起电青条。 */
   table {
     display: table;
     width: 100%;
@@ -259,9 +260,9 @@ html:has(.doc-page) .VPLocalNav {
     font-size: var(--fs-2xs);
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: var(--text-dim);
-    background: var(--bg-elev);
-    border-bottom: 1px solid var(--border-strong);
+    color: var(--text);
+    background: var(--bg-elev-2);
+    border-bottom: 2px solid var(--accent);
     white-space: nowrap;
   }
 
@@ -285,8 +286,17 @@ html:has(.doc-page) .VPLocalNav {
     border-bottom: 0;
   }
 
+  /* 方案 C：首列透明左边框占位，hover 行点亮电青条 */
+  tbody td:first-child {
+    border-left: 3px solid transparent;
+  }
+
   tbody tr:hover {
     background: var(--bg-hover);
+  }
+
+  tbody tr:hover td:first-child {
+    border-left-color: var(--accent);
   }
 
   /* ⑥ 代码块：卡片框 + 语言标签条（模版 .figure / .tb 的工具栏语感） */
