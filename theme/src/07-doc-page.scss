@@ -226,9 +226,9 @@ html:has(.doc-page) .VPLocalNav {
   }
 
   /* ⑤ 表格：工业描边卡片 + 等宽小表头
-     display 必须为 table：若用 block，thead/tbody 会各自成块，列的百分比宽度
-     按内容计算而非表格宽度，导致列宽规则（28%/16%/…）失效、右侧大片留白。
-     响应式横向滚动交给外层 .vp-doc（overflow-x:auto）处理。 */
+     display 必须为 table：若用 block，thead/tbody 会各自成块，列宽按内容
+     计算而非表格宽度，表格框撑满但内容只占一部分、右侧大片留白。
+     列宽交给浏览器 auto 自适应，响应式横向滚动交给外层 .vp-doc（overflow-x:auto）。 */
   table {
     display: table;
     width: 100%;
@@ -275,83 +275,11 @@ html:has(.doc-page) .VPLocalNav {
     }
   }
 
-  /* 表格列宽：默认 auto 会按内容把「说明/用途」列撑到 ~85%，字段列被挤到 11~19%，
-     视觉上右侧留白。用 fixed + 按列数的百分比分配，让内容填充均匀。
-     说明性长文本列（末列）给更大权重，字段/参数列给够显示宽度。 */
-  table:has(thead th:nth-child(2)):not(:has(thead th:nth-child(3))) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 28%; }
-      &:nth-child(2) { width: 72%; }
-    }
-  }
-
-  table:has(thead th:nth-child(3)):not(:has(thead th:nth-child(4))) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 16%; }
-      &:nth-child(2) { width: 44%; }
-      &:nth-child(3) { width: 40%; }
-    }
-  }
-
-  table:has(thead th:nth-child(4)):not(:has(thead th:nth-child(5))) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 20%; }
-      &:nth-child(2) { width: 18%; }
-      &:nth-child(3) { width: 18%; }
-      &:nth-child(4) { width: 44%; }
-    }
-  }
-
-  table:has(thead th:nth-child(5)):not(:has(thead th:nth-child(6))) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 18%; }
-      &:nth-child(2) { width: 30%; }
-      &:nth-child(3) { width: 16%; }
-      &:nth-child(4) { width: 18%; }
-      &:nth-child(5) { width: 18%; }
-    }
-  }
-
-  table:has(thead th:nth-child(6)):not(:has(thead th:nth-child(7))) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 19%; }
-      &:nth-child(2) { width: 19%; }
-      &:nth-child(3) { width: 14%; }
-      &:nth-child(4) { width: 14%; }
-      &:nth-child(5) { width: 14%; }
-      &:nth-child(6) { width: 20%; }
-    }
-  }
-
-  table:has(thead th:nth-child(7)) {
-    table-layout: fixed;
-
-    th,
-    td {
-      &:nth-child(1) { width: 16%; }
-      &:nth-child(2) { width: 14%; }
-      &:nth-child(3) { width: 14%; }
-      &:nth-child(4) { width: 16%; }
-      &:nth-child(5) { width: 16%; }
-      &:nth-child(6) { width: 12%; }
-      &:nth-child(7) { width: 12%; }
-    }
-  }
+  /* 表格列宽交给浏览器 auto 自适应：
+     table 已恢复 display:table，列宽按内容长度智能分配（短列窄、长列宽），
+     表格整体 width:100% 仍撑满正文栏，不会右侧留白。
+     不要再加 table-layout:fixed + 按列数百分比——一刀切比例无视内容，
+     会把「#」这种序号列撑到 20%、把长命令列挤到 18%，反而制造留白。 */
 
   tbody tr:last-child td {
     border-bottom: 0;
