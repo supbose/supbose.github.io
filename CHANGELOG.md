@@ -1,3 +1,8 @@
+## [1.0.45] - 2026-12-22
+### 🚀 新增功能
+
+- [fb5ab50](/-/commit/fb5ab5041448c837faf4b85ab7fc479d669be0d8) 新增(docs): 全站 SEO 优化：标题、描述、canonical、sitemap、robots (.workbuddy/memory/2026-12-22.md, docs/.vitepress/config.mjs)
+
 ## [1.0.44] - 2026-12-22
 ### 🩹 修复 Bug
 
