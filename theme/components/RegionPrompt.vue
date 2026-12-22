@@ -33,8 +33,12 @@ const COPY = {
 
 const copy = () => COPY[mode.value]
 
-function rememberDismiss() {
+function remember() {
   localStorage.setItem(MEMORY_KEY, String(Date.now()))
+}
+
+function rememberDismiss() {
+  remember()
   visible.value = false
 }
 
@@ -72,6 +76,9 @@ onMounted(async () => {
     } else if (!onForeign && geo.isChina === false) {
       mode.value = 'goForeign'
     } else {
+      // 地区相符、无需提示：也记一次探测时间，避免每次访问都请求 /api/geo。
+      // 用户所在地区通常稳定，7 天窗口内复用结果即可。
+      remember()
       return
     }
     visible.value = true

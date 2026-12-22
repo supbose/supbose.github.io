@@ -4,7 +4,36 @@
 
 # VitePress 静态站：cleanUrls 关闭，每个 URL 都是真实 .html 文件，无需 SPA 回退规则
 
+# 带内容 hash 的构建产物：永久缓存
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# 不带 hash 的静态资源：短缓存 + 后台刷新。图标文件名固定，改图后最多 1 天生效。
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/beian.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/vp-icons.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# hashmap.json 不设缓存：内容随构建变化，缓存会让 SPA 导航拿到旧 hash 指向已清理的 chunk。
