@@ -416,9 +416,11 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   }
 }
 
-/* 子页/依赖页：紧凑档（平铺选择器，保持原特异性 0,2,0） */
+/* 子页/依赖页：头部规格与总览页对齐（用户「头部高度不对」）。
+   原紧凑档 padding 22/26、标题 22~30px、tag 12px 会让内容页头部比总览页矮一档，
+   这里统一到总览页的 28 padding / 30~44px 标题 / 16px tag 间距。 */
 .detail-header.compact {
-  padding: var(--sp-22) 26px;
+  padding: var(--sp-28);
 }
 .compact .h-icon {
   width: 60px;
@@ -437,11 +439,11 @@ $mono: var(--font-mono, "Cascadia Code", Consolas, monospace);
   border-radius: var(--radius-2xl);
 }
 .compact .h-title {
-  font-size: clamp(22px, 2.6vw, 30px);
-  margin-bottom: 10px;
+  font-size: clamp(30px, 4vw, 44px);
+  margin-bottom: 12px;
 }
 .compact .h-tag {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 @media (max-width: 720px) {
