@@ -190,6 +190,16 @@ function syncProjectLinks(data) {
   const p = m && projectById[m[1]]
   if (!p) return
   const fm = data.frontmatter || (data.frontmatter = {})
+
+  // 按页注入文档树子集（瘦身）：不再把全量 projectDocs（74KB，含所有项目的 h2）
+  // 塞进 themeConfig 让每页重复携带，而是每页只带当前项目的 top/groups 与当前页
+  // 的 h2 —— 由 DocTree / DocToc 从 frontmatter 读取。head key 与 scanProjectDocs
+  // 约定一致（/projects/<id>/<path>，无 .html/.md 后缀）。
+  const entry = projectDocs[p.id]
+  if (entry) {
+    fm.projectDoc = { top: entry.top, groups: entry.groups }
+    fm.pageHeads = entry.heads['/' + rel.replace(/\.md$/, '')] || []
+  }
   // 所有项目页共享的项目级字段
   for (const [src, key] of Object.entries(PROJECT_FIELD_MAP)) {
     if (p[src]) fm[key] = p[src]
@@ -248,6 +258,17 @@ export default defineConfig({
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version)
     },
+    // 用精简字体声明替换 VitePress 默认 fonts.css：全站等宽栈，Inter 只留 roman-latin
+    // 兜底，去掉本站用不到的 cyrillic/greek/vietnamese/latin-ext 与全部 italic 子集，
+    // 产物字体从 14 份降到 1 份（约 620KB → 66KB）。不改动 node_modules。
+    resolve: {
+      alias: [
+        {
+          find: /^\.\/styles\/fonts\.css$/,
+          replacement: resolve(root, 'theme/fonts/fonts.min.css'),
+        },
+      ],
+    },
     // 用 Dart Sass 现代 API 编译 scss，避免 legacy-js-api 弃用警告
     css: {
       preprocessorOptions: {
@@ -261,8 +282,8 @@ export default defineConfig({
   },
 
   themeConfig: {
-    // 构建期扫描得到的项目文档树（顶层子页 + 一级子目录分组）与每篇 h2
-    projectDocs,
+    // 项目文档树不放在全局 themeConfig：全量约 74KB 会被每页 SSR 重复内联。
+    // 改由 transformPageData 按页注入当前项目子集到 frontmatter（见 syncProjectLinks）。
     // 顶栏品牌按设计稿显示 projects.；页面 title 仍用站点完整标题
     siteTitle: 'projects<span class="gp-dot">.</span>',
     nav: [],

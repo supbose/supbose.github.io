@@ -30,8 +30,11 @@ function toLink(href) {
   return withBase(href).replace(/\.html$/, '')
 }
 
-// 扫描得到的项目文档数据
-const scanned = computed(() => (theme.value?.projectDocs || {})[props.project.id] || null)
+// 扫描得到的项目文档数据：优先读 transformPageData 按页注入的 frontmatter
+// （瘦身后每页只带当前项目子集），回退旧 theme.projectDocs 以兼容缓存/外部调用。
+const scanned = computed(() =>
+  page.value?.frontmatter?.projectDoc || (theme.value?.projectDocs || {})[props.project.id] || null
+)
 
 // 顶层子页（扫描优先，回退 subprojects）
 const topItems = computed(() => {

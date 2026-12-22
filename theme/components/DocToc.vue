@@ -13,6 +13,10 @@ const pad = (n) => String(n).padStart(2, '0')
 // 2) VitePress page.headers
 // 3) 客户端正文 DOM 的 h2（兜底）
 function scannedHeads() {
+  // 优先读 transformPageData 按页注入的当前页 h2（瘦身后每页只带自己的 heads）
+  const injected = page.value?.frontmatter?.pageHeads
+  if (Array.isArray(injected) && injected.length) return injected
+  // 回退旧 theme.projectDocs（兼容缓存/未注入的页面）
   const rel = String(page.value?.relativePath || '')
   const m = rel.match(/^projects\/([^/]+)\//)
   if (!m) return []
