@@ -1,3 +1,21 @@
+## [1.0.41] - 2026-12-22
+### 🩹 修复 Bug
+
+- [91a53c9](/-/commit/91a53c93fc604a3d52f7740af1911194dd0b4c1f) 修复(ci): 修复构建脚本未同步至CNB配置的问题 (.workbuddy/memory/2026-12-22.md)
+- [d5d5d48](/-/commit/d5d5d48d477e9d5403d14c87d39de5779ef87674) 修复(ci): 同步 scripts/ 到 GitHub，修复 docs:build 前置清理脚本缺失导致 CI 构建失败 (.cnb.yml)
+
+### 🔥 性能优化
+
+- [0f340b2](/-/commit/0f340b271e7f1dfdc4c51b9dd7db6e5fa5e88802) 优化(theme): 优化构建产物与首屏体积（清理累积/字体精简/文档树按页注入） (docs/.vitepress/config.mjs, package.json, scripts/clean-dist.mjs, theme/components/DocToc.vue, theme/components/DocTree.vue, theme/fonts/fonts.min.css, theme/fonts/inter-roman-latin.woff2)
+
+### ♻️ 代码重构
+
+- [d188009](/-/commit/d188009ef55dafdbc024c4f814fb7740db34d630) 重构(theme): 收敛域名/地区码/备案URL到跨运行时共享配置 (edge-functions/api/geo.js, netlify/edge-functions/geo.js, shared/config.js, theme/Layout.vue, theme/data/site.js)
+
+### 💄 代码格式
+
+- [4592b43](/-/commit/4592b439d74d155e1f8dc0e43d45d64dbfd13fd3) 格式(theme): 统一内容页与总览页头部高度规格 (theme/components/ProjectHeader.vue)
+
 ## [1.0.40] - 2026-12-21
 ### 🚀 新增功能
 
