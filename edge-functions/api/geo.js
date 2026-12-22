@@ -2,9 +2,7 @@
 // 返回访问者的地理位置信息，用于判断国内/国外访问。
 // 数据来源：context.request.eo.geo（EdgeOne 官方 IncomingRequestEoProperties）
 // 出于隐私与防滥用考虑，不返回访客 IP。
-
-// ISO 3166 alpha2：CN 中国大陆，HK 中国香港，MO 中国澳门，TW 中国台湾
-const CHINA_REGION_CODES = ['CN', 'HK', 'MO', 'TW'];
+import { chinaRegionCodes } from '../../shared/config.js';
 
 export default function onRequest(context) {
   const eo = context.request.eo || {};
@@ -20,7 +18,7 @@ export default function onRequest(context) {
       latitude: geo.latitude ?? null,
       longitude: geo.longitude ?? null,
       // 中国（含中国香港、中国澳门、中国台湾）
-      isChina: CHINA_REGION_CODES.includes(countryCode),
+      isChina: chinaRegionCodes.includes(countryCode),
       // 仅中国大陆
       isMainland: countryCode === 'CN',
     }),

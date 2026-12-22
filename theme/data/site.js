@@ -1,7 +1,9 @@
 // ============================================================
-// 站点唯一数据源 —— 展示信息全部集中在这里，改这里即可更新全站
+// 站点聚合数据源 —— 展示信息集中在这里，改这里即可更新全站
 // 项目列表数据在 ./projects.js（纯数据，供 config.mjs 生成侧边栏共用）
+// 域名 / 备案查询 URL 来自 ../../shared/config.js（与两个边缘函数共用的真源）
 // ============================================================
+import { domains, beianQuery } from '../../shared/config.js'
 
 // 站点级信息（version 由 config.mjs 从根目录 package.json 注入）
 export const site = {
@@ -10,15 +12,12 @@ export const site = {
   version: __APP_VERSION__,
   // ICP 备案号，留空则不显示
   icp: '蜀ICP备12005073号-3',
-  icpQueryUrl: 'https://beian.miit.gov.cn',
+  icpQueryUrl: beianQuery.icp,
   // 公安备案号，留空则不显示
   police: '川公网安备51011302000204号',
+  policeQueryUrl: beianQuery.police,
   // 站点部署域名：顶部切换按钮在国内/国外域名间跳转，国外含 Netlify 与 GitHub Pages
-  domains: {
-    cn: 'www.qingshu.work',            // 国内（EdgeOne 加速）
-    foreign: 'foreign.qingshu.work',   // 国外（Netlify）
-    github: 'supbose.github.io',       // 国外（GitHub Pages）
-  },
+  domains,
   // GitHub Pages 站点页脚徽章跳转地址
   githubUrl: 'https://github.com/supbose',
 }

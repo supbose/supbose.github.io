@@ -11,10 +11,11 @@ const route = useRoute()
 const router = useRouter()
 const { page } = useData()
 
-// —— 公安备案查询链接：从备案号中提取数字部分 ——
+// —— 公安备案查询链接：base URL 走 site.policeQueryUrl 真源，从备案号中提取数字部分 ——
 const policeUrl = computed(() => {
   const code = (site.police || '').match(/\d+/)?.[0]
-  return code ? `https://beian.mps.gov.cn/#/query/webSearch?code=${code}` : 'https://beian.mps.gov.cn'
+  const base = site.policeQueryUrl || ''
+  return code ? `${base}/#/query/webSearch?code=${code}` : base
 })
 
 // —— 页脚版本号：统一 v 前缀，避免 package.json 带/不带 v 导致重复 ——
@@ -276,7 +277,7 @@ onUnmounted(() => {
       <button
         class="gp-toggle region-toggle"
         @click="toggleRegion"
-        :title="isForeignHost ? '切换到国内站点（www.qingshu.work）' : '切换到国外站点'"
+        :title="isForeignHost ? `切换到国内站点（${site.domains.cn}）` : '切换到国外站点'"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.4c1.3 0 2.5 1.1 3.2 2.9H4.8C5.5 3.5 6.7 2.4 8 2.4ZM2.5 8c0-.5.1-1 .2-1.5h10.6c.1.5.2 1 .2 1.5a5.5 5.5 0 0 1-11 0Zm2.3 3.1h6.4C10.5 12.9 9.3 13.6 8 13.6s-2.5-.7-3.2-2.5Z" fill="currentColor"/>

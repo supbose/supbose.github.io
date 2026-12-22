@@ -2,15 +2,8 @@
 // foreign 站（Netlify）没有 EdgeOne 边缘函数，用 Netlify 内置 context.geo 提供同格式接口。
 // 返回字段与主站 edge-functions/api/geo.js 对齐，前端弹窗逻辑两站共用。
 // 出于隐私与防滥用考虑，不返回访客 IP；跨站调用仅放行已知站点。
-
-const CHINA_REGION_CODES = ['CN', 'HK', 'MO', 'TW']
-
-// 允许跨站调用本接口的站点（GitHub Pages 只托管静态文件，需跨站取 geo）
-const ALLOWED_ORIGINS = [
-  'https://supbose.github.io',
-  'https://www.qingshu.work',
-  'https://foreign.qingshu.work',
-]
+// 地区码与 CORS 白名单由 ../../shared/config.js 真源提供，与前端站点域名共用同一份。
+import { chinaRegionCodes, allowedOrigins } from '../../shared/config.js'
 
 export default function onRequest(request, context) {
   const geo = context.geo || {}
@@ -23,7 +16,7 @@ export default function onRequest(request, context) {
     'Cache-Control': 'no-store',
   }
   // 只对白名单来源回显 CORS 头，不再对所有来源开放
-  if (ALLOWED_ORIGINS.includes(origin)) {
+  if (allowedOrigins.includes(origin)) {
     headers['Access-Control-Allow-Origin'] = origin
     headers['Vary'] = 'Origin'
   }
@@ -37,7 +30,7 @@ export default function onRequest(request, context) {
       latitude: geo.latitude ?? null,
       longitude: geo.longitude ?? null,
       // 中国（含中国香港、中国澳门、中国台湾）
-      isChina: CHINA_REGION_CODES.includes(countryCode),
+      isChina: chinaRegionCodes.includes(countryCode),
       // 仅中国大陆
       isMainland: countryCode === 'CN',
     }),
