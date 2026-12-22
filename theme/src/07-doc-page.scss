@@ -271,6 +271,19 @@ html:has(.doc-page) .VPLocalNav {
     }
   }
 
+  /* 三列表格：均衡列宽分配（默认 auto 会按内容把中间列撑到 ~70%，
+     入口/说明列被挤窄、右侧留白）。fixed + 百分比让内容填充更均匀。 */
+  table:has(thead th:nth-child(3)):not(:has(thead th:nth-child(4))) {
+    table-layout: fixed;
+
+    th,
+    td {
+      &:nth-child(1) { width: 16%; }
+      &:nth-child(2) { width: 44%; }
+      &:nth-child(3) { width: 40%; }
+    }
+  }
+
   tbody tr:last-child td {
     border-bottom: 0;
   }
