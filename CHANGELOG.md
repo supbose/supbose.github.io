@@ -1,3 +1,16 @@
+## [1.0.46] - 2026-12-23
+### 📝 文档更新
+
+- [c6da1ec](/-/commit/c6da1ec7ee862b4d4f195e5495870865206cab36) 文档(.workbuddy): README 精简为纯介绍，部署与开发指南独立为开发部署指南.md (.workbuddy/memory/2026-12-23.md, .workbuddy/memory/MEMORY.md, README.md, 开发部署指南.md)
+- [96c3d4f](/-/commit/96c3d4f18301171e080d896ea0f68e494f0a7ca5) 文档(.workbuddy): 收窄 README 同步约定为仅新增项目/页面/功能，并修正表述 (.workbuddy/memory/2026-12-23.md, .workbuddy/memory/MEMORY.md, README.md)
+- [2201a3b](/-/commit/2201a3b8d5ddfde46d66755a6244c08628b2818f) 文档(.workbuddy): 记录 README 同步与约定变更工作日志 (.workbuddy/memory/2026-12-23.md)
+- [3de78e5](/-/commit/3de78e5c8725136501f6b63d33f86b24aba74413) 文档(README.md): 同步 README 与当前功能及使用方式（10 项目/SEO/更新日志/文档树/白名单） (README.md)
+- [70b877f](/-/commit/70b877f4efdcbe0857daf948689e96b1bf88668f) 文档(.workbuddy): 添加新增功能或改变使用方式须同步更新 README.md 的约定 (.workbuddy/memory/MEMORY.md)
+
+### 🔧 工具变更
+
+- [6cd7b4f](/-/commit/6cd7b4f85d3f340666391e4145703a530c05babd) 工具(.workbuddy): 将开发部署指南.md 加入 GitHub 同步白名单 (.cnb.yml, .workbuddy/memory/2026-12-23.md, .workbuddy/memory/MEMORY.md, 开发部署指南.md)
+
 ## [1.0.45] - 2026-12-22
 ### 🚀 新增功能
 
