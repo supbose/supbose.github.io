@@ -95,7 +95,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
     <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
-        <!-- 背景对射（贯穿 A · 全屏横穿）：双束激光牵引双向粒子，从视口两端向右侧散点区中心撞击汇心 -->
+        <!-- 背景对射（贯穿 A · 画外穿入）：双束激光牵引双向粒子，从视口外射入、在右侧散点区中心撞击并穿出 -->
         <div class="wave-crossfire" aria-hidden="true">
           <span class="cf-axis"></span>
           <span class="cf-rail"></span>
@@ -431,10 +431,12 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
-/* —— 背景对射（贯穿 A · 全屏横穿）：01 双束激光 + 04 双向粒子，从视口两端向右侧散点区中心撞击汇心 ——
-   对射层脱离 1120px 内容容器，100vw 铺满整屏；--mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
+/* —— 背景对射（贯穿 A · 画外穿入）：01 双束激光 + 04 双向粒子，从视口外射入、在散点区中心撞击并穿出 ——
+   对射层脱离 1120px 内容容器，100vw 铺满整屏；--over 让光束、粒子与基准线左右各越出屏幕 14%，
+   视觉上从画外带着能量推进，而非贴着屏幕边缘起步；--mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
 .wave-crossfire {
   --cf-t: 3.4s;
+  --over: 14%;
   --hero-w: min(1056px, calc(100vw - 64px));
   --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
   --cy: 50%;
@@ -454,18 +456,18 @@ $bento-warm: (
   pointer-events: none;
 }
 .wave-crossfire .cf-axis {
-  left: 0;
-  right: 0;
+  left: calc(0% - var(--over));
+  right: calc(0% - var(--over));
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 50%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 14%, color-mix(in srgb, var(--accent) 12%, transparent) 86%, transparent);
 }
 .wave-crossfire .cf-rail {
-  left: 0;
-  right: 0;
+  left: calc(0% - var(--over));
+  right: calc(0% - var(--over));
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 20%, color-mix(in srgb, var(--accent) 12%, transparent) 80%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 12%, color-mix(in srgb, var(--accent) 12%, transparent) 88%, transparent);
 }
 .wave-crossfire .cf-beam {
   top: var(--cy);
@@ -474,17 +476,17 @@ $bento-warm: (
   animation: wave-cf-beam var(--cf-t) cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
 .wave-crossfire .cf-beam.l {
-  left: 0;
-  width: var(--mid);
+  left: calc(0% - var(--over));
+  width: calc(var(--mid) + var(--over));
   transform-origin: left center;
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 18%, transparent) 35%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 32%, transparent) 18%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-beam.r {
-  right: 0;
-  width: calc(100% - var(--mid));
+  right: calc(0% - var(--over));
+  width: calc(100% - var(--mid) + var(--over));
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 18%, transparent) 35%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  background: linear-gradient(270deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 32%, transparent) 18%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-core {
@@ -564,6 +566,8 @@ $bento-warm: (
 .wave-crossfire .cf-wave.w3 { animation-delay: calc(var(--cf-t) * 0.16); }
 .wave-crossfire .cf-wave.w4 { animation-delay: calc(var(--cf-t) * 0.24); }
 .wave-crossfire .cf-dot {
+  --from: calc(0% - var(--over));
+  --to: calc(100% + var(--over));
   top: var(--cy);
   width: 4px;
   height: 4px;
@@ -581,8 +585,8 @@ $bento-warm: (
   width: 3px;
   height: 3px;
   margin-top: -1.5px;
-  --from: 2%;
-  --to: 98%;
+  --from: calc(0% - var(--over) * 0.72);
+  --to: calc(100% + var(--over) * 0.72);
   box-shadow: 0 0 7px 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .wave-crossfire .cf-dot.u1,
@@ -610,22 +614,22 @@ $bento-warm: (
   72%, 100% { transform: scaleX(1); opacity: 0; }
 }
 @keyframes wave-cf-dot-r {
-  0%, 4% { left: var(--from, 0%); opacity: 0; }
+  0%, 4% { left: var(--from); opacity: 0; }
   12% { opacity: 1; }
   44% { left: var(--mid); opacity: 1; }
   48% { left: var(--mid); opacity: 1; transform: scale(1.9); }
   52% { transform: scale(1); opacity: 1; }
-  72% { left: var(--to, 100%); opacity: 1; }
-  80%, 100% { left: var(--to, 100%); opacity: 0; }
+  72% { left: var(--to); opacity: 1; }
+  80%, 100% { left: var(--to); opacity: 0; }
 }
 @keyframes wave-cf-dot-l {
-  0%, 4% { left: var(--to, 100%); opacity: 0; }
+  0%, 4% { left: var(--to); opacity: 0; }
   12% { opacity: 1; }
   44% { left: var(--mid); opacity: 1; }
   48% { left: var(--mid); opacity: 1; transform: scale(1.9); }
   52% { transform: scale(1); opacity: 1; }
-  72% { left: var(--from, 0%); opacity: 1; }
-  80%, 100% { left: var(--from, 0%); opacity: 0; }
+  72% { left: var(--from); opacity: 1; }
+  80%, 100% { left: var(--from); opacity: 0; }
 }
 @keyframes wave-cf-core {
   0%, 43% { opacity: 0; transform: scale(0.25); }
