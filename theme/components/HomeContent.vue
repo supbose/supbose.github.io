@@ -445,8 +445,8 @@ $bento-warm: (
   --over-dot: 24%; /* 粒子越界量：保证从屏外飞入，又不至于速度过快 */
   --hero-w: min(1056px, calc(100vw - 64px));
   --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
-  /* 冲击线落在 Hero 中心下方 20px：避开副标题末行，走副标题与统计块之间的留白 */
-  --cy: calc(var(--vp-nav-height, 64px) + (100% - var(--vp-nav-height, 64px)) / 2 + 20px);
+  /* 冲击线下移到图标群下缘留白：仍全屏贯穿且从画外射入，但不再从任何图标上划过 */
+  --cy: calc(var(--vp-nav-height, 64px) + (100% - var(--vp-nav-height, 64px)) / 2 + 220px);
   position: absolute;
   top: 0;
   left: 50%;
@@ -454,7 +454,7 @@ $bento-warm: (
   height: 100%;
   transform: translateX(-50%);
   z-index: 0;
-  opacity: 0.6; /* 整体退到背景层级，不抢图标周围的轨道/扫掠特效 */
+  opacity: 0.72; /* 线已避开图标，适当回升亮度但仍在前景内容之后 */
   overflow: hidden;
   pointer-events: none;
 }
@@ -471,9 +471,9 @@ $bento-warm: (
   right: 0;
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), color-mix(in srgb, var(--accent) 8%, transparent) 50%, color-mix(in srgb, var(--accent) 7%, transparent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 50%, color-mix(in srgb, var(--accent) 14%, transparent));
 }
-/* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉；亮度压低，退到图标特效之后 */
+/* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉；保持常亮载体，任意时刻均贯穿屏外 */
 .wave-crossfire .cf-beam {
   top: var(--cy);
   height: 1.5px;
@@ -485,16 +485,16 @@ $bento-warm: (
   left: calc(0% - var(--over));
   width: calc(var(--mid) + var(--over));
   transform-origin: left center;
-  /* 屏幕边缘落在渐变 ~40% 处，此处已有 45% 亮度，一路到撞点提亮为白热线头，衰减全在屏外 */
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 45%, transparent) 40%, color-mix(in srgb, var(--accent) 62%, transparent) 72%, color-mix(in srgb, var(--accent) 40%, white) 100%);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
+  /* 屏幕边缘落在渐变 ~40% 处，此处已有 52% 亮度，一路到撞点提亮为白热线头，衰减全在屏外 */
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 52%, transparent) 40%, color-mix(in srgb, var(--accent) 68%, transparent) 72%, color-mix(in srgb, var(--accent) 45%, white) 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .wave-crossfire .cf-beam.r {
   right: calc(0% - var(--over));
   width: calc(100% - var(--mid) + var(--over));
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 45%, transparent) 40%, color-mix(in srgb, var(--accent) 62%, transparent) 72%, color-mix(in srgb, var(--accent) 40%, white) 100%);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 52%, transparent) 40%, color-mix(in srgb, var(--accent) 68%, transparent) 72%, color-mix(in srgb, var(--accent) 45%, white) 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 26%, transparent);
 }
 .wave-crossfire .cf-core {
   left: var(--mid);
@@ -615,13 +615,14 @@ $bento-warm: (
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
-  0% { transform: scaleX(0); opacity: 0; }
-  10% { opacity: 0.9; }
+  /* 常亮载体贯穿屏外，撞击时脉冲增强，不再出现整条线消失的空窗 */
+  0% { transform: scaleX(1); opacity: 0.42; }
+  22% { transform: scaleX(1); opacity: 0.72; }
   44% { transform: scaleX(1); opacity: 0.96; }
   46% { transform: scaleX(1.02); opacity: 1; }
   49% { transform: scaleX(0.94); opacity: 0.86; }
-  54% { transform: scaleX(1); opacity: 0.38; }
-  72%, 100% { transform: scaleX(1); opacity: 0; }
+  54% { transform: scaleX(1); opacity: 0.62; }
+  78%, 100% { transform: scaleX(1); opacity: 0.42; }
 }
 @keyframes wave-cf-dot-r {
   0%, 4% { left: var(--from); opacity: 0; }
