@@ -431,12 +431,14 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
-/* —— 背景对射（贯穿 A · 画外穿入）：01 双束激光 + 04 双向粒子，从视口外射入、在散点区中心撞击并穿出 ——
-   对射层脱离 1120px 内容容器，100vw 铺满整屏；--over 让光束、粒子与基准线左右各越出屏幕 14%，
-   视觉上从画外带着能量推进，而非贴着屏幕边缘起步；--mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
+/* —— 背景对射（贯穿 A · 画外穿入）：01 双束激光 + 04 双向粒子，从屏外一直射入、在散点区中心撞击并穿出 ——
+   对射层脱离 1120px 内容容器，100vw 铺满整屏；--over 为左右越界量（50% ≈ 720px），
+   让渐隐全部落在屏幕外很远的位置，屏幕边缘处光束仍是匀速穿行的亮线而非收尾淡出；
+   --mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
 .wave-crossfire {
   --cf-t: 3.4s;
-  --over: 14%;
+  --over: 50%; /* 光束越界量 */
+  --over-dot: 24%; /* 粒子越界量：保证从屏外飞入，又不至于速度过快 */
   --hero-w: min(1056px, calc(100vw - 64px));
   --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
   --cy: 50%;
@@ -455,19 +457,14 @@ $bento-warm: (
   display: block;
   pointer-events: none;
 }
-.wave-crossfire .cf-axis {
-  left: calc(0% - var(--over));
-  right: calc(0% - var(--over));
-  top: var(--cy);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 14%, color-mix(in srgb, var(--accent) 12%, transparent) 86%, transparent);
-}
+/* 基准线满铺整个视口且不在屏边渐隐，视觉上无限延伸出画外 */
+.wave-crossfire .cf-axis,
 .wave-crossfire .cf-rail {
-  left: calc(0% - var(--over));
-  right: calc(0% - var(--over));
+  left: 0;
+  right: 0;
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 12%, color-mix(in srgb, var(--accent) 12%, transparent) 88%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 50%, color-mix(in srgb, var(--accent) 10%, transparent));
 }
 .wave-crossfire .cf-beam {
   top: var(--cy);
@@ -479,14 +476,15 @@ $bento-warm: (
   left: calc(0% - var(--over));
   width: calc(var(--mid) + var(--over));
   transform-origin: left center;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 32%, transparent) 18%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  /* 屏幕边缘落在渐变 ~40% 处，此处已有 60% 亮度，一路到撞点提亮，衰减全在屏外 */
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 72%, transparent) 68%, var(--accent) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-beam.r {
   right: calc(0% - var(--over));
   width: calc(100% - var(--mid) + var(--over));
   transform-origin: right center;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 32%, transparent) 18%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 72%, transparent) 68%, var(--accent) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-core {
@@ -566,8 +564,8 @@ $bento-warm: (
 .wave-crossfire .cf-wave.w3 { animation-delay: calc(var(--cf-t) * 0.16); }
 .wave-crossfire .cf-wave.w4 { animation-delay: calc(var(--cf-t) * 0.24); }
 .wave-crossfire .cf-dot {
-  --from: calc(0% - var(--over));
-  --to: calc(100% + var(--over));
+  --from: calc(0% - var(--over-dot));
+  --to: calc(100% + var(--over-dot));
   top: var(--cy);
   width: 4px;
   height: 4px;
@@ -585,8 +583,8 @@ $bento-warm: (
   width: 3px;
   height: 3px;
   margin-top: -1.5px;
-  --from: calc(0% - var(--over) * 0.72);
-  --to: calc(100% + var(--over) * 0.72);
+  --from: calc(0% - var(--over-dot) * 0.75);
+  --to: calc(100% + var(--over-dot) * 0.75);
   box-shadow: 0 0 7px 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .wave-crossfire .cf-dot.u1,
