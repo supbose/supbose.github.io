@@ -449,8 +449,8 @@ $bento-warm: (
   --over-dot: 24%; /* 粒子越界量：保证从屏外飞入，又不至于速度过快 */
   --hero-w: min(1056px, calc(100vw - 64px));
   --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
-  /* 冲击线下移到图标群下缘留白：仍全屏贯穿且从画外射入，但不再从任何图标上划过 */
-  --cy: calc(var(--vp-nav-height, 64px) + (100% - var(--vp-nav-height, 64px)) / 2 + 220px);
+  /* 冲击线走屏幕中部：落在副标题与统计块之间的留白，撞点正对图标群中心 */
+  --cy: calc(var(--vp-nav-height, 64px) + (100% - var(--vp-nav-height, 64px)) / 2 + 20px);
   position: absolute;
   top: 0;
   left: 50%;
