@@ -95,15 +95,26 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
     <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
-        <!-- 背景对射（贯穿 A）：双束激光牵引双向粒子，从 Hero 两端向右侧散点区中心同步汇心 -->
+        <!-- 背景对射（贯穿 A）：双束激光牵引双向粒子，从 Hero 两端向右侧散点区中心撞击汇心 -->
         <div class="wave-crossfire" aria-hidden="true">
           <span class="cf-axis"></span>
           <span class="cf-rail"></span>
           <span class="cf-core"></span>
+          <span class="cf-flash"></span>
+          <span class="cf-slash"></span>
+          <span class="cf-shock"></span>
           <span class="cf-wave w1"></span>
           <span class="cf-wave w2"></span>
           <span class="cf-wave w3"></span>
           <span class="cf-wave w4"></span>
+          <span class="cf-spark s1"></span>
+          <span class="cf-spark s2"></span>
+          <span class="cf-spark s3"></span>
+          <span class="cf-spark s4"></span>
+          <span class="cf-spark s5"></span>
+          <span class="cf-spark s6"></span>
+          <span class="cf-spark s7"></span>
+          <span class="cf-spark s8"></span>
           <span class="cf-beam l"></span>
           <span class="cf-beam r"></span>
           <span class="cf-dot"></span>
@@ -473,13 +484,64 @@ $bento-warm: (
 .wave-crossfire .cf-core {
   left: var(--mid);
   top: var(--cy);
-  width: 160px;
-  height: 160px;
-  margin: -80px 0 0 -80px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 38%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 40%, transparent 70%);
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent) 0%, color-mix(in srgb, var(--accent) 8%, transparent) 40%, transparent 70%);
   animation: wave-cf-core var(--cf-t) ease-out infinite;
 }
-/* 水波扩散：汇心后 4 圈同心环错峰由内向外大幅扩散淡出（最大直径约 400px） */
+/* —— 撞击瞬间：白热爆闪 + 垂直冲击缝 + 主冲击环 + 8 向放射火花 —— */
+.wave-crossfire .cf-flash {
+  left: var(--mid);
+  top: var(--cy);
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, white 0%, color-mix(in srgb, var(--accent) 35%, white) 22%, color-mix(in srgb, var(--accent) 55%, transparent) 55%, transparent 78%);
+  animation: wave-cf-flash var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-slash {
+  left: var(--mid);
+  top: var(--cy);
+  width: 2px;
+  height: 108px;
+  margin: -54px 0 0 -1px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 80%, white) 50%, transparent);
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: wave-cf-slash var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-shock {
+  left: var(--mid);
+  top: var(--cy);
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: var(--radius-full);
+  border: 2px solid color-mix(in srgb, var(--accent) 78%, white);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  animation: wave-cf-shock var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-spark {
+  left: var(--mid);
+  top: var(--cy);
+  width: 44px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 90%, white), transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+  animation: wave-cf-spark var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-spark.s1 { --ang: 0deg; --len: 1.25; }
+.wave-crossfire .cf-spark.s2 { --ang: 45deg; --len: 0.9; }
+.wave-crossfire .cf-spark.s3 { --ang: 90deg; --len: 1.1; }
+.wave-crossfire .cf-spark.s4 { --ang: 135deg; --len: 0.85; }
+.wave-crossfire .cf-spark.s5 { --ang: 180deg; --len: 1.25; }
+.wave-crossfire .cf-spark.s6 { --ang: 225deg; --len: 0.9; }
+.wave-crossfire .cf-spark.s7 { --ang: 270deg; --len: 1.1; }
+.wave-crossfire .cf-spark.s8 { --ang: 315deg; --len: 0.85; }
+/* 水波扩散：撞击后 4 圈同心环错峰由内向外大幅扩散淡出（最大直径约 400px） */
 .wave-crossfire .cf-wave {
   left: var(--mid);
   top: var(--cy);
@@ -525,38 +587,73 @@ $bento-warm: (
 .hero:hover .wave-crossfire .cf-beam,
 .hero:hover .wave-crossfire .cf-dot,
 .hero:hover .wave-crossfire .cf-core,
+.hero:hover .wave-crossfire .cf-flash,
+.hero:hover .wave-crossfire .cf-slash,
+.hero:hover .wave-crossfire .cf-shock,
+.hero:hover .wave-crossfire .cf-spark,
 .hero:hover .wave-crossfire .cf-wave {
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
   0% { transform: scaleX(0); opacity: 0; }
   10% { opacity: 0.9; }
-  46% { transform: scaleX(1); opacity: 0.96; }
-  60% { transform: scaleX(1); opacity: 0.3; }
-  74%, 100% { transform: scaleX(1); opacity: 0; }
+  44% { transform: scaleX(1); opacity: 0.96; }
+  46% { transform: scaleX(1.02); opacity: 1; }
+  49% { transform: scaleX(0.94); opacity: 0.86; }
+  54% { transform: scaleX(1); opacity: 0.38; }
+  72%, 100% { transform: scaleX(1); opacity: 0; }
 }
 @keyframes wave-cf-dot-r {
   0%, 4% { left: var(--from, 0%); opacity: 0; }
   12% { opacity: 1; }
-  46% { left: var(--mid); opacity: 1; }
+  44% { left: var(--mid); opacity: 1; }
+  48% { left: var(--mid); opacity: 1; transform: scale(1.9); }
+  52% { transform: scale(1); opacity: 1; }
   72% { left: var(--to, 100%); opacity: 1; }
   80%, 100% { left: var(--to, 100%); opacity: 0; }
 }
 @keyframes wave-cf-dot-l {
   0%, 4% { left: var(--to, 100%); opacity: 0; }
   12% { opacity: 1; }
-  46% { left: var(--mid); opacity: 1; }
+  44% { left: var(--mid); opacity: 1; }
+  48% { left: var(--mid); opacity: 1; transform: scale(1.9); }
+  52% { transform: scale(1); opacity: 1; }
   72% { left: var(--from, 0%); opacity: 1; }
   80%, 100% { left: var(--from, 0%); opacity: 0; }
 }
 @keyframes wave-cf-core {
-  0%, 42% { opacity: 0; transform: scale(0.25); }
-  52% { opacity: 1; transform: scale(1); }
-  74%, 100% { opacity: 0; transform: scale(1.5); }
+  0%, 43% { opacity: 0; transform: scale(0.25); }
+  46% { opacity: 1; transform: scale(1.25); }
+  58% { opacity: 0.7; transform: scale(1.45); }
+  78%, 100% { opacity: 0; transform: scale(1.75); }
+}
+@keyframes wave-cf-flash {
+  0%, 44% { opacity: 0; transform: scale(0.15); }
+  46% { opacity: 0.95; transform: scale(1.1); }
+  50% { opacity: 0.6; transform: scale(1.45); }
+  58%, 100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes wave-cf-slash {
+  0%, 44% { opacity: 0; transform: scaleY(0.1); }
+  46% { opacity: 0.95; transform: scaleY(1.15); }
+  52% { opacity: 0.45; transform: scaleY(1.35); }
+  60%, 100% { opacity: 0; transform: scaleY(1.5); }
+}
+@keyframes wave-cf-shock {
+  0%, 45% { opacity: 0; transform: scale(0.2); }
+  47% { opacity: 0.9; transform: scale(1.4); }
+  58% { opacity: 0.35; transform: scale(4.2); }
+  70%, 100% { opacity: 0; transform: scale(5.4); }
+}
+@keyframes wave-cf-spark {
+  0%, 45% { opacity: 0; transform: rotate(var(--ang)) translateX(0) scaleX(0.2); }
+  47% { opacity: 0.95; transform: rotate(var(--ang)) translateX(14px) scaleX(var(--len)); }
+  56% { opacity: 0.5; transform: rotate(var(--ang)) translateX(48px) scaleX(1); }
+  66%, 100% { opacity: 0; transform: rotate(var(--ang)) translateX(76px) scaleX(0.35); }
 }
 @keyframes wave-cf-ripple {
   0%, 45% { opacity: 0; transform: scale(0.2); }
-  50% { opacity: 0.62; }
+  48% { opacity: 0.78; }
   68% { opacity: 0.36; }
   86%, 100% { opacity: 0; transform: scale(12.5); }
 }
