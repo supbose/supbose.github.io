@@ -94,9 +94,8 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
    <div class="bento-wrap">
     <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
-      <header class="hero fade-up">
-        <!-- 背景对射（贯穿 A · 画外穿入）：双束激光牵引双向粒子，从视口外射入、在右侧散点区中心撞击并穿出 -->
-        <div class="wave-crossfire" aria-hidden="true">
+      <!-- 背景对射（贯穿 A · 画外穿入）：独立背景层，明确压在 Hero 文案与散点图标之下 -->
+      <div class="wave-crossfire" aria-hidden="true">
           <span class="cf-axis"></span>
           <span class="cf-rail"></span>
           <span class="cf-core"></span>
@@ -123,7 +122,8 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           <span class="cf-dot sub u2 l"></span>
           <span class="cf-dot sub d1"></span>
           <span class="cf-dot sub d2 l"></span>
-        </div>
+      </div>
+      <header class="hero fade-up">
         <div class="hero-copy">
           <h1 class="hero-title">世界的尽头<span>就是没有尽头</span></h1>
           <p class="hero-sub">
@@ -308,9 +308,13 @@ $bento-warm: (
   padding: 0 32px;
 }
 
+.screen-hero {
+  position: relative; /* 为独立背景对射层提供定位基准 */
+}
 /* —— Hero：左文案 + 右波浪图标阵列（原始两列布局，诗词为绝对定位叠加层）—— */
 .hero {
   position: relative;
+  z-index: 1; /* 前景：文案、散点图标、诗词整体浮在背景对射层之上 */
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   align-items: center;
@@ -441,7 +445,8 @@ $bento-warm: (
   --over-dot: 24%; /* 粒子越界量：保证从屏外飞入，又不至于速度过快 */
   --hero-w: min(1056px, calc(100vw - 64px));
   --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
-  --cy: 50%;
+  /* 冲击线落在 Hero 中心下方 20px：避开副标题末行，走副标题与统计块之间的留白 */
+  --cy: calc(var(--vp-nav-height, 64px) + (100% - var(--vp-nav-height, 64px)) / 2 + 20px);
   position: absolute;
   top: 0;
   left: 50%;
@@ -449,6 +454,7 @@ $bento-warm: (
   height: 100%;
   transform: translateX(-50%);
   z-index: 0;
+  opacity: 0.82; /* 整体退到背景层级，不抢文案与图标 */
   overflow: hidden;
   pointer-events: none;
 }
@@ -598,14 +604,14 @@ $bento-warm: (
 .wave-crossfire .cf-dot.d1,
 .wave-crossfire .cf-dot.d2 { top: calc(var(--cy) + 16%); }
 /* 悬停 Hero 时整组对射提速 */
-.hero:hover .wave-crossfire .cf-beam,
-.hero:hover .wave-crossfire .cf-dot,
-.hero:hover .wave-crossfire .cf-core,
-.hero:hover .wave-crossfire .cf-flash,
-.hero:hover .wave-crossfire .cf-slash,
-.hero:hover .wave-crossfire .cf-shock,
-.hero:hover .wave-crossfire .cf-spark,
-.hero:hover .wave-crossfire .cf-wave {
+.screen-hero:hover .wave-crossfire .cf-beam,
+.screen-hero:hover .wave-crossfire .cf-dot,
+.screen-hero:hover .wave-crossfire .cf-core,
+.screen-hero:hover .wave-crossfire .cf-flash,
+.screen-hero:hover .wave-crossfire .cf-slash,
+.screen-hero:hover .wave-crossfire .cf-shock,
+.screen-hero:hover .wave-crossfire .cf-spark,
+.screen-hero:hover .wave-crossfire .cf-wave {
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
