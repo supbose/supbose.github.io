@@ -444,7 +444,7 @@ $bento-warm: (
    让渐隐全部落在屏幕外很远的位置，屏幕边缘处光束仍是匀速穿行的亮线而非收尾淡出；
    --mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
 .wave-crossfire {
-  --cf-t: 3.4s;
+  --cf-t: 5.2s; /* 放慢整体节奏，撞击与水波更从容 */
   --over: 50%; /* 光束越界量 */
   --over-dot: 24%; /* 粒子越界量：保证从屏外飞入，又不至于速度过快 */
   --hero-w: min(1056px, calc(100vw - 64px));
@@ -468,6 +468,11 @@ $bento-warm: (
   pointer-events: none;
   z-index: 1; /* 基准：光核、水波、基准线都在下层 */
 }
+/* 隐藏贯穿水平线（基准线 / 激光载体 / 推进亮头），只留撞击、水波与粒子对射 */
+.wave-crossfire .cf-axis,
+.wave-crossfire .cf-rail,
+.wave-crossfire .cf-beam,
+.wave-crossfire .cf-head { display: none; }
 /* 基准线满铺整个视口且不在屏边渐隐，视觉上无限延伸出画外 */
 .wave-crossfire .cf-axis,
 .wave-crossfire .cf-rail {
