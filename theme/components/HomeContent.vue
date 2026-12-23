@@ -95,6 +95,21 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
     <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
+        <!-- 背景对射（贯穿 B）：双束激光牵引双向粒子，从 Hero 两端向正中同步汇心 -->
+        <div class="wave-crossfire" aria-hidden="true">
+          <span class="cf-axis"></span>
+          <span class="cf-rail"></span>
+          <span class="cf-core"></span>
+          <span class="cf-ring"></span>
+          <span class="cf-beam l"></span>
+          <span class="cf-beam r"></span>
+          <span class="cf-dot"></span>
+          <span class="cf-dot l"></span>
+          <span class="cf-dot sub u1"></span>
+          <span class="cf-dot sub u2 l"></span>
+          <span class="cf-dot sub d1"></span>
+          <span class="cf-dot sub d2 l"></span>
+        </div>
         <div class="hero-copy">
           <h1 class="hero-title">世界的尽头<span>就是没有尽头</span></h1>
           <p class="hero-sub">
@@ -116,21 +131,6 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           @mousemove="onWaveMove"
           @mouseleave="onWaveLeave"
         >
-          <!-- 背景对射：双束激光牵引双向粒子，同一时间轴在中心汇心 -->
-          <div class="wave-crossfire" aria-hidden="true">
-            <span class="cf-axis"></span>
-            <span class="cf-rail"></span>
-            <span class="cf-core"></span>
-            <span class="cf-ring"></span>
-            <span class="cf-beam l"></span>
-            <span class="cf-beam r"></span>
-            <span class="cf-dot"></span>
-            <span class="cf-dot l"></span>
-            <span class="cf-dot sub u1"></span>
-            <span class="cf-dot sub u2 l"></span>
-            <span class="cf-dot sub d1"></span>
-            <span class="cf-dot sub d2 l"></span>
-          </div>
           <a
             v-for="(p, i) in projects"
             :key="p.id"
@@ -416,7 +416,7 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
-/* —— 背景对射：01 双束激光 + 04 双向粒子，共用 3.4s 时间轴在 46% 同步汇心 —— */
+/* —— 背景对射（贯穿 B）：01 双束激光 + 04 双向粒子，从 Hero 两端向正中同步汇心 —— */
 .wave-crossfire {
   --cf-t: 3.4s;
   position: absolute;
@@ -435,14 +435,14 @@ $bento-warm: (
   right: 0;
   top: 50%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent) 50%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 50%, transparent);
 }
 .wave-crossfire .cf-rail {
-  left: 8%;
-  right: 8%;
+  left: 0;
+  right: 0;
   top: 50%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent) 20%, color-mix(in srgb, var(--accent) 14%, transparent) 80%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 12%, transparent) 20%, color-mix(in srgb, var(--accent) 12%, transparent) 80%, transparent);
 }
 .wave-crossfire .cf-beam {
   top: 50%;
@@ -454,22 +454,22 @@ $bento-warm: (
 .wave-crossfire .cf-beam.l {
   left: 0;
   transform-origin: left center;
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 22%, transparent) 35%, color-mix(in srgb, var(--accent) 85%, transparent) 88%, var(--accent) 100%);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 18%, transparent) 35%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-beam.r {
   right: 0;
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 22%, transparent) 35%, color-mix(in srgb, var(--accent) 85%, transparent) 88%, var(--accent) 100%);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent);
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 18%, transparent) 35%, color-mix(in srgb, var(--accent) 80%, transparent) 88%, var(--accent) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-core {
   left: 50%;
   top: 50%;
-  width: 120px;
-  height: 120px;
-  margin: -60px 0 0 -60px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 38%, transparent 70%);
+  width: 130px;
+  height: 130px;
+  margin: -65px 0 0 -65px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 36%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 38%, transparent 70%);
   animation: wave-cf-core var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-ring {
@@ -479,7 +479,7 @@ $bento-warm: (
   height: 22px;
   margin: -11px 0 0 -11px;
   border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   animation: wave-cf-ring var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-dot {
@@ -489,30 +489,30 @@ $bento-warm: (
   margin-top: -2px;
   border-radius: var(--radius-full);
   background: var(--accent);
-  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--accent) 65%, transparent);
   animation: wave-cf-dot-r var(--cf-t) linear infinite;
 }
 .wave-crossfire .cf-dot.l {
   animation-name: wave-cf-dot-l;
 }
 .wave-crossfire .cf-dot.sub {
-  opacity: 0.55;
+  opacity: 0.5;
   width: 3px;
   height: 3px;
   margin-top: -1.5px;
-  --from: 4%;
-  --to: 96%;
-  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--accent) 50%, transparent);
+  --from: 2%;
+  --to: 98%;
+  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .wave-crossfire .cf-dot.u1,
-.wave-crossfire .cf-dot.u2 { top: 32%; }
+.wave-crossfire .cf-dot.u2 { top: 34%; }
 .wave-crossfire .cf-dot.d1,
-.wave-crossfire .cf-dot.d2 { top: 68%; }
-/* 悬停散点区时整组对射提速 */
-.wave-grid:hover .wave-crossfire .cf-beam,
-.wave-grid:hover .wave-crossfire .cf-dot,
-.wave-grid:hover .wave-crossfire .cf-core,
-.wave-grid:hover .wave-crossfire .cf-ring {
+.wave-crossfire .cf-dot.d2 { top: 66%; }
+/* 悬停 Hero 时整组对射提速 */
+.hero:hover .wave-crossfire .cf-beam,
+.hero:hover .wave-crossfire .cf-dot,
+.hero:hover .wave-crossfire .cf-core,
+.hero:hover .wave-crossfire .cf-ring {
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
@@ -523,18 +523,18 @@ $bento-warm: (
   74%, 100% { transform: scaleX(1); opacity: 0; }
 }
 @keyframes wave-cf-dot-r {
-  0%, 4% { left: var(--from, 8%); opacity: 0; }
+  0%, 4% { left: var(--from, 0%); opacity: 0; }
   12% { opacity: 1; }
   46% { left: 50%; opacity: 1; }
-  72% { left: var(--to, 92%); opacity: 1; }
-  80%, 100% { left: var(--to, 92%); opacity: 0; }
+  72% { left: var(--to, 100%); opacity: 1; }
+  80%, 100% { left: var(--to, 100%); opacity: 0; }
 }
 @keyframes wave-cf-dot-l {
-  0%, 4% { left: var(--to, 92%); opacity: 0; }
+  0%, 4% { left: var(--to, 100%); opacity: 0; }
   12% { opacity: 1; }
   46% { left: 50%; opacity: 1; }
-  72% { left: var(--from, 8%); opacity: 1; }
-  80%, 100% { left: var(--from, 8%); opacity: 0; }
+  72% { left: var(--from, 0%); opacity: 1; }
+  80%, 100% { left: var(--from, 0%); opacity: 0; }
 }
 @keyframes wave-cf-core {
   0%, 42% { opacity: 0; transform: scale(0.25); }
