@@ -18,8 +18,8 @@
         # 仅上传以下文件/目录（逗号分隔的白名单）
         # scripts/ 含 clean-dist.mjs，package.json 的 docs:build 前置依赖它，必须同步否则 CI 构建失败
         # shared/ 含 config.js，被 theme/data/site.js import，也必须同步否则 CI 构建失败
-        # 根目录 md 只列 README.md：不用 *.md，否则内部文档/报告会连带外发；docs/ 已整体纳入，其下 md 照常推送
-        include: '.github/,docs/,netlify/,theme,shared/,scripts/,README.md,package.json,.gitignore,LICENSE,netlify.toml'
+        # 根目录 md 只列 README.md 与 开发部署指南.md：不用 *.md，否则内部文档/报告会连带外发；docs/ 已整体纳入，其下 md 照常推送
+        include: '.github/,docs/,netlify/,theme,shared/,scripts/,README.md,开发部署指南.md,package.json,.gitignore,LICENSE,netlify.toml'
         # 停用 exclude：推送范围由上面的 include 白名单单独控制。
         # 白名单已精确到具体文件/目录，未列出的内部文档、备份、临时产物自然不会推送，无需再维护黑名单。
         # 以下为历史黑名单，保留备查（不生效）：
