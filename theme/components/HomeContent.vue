@@ -95,7 +95,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
     <!-- 第 1 屏：Hero（左文案 + 右 4×2 波浪图标阵列） -->
     <section class="snap-screen screen-hero">
       <header class="hero fade-up">
-        <!-- 背景对射（贯穿 A）：双束激光牵引双向粒子，从 Hero 两端向右侧散点区中心撞击汇心 -->
+        <!-- 背景对射（贯穿 A · 全屏横穿）：双束激光牵引双向粒子，从视口两端向右侧散点区中心撞击汇心 -->
         <div class="wave-crossfire" aria-hidden="true">
           <span class="cf-axis"></span>
           <span class="cf-rail"></span>
@@ -287,6 +287,7 @@ $bento-warm: (
 }
 .home-page {
   padding-top: 0;
+  overflow-x: clip; /* 全屏对射层 100vw 不产生横向滚动条 */
 }
 .snap-screen {
   height: 100vh;
@@ -430,14 +431,19 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
-/* —— 背景对射（贯穿 A）：01 双束激光 + 04 双向粒子，从 Hero 两端向右侧散点区中心同步汇心 ——
-   --mid 由 Hero 两列栅格反推散点区中心：100% - min(420px/2, 右列宽/2) */
+/* —— 背景对射（贯穿 A · 全屏横穿）：01 双束激光 + 04 双向粒子，从视口两端向右侧散点区中心撞击汇心 ——
+   对射层脱离 1120px 内容容器，100vw 铺满整屏；--mid 由 Hero 两列栅格反推散点区中心在视口中的位置 */
 .wave-crossfire {
   --cf-t: 3.4s;
-  --mid: calc(100% - min(210px, (100% - var(--sp-40, 40px)) * 0.85 / 4.4));
+  --hero-w: min(1056px, calc(100vw - 64px));
+  --mid: calc(50% + var(--hero-w) / 2 - min(210px, (var(--hero-w) - 40px) * 0.85 / 4.4));
   --cy: 50%;
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
