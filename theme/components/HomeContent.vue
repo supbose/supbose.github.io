@@ -125,7 +125,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
             :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's' }"
           >
             <span class="wave-inner">
-              <span class="wave-glow" :style="{ background: p.accent + '26' }"></span>
+              <span class="wave-glow" :style="{ background: 'color-mix(in srgb, ' + p.accent + ' 15%, transparent)' }"></span>
               <span class="wave-orbit"></span>
               <span class="wave-ripple"></span>
               <ProjectIcon :icon="p.icon" :size="28" />
@@ -163,7 +163,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
         :href="href(p.id)"
       >
         <span class="ver">{{ p.version || '—' }}</span>
-        <span class="badge" :style="{ background: p.accent + '24' }">
+        <span class="badge" :style="{ background: 'color-mix(in srgb, ' + p.accent + ' 14%, transparent)' }">
           <ProjectIcon :icon="p.icon" :size="32" />
         </span>
         <h3>{{ p.name }}</h3>

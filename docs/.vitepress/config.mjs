@@ -35,7 +35,26 @@ function fm(text, key) {
   return m ? m[1].trim().replace(/^['"]|['"]$/g, '') : ''
 }
 
-// 提取二级标题纯文本：去掉行内代码反引号、链接、加粗等常见 markdown 记号
+// 与 VitePress 内置 slugify 保持完全一致（见 vitepress/dist/node/chunk-*.js 的 slugify），
+// 否则 DocToc 的锚点 href 与实际 <h2 id> 不匹配，点击目录无法跳转、滚动高亮也会错位。
+const rControl = /[\u0000-\u001f]/g
+const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
+const rCombining = /[\u0300-\u036F]/g
+function vpSlugify(str) {
+  return str
+    .normalize('NFKD')
+    .replace(rCombining, '')
+    .replace(rControl, '')
+    .replace(rSpecial, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+}
+
+// 提取二级标题纯文本：去掉行内代码反引号、链接、加粗等常见 markdown 记号。
+// 注意保留下划线（如 serve_html.py / QSM_PROXY）：VitePress 生成锚点时下划线会转成 '-'，
+// 若提前删掉反会导致 slug 与真实 id 不符。
 function h2s(text) {
   const body = text.replace(/^---[\s\S]*?---\s*/, '')
   const out = []
@@ -44,9 +63,9 @@ function h2s(text) {
     if (!m) continue
     const title = m[1]
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/[`*_~]/g, '')
+      .replace(/[`*~]/g, '')
       .trim()
-    const slug = title.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-')
+    const slug = vpSlugify(title)
     if (title) out.push({ level: 2, title, slug })
   }
   return out

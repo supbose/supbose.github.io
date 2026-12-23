@@ -26,8 +26,14 @@ const currentPath = computed(() => {
   return rel ? '/' + rel.replace(/\.md$/, '') : ''
 })
 
+// 保留真实 .html 与目录尾斜杠：cleanUrls:false 下三个静态站只认实际产物路径，
+// 去掉扩展名会让「新标签打开 / 复制链接 / 搜索引擎抓取」直接 404（SPA 内置跳转才掩盖了这个问题）。
 function toLink(href) {
-  return withBase(href).replace(/\.html$/, '')
+  return withBase(href)
+}
+// 仅用于高亮比较的路径归一（不影响 href）
+function normPath(p) {
+  return String(p || '').replace(/\.html$/, '').replace(/\/+$/, '')
 }
 
 // 扫描得到的项目文档数据：优先读 transformPageData 按页注入的 frontmatter
@@ -43,7 +49,7 @@ const topItems = computed(() => {
   }
   return (props.project.subprojects || []).map((s) => ({
     name: s.name,
-    path: toLink(s.path),
+    path: toLink(s.path.endsWith('/') ? s.path : s.path.replace(/\.html$/, '') + '.html'),
   }))
 })
 
@@ -56,7 +62,7 @@ const groups = computed(() =>
   }))
 )
 
-const overviewPath = computed(() => toLink(`/projects/${props.project.id}/`).replace(/\/$/, '') || '/')
+const overviewPath = computed(() => toLink(`/projects/${props.project.id}/`))
 
 const deps = computed(() => ({
   name: '第三方依赖',
@@ -64,7 +70,7 @@ const deps = computed(() => ({
 }))
 
 function isActive(item) {
-  return currentPath.value === item.path
+  return !!currentPath.value && normPath(currentPath.value) === normPath(item.path)
 }
 
 // 分组折叠：默认全部折叠；仅当前文章所在分组自动展开，保证高亮项可见。

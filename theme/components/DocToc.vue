@@ -64,7 +64,7 @@ function measure() {
   ticking = false
   if (!els.length || typeof window === 'undefined') return
   // 命中线放在固定顶栏下方 140px，跨过标题即视为当前节
-  const line = (window.innerHeight ? 0 : 0) + 140
+  const line = 140
   let idx = 0
   els.forEach((el, i) => {
     if (el && el.getBoundingClientRect().top <= line) idx = i

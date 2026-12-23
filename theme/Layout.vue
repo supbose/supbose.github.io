@@ -178,9 +178,18 @@ function applyTheme(t) {
 }
 function toggleTheme() {
   const next = THEME_ORDER[(THEME_ORDER.indexOf(theme.value) + 1) % THEME_ORDER.length]
+  // View Transition 的伪元素树会让部分浏览器把滚动位置复位到 0，
+  // 在快照更新前后都恢复到原位置，避免切换主题时页面跳回顶部。
+  const scrollY = window.scrollY
+  const restoreScroll = () => {
+    if (Math.abs(window.scrollY - scrollY) > 1) {
+      window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' })
+    }
+  }
   const run = async () => {
     theme.value = next
     await nextTick()
+    restoreScroll()
   }
   // 不支持 View Transition 或用户开启“减少动效”时直接切换
   const reduce =
@@ -209,6 +218,7 @@ function toggleTheme() {
       )
     })
     .catch(() => {})
+  transition.finished.then(restoreScroll).catch(() => {})
 }
 
 watch(theme, (t) => {

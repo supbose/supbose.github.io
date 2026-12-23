@@ -25,7 +25,9 @@ const tagline = computed(() => fm.value.tagline || '')
 const tags = computed(() => fm.value.tags || [])
 const icon = computed(() => fm.value.icon || '')
 // 当前项目 id（/projects/<id>/...），供头部图标回退与开源徽章共用
-const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1] || '')
+// 与 DocLayout 一致剥离 .html：SPA 从首页跳到 /projects/<id>.html 时，
+// 不剥离会导致开源徽章查不到项目、子页图标回退成 /icons/<id>.html-header.png（404）。
+const projectId = computed(() => (route.path.match(/^\/projects\/([^/]+)(?:\/|$)/) || [])[1]?.replace(/\.html$/, '') || '')
 // 详情页可用 headerIcon 单独指定图标（首页卡片仍读 projects.js 的 icon），headerIconLarge 只放大头部这一处
 // 子文档页没写 headerIcon 时，自动用所属项目的统一头部图标 /icons/<id>-header.png，
 // 保证项目总览页与下面各内容页顶部图标一致；非项目页仍回退到 frontmatter.icon。
