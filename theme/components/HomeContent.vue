@@ -456,6 +456,7 @@ $bento-warm: (
   position: absolute;
   display: block;
   pointer-events: none;
+  z-index: 1; /* 基准：光核、水波、基准线都在下层 */
 }
 /* 基准线满铺整个视口且不在屏边渐隐，视觉上无限延伸出画外 */
 .wave-crossfire .cf-axis,
@@ -466,45 +467,47 @@ $bento-warm: (
   height: 1px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 50%, color-mix(in srgb, var(--accent) 10%, transparent));
 }
+/* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉 */
 .wave-crossfire .cf-beam {
   top: var(--cy);
   height: 2px;
   margin-top: -1px;
+  z-index: 3;
   animation: wave-cf-beam var(--cf-t) cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
 .wave-crossfire .cf-beam.l {
   left: calc(0% - var(--over));
   width: calc(var(--mid) + var(--over));
   transform-origin: left center;
-  /* 屏幕边缘落在渐变 ~40% 处，此处已有 60% 亮度，一路到撞点提亮，衰减全在屏外 */
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 72%, transparent) 68%, var(--accent) 100%);
+  /* 屏幕边缘落在渐变 ~40% 处，此处已有 60% 亮度，一路到撞点提亮为白热线头，衰减全在屏外 */
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 78%, transparent) 72%, color-mix(in srgb, var(--accent) 55%, white) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-beam.r {
   right: calc(0% - var(--over));
   width: calc(100% - var(--mid) + var(--over));
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 72%, transparent) 68%, var(--accent) 100%);
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 78%, transparent) 72%, color-mix(in srgb, var(--accent) 55%, white) 100%);
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
 }
 .wave-crossfire .cf-core {
   left: var(--mid);
   top: var(--cy);
-  width: 140px;
-  height: 140px;
-  margin: -70px 0 0 -70px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent) 0%, color-mix(in srgb, var(--accent) 8%, transparent) 40%, transparent 70%);
+  width: 116px;
+  height: 116px;
+  margin: -58px 0 0 -58px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 40%, transparent 70%);
   animation: wave-cf-core var(--cf-t) ease-out infinite;
 }
 /* —— 撞击瞬间：白热爆闪 + 垂直冲击缝 + 主冲击环 + 8 向放射火花 —— */
 .wave-crossfire .cf-flash {
   left: var(--mid);
   top: var(--cy);
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
   border-radius: var(--radius-full);
-  background: radial-gradient(circle, white 0%, color-mix(in srgb, var(--accent) 35%, white) 22%, color-mix(in srgb, var(--accent) 55%, transparent) 55%, transparent 78%);
+  background: radial-gradient(circle, white 0%, color-mix(in srgb, var(--accent) 35%, white) 22%, color-mix(in srgb, var(--accent) 50%, transparent) 55%, transparent 78%);
   animation: wave-cf-flash var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-slash {
@@ -513,6 +516,7 @@ $bento-warm: (
   width: 2px;
   height: 108px;
   margin: -54px 0 0 -1px;
+  z-index: 4;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 80%, white) 50%, transparent);
   box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent) 60%, transparent);
   animation: wave-cf-slash var(--cf-t) ease-out infinite;
@@ -534,6 +538,7 @@ $bento-warm: (
   width: 44px;
   height: 1.5px;
   margin-top: -0.75px;
+  z-index: 2;
   transform-origin: 0 50%;
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 90%, white), transparent);
   box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
@@ -556,7 +561,7 @@ $bento-warm: (
   margin: -16px 0 0 -16px;
   border-radius: var(--radius-full);
   border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent);
   opacity: 0;
   animation: wave-cf-ripple var(--cf-t) ease-out infinite;
 }
@@ -567,6 +572,7 @@ $bento-warm: (
   --from: calc(0% - var(--over-dot));
   --to: calc(100% + var(--over-dot));
   top: var(--cy);
+  z-index: 5;
   width: 4px;
   height: 4px;
   margin-top: -2px;
