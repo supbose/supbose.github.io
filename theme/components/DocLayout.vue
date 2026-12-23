@@ -9,6 +9,7 @@ import { projects } from '../data/site.js'
 import ProjectHeader from './ProjectHeader.vue'
 import DocTree from './DocTree.vue'
 import DocToc from './DocToc.vue'
+import DocPager from './DocPager.vue'
 
 const { frontmatter } = useData()
 const route = useRoute()
@@ -61,6 +62,7 @@ const backText = computed(() =>
         <DocTree v-if="project" :project="project" :current="pageKind" />
         <main class="doc-main">
           <Content class="vp-doc" />
+          <DocPager />
         </main>
         <DocToc />
       </div>
