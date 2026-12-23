@@ -125,7 +125,6 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
             :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's' }"
           >
             <span class="wave-inner">
-              <span class="wave-glow" :style="{ background: 'color-mix(in srgb, ' + p.accent + ' 15%, transparent)' }"></span>
               <span class="wave-orbit"></span>
               <span class="wave-ripple"></span>
               <ProjectIcon :icon="p.icon" :size="28" />
@@ -423,7 +422,7 @@ $bento-warm: (
   justify-content: center;
   border: 1px solid var(--bento-line);
   border-radius: var(--radius-full);
-  background: var(--bento-card);
+  background: transparent;
   box-shadow: var(--bento-shadow);
   /* 每枚图标用各自的负延迟与时长，错落漂浮而非统一波浪 */
   animation: home-float 4s ease-in-out infinite;
@@ -440,12 +439,6 @@ $bento-warm: (
   animation-play-state: paused;
   box-shadow: var(--bento-shadow-hover);
   border-color: var(--bento-accent);
-}
-.wave-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-full);
-  pointer-events: none;
 }
 /* 轨道环：图标外一圈虚线，各自错峰缓慢旋转 */
 .wave-orbit {
