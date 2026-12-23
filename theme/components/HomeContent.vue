@@ -154,7 +154,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
             :key="p.id"
             class="wave-cell"
             :href="href(p.id)"
-            :title="p.name"
+            :title="p.detailTitle || p.name"
             :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's', '--wave-c': p.accent }"
           >
             <span class="wave-inner">
