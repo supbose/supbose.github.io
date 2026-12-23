@@ -116,6 +116,21 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           @mousemove="onWaveMove"
           @mouseleave="onWaveLeave"
         >
+          <!-- 背景对射：双束激光牵引双向粒子，同一时间轴在中心汇心 -->
+          <div class="wave-crossfire" aria-hidden="true">
+            <span class="cf-axis"></span>
+            <span class="cf-rail"></span>
+            <span class="cf-core"></span>
+            <span class="cf-ring"></span>
+            <span class="cf-beam l"></span>
+            <span class="cf-beam r"></span>
+            <span class="cf-dot"></span>
+            <span class="cf-dot l"></span>
+            <span class="cf-dot sub u1"></span>
+            <span class="cf-dot sub u2 l"></span>
+            <span class="cf-dot sub d1"></span>
+            <span class="cf-dot sub d2 l"></span>
+          </div>
           <a
             v-for="(p, i) in projects"
             :key="p.id"
@@ -401,6 +416,136 @@ $bento-warm: (
   height: 340px;
   justify-self: end;
 }
+/* —— 背景对射：01 双束激光 + 04 双向粒子，共用 3.4s 时间轴在 46% 同步汇心 —— */
+.wave-crossfire {
+  --cf-t: 3.4s;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave-crossfire > span {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.wave-crossfire .cf-axis {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent) 50%, transparent);
+}
+.wave-crossfire .cf-rail {
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent) 20%, color-mix(in srgb, var(--accent) 14%, transparent) 80%, transparent);
+}
+.wave-crossfire .cf-beam {
+  top: 50%;
+  width: 50%;
+  height: 2px;
+  margin-top: -1px;
+  animation: wave-cf-beam var(--cf-t) cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+.wave-crossfire .cf-beam.l {
+  left: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 22%, transparent) 35%, color-mix(in srgb, var(--accent) 85%, transparent) 88%, var(--accent) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.wave-crossfire .cf-beam.r {
+  right: 0;
+  transform-origin: right center;
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 22%, transparent) 35%, color-mix(in srgb, var(--accent) 85%, transparent) 88%, var(--accent) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.wave-crossfire .cf-core {
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 38%, transparent 70%);
+  animation: wave-cf-core var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-ring {
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  animation: wave-cf-ring var(--cf-t) ease-out infinite;
+}
+.wave-crossfire .cf-dot {
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: wave-cf-dot-r var(--cf-t) linear infinite;
+}
+.wave-crossfire .cf-dot.l {
+  animation-name: wave-cf-dot-l;
+}
+.wave-crossfire .cf-dot.sub {
+  opacity: 0.55;
+  width: 3px;
+  height: 3px;
+  margin-top: -1.5px;
+  --from: 4%;
+  --to: 96%;
+  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.wave-crossfire .cf-dot.u1,
+.wave-crossfire .cf-dot.u2 { top: 32%; }
+.wave-crossfire .cf-dot.d1,
+.wave-crossfire .cf-dot.d2 { top: 68%; }
+/* 悬停散点区时整组对射提速 */
+.wave-grid:hover .wave-crossfire .cf-beam,
+.wave-grid:hover .wave-crossfire .cf-dot,
+.wave-grid:hover .wave-crossfire .cf-core,
+.wave-grid:hover .wave-crossfire .cf-ring {
+  animation-duration: calc(var(--cf-t) * 0.65);
+}
+@keyframes wave-cf-beam {
+  0% { transform: scaleX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  46% { transform: scaleX(1); opacity: 0.96; }
+  60% { transform: scaleX(1); opacity: 0.3; }
+  74%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes wave-cf-dot-r {
+  0%, 4% { left: var(--from, 8%); opacity: 0; }
+  12% { opacity: 1; }
+  46% { left: 50%; opacity: 1; }
+  72% { left: var(--to, 92%); opacity: 1; }
+  80%, 100% { left: var(--to, 92%); opacity: 0; }
+}
+@keyframes wave-cf-dot-l {
+  0%, 4% { left: var(--to, 92%); opacity: 0; }
+  12% { opacity: 1; }
+  46% { left: 50%; opacity: 1; }
+  72% { left: var(--from, 8%); opacity: 1; }
+  80%, 100% { left: var(--from, 8%); opacity: 0; }
+}
+@keyframes wave-cf-core {
+  0%, 42% { opacity: 0; transform: scale(0.25); }
+  52% { opacity: 1; transform: scale(1); }
+  74%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes wave-cf-ring {
+  0%, 44% { opacity: 0; transform: scale(0.2); }
+  52% { opacity: 0.85; }
+  80%, 100% { opacity: 0; transform: scale(2.6); }
+}
 /* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动。
    磁吸位移加在 cell 上（transform），漂浮在 inner 上，两层动画互不覆盖。 */
 .wave-cell {
@@ -543,6 +688,7 @@ $bento-warm: (
   }
   .wave-cell { transition: none; transform: none; }
   .wave-orbit, .wave-ripple, .wave-track, .wave-sweep, .wave-nodes { display: none; }
+  .wave-crossfire { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
   .verse-col { animation: none; clip-path: none; opacity: 1; }
 }
