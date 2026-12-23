@@ -454,7 +454,7 @@ $bento-warm: (
   height: 100%;
   transform: translateX(-50%);
   z-index: 0;
-  opacity: 0.82; /* 整体退到背景层级，不抢文案与图标 */
+  opacity: 0.6; /* 整体退到背景层级，不抢图标周围的轨道/扫掠特效 */
   overflow: hidden;
   pointer-events: none;
 }
@@ -471,13 +471,13 @@ $bento-warm: (
   right: 0;
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 50%, color-mix(in srgb, var(--accent) 10%, transparent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), color-mix(in srgb, var(--accent) 8%, transparent) 50%, color-mix(in srgb, var(--accent) 7%, transparent));
 }
-/* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉 */
+/* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉；亮度压低，退到图标特效之后 */
 .wave-crossfire .cf-beam {
   top: var(--cy);
-  height: 2px;
-  margin-top: -1px;
+  height: 1.5px;
+  margin-top: -0.75px;
   z-index: 3;
   animation: wave-cf-beam var(--cf-t) cubic-bezier(0.35, 0, 0.25, 1) infinite;
 }
@@ -485,46 +485,46 @@ $bento-warm: (
   left: calc(0% - var(--over));
   width: calc(var(--mid) + var(--over));
   transform-origin: left center;
-  /* 屏幕边缘落在渐变 ~40% 处，此处已有 60% 亮度，一路到撞点提亮为白热线头，衰减全在屏外 */
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 78%, transparent) 72%, color-mix(in srgb, var(--accent) 55%, white) 100%);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
+  /* 屏幕边缘落在渐变 ~40% 处，此处已有 45% 亮度，一路到撞点提亮为白热线头，衰减全在屏外 */
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 45%, transparent) 40%, color-mix(in srgb, var(--accent) 62%, transparent) 72%, color-mix(in srgb, var(--accent) 40%, white) 100%);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .wave-crossfire .cf-beam.r {
   right: calc(0% - var(--over));
   width: calc(100% - var(--mid) + var(--over));
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 60%, transparent) 40%, color-mix(in srgb, var(--accent) 78%, transparent) 72%, color-mix(in srgb, var(--accent) 55%, white) 100%);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 36%, transparent);
+  background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 45%, transparent) 40%, color-mix(in srgb, var(--accent) 62%, transparent) 72%, color-mix(in srgb, var(--accent) 40%, white) 100%);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .wave-crossfire .cf-core {
   left: var(--mid);
   top: var(--cy);
-  width: 116px;
-  height: 116px;
-  margin: -58px 0 0 -58px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 40%, transparent 70%);
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, color-mix(in srgb, var(--accent) 4%, transparent) 40%, transparent 70%);
   animation: wave-cf-core var(--cf-t) ease-out infinite;
 }
 /* —— 撞击瞬间：白热爆闪 + 垂直冲击缝 + 主冲击环 + 8 向放射火花 —— */
 .wave-crossfire .cf-flash {
   left: var(--mid);
   top: var(--cy);
-  width: 76px;
-  height: 76px;
-  margin: -38px 0 0 -38px;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
   border-radius: var(--radius-full);
-  background: radial-gradient(circle, white 0%, color-mix(in srgb, var(--accent) 35%, white) 22%, color-mix(in srgb, var(--accent) 50%, transparent) 55%, transparent 78%);
+  background: radial-gradient(circle, white 0%, color-mix(in srgb, var(--accent) 35%, white) 22%, color-mix(in srgb, var(--accent) 45%, transparent) 55%, transparent 78%);
   animation: wave-cf-flash var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-slash {
   left: var(--mid);
   top: var(--cy);
-  width: 2px;
-  height: 108px;
-  margin: -54px 0 0 -1px;
+  width: 1.5px;
+  height: 96px;
+  margin: -48px 0 0 -0.75px;
   z-index: 4;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 80%, white) 50%, transparent);
-  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--accent) 60%, transparent);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 70%, white) 50%, transparent);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 42%, transparent);
   animation: wave-cf-slash var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-shock {
@@ -534,8 +534,8 @@ $bento-warm: (
   height: 40px;
   margin: -20px 0 0 -20px;
   border-radius: var(--radius-full);
-  border: 2px solid color-mix(in srgb, var(--accent) 78%, white);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 62%, white);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 24%, transparent);
   animation: wave-cf-shock var(--cf-t) ease-out infinite;
 }
 .wave-crossfire .cf-spark {
@@ -566,8 +566,8 @@ $bento-warm: (
   height: 32px;
   margin: -16px 0 0 -16px;
   border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 3%, transparent);
   opacity: 0;
   animation: wave-cf-ripple var(--cf-t) ease-out infinite;
 }
@@ -673,8 +673,8 @@ $bento-warm: (
 }
 @keyframes wave-cf-ripple {
   0%, 45% { opacity: 0; transform: scale(0.2); }
-  48% { opacity: 0.78; }
-  68% { opacity: 0.36; }
+  48% { opacity: 0.42; }
+  68% { opacity: 0.2; }
   86%, 100% { opacity: 0; transform: scale(12.5); }
 }
 /* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动。
@@ -725,7 +725,7 @@ $bento-warm: (
   inset: -7px;
   border-radius: var(--radius-full);
   border: 1px dashed var(--wave-c);
-  opacity: 0.32;
+  opacity: 0.42;
   pointer-events: none;
   animation: home-orbit 7s linear infinite;
   animation-delay: calc(var(--d) * -1);
@@ -745,7 +745,7 @@ $bento-warm: (
   position: absolute;
   inset: -9px;
   border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--wave-c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wave-c) 22%, transparent);
   pointer-events: none;
 }
 .wave-sweep {
@@ -761,7 +761,7 @@ $bento-warm: (
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
-  opacity: 0.55;
+  opacity: 0.68;
   pointer-events: none;
   animation: home-orbit 6s linear infinite;
   animation-delay: calc(var(--d) * -1);
