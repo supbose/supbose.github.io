@@ -82,7 +82,7 @@ npm run docs:preview
 - **项目字段真源**：链接、版本、平台、类型、技术栈等以 `projects.js` 为准，构建期注入各项目页 frontmatter；详情页头部的 `headerIcon`、`headerIconLarge`、`headerIconSize`、`iconBg` 则在对应 Markdown 的 frontmatter 中独立指定。
 - **更新日志**：根 `CHANGELOG.md` 由 commits 自动生成，不手工编辑；`/changelog.html` 在构建期读取并渲染。
 - **文档写作**：`docs/` 下新增文章前先读仓库根目录的 `文档写作约定.md`；把本站 `theme/` 复用到其他 VitePress 站点见 `theme复用指南.md`。
-- **改动同步**：新增功能或改变使用方式时，必须同步更新本 `README.md`，并与代码改动纳入同一次提交。
+- **改动同步**：新增项目、页面或面向用户的功能时，同步更新本 `README.md`；其他文件修复、开发方式或内部约定变化不需要更新。
 
 ## 部署
 
