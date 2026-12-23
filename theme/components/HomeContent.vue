@@ -116,6 +116,8 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           <span class="cf-spark s8"></span>
           <span class="cf-beam l"></span>
           <span class="cf-beam r"></span>
+          <span class="cf-head l"></span>
+          <span class="cf-head r"></span>
           <span class="cf-dot"></span>
           <span class="cf-dot l"></span>
           <span class="cf-dot sub u1"></span>
@@ -496,6 +498,38 @@ $bento-warm: (
   background: linear-gradient(270deg, transparent 0%, color-mix(in srgb, var(--accent) 52%, transparent) 40%, color-mix(in srgb, var(--accent) 68%, transparent) 72%, color-mix(in srgb, var(--accent) 45%, white) 100%);
   box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 26%, transparent);
 }
+/* 推进亮头 + 拖尾：从屏外冲入、46% 在撞点顿挫，再穿过彼此冲出对侧屏外 */
+.wave-crossfire .cf-head {
+  --head-w: 420px;
+  top: var(--cy);
+  width: var(--head-w);
+  height: 3px;
+  margin-top: -1.5px;
+  z-index: 3;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 16px 2px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: wave-cf-head-r var(--cf-t) cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+.wave-crossfire .cf-head::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, white, color-mix(in srgb, var(--accent) 70%, white) 55%, transparent 100%);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.wave-crossfire .cf-head.l {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 30%, transparent) 35%, color-mix(in srgb, var(--accent) 75%, transparent) 82%, color-mix(in srgb, var(--accent) 60%, white) 100%);
+}
+.wave-crossfire .cf-head.l::after { right: -4px; }
+.wave-crossfire .cf-head.r {
+  background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--accent) 30%, transparent) 35%, color-mix(in srgb, var(--accent) 75%, transparent) 82%, color-mix(in srgb, var(--accent) 60%, white) 100%);
+  animation-name: wave-cf-head-l;
+}
+.wave-crossfire .cf-head.r::after { left: -4px; }
 .wave-crossfire .cf-core {
   left: var(--mid);
   top: var(--cy);
@@ -605,6 +639,7 @@ $bento-warm: (
 .wave-crossfire .cf-dot.d2 { top: calc(var(--cy) + 16%); }
 /* 悬停 Hero 时整组对射提速 */
 .screen-hero:hover .wave-crossfire .cf-beam,
+.screen-hero:hover .wave-crossfire .cf-head,
 .screen-hero:hover .wave-crossfire .cf-dot,
 .screen-hero:hover .wave-crossfire .cf-core,
 .screen-hero:hover .wave-crossfire .cf-flash,
@@ -615,14 +650,32 @@ $bento-warm: (
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
-  /* 常亮载体贯穿屏外，撞击时脉冲增强，不再出现整条线消失的空窗 */
-  0% { transform: scaleX(1); opacity: 0.42; }
-  22% { transform: scaleX(1); opacity: 0.72; }
-  44% { transform: scaleX(1); opacity: 0.96; }
-  46% { transform: scaleX(1.02); opacity: 1; }
-  49% { transform: scaleX(0.94); opacity: 0.86; }
-  54% { transform: scaleX(1); opacity: 0.62; }
-  78%, 100% { transform: scaleX(1); opacity: 0.42; }
+  /* 淡载体保证任意时刻左右屏边连续，真正射入感由 cf-head 亮头拖尾承担 */
+  0%, 100% { transform: scaleX(1); opacity: 0.28; }
+  22% { transform: scaleX(1); opacity: 0.36; }
+  44% { transform: scaleX(1); opacity: 0.52; }
+  46% { transform: scaleX(1.02); opacity: 0.82; }
+  49% { transform: scaleX(0.94); opacity: 0.62; }
+  54% { transform: scaleX(1); opacity: 0.38; }
+  78% { transform: scaleX(1); opacity: 0.28; }
+}
+@keyframes wave-cf-head-r {
+  0%, 2% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 0; }
+  10% { opacity: 1; }
+  44% { left: calc(var(--mid) - var(--head-w)); opacity: 1; }
+  46% { left: calc(var(--mid) - var(--head-w)); opacity: 1; }
+  54% { left: calc(var(--mid) + 90px); opacity: 1; }
+  72% { left: calc(100% + var(--over-dot)); opacity: 1; }
+  80%, 100% { left: calc(100% + var(--over-dot)); opacity: 0; }
+}
+@keyframes wave-cf-head-l {
+  0%, 2% { left: calc(100% + var(--over-dot)); opacity: 0; }
+  10% { opacity: 1; }
+  44% { left: var(--mid); opacity: 1; }
+  46% { left: var(--mid); opacity: 1; }
+  54% { left: calc(var(--mid) - 90px - var(--head-w)); opacity: 1; }
+  72% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 1; }
+  80%, 100% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 0; }
 }
 @keyframes wave-cf-dot-r {
   0%, 4% { left: var(--from); opacity: 0; }
