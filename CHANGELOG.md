@@ -1,3 +1,14 @@
+## [1.0.48] - 2026-12-23
+### 🚀 新增功能
+
+- [ba5f32b](/-/commit/ba5f32b658a07d2eabe51686b4b2a7bd1a537b18) 新增(theme): 项目文档页底部增加上一篇/下一篇翻页导航 (README.md, theme/components/DocLayout.vue, theme/components/DocPager.vue)
+
+### 🩹 修复 Bug
+
+- [47831b6](/-/commit/47831b6b834512de97ebe767096f74eb8ef6dcb8) 修复(.workbuddy): 修复 5 个严重 bug 并新增文档页翻页导航功能 (.workbuddy/memory/2026-12-23.md)
+- [77d01e3](/-/commit/77d01e3143ebdde678dda8d126f5d0a866be9833) 修复(theme): 恢复全站阴影变量、消除主题首屏闪色并修正文档事实 (README.md, docs/.vitepress/config.mjs, docs/projects/navpanel/deploy/04-upgrade-backup-rollback.md, docs/projects/navpanel/reference/06-limits-and-errors.md, theme/Layout.vue, theme/components/ChangeLogTimeline.vue, theme/src/00-tokens.scss, theme/src/05-vp-overrides.scss, theme/src/08-final.scss, 开发部署指南.md)
+- [b1fd4e6](/-/commit/b1fd4e6a0d6524d90b97a4573d4237455c5bbee5) 修复(theme): 修复目录锚点、静态链接、首页徽章配色与主题切换滚动 (docs/.vitepress/config.mjs, theme/Layout.vue, theme/components/DocToc.vue, theme/components/DocTree.vue, theme/components/HomeContent.vue, theme/components/ProjectHeader.vue)
+
 ## [1.0.47] - 2026-12-23
 ### 📝 文档更新
 
