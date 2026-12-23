@@ -100,7 +100,10 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           <span class="cf-axis"></span>
           <span class="cf-rail"></span>
           <span class="cf-core"></span>
-          <span class="cf-ring"></span>
+          <span class="cf-wave w1"></span>
+          <span class="cf-wave w2"></span>
+          <span class="cf-wave w3"></span>
+          <span class="cf-wave w4"></span>
           <span class="cf-beam l"></span>
           <span class="cf-beam r"></span>
           <span class="cf-dot"></span>
@@ -472,16 +475,22 @@ $bento-warm: (
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 36%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 38%, transparent 70%);
   animation: wave-cf-core var(--cf-t) ease-out infinite;
 }
-.wave-crossfire .cf-ring {
+/* 水波扩散：汇心后 4 圈同心环错峰由内向外扩散淡出 */
+.wave-crossfire .cf-wave {
   left: 50%;
   top: 50%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
   border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  animation: wave-cf-ring var(--cf-t) ease-out infinite;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 16%, transparent);
+  opacity: 0;
+  animation: wave-cf-ripple var(--cf-t) ease-out infinite;
 }
+.wave-crossfire .cf-wave.w2 { animation-delay: calc(var(--cf-t) * 0.08); }
+.wave-crossfire .cf-wave.w3 { animation-delay: calc(var(--cf-t) * 0.16); }
+.wave-crossfire .cf-wave.w4 { animation-delay: calc(var(--cf-t) * 0.24); }
 .wave-crossfire .cf-dot {
   top: 50%;
   width: 4px;
@@ -512,7 +521,7 @@ $bento-warm: (
 .hero:hover .wave-crossfire .cf-beam,
 .hero:hover .wave-crossfire .cf-dot,
 .hero:hover .wave-crossfire .cf-core,
-.hero:hover .wave-crossfire .cf-ring {
+.hero:hover .wave-crossfire .cf-wave {
   animation-duration: calc(var(--cf-t) * 0.65);
 }
 @keyframes wave-cf-beam {
@@ -541,10 +550,11 @@ $bento-warm: (
   52% { opacity: 1; transform: scale(1); }
   74%, 100% { opacity: 0; transform: scale(1.5); }
 }
-@keyframes wave-cf-ring {
-  0%, 44% { opacity: 0; transform: scale(0.2); }
-  52% { opacity: 0.85; }
-  80%, 100% { opacity: 0; transform: scale(2.6); }
+@keyframes wave-cf-ripple {
+  0%, 45% { opacity: 0; transform: scale(0.25); }
+  50% { opacity: 0.6; }
+  62% { opacity: 0.42; }
+  82%, 100% { opacity: 0; transform: scale(7.5); }
 }
 /* cell 只做定位与点击热区，不承载任何可见外框——可见部分全在 inner 上一起跳动。
    磁吸位移加在 cell 上（transform），漂浮在 inner 上，两层动画互不覆盖。 */
