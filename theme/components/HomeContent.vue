@@ -590,7 +590,7 @@ $bento-warm: (
         linear-gradient(var(--badge-accent), var(--badge-accent)) 0 100% / 2px 10px no-repeat,
         linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 100% / 10px 2px no-repeat,
         linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 100% / 2px 10px no-repeat;
-      opacity: 0.75;
+      opacity: 0.45;
       transition: opacity 0.2s;
     }
 
@@ -617,7 +617,7 @@ $bento-warm: (
   }
 
   &:hover .badge::before {
-    opacity: 1;
+    opacity: 0.85;
   }
 
   h3 {
