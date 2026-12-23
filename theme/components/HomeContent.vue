@@ -162,7 +162,7 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
         :href="href(p.id)"
       >
         <span class="ver">{{ p.version || '—' }}</span>
-        <span class="badge" :style="{ background: 'color-mix(in srgb, ' + p.accent + ' 14%, transparent)' }">
+        <span class="badge" :style="{ '--badge-accent': p.accent }">
           <ProjectIcon :icon="p.icon" :size="32" />
         </span>
         <h3>{{ p.name }}</h3>
@@ -563,13 +563,61 @@ $bento-warm: (
   }
 
   .badge {
+    position: relative;
     width: 48px;
     height: 48px;
-    border-radius: var(--radius-3xl);
+    border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: auto;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--badge-accent) 20%, transparent);
+    transition: box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1);
+
+    /* 方案 D：四角 L 形 HUD 角标 */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 0 0 / 10px 2px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 0 0 / 2px 10px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 0 / 10px 2px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 0 / 2px 10px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 0 100% / 10px 2px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 0 100% / 2px 10px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 100% / 10px 2px no-repeat,
+        linear-gradient(var(--badge-accent), var(--badge-accent)) 100% 100% / 2px 10px no-repeat;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+
+    /* 顶部细扫描虚线 */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 22%;
+      right: 22%;
+      height: 1px;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to right,
+        var(--badge-accent) 0 3px,
+        transparent 3px 6px
+      );
+      opacity: 0.5;
+    }
+  }
+
+  &:hover .badge {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--badge-accent) 24%, transparent);
+  }
+
+  &:hover .badge::before {
+    opacity: 1;
   }
 
   h3 {
@@ -644,10 +692,6 @@ $bento-warm: (
     .full,
     p {
       color: var(--on-feature-dim);
-    }
-
-    .badge {
-      background: var(--on-feature-badge);
     }
 
     .ver {
