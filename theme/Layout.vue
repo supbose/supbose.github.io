@@ -174,7 +174,13 @@ const theme = ref('dark')
 const THEME_ORDER = ['dark', 'light', 'warm']
 
 function applyTheme(t) {
-  if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
+  if (typeof document === 'undefined') return
+  document.documentElement.setAttribute('data-theme', t)
+  // 浏览器/移动端地址栏主题色跟随当前主题（与 head 内联初始化脚本保持一致）
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) {
+    meta.setAttribute('content', t === 'dark' ? '#0b0f14' : t === 'warm' ? '#f4ecdc' : '#f3f4f5')
+  }
 }
 function toggleTheme() {
   const next = THEME_ORDER[(THEME_ORDER.indexOf(theme.value) + 1) % THEME_ORDER.length]

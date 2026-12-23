@@ -98,7 +98,7 @@ NavPanel 的数值上限、状态码与已知限制分散在 Pydantic 模型、�
 
 常用 PromQL：
 
-```promql
+```text
 # 5xx 比例
 sum(rate(navpanel_http_requests_total{status=~"5.."}[5m]))
   / sum(rate(navpanel_http_requests_total[5m]))

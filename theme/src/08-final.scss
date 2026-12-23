@@ -347,7 +347,9 @@ $colors-warm: (
   ink-on-accent: #ffffff,
   ink-on-accent-2: #ffffff,
   // 月亮图标固定冷灰 #94a3b8 压暖底仅 2.18，收敛到 text-dim（7.30）
-  icon-moon: #544b3c
+  icon-moon: #544b3c,
+  // 弹窗阴影：暖底上收敛不压重
+  shadow-modal: rgba(58, 50, 38, 0.24)
 );
 
 /* ============================================================

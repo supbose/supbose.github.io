@@ -165,7 +165,7 @@ sudo systemctl start navpanel-backup.service   # 手动跑一次
 
 cron：
 
-```cron
+```text
 17 3 * * * cd /opt/navpanel && sudo -u navpanel .venv/bin/python scripts/auto_backup.py --keep 14 >> /var/log/navpanel-backup.log 2>&1
 ```
 

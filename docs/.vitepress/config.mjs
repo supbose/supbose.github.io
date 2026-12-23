@@ -308,6 +308,9 @@ export default defineConfig({
   appearance: false,
 
   head: [
+    // 首屏主题：在水合前按 localStorage 立即设置 data-theme，避免浅色/暖色用户刷新时闪一下深色；
+    // theme-color 等 transformHead 注入的 meta 就绪后再同步（Layout.vue 的 applyTheme 也会维护）。
+    ['script', {}, `(function(){try{var t=localStorage.getItem('supbose-homepage-theme');if(t==='dark'||t==='light'||t==='warm'){document.documentElement.setAttribute('data-theme',t);document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0b0f14':(t==='warm'?'#f4ecdc':'#f3f4f5'));});}}catch(e){}})()`],
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['link', { rel: 'alternate icon', href: '/favicon.ico' }]
   ],

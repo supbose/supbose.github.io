@@ -43,6 +43,9 @@ $colors-light: (
   '按钮反白：浅色 accent 已调深到 4.87，深墨文字反压仅 3.00，改白色（5.36）': (
     ink-on-accent: #ffffff,
     ink-on-accent-2: #ffffff
+  ),
+  '弹窗阴影：浅底上收敛不压重': (
+    shadow-modal: rgba(0, 0, 0, 0.24)
   )
 );
 

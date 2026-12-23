@@ -156,7 +156,7 @@ $colors-extended: (
   ),
   '覆盖层 / 玻璃 / 阴影': (
     scrim: rgba(5, 8, 11, 0.68),
-    shadow-modal: var(--shadow-modal),
+    shadow-modal: rgba($c-black, 0.55),
     shadow-sm: 0 1px 2px rgba($c-black, 0.03),
     glass-dark: rgba(11, 13, 16, 0.72),
     glass-light: rgba(243, 244, 245, 0.78),
@@ -192,10 +192,10 @@ $colors-extended: (
     bento-line-light: rgba($c-black, 0.06),
     bento-chip-dark: rgba($c-white, 0.06),
     bento-chip-light: rgba($c-black, 0.04),
-    bento-shadow-light: var(--bento-shadow-light),
-    bento-shadow-light-hover: var(--bento-shadow-light-hover),
-    bento-shadow-dark: var(--bento-shadow-dark),
-    bento-shadow-dark-hover: var(--bento-shadow-dark-hover)
+    bento-shadow-light: 0 4px 18px rgba($c-black, 0.06),
+    bento-shadow-light-hover: 0 10px 28px rgba($c-black, 0.12),
+    bento-shadow-dark: 0 8px 30px rgba($c-black, 0.35),
+    bento-shadow-dark-hover: 0 14px 40px rgba($c-black, 0.5)
   ),
   '项目标签色板': (
     tag-blue: $c-tag-blue,
@@ -237,8 +237,8 @@ $colors-extended: (
   ),
   '固定强调色（不随主题变）': (
     accent-fixed: $c-accent,
-    accent-fixed-16: var(--accent-fixed-16),
-    accent-fixed-04: var(--accent-fixed-04),
+    accent-fixed-16: rgba($c-accent, 0.16),
+    accent-fixed-04: rgba($c-accent, 0.04),
     accent-fixed-dim: rgba($c-accent, 0.12),
     accent-fixed-glow: rgba($c-accent, 0.35)
   )

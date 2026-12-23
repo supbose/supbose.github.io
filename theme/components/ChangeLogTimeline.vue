@@ -128,7 +128,8 @@ function go(p) {
 }
 .cl-stat b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 14px; color: var(--text); }
 .cl-stat span { color: var(--text-mute); }
-.cl-stat.latest { border-color: rgba(53,168,189,.35); background: var(--accent-dim); }
+/* 强调色描边跟随三套主题的 --accent，不写死深色电青 */
+.cl-stat.latest { border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-dim); }
 .cl-stat.latest b { color: var(--accent); }
 
 .cl-timeline { position: relative; padding-left: 34px; }
@@ -152,7 +153,7 @@ function go(p) {
   background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: var(--radius-2xl, 12px); overflow: hidden;
 }
-.cl-release.current .cl-card { border-color: rgba(53,168,189,.28); }
+.cl-release.current .cl-card { border-color: color-mix(in srgb, var(--accent) 28%, transparent); }
 .cl-card-head {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 16px 20px; border-bottom: 1px solid var(--border);
@@ -167,7 +168,7 @@ function go(p) {
 .cl-latest {
   margin-left: auto; font-size: 10px; font-weight: 700; letter-spacing: .1em;
   color: var(--accent); background: var(--accent-dim);
-  border: 1px solid rgba(53,168,189,.3); border-radius: 999px; padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 999px; padding: 3px 9px;
 }
 .cl-card-body { padding: 4px 20px 18px; }
 .cl-group { padding-top: 14px; }
@@ -199,7 +200,7 @@ function go(p) {
   color: var(--text-dim); text-decoration: none;
   border-bottom: 1px dashed transparent; transition: color .18s, border-color .18s;
 }
-.cl-text:hover { color: var(--accent); border-bottom-color: rgba(53,168,189,.45); }
+.cl-text:hover { color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 
 /* 分页控件：与统计条同款 elev 底 + 边框，当前页青色高亮 */
 .cl-pager {
@@ -214,12 +215,12 @@ function go(p) {
   transition: color .18s, border-color .18s, background .18s;
 }
 .cl-pg-btn:hover:not(:disabled):not(.active) {
-  color: var(--accent); border-color: rgba(53,168,189,.4); background: var(--accent-dim);
+  color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-dim);
 }
 .cl-pg-btn:disabled { opacity: .4; cursor: not-allowed; }
 .cl-pg-num { min-width: 34px; text-align: center; padding: 8px 0; }
 .cl-pg-btn.active {
-  color: var(--accent); border-color: rgba(53,168,189,.5);
+  color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   background: var(--accent-dim); font-weight: 600;
 }
 .cl-pg-gap { color: var(--text-mute); font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; padding: 0 2px; }
