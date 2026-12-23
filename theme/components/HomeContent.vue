@@ -118,6 +118,8 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
           <span class="cf-beam r"></span>
           <span class="cf-head l"></span>
           <span class="cf-head r"></span>
+          <span class="cf-head l d2"></span>
+          <span class="cf-head r d2"></span>
           <span class="cf-dot"></span>
           <span class="cf-dot l"></span>
           <span class="cf-dot sub u1"></span>
@@ -456,7 +458,7 @@ $bento-warm: (
   height: 100%;
   transform: translateX(-50%);
   z-index: 0;
-  opacity: 0.72; /* 线已避开图标，适当回升亮度但仍在前景内容之后 */
+  opacity: 0.8; /* 线已避开图标，保持可见贯穿但仍在前景内容之后 */
   overflow: hidden;
   pointer-events: none;
 }
@@ -473,7 +475,7 @@ $bento-warm: (
   right: 0;
   top: var(--cy);
   height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 50%, color-mix(in srgb, var(--accent) 14%, transparent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent) 20%, transparent) 50%, color-mix(in srgb, var(--accent) 18%, transparent));
 }
 /* 激光在水波与光核之上，确保线头清晰打到撞点不被光雾吞掉；保持常亮载体，任意时刻均贯穿屏外 */
 .wave-crossfire .cf-beam {
@@ -530,6 +532,15 @@ $bento-warm: (
   animation-name: wave-cf-head-l;
 }
 .wave-crossfire .cf-head.r::after { left: -4px; }
+/* 错峰半周期的接力亮头：主组进入空窗时由 d2 组继续从屏外推进，杜绝整条线「消失」 */
+.wave-crossfire .cf-head.d2 {
+  animation-delay: calc(var(--cf-t) * -0.5);
+  filter: opacity(0.7);
+  height: 2px;
+  margin-top: -1px;
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.wave-crossfire .cf-head.d2::after { width: 6px; height: 6px; margin-top: -3px; }
 .wave-crossfire .cf-core {
   left: var(--mid);
   top: var(--cy);
@@ -649,33 +660,30 @@ $bento-warm: (
 .screen-hero:hover .wave-crossfire .cf-wave {
   animation-duration: calc(var(--cf-t) * 0.65);
 }
+.screen-hero:hover .wave-crossfire .cf-head.d2 {
+  animation-delay: calc(var(--cf-t) * -0.325);
+}
 @keyframes wave-cf-beam {
-  /* 淡载体保证任意时刻左右屏边连续，真正射入感由 cf-head 亮头拖尾承担 */
-  0%, 100% { transform: scaleX(1); opacity: 0.28; }
-  22% { transform: scaleX(1); opacity: 0.36; }
-  44% { transform: scaleX(1); opacity: 0.52; }
+  /* 常亮载体保证任意时刻左右屏边连续，真正射入感由两组错峰 cf-head 亮头承担 */
+  0%, 100% { transform: scaleX(1); opacity: 0.45; }
+  22% { transform: scaleX(1); opacity: 0.52; }
+  44% { transform: scaleX(1); opacity: 0.62; }
   46% { transform: scaleX(1.02); opacity: 0.82; }
-  49% { transform: scaleX(0.94); opacity: 0.62; }
-  54% { transform: scaleX(1); opacity: 0.38; }
-  78% { transform: scaleX(1); opacity: 0.28; }
+  49% { transform: scaleX(0.94); opacity: 0.68; }
+  54% { transform: scaleX(1); opacity: 0.55; }
+  78% { transform: scaleX(1); opacity: 0.45; }
 }
 @keyframes wave-cf-head-r {
-  0%, 2% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 0; }
-  10% { opacity: 1; }
-  44% { left: calc(var(--mid) - var(--head-w)); opacity: 1; }
-  46% { left: calc(var(--mid) - var(--head-w)); opacity: 1; }
+  0% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 1; }
+  44%, 46% { left: calc(var(--mid) - var(--head-w)); opacity: 1; }
   54% { left: calc(var(--mid) + 90px); opacity: 1; }
-  72% { left: calc(100% + var(--over-dot)); opacity: 1; }
-  80%, 100% { left: calc(100% + var(--over-dot)); opacity: 0; }
+  72%, 100% { left: calc(100% + var(--over-dot)); opacity: 1; }
 }
 @keyframes wave-cf-head-l {
-  0%, 2% { left: calc(100% + var(--over-dot)); opacity: 0; }
-  10% { opacity: 1; }
-  44% { left: var(--mid); opacity: 1; }
-  46% { left: var(--mid); opacity: 1; }
+  0% { left: calc(100% + var(--over-dot)); opacity: 1; }
+  44%, 46% { left: var(--mid); opacity: 1; }
   54% { left: calc(var(--mid) - 90px - var(--head-w)); opacity: 1; }
-  72% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 1; }
-  80%, 100% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 0; }
+  72%, 100% { left: calc(0% - var(--over-dot) - var(--head-w)); opacity: 1; }
 }
 @keyframes wave-cf-dot-r {
   0%, 4% { left: var(--from); opacity: 0; }
