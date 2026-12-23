@@ -1,3 +1,28 @@
+## [1.0.49] - 2026-12-23
+### 💄 代码格式
+
+- [f6fb10b](/-/commit/f6fb10b9879705ae4c7cb53fb9e64e6ac8298dea) 格式(.workbuddy): 取消首页散点漂浮图标背景色适配三主题 (.workbuddy/memory/2026-12-23.md)
+- [8ab4ab9](/-/commit/8ab4ab907a1a87e91f2db8214ddc31c5f7cbe351) 格式(theme): 隐藏对射贯穿水平线并放慢撞击节奏至 5.2s (theme/components/HomeContent.vue)
+- [04f9231](/-/commit/04f92311012d3d8aad2eeac86bda8b0fc0a28740) 格式(theme): 对射线位回到屏幕中部，撞点对齐图标群中心 (theme/components/HomeContent.vue)
+- [f56351b](/-/commit/f56351b4b6781aad3e1d71be6a53ccacbeaf416c) 格式(theme): 对射亮头错峰接力，消除空窗期只剩淡线的问题 (theme/components/HomeContent.vue)
+- [2823d73](/-/commit/2823d73ac590226a663e7beb532af2ffe9054eb4) 格式(theme): 对射增加从屏外推进的亮头与拖尾，恢复射入运动感 (theme/components/HomeContent.vue)
+- [16fc9dc](/-/commit/16fc9dc2e6d48646b26549dbb0d1b63d701d30da) 格式(theme): 激光常亮贯穿全屏并下移到图标群下方留白 (theme/components/HomeContent.vue)
+- [36c3546](/-/commit/36c3546f58b074cea4a59d1973b7da072b8fca7d) 格式(theme): 压低对射水波与激光亮度，突出图标自身轨道特效 (theme/components/HomeContent.vue)
+- [15f00ed](/-/commit/15f00ed611275b533c79c80ef25f19bc457cb416) 格式(theme): 对射层抽为 Hero 独立背景并避开副标题文字 (theme/components/HomeContent.vue)
+- [d8566fa](/-/commit/d8566fae1bbac0d220170f71d20256937a85ed2e) 格式(theme): 对射激光提到水波之上并收敛中心光雾，保持线头到撞点 (theme/components/HomeContent.vue)
+- [3d4e35c](/-/commit/3d4e35c87f05eba4a1da599ee267013b979be04d) 格式(theme): 对射激光改为 50% 越界量，屏边保持亮度不再收尾淡出 (theme/components/HomeContent.vue)
+- [23ac421](/-/commit/23ac42123b4dc9227cc178a2dd9db49ad644909e) 格式(theme): 首页对射激光与粒子改为从视口外射入并穿出 (theme/components/HomeContent.vue)
+- [f69445b](/-/commit/f69445bd0b192b63321b7f497996dbde81faf5df) 格式(theme): 首页对射层扩至 100vw 横穿全屏并保持汇心对齐散点区 (theme/components/HomeContent.vue)
+- [b25b501](/-/commit/b25b50173df9b3a470f08f35256a84440c77bae3) 格式(theme): 首页对射汇心增加爆闪、冲击缝、放射火花与粒子顿挫 (theme/components/HomeContent.vue)
+- [284d3eb](/-/commit/284d3ebdb0b08ad24eb538ec4e9fd3640b173df5) 格式(theme): 首页对射切换贯穿 A（汇心对齐散点区）并放大水波扩散 (theme/components/HomeContent.vue)
+- [a6d4c20](/-/commit/a6d4c2084875b84f463d7ba1231f873be4c9abac) 格式(theme): 对射汇心后增加 4 圈错峰水波扩散 (theme/components/HomeContent.vue)
+- [1727da3](/-/commit/1727da336856abd7f7f5f3e8882967ee4013378f) 格式(theme): 首页对射背景改为贯穿 B（汇心 Hero 正中） (theme/components/HomeContent.vue)
+- [1ced8d5](/-/commit/1ced8d5da13ae0e1d7307c7b0637e4ecfdb23d4e) 格式(theme): 首页散点区背景落地对射合并特效（标准档） (theme/components/HomeContent.vue)
+- [bcedfbd](/-/commit/bcedfbd7910b2478ec609e167270949a6189ec54) 格式(theme): 首页散点图标落地融合 01 特效（现状 + 扫掠节点） (theme/components/HomeContent.vue)
+- [d050496](/-/commit/d0504964fc0f2475d685979983f3d8f876deef73) 格式(theme): 调淡 Bento 徽章四角 HUD 角标 (theme/components/HomeContent.vue)
+- [a53589a](/-/commit/a53589ae4eb7d5da421879ebaaacea18b7276046) 格式(theme): 首页 Bento 图标徽章改用方案 D 工业 HUD 扫描角标 (theme/components/HomeContent.vue)
+- [041a578](/-/commit/041a5782a562a1d275da22ff82c99983e1a54f14) 格式(theme): 首页散点漂浮图标取消圆形背景色（三主题） (theme/components/HomeContent.vue)
+
 ## [1.0.48] - 2026-12-23
 ### 🚀 新增功能
 
