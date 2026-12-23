@@ -122,11 +122,14 @@ onBeforeUnmount(() => cancelAnimationFrame(waveFrame))
             class="wave-cell"
             :href="href(p.id)"
             :title="p.name"
-            :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's' }"
+            :style="{ left: scatterPoints[i].x + '%', top: scatterPoints[i].y + '%', '--d': scatterPoints[i].d + 's', '--wave-c': p.accent }"
           >
             <span class="wave-inner">
               <span class="wave-orbit"></span>
               <span class="wave-ripple"></span>
+              <span class="wave-track"></span>
+              <span class="wave-sweep"></span>
+              <span class="wave-nodes"></span>
               <ProjectIcon :icon="p.icon" :size="28" />
             </span>
           </a>
@@ -438,14 +441,14 @@ $bento-warm: (
 .wave-cell:hover .wave-inner {
   animation-play-state: paused;
   box-shadow: var(--bento-shadow-hover);
-  border-color: var(--bento-accent);
+  border-color: color-mix(in srgb, var(--wave-c) 60%, transparent);
 }
 /* 轨道环：图标外一圈虚线，各自错峰缓慢旋转 */
 .wave-orbit {
   position: absolute;
   inset: -7px;
   border-radius: var(--radius-full);
-  border: 1px dashed var(--bento-accent);
+  border: 1px dashed var(--wave-c);
   opacity: 0.32;
   pointer-events: none;
   animation: home-orbit 7s linear infinite;
@@ -456,10 +459,63 @@ $bento-warm: (
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
-  border: 1px solid var(--bento-accent);
+  border: 1px solid var(--wave-c);
   pointer-events: none;
   animation: home-ripple 3s ease-out infinite;
   animation-delay: calc(var(--d) * -1);
+}
+/* 融合 01：细实线轨道 + 项目色扫掠弧 + 双发光节点 */
+.wave-track {
+  position: absolute;
+  inset: -9px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--wave-c) 14%, transparent);
+  pointer-events: none;
+}
+.wave-sweep {
+  position: absolute;
+  inset: -12px;
+  border-radius: var(--radius-full);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 295deg,
+    color-mix(in srgb, var(--wave-c) 10%, transparent) 320deg,
+    color-mix(in srgb, var(--wave-c) 65%, transparent) 358deg,
+    var(--wave-c) 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  opacity: 0.55;
+  pointer-events: none;
+  animation: home-orbit 6s linear infinite;
+  animation-delay: calc(var(--d) * -1);
+  transition: opacity 0.2s ease;
+}
+.wave-nodes {
+  position: absolute;
+  inset: -9px;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  animation: home-orbit 18s linear infinite;
+  animation-delay: calc(var(--d) * -1);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: var(--radius-full);
+    background: var(--wave-c);
+    box-shadow: 0 0 6px var(--wave-c);
+  }
+
+  &::before { top: -3px; left: calc(50% - 2.5px); }
+  &::after { bottom: -3px; right: calc(50% - 2.5px); opacity: 0.55; }
+}
+.wave-cell:hover .wave-sweep {
+  opacity: 1;
+  animation-duration: 2.4s;
 }
 @keyframes home-float {
   0%, 100% { transform: translateY(6px); }
@@ -480,11 +536,13 @@ $bento-warm: (
 @media (prefers-reduced-motion: reduce) {
   .wave-inner,
   .wave-orbit,
-  .wave-ripple {
+  .wave-ripple,
+  .wave-sweep,
+  .wave-nodes {
     animation: none;
   }
   .wave-cell { transition: none; transform: none; }
-  .wave-orbit, .wave-ripple { display: none; }
+  .wave-orbit, .wave-ripple, .wave-track, .wave-sweep, .wave-nodes { display: none; }
   .hero-title { animation: none; border-right-color: transparent; }
   .verse-col { animation: none; clip-path: none; opacity: 1; }
 }
